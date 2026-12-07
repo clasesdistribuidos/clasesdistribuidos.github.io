@@ -1,0 +1,15 @@
+\input{estilo}
+% Mejorada: una sola máquina, con el servidor HTTP arriba y la base abajo,
+% centrados y del mismo ancho adentro del recuadro, y el cliente hablándole
+% por HTTP. Nombres genéricos (HTTP server, DB) en lugar de Apache y MySQL.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[caja, minimum width=22mm, minimum height=9mm] (h) at (3.6,0) {HTTP server};
+  \node[bd, minimum width=22mm, minimum height=16mm, anchor=north] (b) at (3.6,-1.0) {DB};
+  \draw[msg] (h) -- (b);
+  \node[marco, fit=(h)(b), inner sep=5mm] (m) {};
+  \node[anchor=south] at (m.north) {una máquina};
+  \pic at (0,-0.75) {persona};
+  \draw[msg] (0.45,0) -- node[etiq, above] {HTTP} (h.west);
+\end{tikzpicture}\end{figura}
+\end{document}

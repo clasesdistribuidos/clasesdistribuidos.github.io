@@ -1,0 +1,32 @@
+\input{estilo}
+% Redibujada (pedida en la revisión): las dos regiones con las mismas filas
+% (frontend, memcache, base), alineadas, y los pasos numerados en el orden
+% del texto: (1) la escritura en la base primaria, (2) el delete local, (3) la
+% replicación, (4) mcsqueal ve el update en la base secundaria y (5) manda el
+% delete al memcache remoto, que todavía guarda V1. Sin el WAL, que queda
+% implícito en la flecha de la base a mcsqueal, ni el mcsqueal de la
+% primaria, que el texto presenta después.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[pz/.style={caja, minimum width=18mm, minimum height=9mm},
+    op/.style={font=\ttfamily\footnotesize, inner sep=2pt}]
+  \newcommand\pasito[1]{\tikz[baseline=-0.6ex]\node[paso]{#1};}
+  \draw[marco] (0,-1.9) rectangle (3.4,3.2); \node[anchor=south] at (1.7,3.2) {primary};
+  \draw[marco] (5.2,-1.9) rectangle (11.4,3.2); \node[anchor=south] at (8.3,3.2) {secondary};
+  % filas: frontend, memcache, base
+  \foreach \r/\x in {p/2.0, s/6.8} {
+    \node[pz] (\r f) at (\x,2.4) {frontend};
+    \node[bd] (\r b) at (\x,-0.9) {\var{V}\textsubscript{2}};
+  }
+  \node[pz] (pm) at (2.0,0.75) {memcache};
+  \node[pz, align=center, minimum height=11mm] (sm) at (6.8,0.75) {memcache\\[-1pt]{\footnotesize\var{k} = \var{V}\textsubscript{1}}};
+  \node[pz] (sq) at (10.0,-0.9) {mcsqueal};
+  % primaria
+  \draw[msg] (pf.west) -- (0.5,2.4) -- node[op, above, sloped] {\pasito{1} write(k, V\textsubscript{2})} (0.5,-0.9) -- (pb.west);
+  \draw[msg] (pf) -- node[op, right] {\pasito{2} delete(k)} (pm);
+  % replicación e invalidación remota
+  \draw[msg] (pb.east) -- node[etiq, above] {\pasito{3} replicación} (sb.west);
+  \draw[msg] (sb.east) -- node[etiq, above=2pt] {\pasito{4} update} (sq.west);
+  \draw[msg] (sq.north) |- node[op, pos=0.25, right] {\pasito{5} delete(k)} (sm.east);
+  \draw[msg] (sf) -- (sm);
+\end{tikzpicture}\end{figura}
+\end{document}

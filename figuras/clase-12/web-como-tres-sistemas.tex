@@ -1,0 +1,25 @@
+\input{estilo}
+% Mejorada: el mismo dibujo que el escalado (load balancer, tres servidores
+% stateless, la base), con cada capa en su recuadro punteado, rotulada S1,
+% S2 y S3, y la misma λ entrando a cada una. La cadena de la pizarra queda
+% dibujada sobre las piezas en lugar de debajo.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[sub/.style={draw=suave, dashed, rounded corners=3pt, line width=0.5pt}]
+  \node[caja, minimum width=6mm, minimum height=32mm] (lb) at (1.9,0) {};
+  \foreach \i/\y in {1/1.1, 2/0, 3/-1.1} {
+    \node[caja, minimum width=9mm] (s\i) at (4.2,\y) {};
+    \draw[msg] (lb.east) -- (s\i.west);
+  }
+  \node[bd] (b) at (6.9,0) {};
+  \foreach \i in {1,2,3} \draw[msg] (s\i.east) -- (b.west);
+  \draw[sub] (1.35,-2.0) rectangle (2.45,2.0);
+  \draw[sub] (3.55,-2.0) rectangle (4.85,2.0);
+  \draw[sub] (6.2,-2.0) rectangle (7.6,2.0);
+  \draw[msg] (0,0) -- node[above] {$\lambda$} (lb.west);
+  \node at (1.9,-2.4) {\var{S}\textsubscript{1}};
+  \node at (4.2,-2.4) {\var{S}\textsubscript{2}};
+  \node at (6.9,-2.4) {\var{S}\textsubscript{3}};
+  \node at (3.0,1.7) {$\lambda$};
+  \node at (5.525,1.7) {$\lambda$};
+\end{tikzpicture}\end{figura}
+\end{document}

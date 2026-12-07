@@ -1,0 +1,14 @@
+\input{estilo}
+% Mejorada: el círculo sin contenido, a propósito, con N(t) adentro; la
+% flecha de los requests entra con λ(t) y la de los responses sale con
+% δ(t), las dos en línea con el centro y con el mismo largo. Se sacan las
+% descripciones largas ("tasa de entradas"…), que el texto ya da.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \draw[fill=relleno] (0,0) circle (1.3);
+  \node at (0,0.35) {sistema};
+  \node at (0,-0.3) {\var{N}(\var{t})};
+  \draw[msg] (-3.6,0) -- node[above] {requests} node[below] {$\lambda$(\var{t})} (-1.3,0);
+  \draw[msg] (1.3,0) -- node[above] {responses} node[below] {$\delta$(\var{t})} (3.6,0);
+\end{tikzpicture}\end{figura}
+\end{document}

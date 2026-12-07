@@ -1,0 +1,19 @@
+\input{estilo}
+% Mejorada: la base con el pool adentro, dibujado como una columna de
+% conexiones —unas ocupadas por queries, otras libres— y una llave que la
+% abarca entera: su tamaño es max_connections, el paralelismo de la base.
+% Las queries entran por la izquierda. Agregado: las queries y las conexiones
+% ocupadas.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[bd, minimum width=30mm, minimum height=42mm] (b) at (0,0) {};
+  \foreach \i in {0,...,5} {
+    \ifnum\i<4 \def\f{suave!35}\else\def\f{white}\fi
+    \draw[fill=\f] (-0.5,{1.05-0.42*\i}) rectangle ++(1.0,0.32);
+  }
+  \foreach \i in {0,...,3} \draw[msg] (-2.4,{1.21-0.42*\i}) -- (-0.5,{1.21-0.42*\i});
+  \node[anchor=east] at (-2.5,0.58) {queries};
+  \draw[llave=5pt, draw=tinta] (0.7,1.37) -- (0.7,-1.05);
+  \node[anchor=west, align=left] at (2.1,0.16) {\texttt{max\_connections}\\= paralelismo};
+\end{tikzpicture}\end{figura}
+\end{document}

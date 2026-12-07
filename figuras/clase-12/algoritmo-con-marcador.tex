@@ -1,0 +1,19 @@
+\input{estilo}
+% Mejorada: los dos algoritmos lado a lado, con su título arriba y las
+% líneas alineadas; lo que el marcador agrega a cada uno, set(rk) y get(rk),
+% en verde, como en la pizarra. La lectura termina en las dos ramas que da
+% el paper: con hit, al master; con miss, a la réplica local.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[l/.style={anchor=west, font=\ttfamily\small, inner sep=1pt}]
+  \node[anchor=west] at (0,0.75) {frontend que escribe};
+  \node[l, text=segundo] at (0.2,0) {set(rk)};
+  \node[l] at (0.2,-0.55) {update\_master(k, v)};
+  \node[l] at (0.2,-1.1) {delete(k)};
+  \node[anchor=west] at (5.6,0.75) {frontend que lee};
+  \node[l] at (5.8,0) {get(k) \flecha\ miss};
+  \node[l, text=segundo] at (5.8,-0.55) {get(rk)};
+  \draw (6.1,-0.8) -- (6.1,-1.65);
+  \draw[->] (6.1,-1.1) -- (6.5,-1.1) node[right, font=\small] {hit: leer del master};
+  \draw[->] (6.1,-1.65) -- (6.5,-1.65) node[right, font=\small] {miss: leer de la réplica local};
+\end{tikzpicture}\end{figura}
+\end{document}

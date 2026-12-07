@@ -1,0 +1,45 @@
+\input{estilo}
+% Rehecha como diagrama de tiempo (pedido en la revisión), en lugar del
+% esquema de la pizarra: el write en verde, el read en azul. La replicación
+% lleva k = V2 y llega a la réplica después de que FE2 la leyó y antes de su
+% set: el set deja V1 en memcache cuando la réplica ya tiene V2. El estado
+% final, al pie de cada línea, con la inconsistencia en rojo.
+\definecolor{lectura}{HTML}{2F5F98}
+\begin{document}
+\begin{figura}\begin{tikzpicture}[op/.style={font=\ttfamily\footnotesize, inner sep=1.5pt}]
+  % el número de un paso va al lado del origen de la flecha: \npaso{x}{y}{n}
+  \newcommand\npaso[3]{\node[paso, left=1pt] at (#1,#2) {#3};}
+  % \msj[estilo]{x desde}{x hasta}{y}{rótulo}{posición del rótulo}
+  \newcommand\msj[6][msg]{\draw[#1] (#2,#4) -- node[op, above, sloped, pos=#6] {#5} (#3,#4-0.25);}
+  \foreach \xa/\xb/\t in {-0.8/7.4/secondary, 8.6/10.2/primary} {
+    \draw[marco, draw=suave] (\xa,0.75) rectangle (\xb,-6.2);
+    \node[font=\small, above=2pt] at ({(\xa+\xb)/2},0.75) {\t};
+  }
+  \foreach \x/\t in {0/FE\textsubscript{1}, 2.2/FE\textsubscript{2}, 4.4/memcache, 6.6/réplica, 9.4/base} {
+    \draw[vida] (\x,0) -- (\x,-5.3);
+    \node[etiq, above] at (\x,0) {\t};
+  }
+  \begin{scope}[every node/.append style={text=segundo}]
+    \msj[msg, segundo]{0}{9.4}{-0.5}{write(k, V\textsubscript{2})}{0.85}
+    \npaso{0}{-0.5}{1}
+    \msj[msg, segundo]{0}{4.4}{-1.3}{delete(k)}{0.75}
+    \npaso{0}{-1.3}{2}
+    \draw[msg, segundo] (9.4,-0.85) -- node[op, above, sloped, pos=0.4] {replicación: k = V\textsubscript{2}} (6.6,-4.15);
+  \end{scope}
+  \begin{scope}[every node/.append style={text=lectura}]
+    \msj[msg, lectura]{2.2}{4.4}{-2.1}{get(k)}{0.5}
+    \npaso{2.2}{-2.1}{3}
+    \msj[respuesta, lectura]{4.4}{2.2}{-2.7}{miss}{0.5}
+    \msj[msg, lectura]{2.2}{6.6}{-3.3}{select}{0.75}
+    \npaso{2.2}{-3.3}{4}
+    \msj[respuesta, lectura]{6.6}{2.2}{-3.9}{V\textsubscript{1}}{0.25}
+    \msj[msg, lectura]{2.2}{4.4}{-4.5}{set(k, V\textsubscript{1})}{0.5}
+    \npaso{2.2}{-4.5}{5}
+  \end{scope}
+  % el estado final de cada pieza
+  \node[op, text=acento, below=1pt] at (4.4,-5.3) {k = V\textsubscript{1}};
+  \node[op, below=1pt] at (6.6,-5.3) {k = V\textsubscript{2}};
+  \node[op, below=1pt] at (9.4,-5.3) {k = V\textsubscript{2}};
+  \node[evento=acento] at (4.4,-4.75) {};
+\end{tikzpicture}\end{figura}
+\end{document}

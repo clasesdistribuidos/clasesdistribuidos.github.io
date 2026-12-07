@@ -1,0 +1,15 @@
+\input{estilo}
+% Mejorada (pedida en la revisión), cerca de la fiel: las columnas C1 y C2
+% con el tiempo hacia abajo; C1 escribe x = 1, C2 escribe x = 2 y hace su
+% set, y el set de C1 llega último. Sin las tachaduras de la pizarra: la
+% versión con delete es la figura race-condition-delete.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[l/.style={anchor=west, inner sep=1pt}, c/.style={l, font=\ttfamily\small}]
+  \node at (0.8,0.6) {\var{C}\textsubscript{1}}; \draw (0,0.3) -- (1.6,0.3);
+  \node at (5.6,0.6) {\var{C}\textsubscript{2}}; \draw (4.8,0.3) -- (6.4,0.3);
+  \node[l] at (0,-0.3) {\var{x} = 1 \flecha\ DB};
+  \node[l] at (4.8,-1.0) {\var{x} = 2 \flecha\ DB};
+  \node[c] at (4.8,-1.6) {set(x, 2)};
+  \node[c] at (0,-2.4) {set(x, 1)};
+\end{tikzpicture}\end{figura}
+\end{document}
