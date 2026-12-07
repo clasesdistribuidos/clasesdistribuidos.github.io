@@ -75,7 +75,7 @@ La segunda es que siempre acepta escrituras, y trae una consecuencia inesperada.
 La tercera está muy relacionada: el sistema permite escrituras conflictivas. Si un conjunto de nodos se parte por la mitad, se pueden seguir escribiendo cosas de un lado y del otro; inclusive se puede seguir escribiendo el mismo elemento, la misma row, en las dos mitades a la vez.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-08/split-brain.svg' | relative_url }}" alt="Nodos partidos recibiendo escrituras de los dos lados">
+  <img src="{{ '/assets/clase-08/split-brain.svg' | relative_url }}" alt="Dos nodos aceptando escrituras sobre el mismo elemento">
   <figcaption>
     <span class="figura-label">Figura</span>
     la tolerancia al split brain — dos nodos distintos aceptan escrituras sobre el mismo elemento, put(k, v1) y put(k, v2), y después cada uno le pasa al otro su versión
