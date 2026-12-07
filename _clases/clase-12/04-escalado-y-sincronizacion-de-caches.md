@@ -35,7 +35,7 @@ Queda una última pieza, también del paper. Dentro de cada región arman muchos
   <img src="{{ '/assets/clase-12/clusters-en-una-region.svg' | relative_url }}" alt="Dos clusters de frontends y memcaches en una región">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los clusters dentro de una región — dos bloques idénticos, cada uno con su conjunto de frontends arriba y su conjunto de shards de memcache abajo, y debajo la base con mcsqueal, que recibe el update y manda el delete a los dos
+    los clusters dentro de una región — dos bloques iguales, cada uno con su fila de frontends y su fila de memcaches; debajo, compartidas, la base y mcsqueal; un frontend hace el update en la base y mcsqueal manda el delete a los dos clusters
     <span class="figura-ref">notas pág. 7</span>
   </figcaption>
 </figure>
@@ -55,10 +55,10 @@ La solución que adoptaron es muy interesante. La base de datos —MySQL en este
 El mecanismo sale de ahí. Cuando mandamos un update en la región primaria —el write se traduce, dentro de la base, en un update—, ese update llega por la replicación al log de la otra región. mcsqueal lo detecta, infiere qué clave tiene que invalidar y hace el `delete` contra el memcache de esa región. La invalidación viaja montada sobre la replicación que ya existía.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-12/invalidacion-cross-region.svg' | relative_url }}" alt="Invalidación cross región con mcsqueal leyendo el WAL">
+  <img src="{{ '/assets/clase-12/invalidacion-cross-region.svg' | relative_url }}" alt="Invalidación cross región con mcsqueal">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la invalidación cross región — dos regiones; en la primaria el frontend escribe en la base y hace el delete contra su memcache local; la base se replica a la región secundaria, donde mcsqueal está conectado al WAL, detecta el update y dispara el delete contra el memcache remoto
+    la invalidación cross región, en el orden en que ocurre — el frontend primario (1) escribe V2 en su base y (2) borra la clave de su memcache; (3) la base se replica a la región secundaria, (4) donde mcsqueal ve el update y (5) manda el delete al memcache remoto, que todavía tenía V1
     <span class="figura-ref">notas pág. 6 / pizarra pág. 5</span>
   </figcaption>
 </figure>
@@ -105,11 +105,13 @@ En el paso tres empieza el problema. Llega un read al segundo frontend, justo so
 
 Ahí ocurre la race condition. La clave es el delay: lo que escribimos en otra región tarda un tiempo en llegar a la actual. El segundo frontend se encuentra con una réplica que todavía no recibió el cambio, lee un valor desactualizado y con él actualiza el memcache local. Quedamos otra vez en un estado inconsistente. Y ese frontend no hizo nada mal: siguió el algoritmo al pie de la letra y fue a la fuente que tenía disponible, solo que esa fuente todavía no se había enterado. Si nada se elimina automáticamente, esa clave queda desactualizada en memcache para siempre.
 
+En un diagrama de tiempo se ve dónde está el hueco. Cada máquina tiene su línea vertical punteada, agrupadas por región, y el tiempo corre hacia abajo; las flechas llenas son pedidos y las punteadas, respuestas. La escritura va en verde y la lectura en azul, cada una con sus pasos numerados, y al pie de cada línea queda el valor con que termina. La replicación llega a la réplica antes del `set`, pero después de la lectura, que ya se llevó `V1`.
+
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-12/replica-atrasada.svg' | relative_url }}" alt="Race condition con la réplica atrasada">
+  <img src="{{ '/assets/clase-12/replica-atrasada.svg' | relative_url }}" alt="Race condition con la réplica atrasada, como diagrama de tiempo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la race condition de la réplica atrasada — dos regiones; el frontend del secondary escribe cross región contra la base del primary y borra su caché local; un segundo frontend lee, no encuentra nada, lee la réplica todavía atrasada y reinstala el valor viejo; la flecha de replicación rotulada &quot;se retrasa&quot;
+    la race condition de la réplica atrasada — en verde la escritura: FE1 (1) escribe V2 en la base del primary y (2) borra la clave de memcache; en azul la lectura: FE2 (3) no la encuentra, (4) lee V1 de la réplica todavía atrasada y (5) lo guarda en memcache; la replicación llega a la réplica antes de ese set, y memcache termina con V1 mientras las bases tienen V2
     <span class="figura-ref">notas pág. 7 / pizarra pág. 6</span>
   </figcaption>
 </figure>
@@ -124,7 +126,7 @@ Con eso el frontend sabe que no puede tomar el camino local. Tiene que hacer una
   <img src="{{ '/assets/clase-12/algoritmo-con-marcador.svg' | relative_url }}" alt="Escritura y lectura con el remote marker">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el algoritmo con marcador — a la izquierda el frontend que escribe, con set(RK), update_master y delete(k); a la derecha el frontend que lee, con get(k) → miss, get(RK) → hit y la lectura redirigida al primary
+    el algoritmo con marcador — el frontend que escribe, con set(rk), update_master y delete(k); el frontend que lee, con get(k) → miss y después get(rk): con hit lee del master, con miss de la réplica local; en verde, lo que agrega el marcador
     <span class="figura-ref">notas pág. 7 / pizarra pág. 6</span>
   </figcaption>
 </figure>

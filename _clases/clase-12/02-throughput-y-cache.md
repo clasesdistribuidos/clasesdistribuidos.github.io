@@ -23,7 +23,7 @@ Volvamos al sistema web del principio, el del load balancer con los servidores s
   <img src="{{ '/assets/clase-12/web-como-tres-sistemas.svg' | relative_url }}" alt="El sistema web como tres sistemas en serie">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el sistema web original visto como tres sistemas en serie — load balancer, capa de servidores stateless y base de datos, con el mismo λ atravesando los tres
+    el sistema web original visto como tres sistemas en serie, S1, S2 y S3 — load balancer, capa de servidores stateless y base de datos, con el mismo λ entrando a cada uno
     <span class="figura-ref">notas pág. 3 / pizarra pág. 4</span>
   </figcaption>
 </figure>
@@ -36,7 +36,7 @@ Con la base de datos pasa algo parecido, y se ve haciéndole zoom. Dentro suele 
   <img src="{{ '/assets/clase-12/pool-de-conexiones.svg' | relative_url }}" alt="La base de datos con su pool de conexiones">
   <figcaption>
     <span class="figura-label">Figura</span>
-    zoom a la base de datos — un cilindro con su pool de conexiones dentro y la etiqueta max_connections = paralelismo
+    zoom a la base de datos — el pool de conexiones adentro, unas ocupadas por queries y otras libres; su tamaño, max_connections, es el paralelismo de la base
     <span class="figura-ref">notas pág. 4 / pizarra pág. 4</span>
   </figcaption>
 </figure>
@@ -63,6 +63,8 @@ Con un modelo así de simple, los tiempos quedan en el orden de un milisegundo c
 
 El caché no desplaza a nadie: la fuente de verdad sigue siendo la base de datos. La técnica típica para combinar las dos piezas se llama look-aside cache, y tiene cuatro pasos. El request llega a la app, que se fija primero si lo que necesita está en memcache. Si está, lo devuelve desde ahí: un hit. Si no, va a la base, hace la query común y corriente, guarda el resultado en el caché y solo entonces devuelve. La próxima vez que venga el mismo request lo va a encontrar en el caché. Se parece a los cachés de procesador, pero solo en la idea: el de procesador lo maneja el hardware, que lo llena solo en un miss y lo mantiene coherente entre núcleos; el look-aside lo maneja la aplicación a mano, y nadie garantiza que lo que hay en el caché coincida con la base. Ese es justamente el problema del resto de la clase.
 
+Los dos casos se ven mejor en un diagrama de tiempo, una convención que vamos a usar varias veces en esta clase. Cada participante —la app, memcache, la base— tiene su línea vertical punteada, y el tiempo corre hacia abajo. Los mensajes son flechas que bajan un poco, porque tardan en llegar: llenas si son un pedido, punteadas si son una respuesta. En un hit, la base ni se entera:
+
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-12/look-aside-hit.svg' | relative_url }}" alt="El hit del look-aside como diagrama de tiempo">
   <figcaption>
@@ -71,6 +73,8 @@ El caché no desplaza a nadie: la fuente de verdad sigue siendo la base de datos
     <span class="figura-ref">notas pág. 4 / pizarra pág. 4</span>
   </figcaption>
 </figure>
+
+En un miss, en cambio, la app recorre el camino largo, y el último paso es el que deja el valor para la próxima vez:
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-12/look-aside-miss.svg' | relative_url }}" alt="El miss del look-aside como diagrama de tiempo">

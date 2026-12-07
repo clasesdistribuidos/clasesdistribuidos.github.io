@@ -34,6 +34,8 @@ El segundo se parece al de los procesadores, y quien haya visto cachés de CPU l
 
 Esa segunda forma requiere pensarla mucho más, y se ve al preguntarse qué tiene que saber hacer la caja del medio. Tiene que tener lógica de negocio, porque hace una traducción. La aplicación le manda las operaciones típicas de un caché, un `get` de una clave y nada más. Si no la tiene, el caché tiene que saber armar la query, ir a la base, obtener el dato, guardárselo y devolvérselo al cliente.
 
+En el mismo diagrama de tiempo que usamos para el look-aside, con una línea por componente y el tiempo hacia abajo, el miss del look-through cambia de dueño: la app manda un solo `get`, y es el caché el que sale a buscar el valor.
+
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-12/look-through-miss.svg' | relative_url }}" alt="El miss del look-through como diagrama de tiempo">
   <figcaption>
@@ -57,7 +59,7 @@ Dentro de cada región hay tres capas. Arriba, los servidores de frontend, una c
   <img src="{{ '/assets/clase-12/arquitectura-de-facebook.svg' | relative_url }}" alt="Las regiones primary y secondary de Facebook">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la arquitectura de Facebook — dos regiones, primary y secondary, cada una con una fila de frontends stateless, una fila de memcaches shardeados y las bases particionadas; la flecha de escritura cross región desde el frontend del secondary hasta la base del primary, y la flecha de replicación primary-backup entre las bases
+    la arquitectura de Facebook — dos regiones, primary y secondary, cada una con una fila de frontends stateless, una de memcaches shardeados y una de bases particionadas; la escritura cross región va del frontend del secondary a la base 2 del primary, y la replicación lleva esa partición a la base 2 del secondary
     <span class="figura-ref">notas pág. 5 / pizarra pág. 5 / figura 2 del paper</span>
   </figcaption>
 </figure>
@@ -105,7 +107,7 @@ Alcanza con dos clientes y la versión mal programada del frontend, la que hace 
   <img src="{{ '/assets/clase-12/race-condition-set.svg' | relative_url }}" alt="Race condition entre dos sets al caché">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la primera race condition — dos columnas, C1 y C2; C1 escribe X=1 en la base, C2 escribe X=2 y hace set(X,2), y C1 llega tarde con su set(X,1); el resultado es memcache con X=1 y la base con X=2
+    la primera race condition — C1 escribe x = 1 en la base; C2 escribe x = 2 y hace set(x, 2); el set(x, 1) de C1 llega último, y memcache queda con 1 mientras la base tiene 2
     <span class="figura-ref">notas pág. 6 / pizarra pág. 9</span>
   </figcaption>
 </figure>
