@@ -53,7 +53,7 @@ Tenemos un proceso uno y un proceso dos. Necesitamos calcular el tiempo de un la
   <img src="{{ '/assets/clase-08/round-trip-get-time.svg' | relative_url }}" alt="El round-trip de get_time">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el round-trip de get_time — dos líneas de tiempo P1 y P2, la flecha de ida rotulada get_time, la de vuelta rotulada ok, las marcas de tiempo sobre cada línea, y las líneas punteadas de los caminos alternativos posibles
+    el round-trip de get_time — tres viajes posibles con el mismo TA y el mismo TB sobre P1: ida rápida, pareja y lenta; T2 cae a distinta altura en cada uno, y la estimación T1, a mitad de camino entre TA y TB, solo acierta en el viaje parejo
     <span class="figura-ref">pizarra pág. 5, fig. 2 / notas pág. 4, fig. 2</span>
   </figcaption>
 </figure>
@@ -89,7 +89,7 @@ El ejemplo mínimo son tres líneas de tiempo: en el medio el servidor de timest
   <img src="{{ '/assets/clase-08/secuenciador-centralizado.svg' | relative_url }}" alt="El secuenciador centralizado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el secuenciador centralizado — tres líneas de tiempo verticales, el proceso uno, el servidor de timestamps en el medio y el proceso dos; cada proceso con su ida y vuelta, y las marcas T1 y T2 sobre la línea central
+    el secuenciador centralizado — tres líneas de tiempo verticales, el proceso uno, el secuenciador en el medio y el proceso dos; cada proceso le pide un timestamp, recibe T1 o T2 y se lo pone a su evento
     <span class="figura-ref">pizarra pág. 5, fig. 3 / notas pág. 5, fig. 1</span>
   </figcaption>
 </figure>

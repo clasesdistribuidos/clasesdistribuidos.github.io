@@ -25,7 +25,7 @@ La definición se apoya en un diagrama de tres procesos, que en el paper es la f
   <img src="{{ '/assets/clase-08/happens-before-figura-1.svg' | relative_url }}" alt="La figura 1 del paper de Lamport">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el diagrama de espacio-tiempo de happens-before — tres procesos P, Q y R como líneas verticales, eventos sobre cada una, mensajes cruzando, y el camino de precedencias que encadena algunos eventos mientras otros quedan sin relación
+    el diagrama de espacio-tiempo de happens-before — tres procesos P, Q y R como líneas verticales, eventos sobre cada una, mensajes cruzando, y en verde un camino de precedencias que encadena algunos eventos, mientras otros quedan sin relación
     <span class="figura-ref">figura 1 del paper de Lamport</span>
   </figcaption>
 </figure>
@@ -95,7 +95,7 @@ El planteo concreto es este. Supongamos que alguien nos dice que el reloj del ev
   <img src="{{ '/assets/clase-08/bifurcacion-clock-condition.svg' | relative_url }}" alt="La bifurcación de la clock condition">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la bifurcación de la clock condition — de C(a) &lt; C(b) salen dos flechas, una hacia &quot;a ocurrió antes que b&quot; y otra hacia &quot;a y b son concurrentes&quot;, con la leyenda de que da información limitada
+    la bifurcación de la clock condition — de C(a) &lt; C(b) se abre una llave hacia dos casos posibles: a ocurrió antes que b, o a y b son concurrentes
     <span class="figura-ref">notas pág. 6, fig. 1 / pizarra pág. 6, fig. 1</span>
   </figcaption>
 </figure>
@@ -124,7 +124,7 @@ Lo interesante es la propiedad que tiene. Supongamos que tomamos todos los event
   <img src="{{ '/assets/clase-08/orden-total.svg' | relative_url }}" alt="El orden total que contiene al parcial">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el orden total que contiene al orden parcial — una tira horizontal de celdas con todos los eventos ordenados por reloj lógico, y dos flechas que señalan las celdas de a y de b indicando que la relación de orden parcial quedó respetada
+    el orden total que contiene al orden parcial — una tira horizontal de celdas con todos los eventos ordenados por reloj lógico, y un arco de a hacia b que indica que la relación de orden parcial quedó respetada
     <span class="figura-ref">notas pág. 7, fig. 1 / pizarra pág. 6, fig. 2</span>
   </figcaption>
 </figure>
@@ -147,7 +147,7 @@ Los mensajes pueden llegar de maneras muy distintas. A le manda su pregunta a B 
   <img src="{{ '/assets/clase-08/chat-room.svg' | relative_url }}" alt="El chat room distribuido">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el chat room distribuido — tres líneas verticales A, B y C con los valores del reloj lógico anotados; los tres mensajes cruzando, cada uno rotulado con su par (reloj, proceso): (1,A) &quot;¿quién viene a comer?&quot;, (1,C) &quot;qué calor&quot; y (4,B) &quot;yo voy&quot;; al costado, las tres colas de llegada y el orden total resultante
+    el chat room distribuido — tres líneas verticales A, B y C con los valores del reloj lógico anotados; los tres mensajes cruzando, cada uno en su color y rotulado con su par (reloj, proceso); al costado, las tres colas de llegada y el orden total resultante
     <span class="figura-ref">notas pág. 7, fig. 2</span>
   </figcaption>
 </figure>

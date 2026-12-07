@@ -129,7 +129,7 @@ S1 hace lo que ya sabemos que hace un coordinador: guarda el valor localmente e 
   <img src="{{ '/assets/clase-08/escrituras-concurrentes.svg' | relative_url }}" alt="Dos escrituras concurrentes">
   <figcaption>
     <span class="figura-label">Figura</span>
-    dos escrituras concurrentes — tres réplicas S1, S2 y S3, un put entrando por S1 y otro por S3 al mismo tiempo, S1 quedando en (1,1,0) y S3 en (0,1,1), y los dos arcos de replicación cruzada
+    dos escrituras concurrentes — tres réplicas S1, S2 y S3, un put entrando por S1, en verde, y otro por S3, en rojo, al mismo tiempo; S1 quedando en (1,1,0) y S3 en (0,1,1), y los dos arcos de replicación cruzada
     <span class="figura-ref">notas pág. 10, fig. 1 / pizarra pág. 9, fig. 3</span>
   </figcaption>
 </figure>
@@ -167,7 +167,7 @@ Mirado desde arriba, ¿qué estamos resolviendo con todo esto? Un split brain. S
   <img src="{{ '/assets/clase-08/split-brain-reconciliado.svg' | relative_url }}" alt="El split brain reconciliado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el split brain que se reconcilia — un conjunto de nodos partido en dos mitades por la partición, cada mitad atendiendo a su propio cliente, y debajo el sistema vuelto a unir
+    el split brain que se reconcilia — durante la partición cada mitad atiende a su propio cliente y guarda su versión, v1 o v2; cuando vuelve la red todos los nodos quedan con las dos, y el merge del cliente las combina en v3
     <span class="figura-ref">notas pág. 10, fig. 2</span>
   </figcaption>
 </figure>
