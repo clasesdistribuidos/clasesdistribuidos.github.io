@@ -25,7 +25,7 @@ Facebook era inicialmente una aplicación web de las antiguas: dentro tenía un 
   <img src="{{ '/assets/clase-12/servidor-una-maquina.svg' | relative_url }}" alt="Un cliente contra una única máquina con el servidor HTTP y la base">
   <figcaption>
     <span class="figura-label">Figura</span>
-    servidor web de una sola máquina — un cliente le habla por HTTP a una máquina que tiene adentro el servidor HTTP y, debajo, la base de datos
+    la primera iteración: una única máquina con el servidor HTTP y la base de datos adentro, y el cliente que le habla por HTTP
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
@@ -38,7 +38,7 @@ Ya habíamos dicho que esa base, por ser relacional, es más difícil de escalar
   <img src="{{ '/assets/clase-12/escalado-web.svg' | relative_url }}" alt="Load balancer, servidores HTTP stateless y una base relacional">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el escalado — muchos clientes, el load balancer, tres servidores HTTP stateless y una única base de datos relacional, a la que llegan todos
+    el escalado de la capa web: el load balancer reparte los clientes entre servidores HTTP stateless, que se pueden multiplicar, pero todos terminan en la misma base de datos
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
@@ -55,7 +55,7 @@ Hay tres parámetros con los que vamos a jugar, y adelantamos adónde queremos l
   <img src="{{ '/assets/clase-12/sistema-caja-negra.svg' | relative_url }}" alt="El sistema como caja negra con λ(t), δ(t) y N(t)">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el sistema como caja negra — un círculo con N(t) adentro; la flecha de los requests entra con λ(t) y la de los responses sale con δ(t)
+    el sistema como caja negra: entran requests a una tasa λ(t), salen responses a una tasa δ(t), y adentro hay N(t), sin importar cómo está hecho
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
@@ -68,7 +68,7 @@ Hay una observación intuitiva que resulta muy razonable. Si entran cosas más r
   <img src="{{ '/assets/clase-12/sistema-que-se-llena.svg' | relative_url }}" alt="Un sistema con una cola que se llena">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el sistema que se llena — el mismo círculo con una cola adentro; entran más de los que salen, y los que llegan se van acumulando al final de la cola
+    el sistema que se llena: cuando entran más requests de los que salen, los que llegan se acumulan en la cola
     <span class="figura-ref">notas pág. 2 / pizarra pág. 2</span>
   </figcaption>
 </figure>
@@ -89,7 +89,7 @@ Un ejemplo fácil muestra que funciona. Pensemos en un café, un Starbucks, dibu
   <img src="{{ '/assets/clase-12/cafe-ley-de-little.svg' | relative_url }}" alt="La ley de Little aplicada a un café">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el café — la gente entra a λ = 45 personas/hora y se queda W = 25 min; la incógnita es L, cuántos hay adentro
+    la ley de Little en un café: si entran 45 personas por hora y cada una se queda 25 minutos, adentro hay en promedio L = λW = 18,75 personas
     <span class="figura-ref">notas pág. 2 / pizarra pág. 2</span>
   </figcaption>
 </figure>
@@ -108,7 +108,7 @@ Pero podría ser un sistema completamente distinto: seis consultorios en paralel
   <img src="{{ '/assets/clase-12/variantes-del-consultorio.svg' | relative_url }}" alt="Consultorio con cola y un médico, y seis consultorios en paralelo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    las dos variantes del hospital, con la misma entrada de λ = 10 p/h — una cola de cinco pacientes seguida de un único consultorio, y seis consultorios en paralelo sin cola; las dos dan el mismo L y el mismo W
+    dos hospitales con la misma entrada, 10 pacientes por hora: una cola de cinco y un único consultorio, o seis consultorios en paralelo sin cola; desde afuera dan el mismo L y el mismo W
     <span class="figura-ref">notas pág. 3 / pizarra pág. 3</span>
   </figcaption>
 </figure>
@@ -123,7 +123,7 @@ Con esa descomposición podemos calcular varias cosas. La `L` completa es seis. 
   <img src="{{ '/assets/clase-12/subsistemas-en-serie.svg' | relative_url }}" alt="Cola y consultorios como dos subsistemas en serie">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la descomposición en dos subsistemas en serie — λ = 10 p/h entra a la cola de cuatro, pasa a los dos consultorios y sale; debajo de cada subsistema, sus cuentas, con Lc y Wc para la cola y Lm y Wm para los médicos
+    la cola y los consultorios como dos subsistemas en serie: la misma λ atraviesa los dos, y la ley de Little vale para cada uno por separado, con Lc y Wc para la cola y Lm y Wm para los médicos
     <span class="figura-ref">notas pág. 3 / pizarra pág. 3</span>
   </figcaption>
 </figure>

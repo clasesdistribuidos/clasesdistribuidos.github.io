@@ -31,7 +31,7 @@ Pero cuando se trata de un tweet —o un post de Facebook— al que acceden lite
   <img src="{{ '/assets/clase-12/thundering-herd.svg' | relative_url }}" alt="Muchos frontends contra un memcache al borrarse la clave">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la estampida — mil frontends contra el mismo memcache; al llegar el delete(k), todos los get dan miss y atraviesan el memcache para ir juntos contra la base
+    la estampida: al borrarse una clave caliente, los mil frontends que la estaban leyendo dan miss a la vez y van todos juntos contra la base
     <span class="figura-ref">notas pág. 8 / pizarra pág. 7</span>
   </figcaption>
 </figure>
@@ -70,7 +70,7 @@ Todo el mecanismo cabe en un diagrama de tiempo, con una línea vertical puntead
   <img src="{{ '/assets/clase-12/mecanismo-de-leases.svg' | relative_url }}" alt="Leases: miss con lease, retry y la tabla de memcache">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el mecanismo de leases — C1 hace get(k) y recibe miss y el lease L1, y memcache deja en su tabla la clave con el lease y sin valor; C2 pide lo mismo y recibe miss y retry; C1 lee el valor de la base y lo guarda con set(k, v, L1), que completa la fila; el siguiente get de C2 ya lo encuentra
+    el mecanismo de leases: memcache le da el lease L1 solo al primero que da miss y a los demás les pide que reintenten; cuando C1 vuelve con el valor y L1 la fila se completa, y el próximo get de C2 ya lo encuentra
     <span class="figura-ref">notas pág. 8 / pizarra pág. 7</span>
   </figcaption>
 </figure>
@@ -101,7 +101,7 @@ La consecuencia es directa. El `set` del cliente 1 da error, porque manda `V1` c
   <img src="{{ '/assets/clase-12/lease-como-optimistic-locking.svg' | relative_url }}" alt="El set con un lease que un delete ya borró">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la tercera race condition, frenada por el lease — C1 recibe miss y L1 y lee V1 de la base; en el medio C2 escribe V2 y hace delete(k), que borra la fila entera, lease incluido; cuando llega el set(k, V1, L1) de C1, memcache lo rechaza, porque ese lease ya no existe
+    el lease como optimistic locking: el delete de C2 borra la fila con el lease incluido, así que cuando llega el set de C1, con el V1 viejo y L1, memcache lo rechaza
     <span class="figura-ref">notas pág. 8 / pizarra pág. 8</span>
   </figcaption>
 </figure>

@@ -23,7 +23,7 @@ Volvamos al sistema web del principio, el del load balancer con los servidores s
   <img src="{{ '/assets/clase-12/web-como-tres-sistemas.svg' | relative_url }}" alt="El sistema web como tres sistemas en serie">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el sistema web original visto como tres sistemas en serie, S1, S2 y S3 — load balancer, capa de servidores stateless y base de datos, con el mismo λ entrando a cada uno
+    el sistema web como tres sistemas en serie, S1, S2 y S3: el load balancer, los servidores stateless y la base, atravesados por la misma λ
     <span class="figura-ref">notas pág. 3 / pizarra pág. 4</span>
   </figcaption>
 </figure>
@@ -36,7 +36,7 @@ Con la base de datos pasa algo parecido, y se ve haciéndole zoom. Dentro suele 
   <img src="{{ '/assets/clase-12/pool-de-conexiones.svg' | relative_url }}" alt="La base de datos con su pool de conexiones">
   <figcaption>
     <span class="figura-label">Figura</span>
-    zoom a la base de datos — el pool de conexiones adentro, unas ocupadas por queries y otras libres; su tamaño, max_connections, es el paralelismo de la base
+    el pool de conexiones de la base: su tamaño, max_connections, es el paralelismo, la L máxima; las conexiones ocupadas atienden queries y las demás esperan libres
     <span class="figura-ref">notas pág. 4 / pizarra pág. 4</span>
   </figcaption>
 </figure>
@@ -69,7 +69,7 @@ Los dos casos se ven mejor en un diagrama de tiempo, una convención que vamos a
   <img src="{{ '/assets/clase-12/look-aside-hit.svg' | relative_url }}" alt="El hit del look-aside como diagrama de tiempo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el hit del look-aside — la app le pide la clave a memcache con get(k) y recibe el valor; la base no interviene
+    el hit del look-aside: la app encuentra el valor en memcache y la base ni se entera
     <span class="figura-ref">notas pág. 4 / pizarra pág. 4</span>
   </figcaption>
 </figure>
@@ -80,7 +80,7 @@ En un miss, en cambio, la app recorre el camino largo, y el último paso es el q
   <img src="{{ '/assets/clase-12/look-aside-miss.svg' | relative_url }}" alt="El miss del look-aside como diagrama de tiempo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el miss del look-aside — memcache responde miss, la app va a la base con la query, recibe el valor y lo guarda en memcache con set(k, v)
+    el miss del look-aside: memcache no tiene la clave, la app hace la query a la base y guarda el valor con set(k, v) para la próxima vez
     <span class="figura-ref">notas pág. 4 / pizarra pág. 4</span>
   </figcaption>
 </figure>

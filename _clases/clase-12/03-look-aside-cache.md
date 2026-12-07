@@ -27,7 +27,7 @@ El segundo se parece al de los procesadores, y quien haya visto cachés de CPU l
   <img src="{{ '/assets/clase-12/look-aside-y-look-through.svg' | relative_url }}" alt="Look-aside y look-through">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los dos tipos de caché — look-aside, con la app conectada por separado al caché y a la base; look-through, con la app, el caché y la base encadenados en línea recta
+    los dos tipos de caché: en look-aside la app habla por separado con el caché y con la base; en look-through solo habla con el caché, que es el que va a la base
     <span class="figura-ref">notas pág. 5 / pizarra pág. 5</span>
   </figcaption>
 </figure>
@@ -40,7 +40,7 @@ En el mismo diagrama de tiempo que usamos para el look-aside, con una línea por
   <img src="{{ '/assets/clase-12/look-through-miss.svg' | relative_url }}" alt="El miss del look-through como diagrama de tiempo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el miss del look-through — la app solo habla con el caché, que arma la query, va a la base, recibe el valor y se lo devuelve
+    el miss del look-through: la app manda un solo get, y es el caché el que arma la query, va a la base y devuelve el valor
     <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>
@@ -59,7 +59,7 @@ Dentro de cada región hay tres capas. Arriba, los servidores de frontend, una c
   <img src="{{ '/assets/clase-12/arquitectura-de-facebook.svg' | relative_url }}" alt="Las regiones primary y secondary de Facebook">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la arquitectura de Facebook — dos regiones, primary y secondary, cada una con una fila de frontends stateless, una de memcaches shardeados y una de bases particionadas; la escritura cross región va del frontend del secondary a la base 2 del primary, y la replicación lleva esa partición a la base 2 del secondary
+    la arquitectura de Facebook: dos regiones con frontends stateless, memcaches shardeados y bases particionadas; una escritura que llega al secondary viaja a la base del primary, y la replicación la trae de vuelta a la base del secondary
     <span class="figura-ref">notas pág. 5 / pizarra pág. 5 / figura 2 del paper</span>
   </figcaption>
 </figure>
@@ -107,7 +107,7 @@ Alcanza con dos clientes y la versión mal programada del frontend, la que hace 
   <img src="{{ '/assets/clase-12/race-condition-set.svg' | relative_url }}" alt="Race condition entre dos sets al caché">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la primera race condition — C1 escribe x = 1 en la base; C2 escribe x = 2 y hace set(x, 2); el set(x, 1) de C1 llega último, y memcache queda con 1 mientras la base tiene 2
+    la primera race condition, con set en lugar de delete: el set(x, 1) de C1 llega después del de C2, y memcache queda con 1 mientras la base tiene 2
     <span class="figura-ref">notas pág. 6 / pizarra pág. 9</span>
   </figcaption>
 </figure>
@@ -118,7 +118,7 @@ Si en cambio ponemos `delete(X)` y `delete(X)`, no pasa nada. Como dice el paper
   <img src="{{ '/assets/clase-12/race-condition-delete.svg' | relative_url }}" alt="La misma traza con delete en lugar de set">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la misma traza con delete en lugar de set — los dos clientes borran la clave, y el orden en que llegan los delete ya no importa
+    la misma traza con delete: borrar es idempotente, así que el orden en que llegan los delete no importa, y el próximo que lea trae el 2 de la base
     <span class="figura-ref">notas pág. 6 / pizarra pág. 9</span>
   </figcaption>
 </figure>
