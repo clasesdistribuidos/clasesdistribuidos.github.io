@@ -1,0 +1,11 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \foreach \i in {1,...,4}
+    \node[nodo] (n\i) at (1.5*\i,0) {};
+  \draw[msg] (n1.70) to[bend left=30] node[above, cod] {v\textsubscript{1}} (n4.110);
+  \draw[msg] (n4.-110) to[bend left=30] node[below, cod] {v\textsubscript{2}} (n1.-70);
+  \draw[msg] (-0.6,-1.1) -- node[cod, above left, pos=0.4] {put(k, v\textsubscript{1})} (n1.west);
+  \draw[msg] (8.1,-1.1) -- node[cod, above right, pos=0.4] {put(k, v\textsubscript{2})} (n4.east);
+\end{tikzpicture}\end{figura}
+\end{document}
