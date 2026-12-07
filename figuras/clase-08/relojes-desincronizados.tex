@@ -1,0 +1,16 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \foreach \x/\n in {0/1, 3.5/2} {
+    \draw (\x,0) -- (\x,-3.2);
+    \node[above] at (\x,0) {\var{P}\textsubscript{\n}};
+  }
+  \draw[->, suave, line width=0.5pt] (-2.6,-0.3) -- node[etiq, text=suave, sloped, above] {tiempo} (-2.6,-2.9);
+  \node[evento] (e1) at (0,-0.9) {};
+  \node[etiq, right=3pt] at (e1) {\var{e}\textsubscript{1}};
+  \node[left=4pt] at (e1) {\var{T}\textsubscript{1} = 10:03};
+  \node[evento] (e2) at (3.5,-2.3) {};
+  \node[etiq, left=3pt] at (e2) {\var{e}\textsubscript{2}};
+  \node[right=4pt] at (e2) {\var{T}\textsubscript{2} = 10:00};
+\end{tikzpicture}\end{figura}
+\end{document}

@@ -1,0 +1,8 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \tiracontorno[1.1]{t}{(0,0)}{{}, \var{a}, {}, {}, \var{b}}
+  \node[etiq, align=right, anchor=east] at ($(t-1.west)+(-0.3,0)$) {orden\\total};
+  \draw[->] ($(t-2.north)+(0,0.08)$) to[bend left=35] node[etiq, above] {orden parcial} ($(t-5.north)+(0,0.08)$);
+\end{tikzpicture}\end{figura}
+\end{document}

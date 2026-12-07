@@ -1,0 +1,18 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[anchor=west, cod, font=\ttfamily\small] (get) at (-0.4,3.0) {1. get(k\textsubscript{1}) \flecha\ v\textsubscript{1}, (0,1,0)};
+  \node[anchor=west, cod, font=\ttfamily\small] at (-0.4,2.4) {2. put(k\textsubscript{1}, v\textsubscript{2}, (0,1,0))};
+  \foreach \x/\n in {0/1, 3.6/2, 7.2/3}
+    \node[nodo] (s\n) at (\x,0) {\var{S}\textsubscript{\n}};
+  \node[etiq, left=3pt] at (s1.west) {(1,1,0)};
+  \draw[msg] ($(s1.south)+(0,-1.5)$) -- node[cod, right, pos=0.35] {put} (s1.south);
+  \draw[msg] (s1) -- node[etiq, below] {(1,1,0)} (s2);
+  \draw[msg] (s1.north east) to[bend left=28] node[etiq, above] {(1,1,0)} (s3.north west);
+  \foreach \n in {2,3} {
+    \node[etiq, below=4pt] (antes\n) at (s\n.south) {(0,1,0)};
+    \node[etiq, below=12pt] (despues\n) at (antes\n.south) {(1,1,0)};
+    \draw[->] (antes\n) -- (despues\n);
+  }
+\end{tikzpicture}\end{figura}
+\end{document}

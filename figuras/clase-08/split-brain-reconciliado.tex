@@ -1,0 +1,22 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \foreach \x/\i in {0/1, 1.4/2, 3.6/3, 5.0/4}
+    \node[nodo] (n\i) at (\x,0) {};
+  \pic at (2.5,0) {particion};
+  \node[etiq] (c1) at (-2.9,0) {cliente};
+  \node[etiq] (c2) at (7.9,0) {cliente};
+  \draw[msg] ($(c1.east)+(0,0.1)$) -- node[cod, above] {put(k, \var{v}\textsubscript{1})} ($(n1.west)+(0,0.1)$);
+  \draw[respuesta] ($(n1.west)+(0,-0.1)$) -- ($(c1.east)+(0,-0.1)$);
+  \draw[msg] ($(c2.west)+(0,0.1)$) -- node[cod, above] {put(k, \var{v}\textsubscript{2})} ($(n4.east)+(0,0.1)$);
+  \draw[respuesta] ($(n4.east)+(0,-0.1)$) -- ($(c2.west)+(0,-0.1)$);
+  \draw[implica] (2.5,-0.95) -- node[etiq, right=4pt] {vuelve la red} (2.5,-1.75);
+  \foreach \x/\i in {0.5/1, 1.83/2, 3.17/3, 4.5/4}
+    \node[nodo] (m\i) at (\x,-2.6) {};
+  \node[below=2mm] at (2.5,-3.05) {\var{v}\textsubscript{1}, \var{v}\textsubscript{2}};
+  \draw[implica] (2.5,-3.85) -- node[etiq, right=4pt] {merge del cliente} (2.5,-4.65);
+  \foreach \x/\i in {0.5/1, 1.83/2, 3.17/3, 4.5/4}
+    \node[nodo] (r\i) at (\x,-5.5) {};
+  \node[below=2mm] at (2.5,-5.95) {\var{v}\textsubscript{3}};
+\end{tikzpicture}\end{figura}
+\end{document}

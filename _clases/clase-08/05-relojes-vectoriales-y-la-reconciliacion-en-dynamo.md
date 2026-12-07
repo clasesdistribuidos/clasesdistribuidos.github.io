@@ -28,10 +28,10 @@ Ese `V(a)` ya no es un contador suelto: es un vector, un array de números, uno 
 Las reglas son tres, con una aclaración previa: todos los contadores arrancan en cero. Los de Lamport también arrancaban en cero, aunque no lo hayamos dicho explícitamente; aquí el punto de partida es un vector entero de ceros. La primera regla es que justo antes de que ocurra un evento local se incrementa el contador, y lo interesante es cuál: el que corresponde a la posición propia. Si son tres posiciones, una le corresponde a este nodo, y esa es la única que toca; las otras dos quedan como estaban. La segunda es que se incluye el vector entero en cada mensaje, igual que con Lamport se mandaba el contador. Y la tercera es que, al recibirlo, hay que aplicar la misma regla que en Lamport, pero considerando que cada posición del vector es un reloj de Lamport individual.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-08/reglas-vector-clocks.png' | relative_url }}" alt="Las reglas VC1 a VC4">
+  <img src="{{ '/assets/clase-08/reglas-vector-clocks.svg' | relative_url }}" alt="Las reglas VC1 a VC4">
   <figcaption>
     <span class="figura-label">Figura</span>
-    las reglas de los relojes vectoriales — inicialización en cero, incremento de la posición propia antes de cada evento, envío del vector completo en cada mensaje, y la actualización al recibir tomando el máximo componente a componente
+    las reglas de los relojes vectoriales: el vector arranca en cero, cada proceso incrementa su posición antes de cada evento, cada mensaje lleva el vector completo, y al recibir se toma el máximo componente a componente
     <span class="figura-ref">reglas VC1 a VC4 del Coulouris, recortadas en pizarra pág. 8</span>
   </figcaption>
 </figure>
@@ -39,10 +39,10 @@ Las reglas son tres, con una aclaración previa: todos los contadores arrancan e
 Es mucho más fácil verlo con un ejemplo. Tenemos tres procesos y todos arrancan en `(0,0,0)`.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-08/vector-clocks-ejemplo.png' | relative_url }}" alt="La figura 14.7 del Coulouris">
+  <img src="{{ '/assets/clase-08/vector-clocks-ejemplo.svg' | relative_url }}" alt="La figura 14.7 del Coulouris">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el ejemplo numérico de los relojes vectoriales — tres procesos con los vectores anotados sobre cada evento: (1,0,0) y (2,0,0) en el primero, el mensaje que lleva (2,0,0) hasta (2,1,0) y después (2,2,0) en el segundo, el evento aislado (0,0,1) en el tercero, y el segundo mensaje que lo lleva a (2,2,2)
+    los relojes vectoriales en la figura 14.7 del Coulouris: cada evento anota su vector; m1 lleva (2,0,0) al segundo proceso, que queda en (2,1,0), y m2 lleva (2,2,0) al tercero, que tenía (0,0,1) y pasa a (2,2,2)
     <span class="figura-ref">figura 14.7 del Coulouris, recortada en pizarra pág. 8</span>
   </figcaption>
 </figure>
@@ -78,10 +78,10 @@ La escritura de algo nuevo funciona así: se elige uno de los tres, se le manda 
 El nodo elegido es lo que el paper llama el coordinador, y lo que hace es incrementar su propia posición dentro de los tres números del vector. Si el elegido fue el del medio, el reloj queda en `(0,1,0)`. Después replica: les manda a sus dos compañeros la clave `k1`, el valor `v1` y el mismo vector `(0,1,0)`, y ellos también lo escriben.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-08/primera-escritura.png' | relative_url }}" alt="La primera escritura en Dynamo">
+  <img src="{{ '/assets/clase-08/primera-escritura.svg' | relative_url }}" alt="La primera escritura en Dynamo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la primera escritura — tres réplicas, el put que entra por el nodo del medio, que pasa a ser el coordinador e incrementa su posición dejando el vector (0,1,0), y los dos arcos que replican clave, valor y vector
+    la primera escritura de una clave: el nodo que recibe el put pasa a ser el coordinador, incrementa su posición, queda en (0,1,0) y replica clave, valor y vector a los otros dos
     <span class="figura-ref">notas pág. 9, fig. 1 / pizarra pág. 9, fig. 1</span>
   </figcaption>
 </figure>
@@ -101,10 +101,10 @@ Después, cuando hacemos el `put(k1, v2)`, tenemos que mandarle el mismo reloj v
 Pero lo interesante es qué pasa cuando llega ese request. Tenemos de vuelta los tres nodos, y para complicarlo un poco imaginemos que esta vez se elige un coordinador distinto del anterior, y que el `put` aterriza ahí.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-08/update.png' | relative_url }}" alt="El update con el contexto">
+  <img src="{{ '/assets/clase-08/update.svg' | relative_url }}" alt="El update con el contexto">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el update — el get que devuelve el valor junto con el vector (0,1,0) dentro del contexto opaco, el put que lo devuelve intacto y entra por un coordinador distinto, el vector que pasa a (1,1,0) al aceptarse, y la propagación a las réplicas que verifican la precedencia
+    el update con contexto: el get devuelve v1 junto con el vector (0,1,0), el cliente lo devuelve intacto en el put de v2, y el coordinador que lo recibe queda en (1,1,0) y lo propaga; las réplicas ven que (0,1,0) lo precede y reemplazan la versión
     <span class="figura-ref">notas pág. 9, figs. 2 y 3 / pizarra pág. 9, fig. 2</span>
   </figcaption>
 </figure>
@@ -126,10 +126,10 @@ Ahora llega alguien y le pone un put a S1. Y al mismo tiempo llega otro y le pon
 S1 hace lo que ya sabemos que hace un coordinador: guarda el valor localmente e incrementa su propia posición, la primera, con lo cual el vector le queda en `(1,1,0)`. S3 hace lo mismo con la suya, la tercera, y le queda `(0,1,1)`. Y después cada uno hace lo otro que le toca, replicar: S1 intenta replicar hacia S3 y, al mismo tiempo, S3 hacia S1. Uno manda `(1,1,0)` y el otro `(0,1,1)`, y los dos mensajes se cruzan en el camino.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-08/escrituras-concurrentes.png' | relative_url }}" alt="Dos escrituras concurrentes">
+  <img src="{{ '/assets/clase-08/escrituras-concurrentes.svg' | relative_url }}" alt="Dos escrituras concurrentes">
   <figcaption>
     <span class="figura-label">Figura</span>
-    dos escrituras concurrentes — tres réplicas S1, S2 y S3, un put entrando por S1 y otro por S3 al mismo tiempo, S1 quedando en (1,1,0) y S3 en (0,1,1), y los dos arcos de replicación cruzada
+    dos escrituras concurrentes: S1 queda en (1,1,0) y S3 en (0,1,1), y cuando a cada uno le llega el vector del otro, ninguno precede al otro
     <span class="figura-ref">notas pág. 10, fig. 1 / pizarra pág. 9, fig. 3</span>
   </figcaption>
 </figure>
@@ -141,6 +141,15 @@ Lo primero que hace Dynamo para resolver estos casos ya está hecho, y no es poc
 Lo que podría estar pasando se ve con el ejemplo clásico del paper: el carrito de compras. Lo que S1 está tratando de hacer es un put sobre el carrito del usuario uno. Quien lo manda ya leyó el valor: en el carrito había pan, y quiere agregarle queso, con lo cual el carrito le queda en pan y queso. Al mismo tiempo, en S3 ese mismo carrito se está actualizando de otra manera: parte también de pan, pero le agrega leche, y le queda pan y leche. Las dos escrituras se desincronizaron.
 
 Lo que termina pasando es que en los dos servidores quedan las dos versiones. Queda guardado pan y queso asociado al vector `(1,1,0)`, el valor con el que se guardó localmente, y queda también pan y leche asociado al otro vector, `(0,1,1)`, el que mandó el otro nodo y que se aceptó de cualquier forma. Las dos versiones cuelgan de la misma clave, el usuario uno.
+
+<figure class="figura figura-con-imagen">
+  <img src="{{ '/assets/clase-08/ambas-versiones.svg' | relative_url }}" alt="Las dos versiones guardadas en S1 y S3">
+  <figcaption>
+    <span class="figura-label">Figura</span>
+    las dos versiones guardadas: como las escrituras fueron concurrentes, S1 y S3 no eligen ninguna y guardan las dos bajo la misma clave, cada una con su vector
+    <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
+  </figcaption>
+</figure>
 
 Todo esto se termina reconciliando cuando alguien hace un get. El cliente hace get del usuario uno, y lo que responde Dynamo es lo interesante, porque no responde un valor: responde todas las versiones que tiene —pan y queso, y pan y leche— y además un vector que, como dice el paper, las *subsume*. Es una palabra poco habitual en castellano, así que vale traducirla: subsumir es superar, estar por delante de las dos versiones. Ese vector es `(1,1,1)`, y se obtiene tomando el máximo componente a componente de los dos vectores: donde uno tiene un uno y el otro un cero queda el uno, y donde los dos tienen un uno queda el uno. Es una especie de merge, y el resultado está por delante de las dos versiones a la vez.
 
@@ -155,10 +164,10 @@ Dynamo no puede tomar ninguna decisión razonable, y la razón es de fondo. Para
 Mirado desde arriba, ¿qué estamos resolviendo con todo esto? Un split brain. Si hubiera una partición de red esto pasaría definitivamente, y las dos mitades empezarían a avanzar cada una por separado; eventualmente el cliente tiene que usar lógica de negocio propia para reconciliarlas.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-08/split-brain-reconciliado.jpg' | relative_url }}" alt="El split brain reconciliado">
+  <img src="{{ '/assets/clase-08/split-brain-reconciliado.svg' | relative_url }}" alt="El split brain reconciliado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el split brain que se reconcilia — un conjunto de nodos partido en dos mitades por la partición, cada mitad atendiendo a su propio cliente, y debajo el sistema vuelto a unir
+    el split brain reconciliado: durante la partición cada mitad acepta su propia escritura, v1 o v2; cuando vuelve la red todos los nodos quedan con las dos versiones, y el cliente las combina en v3
     <span class="figura-ref">notas pág. 10, fig. 2</span>
   </figcaption>
 </figure>

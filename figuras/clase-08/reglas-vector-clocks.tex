@@ -1,0 +1,15 @@
+\input{estilo}
+\newcommand\ix[1]{[\kern0.6pt\var{#1}\kern1.2pt]}
+\newcommand\V[1]{\var{V}\textsubscript{\var{i}}\ix{#1}}
+\newcommand\pii{\var{p}\textsubscript{\var{i}}}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[anchor=north west, font=\small, inner sep=0pt] {%
+    \begin{tabular}{@{}l@{\hspace{10pt}}l@{}}
+      VC1: & al principio, \V{j} = 0 para todo \var{i}, \var{j}\\[4pt]
+      VC2: & antes de cada evento, \pii\ hace \V{i} := \V{i} + 1\\[4pt]
+      VC3: & \pii\ manda \var{t} = \var{V}\textsubscript{\var{i}} en cada mensaje\\[4pt]
+      VC4: & al recibir \var{t}, \pii\ hace \V{j} := max(\V{j}, \var{t}\ix{j}) para todo \var{j}
+    \end{tabular}};
+\end{tikzpicture}\end{figura}
+\end{document}

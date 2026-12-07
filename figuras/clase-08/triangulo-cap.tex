@@ -1,0 +1,12 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}[letra/.style={circle, draw=tinta, fill=relleno, minimum size=11mm, font=\Large}]
+  \node[letra] (C) at (90:1.75) {C};
+  \node[letra] (A) at (210:1.75) {A};
+  \node[letra] (P) at (-30:1.75) {P};
+  \draw (C) -- (A) -- (P) -- (C);
+  \node[above=2mm of C, font=\small] {consistencia};
+  \node[below=2mm of A, font=\small] {availability};
+  \node[below=2mm of P, font=\small] (pt) {partition tolerance};
+\end{tikzpicture}\end{figura}
+\end{document}

@@ -1,0 +1,17 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \anillo
+  % los tres servidores del anillo anterior, en el mismo lugar
+  \foreach \ang/\n/\pos in {60/0/south west, -70/1/north west, 180/2/east}
+    \nodoanillo{\ang}{\var{S}\textsubscript{\n}}{\pos}
+  % el nuevo, en el arco que era de S2
+  \nodoanillo[segundo]{-125}{\var{S}\textsubscript{3}}{north east}
+  % el arco viejo de S2, partido en dos
+  \draw[->] (-74:\R+0.4) arc[start angle=-74, end angle=-114, radius=\R+0.4];
+  \draw[->] (-136:\R+0.4) arc[start angle=-136, end angle=-176, radius=\R+0.4];
+  % la transferencia, desde un único vecino
+  \draw[->, segundo, dashed] (-176:\R-0.35) arc[start angle=-176, end angle=-129, radius=\R-0.35]
+    node[etiq, midway, above right] {claves};
+\end{tikzpicture}\end{figura}
+\end{document}
