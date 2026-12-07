@@ -50,7 +50,7 @@ Hay varias versiones de en qué momento exactamente hacer esto. En todos los eje
   <img src="{{ '/assets/clase-10/fases-del-2pl-riguroso.svg' | relative_url }}" alt="Las fases del 2PL riguroso">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la secuencia de fases del 2PL riguroso — BEGIN TX → GROWING (se piden los locks) → COMMIT/ABORT → SHRINKING (se liberan)
+    El 2PL riguroso en el tiempo: la cantidad de locks tomados sube durante el growing, se mantiene hasta el commit o el abort, y recién después se liberan
     <span class="figura-ref">notas pág. 3 / pizarra pág. 4</span>
   </figcaption>
 </figure>
@@ -67,7 +67,7 @@ Hay muchas formas, pero típicamente —sobre todo en two-phase locking, donde h
   <img src="{{ '/assets/clase-10/donde-viven-los-locks.svg' | relative_url }}" alt="Dos participantes, cada uno con su tabla de locks">
   <figcaption>
     <span class="figura-label">Figura</span>
-    dónde viven los locks — dos participantes lado a lado, el de asientos con la tabla ASIENTO | LOCK y la fila 2B | HOST 1, el de tickets con la tabla TICKET | LOCK y la fila 233 | HOST 1, y al costado el rótulo &quot;granularidad por registro&quot;
+    Los locks viven en cada participante, por registro: asientos tiene tomado el 2B y tickets el 233, los dos por el host 1, y el resto de las filas sigue libre
     <span class="figura-ref">notas pág. 3 / pizarra pág. 4</span>
   </figcaption>
 </figure>

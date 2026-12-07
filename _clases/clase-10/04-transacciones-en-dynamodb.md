@@ -26,10 +26,10 @@ Así como antes teníamos el sistema de tickets y el de asientos, en DynamoDB lo
 Y no es un caso rebuscado, porque las claves están repartidas por todos lados. El sistema tenía una tabla de rangos y storage nodes —un rango del cero al mil, por ejemplo, y así sucesivamente—, y distintas claves van a parar a distintas entradas. Queremos escribir atómicamente en todas o en ninguna.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-10/arquitectura-de-dynamodb.svg' | relative_url }}" alt="La arquitectura de DynamoDB: request router, partition metadata y storage nodes">
+  <img src="{{ '/assets/clase-10/arquitectura-de-dynamodb.svg' | relative_url }}" alt="La arquitectura de DynamoDB: request router, partition metadata y grupos de storage nodes">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la arquitectura de DynamoDB — el cliente con una flecha PUT a un REQUEST ROUTER; del router una flecha PUT hacia una pila de tres storage nodes, con otras dos pilas arriba y abajo; del router una flecha hacia abajo a PARTITION METADATA; y a la derecha la tabla de rangos y storage nodes, con flechas que van a cada pila
+    La arquitectura de DynamoDB: el request router consulta el partition metadata, que sabe qué grupo de storage nodes tiene cada rango de claves (1), y le manda el put a ese grupo (2)
     <span class="figura-ref">notas pág. 5 / pizarra pág. 6</span>
   </figcaption>
 </figure>
@@ -86,7 +86,7 @@ Listing 1 de [*Distributed Transactions at Scale in Amazon DynamoDB*](https://ww
   <img src="{{ '/assets/clase-10/dynamodb-transaction-coordinator.svg' | relative_url }}" alt="La arquitectura de DynamoDB con el transaction coordinator, según el paper">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la arquitectura de DynamoDB con el transaction coordinator agregado
+    La arquitectura de DynamoDB con el transaction coordinator, el componente nuevo: las operaciones transaccionales pasan por él, que habla con los storage nodes y con el metadata system
     <span class="figura-ref">figura 1 del paper de transacciones de DynamoDB</span>
   </figcaption>
 </figure>
@@ -100,10 +100,10 @@ El request router es lo suficientemente inteligente para distinguir los casos. U
 El resto es igual. Le manda el prepare al otro participante con sus operaciones, el otro dice OK, y eventualmente les manda el commit a los dos.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-10/two-phase-commit-dynamodb.svg' | relative_url }}" alt="El two-phase commit de DynamoDB entre el coordinador y dos storage nodes">
+  <img src="{{ '/assets/clase-10/two-phase-commit-dynamodb.svg' | relative_url }}" alt="El two-phase commit de DynamoDB entre el coordinador y dos storage node groups">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el two-phase commit de DynamoDB — diagrama de secuencia con CO, SN₁ y SN₂; PREPARE(PUT, DEL) del coordinador al primero y su OK; PREPARE(PUT) al segundo y su OK; y después COMMIT a los dos, con las operaciones concretas viajando adentro del prepare
+    El two-phase commit de DynamoDB: no hay fase de operaciones, cada prepare lleva las de su storage node group, y con todos los OK el coordinador manda el commit
     <span class="figura-ref">notas pág. 5 / pizarra pág. 6</span>
   </figcaption>
 </figure>
@@ -161,7 +161,7 @@ En otra parte del sistema hay otro componente, que no está en la figura, llamad
   <img src="{{ '/assets/clase-10/ledger-y-recovery-manager.svg' | relative_url }}" alt="El ledger, el recovery manager y dos transaction coordinators">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el ledger y el recovery manager — tres cajas arriba (TC, RECOVERY MANAGER y otro TC, con una flecha rotulada TxID del recovery manager al segundo TC), flechas del primer TC y del recovery manager bajando a un cilindro LEDGER que también está en DynamoDB, un reloj rotulado SCAN LEDGER colgado del recovery manager, y a la derecha la tabla TxID | ESTADO | UPDATED AT
+    El ledger y el recovery manager: el coordinador escribe su estado en el ledger y se muere (1); el recovery manager escanea el ledger (2), encuentra la transacción trabada y le manda su TxID a otro coordinador (3)
     <span class="figura-ref">notas pág. 6 / pizarra pág. 7</span>
   </figcaption>
 </figure>

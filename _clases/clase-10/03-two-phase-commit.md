@@ -29,7 +29,7 @@ Nada de eso es todavía two-phase commit. Lo que le da nombre al algoritmo es lo
   <img src="{{ '/assets/clase-10/two-phase-commit.svg' | relative_url }}" alt="Diagrama de secuencia del two-phase commit">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el algoritmo completo — diagrama de secuencia con TRANSACTION COORDINATOR, PARTICIPANT 1 y PARTICIPANT 2; arriba las flechas punteadas de WRITES, READS (TxID), después PREPARE y su OK, después COMMIT y su OK, y sobre la línea de P2 el tramo marcado como punto de no retorno
+    El two-phase commit: el coordinador manda las operaciones con el TxID, después el prepare a cada participante, y solo con el OK de todos manda el commit. Cada participante queda comprometido desde que responde OK al prepare hasta que le llega el commit: el punto de no retorno
     <span class="figura-ref">notas pág. 4 / pizarra pág. 5</span>
   </figcaption>
 </figure>
@@ -48,7 +48,7 @@ Por eso, típicamente, antes de responder al prepare tiene que guardar en disco.
   <img src="{{ '/assets/clase-10/regimenes-del-participante.svg' | relative_url }}" alt="Los dos regímenes del participante, antes y después del prepare">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los dos regímenes del participante — su línea de vida con PREPARE entrando arriba y COMMIT entrando abajo, y una llave que abraza los dos tramos, rotulados &quot;puede abortar unilateralmente&quot; y &quot;está comprometido a hacer commit&quot;
+    Los dos regímenes del participante: antes de responder OK al prepare puede abortar unilateralmente; una vez que escribió en disco y respondió, está comprometido a hacer commit
     <span class="figura-ref">notas pág. 4</span>
   </figcaption>
 </figure>
@@ -73,7 +73,7 @@ Ordenemos primero lo de los participantes. En toda la primera parte, si falla al
   <img src="{{ '/assets/clase-10/coordinador-persiste-estado.svg' | relative_url }}" alt="El coordinador guardando su estado en disco entre el prepare y el commit">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el coordinador que persiste su estado — su línea de vida con la tanda de PREPARE saliendo arriba y la tanda de COMMITS saliendo abajo, y entre ambas un punto del que salen flechas hacia un cilindro, donde escribe el estado y lo vuelve a leer al revivir
+    El coordinador persiste su estado: con todos los OK lo escribe en el log antes del primer commit, y si se cae, al revivir lo lee de ahí para seguir
     <span class="figura-ref">notas pág. 4 / pizarra pág. 5</span>
   </figcaption>
 </figure>
