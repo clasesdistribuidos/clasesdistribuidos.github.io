@@ -107,9 +107,6 @@ Hay dos formas de resolverlo. Una son los tombstones, también llamados borrado 
 
 La solución que armaron es exclusiva de este paper: guardar el max delete por partición, por storage node. Con un ejemplo: una tabla con k₁, k₂ y k₃, valores v₁, v₂ y v₃, y timestamps de escritura 8, 10 y 7. Vienen los deletes, cada uno dentro de su transacción y con su propio timestamp: k₁ se borra con 11, k₂ con 15 y k₃ con 9. Llegan desordenados, porque vienen de coordinadores distintos. Un delete es una escritura más: pasa por el mismo prepare, así que su timestamp tiene que ser mayor que el de la fila —11 contra 8, 15 contra 10, 9 contra 7—. El storage node, además de la tabla, guarda el max delete, el timestamp más grande que vio entre las transacciones que borraron. Al borrar k₁ lo pone en 11. Al borrar k₂, en 15. Al borrar k₃ no lo actualiza, porque 15 ya es más grande que 9. Siempre guarda el delete más grande visto en la partición.
 
-{: .nota }
-> En la clase el ejemplo se planteó guardando en el max delete el timestamp que tenía la fila (8, 10 y 7, con lo que quedaba en 10). El paper especifica otra cosa (§3.3): "When an item is deleted, if the deleting transaction's timestamp is greater than the current max delete timestamp, then the max delete timestamp is set to the transaction's timestamp". Lo que se registra es el timestamp de la transacción que borra, y no es un detalle: si se guardara el de la fila, un k₂ escrito con 10 y borrado con 20 aceptaría después un prepare con 15, que es una escritura anterior al borrado. El ejemplo de acá ya está corregido.
-
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-10/max-delete-timestamp.svg' | relative_url }}" alt="El max delete timestamp y los prepares que acepta o rechaza">
   <figcaption>
