@@ -20,7 +20,7 @@ nav_order: 2
 Volvamos al sistema web del principio, el del load balancer con los servidores stateless adelante de la base. Con la ley de Little lo podemos mirar de otra manera: igual que descompusimos el hospital, aquí podemos verlo como tres sistemas en serie: la capa de entrada, la capa de servidores web stateless y la base de datos. Y pasa lo mismo que en el hospital: si el conjunto está estable, por los tres pasa la misma λ. No es una condición que haya que imponer, sale sola de que nada se acumula. Con una aclaración: un request web suele hacer varias queries, y si hace `k`, la base ve `k·λ`; para simplificar vamos a suponer una query por request.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-12/web-como-tres-sistemas.png' | relative_url }}" alt="El sistema web como tres sistemas en serie">
+  <img src="{{ '/assets/clase-12/web-como-tres-sistemas.svg' | relative_url }}" alt="El sistema web como tres sistemas en serie">
   <figcaption>
     <span class="figura-label">Figura</span>
     el sistema web original visto como tres sistemas en serie — load balancer, capa de servidores stateless y base de datos, con el mismo λ atravesando los tres
@@ -33,7 +33,7 @@ Visto así se entiende mejor qué hacíamos al agregar servidores en paralelo: a
 Con la base de datos pasa algo parecido, y se ve haciéndole zoom. Dentro suele haber un pool de conexiones, una cantidad máxima de conexiones; el parámetro se llama típicamente `max_connections`. Ese número es el paralelismo de la base.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-12/pool-de-conexiones.png' | relative_url }}" alt="La base de datos con su pool de conexiones">
+  <img src="{{ '/assets/clase-12/pool-de-conexiones.svg' | relative_url }}" alt="La base de datos con su pool de conexiones">
   <figcaption>
     <span class="figura-label">Figura</span>
     zoom a la base de datos — un cilindro con su pool de conexiones dentro y la etiqueta max_connections = paralelismo
@@ -64,10 +64,19 @@ Con un modelo así de simple, los tiempos quedan en el orden de un milisegundo c
 El caché no desplaza a nadie: la fuente de verdad sigue siendo la base de datos. La técnica típica para combinar las dos piezas se llama look-aside cache, y tiene cuatro pasos. El request llega a la app, que se fija primero si lo que necesita está en memcache. Si está, lo devuelve desde ahí: un hit. Si no, va a la base, hace la query común y corriente, guarda el resultado en el caché y solo entonces devuelve. La próxima vez que venga el mismo request lo va a encontrar en el caché. Se parece a los cachés de procesador, pero solo en la idea: el de procesador lo maneja el hardware, que lo llena solo en un miss y lo mantiene coherente entre núcleos; el look-aside lo maneja la aplicación a mano, y nadie garantiza que lo que hay en el caché coincida con la base. Ese es justamente el problema del resto de la clase.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-12/look-aside-cache.jpg' | relative_url }}" alt="Look-aside cache: la app, memcache, la base y los pasos del algoritmo">
+  <img src="{{ '/assets/clase-12/look-aside-hit.svg' | relative_url }}" alt="El hit del look-aside como diagrama de tiempo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el look-aside cache — la app con una flecha hacia memcache y otra hacia la base de datos, con los cuatro pasos del algoritmo (buscar en el caché; hit → return; miss → buscar en la DB, actualizar el caché, return)
+    el hit del look-aside — la app le pide la clave a memcache con get(k) y recibe el valor; la base no interviene
+    <span class="figura-ref">notas pág. 4 / pizarra pág. 4</span>
+  </figcaption>
+</figure>
+
+<figure class="figura figura-con-imagen">
+  <img src="{{ '/assets/clase-12/look-aside-miss.svg' | relative_url }}" alt="El miss del look-aside como diagrama de tiempo">
+  <figcaption>
+    <span class="figura-label">Figura</span>
+    el miss del look-aside — memcache responde miss, la app va a la base con la query, recibe el valor y lo guarda en memcache con set(k, v)
     <span class="figura-ref">notas pág. 4 / pizarra pág. 4</span>
   </figcaption>
 </figure>
