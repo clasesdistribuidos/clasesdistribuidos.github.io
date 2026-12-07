@@ -1,0 +1,17 @@
+\input{estilo}
+% La misma tira que orden-serial-por-timestamps, ahora con las escrituras de
+% un ítem. El prepare con 9 llega tarde, pero la escritura con 10 es un put
+% que lo pisa entero: se acepta, con la flecha vertical de orden-serial, pero
+% llega a la arista entre la 8 y la 10 y no a una celda: al hacer commit no se
+% aplica, nunca se materializa.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \tiracontorno[1.7]{t}{(0,0)}{{}, TS = 8, {TS = 10\\put}}
+  \draw[suave, line width=0.5pt] (0,0) -- (-0.6,0) (0,0.9) -- (-0.6,0.9);
+  % la 9 sube en vertical a la arista entre la 8 y la 10: se acepta, pero no
+  % ocupa celda porque nunca se materializa
+  \node[caja, align=center, draw=segundo, text=segundo, fill=segundo!10] (a) at (t-3.south west |- 0,-2.0) {TS = 9\\put};
+  \draw[msg, segundo] (a) -- (t-3.south west);
+  \pic[scale=0.8] at ($(t-3.south west |- 0,-0.95)+(0.3,0)$) {ok};
+\end{tikzpicture}\end{figura}
+\end{document}

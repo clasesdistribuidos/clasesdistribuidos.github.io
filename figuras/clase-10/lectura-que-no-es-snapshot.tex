@@ -1,0 +1,14 @@
+\input{estilo}
+% La tira de snapshot-entre-transacciones con las dos transacciones y lo que
+% dejan escrito. Cada get cae en una línea divisoria distinta: el de x antes de
+% TS2 y el de y después: lo que se lee, 1 y 2, es un estado que no existió.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \begin{scope}[celda/.append style={minimum height=12mm}]
+  \tiracontorno[2.6]{t}{(0,0)}{{TS\textsubscript{1}\\[2pt]\var{x} = 1, \var{y} = 1}, {TS\textsubscript{2}\\[2pt]\var{x} = 2, \var{y} = 2}}
+  \end{scope}
+  \draw[suave, line width=0.5pt] (0,0) -- (-0.6,0) (0,1.2) -- (-0.6,1.2) (5.2,0) -- (5.8,0) (5.2,1.2) -- (5.8,1.2);
+  \draw[msg] (2.6,-1.2) node[below] {get(\var{x}) = 1} -- (2.6,-0.05);
+  \draw[msg] (5.2,-1.2) node[below] {get(\var{y}) = 2} -- (5.2,-0.05);
+\end{tikzpicture}\end{figura}
+\end{document}

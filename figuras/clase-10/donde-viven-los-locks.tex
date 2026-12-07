@@ -1,0 +1,20 @@
+\input{estilo}
+% Los dos participantes iguales, rotulados P1 y P2 con el sistema que son. El
+% lock vive en la fila que bloquea, en rojo como los locks de la clase 11; las
+% otras filas, sin lock, dicen la granularidad por registro sin el rótulo.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % \participante{x}{n}{sistema}{columna}{fila 1}{fila 2, la lockeada}{fila 3}
+  \newcommand\participante[7]{
+    \draw[marco] (#1,0) rectangle ++(4.0,-2.9);
+    \node[above] at (#1+2.0,0) {\var{P}\textsubscript{#2}: #3};
+    \matrix[tabla, column sep=8mm, ampersand replacement=\&] (t#2) at (#1+2.0,-1.45)
+      {#4 \& lock\\ #5 \& {}\\ |[text=acento]| #6 \& |[text=acento]| host 1\\ #7 \& {}\\};
+    \filete{t#2}{2}
+    \coordinate (s#2) at ($(t#2-1-1.north east)!0.5!(t#2-1-2.north west)$);
+    \draw (s#2) -- (s#2 |- t#2-4-1.south);
+  }
+  \participante{0}{1}{asientos}{asiento}{2A}{2B}{2C}
+  \participante{5.2}{2}{tickets}{ticket}{232}{233}{234}
+\end{tikzpicture}\end{figura}
+\end{document}

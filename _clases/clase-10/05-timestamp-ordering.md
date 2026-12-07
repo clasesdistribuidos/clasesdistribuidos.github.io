@@ -29,10 +29,10 @@ Llegamos a la parte más interesante, porque es la ocasión de ver en concreto e
 ¿Dónde aparece lo optimista? Viene una transacción nueva, el coordinador la marca con 14 y la trata de ejecutar. Va a ser aceptada, porque vino después de la 12. Ahora viene otra y el coordinador la marca con un valor un poco más viejo —es más fácil pensarlo imaginando que llegaron casi todas juntas—: le tocó 13. La última que se ejecutó fue la de 14. Entonces esta va a ser abortada, simplemente porque tiene un timestamp más viejo que la última que se ejecutó.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-10/orden-serial-por-timestamps.png' | relative_url }}" alt="Transacciones ordenadas por timestamp, una aceptada y otra rechazada">
+  <img src="{{ '/assets/clase-10/orden-serial-por-timestamps.svg' | relative_url }}" alt="Transacciones ordenadas por timestamp, una aceptada y otra rechazada">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el orden serial por timestamps — una barra partida en celdas rotuladas Ts = 9, Ts = 11, Ts = 12, T = 14; desde abajo, una caja T = 14 con una flecha y un tilde verde hacia el final de la fila, y al costado una caja T = 13 con una cruz roja
+    el orden serial por timestamps: la transacción con 14 llega después de la 12 y entra al final (1); la 13 llega cuando la 14 ya se ejecutó y no entra (2)
     <span class="figura-ref">notas pág. 6 / pizarra pág. 7</span>
   </figcaption>
 </figure>
@@ -61,10 +61,10 @@ El mecanismo aterriza en los storage nodes, que son los que lo aplican. Tenemos 
 El storage node guarda para cada ítem el último timestamp con que se escribió: esa es la columna de más, y en nuestra fila hay, por ejemplo, un 10. Al recibir el prepare compara el timestamp recibido con el de la fila. Como es posterior, no hay conflicto: esta transacción ocurrió después de la última que escribió ese valor. Responde OK. Si en cambio le mandamos un `prepare(k₁, v₃, 9)` —un coordinador algo atrasado—, responde que no: esa transacción no puede avanzar.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-10/validacion-del-timestamp.png' | relative_url }}" alt="Dos prepares contra el timestamp de un ítem en el storage node">
+  <img src="{{ '/assets/clase-10/validacion-del-timestamp.svg' | relative_url }}" alt="Dos prepares contra el timestamp de un ítem en el storage node">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la validación del timestamp en el storage node — el SN₁ con una tabla de tres columnas KEY | VALUE | TS y la fila k₁ | v₁ | 10; desde la izquierda entra PREPARE(k₁, v₂, 11) con un OK en verde como respuesta, y PREPARE(k₁, v₃, 9) con un NO en rojo
+    la validación del timestamp en el storage node: un prepare sobre k₁ con 11 se acepta porque es mayor que el 10 de la fila, y uno con 9 se rechaza
     <span class="figura-ref">notas pág. 7 / pizarra pág. 7</span>
   </figcaption>
 </figure>
@@ -87,10 +87,10 @@ Supongamos que al final de la historia de un ítem hay una escritura con timesta
 El razonamiento es: si hubiera aceptado ese valor y después hubiera ejecutado el put que lo pisó, lo podría haber aceptado de cualquier forma. No importa qué escriba el prepare viejo: la operación siguiente pisó el valor. Entonces, para no bloquear innecesariamente, si después hubo un put la acepta de todos modos: el prepare con 9 responde OK. Es una conclusión a la que probablemente habríamos llegado por nuestra cuenta. Los ingenieros de Amazon hacen esta y otra tanda de optimizaciones, pero esta es quizás la más ingeniosa.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-10/thomas-write-rule.png' | relative_url }}" alt="La Thomas write rule">
+  <img src="{{ '/assets/clase-10/thomas-write-rule.svg' | relative_url }}" alt="La Thomas write rule">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la Thomas write rule — una barra horizontal cuyas dos últimas celdas son T = 8 y T = 10 PUT, y desde abajo a la derecha una caja T = 9 PUT con una flecha que apunta al borde de la celda del 10; al costado, el veredicto OK
+    la Thomas write rule: el prepare con 9 llega tarde, pero la escritura con 10 es un put que lo pisa entero, así que se acepta igual y nunca llega a materializarse
     <span class="figura-ref">notas pág. 7 / pizarra pág. 8</span>
   </figcaption>
 </figure>
@@ -107,14 +107,11 @@ Hay dos formas de resolverlo. Una son los tombstones, también llamados borrado 
 
 La solución que armaron es exclusiva de este paper: guardar el max delete por partición, por storage node. Con un ejemplo: una tabla con k₁, k₂ y k₃, valores v₁, v₂ y v₃, y timestamps de escritura 8, 10 y 7. Vienen los deletes, cada uno dentro de su transacción y con su propio timestamp: k₁ se borra con 11, k₂ con 15 y k₃ con 9. Llegan desordenados, porque vienen de coordinadores distintos. Un delete es una escritura más: pasa por el mismo prepare, así que su timestamp tiene que ser mayor que el de la fila —11 contra 8, 15 contra 10, 9 contra 7—. El storage node, además de la tabla, guarda el max delete, el timestamp más grande que vio entre las transacciones que borraron. Al borrar k₁ lo pone en 11. Al borrar k₂, en 15. Al borrar k₃ no lo actualiza, porque 15 ya es más grande que 9. Siempre guarda el delete más grande visto en la partición.
 
-{: .nota }
-> En la clase el ejemplo se planteó guardando en el max delete el timestamp que tenía la fila (8, 10 y 7, con lo que quedaba en 10). El paper especifica otra cosa (§3.3): "When an item is deleted, if the deleting transaction's timestamp is greater than the current max delete timestamp, then the max delete timestamp is set to the transaction's timestamp". Lo que se registra es el timestamp de la transacción que borra, y no es un detalle: si se guardara el de la fila, un k₂ escrito con 10 y borrado con 20 aceptaría después un prepare con 15, que es una escritura anterior al borrado. El ejemplo de acá ya está corregido.
-
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-10/max-delete-timestamp.png' | relative_url }}" alt="El max delete timestamp y los prepares que acepta o rechaza">
+  <img src="{{ '/assets/clase-10/max-delete-timestamp.svg' | relative_url }}" alt="El max delete timestamp y los prepares que acepta o rechaza">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el max delete timestamp — a la izquierda un recuadro MAX_DELETE con el valor 15; al lado, la tabla k | v | TS con las filas k₁ | v₁ | 8, k₂ | v₂ | 10, k₃ | v₃ | 7, las tres tachadas porque ya fueron borradas; a la derecha, la traza de los tres deletes, con timestamps 11, 15 y 9, actualizando el max delete (11, después 15, después nada) y los tres prepares con su veredicto: (k₁, v₄, 16) aceptado, (k₂, v₅, 14) rechazado y (k₃, vₙ, 12) rechazado, este último marcado como el falso positivo. El dibujo de la pizarra conserva los números de la clase, con el max delete en 10 y los prepares con 12, 9 y 9
+    el max delete timestamp: cada clave vive de su escritura a su delete, y el max delete queda en el delete más grande, 15; el prepare con 16 entra y los de 14 y 12 se rechazan, el de 12 como falso positivo, porque k₃ se borró en 9
     <span class="figura-ref">notas pág. 7 / pizarra pág. 8</span>
   </figcaption>
 </figure>

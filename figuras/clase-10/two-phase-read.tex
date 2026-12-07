@@ -1,0 +1,37 @@
+\input{estilo}
+% x e y sobre el tiempo, cada uno con su valor antes y después
+% del commit de TS2 (el borde entre las celdas). Las lecturas de x llegan
+% desde arriba y las de y desde abajo; las bandas grises agrupan las dos
+% fases. La fase 1 queda partida por el commit: lee x antes e y después. A la
+% derecha, lo que leyó cada fase: x no coincide, así que no fue un snapshot.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \def\yx{0.9} \def\yy{0}
+  % las fases, detrás
+  \fill[suave!15] (1.2,-1.85) rectangle (5.8,2.45);
+  \fill[suave!15] (6.4,-1.85) rectangle (8.6,2.45);
+  \node[etiq, text=suave, anchor=north] at (3.5,-1.85) {fase 1};
+  \node[etiq, text=suave, anchor=north] at (7.5,-1.85) {fase 2};
+  % x e y en el tiempo
+  \foreach \yv/\v in {\yx/x, \yy/y} {
+    \draw[fill=white] (0,\yv-0.3) rectangle (9.4,\yv+0.3);
+    \draw (4,\yv-0.3) -- (4,\yv+0.3);
+    \node at (2,\yv) {\var{\v} = 1};
+    \node at (6.7,\yv) {\var{\v} = 2};
+  }
+  \node[etiq, above] at (4,2.75) {commit TS\textsubscript{2}};
+  \draw[suave, dash pattern=on 1pt off 2pt] (4,1.2) -- (4,2.8);
+  \draw[->, suave] (0,-1.6) -- (9.6,-1.6) node[etiq, right, text=suave] {tiempo};
+  % las lecturas de x, desde arriba
+  \draw[msg] (2.9,1.9) node[above] {get(\var{x}) = 1} -- (2.9,\yx+0.32);
+  \draw[msg] (7.3,1.9) node[above] {get(\var{x}) = 2} -- (7.3,\yx+0.32);
+  % las de y, desde abajo
+  \draw[msg] (5.1,-0.8) node[below] {get(\var{y}) = 2} -- (5.1,\yy-0.32);
+  \draw[msg] (7.9,-0.8) node[below] {get(\var{y}) = 2} -- (7.9,\yy-0.32);
+  % la comparación
+  \matrix[tabla, column sep=5mm] (c) at (11.6,0.45) {\phantom{x} & fase 1 & fase 2\\
+    \var{x} & |[text=acento]| 1 & |[text=acento]| 2\\ \var{y} & 2 & 2\\};
+  \filete{c}{3}
+  \pic[scale=0.8] at ($(c.south)+(0,-0.45)$) {rechazo};
+\end{tikzpicture}\end{figura}
+\end{document}
