@@ -30,7 +30,7 @@ El ejemplo que lo muestra no es de Lamport, es uno construido para entender el a
   <img src="{{ '/assets/clase-08/relojes-desincronizados.svg' | relative_url }}" alt="Dos relojes desincronizados">
   <figcaption>
     <span class="figura-label">Figura</span>
-    dos relojes desincronizados — dos líneas de tiempo verticales P1 y P2 con el tiempo hacia abajo; sobre P1 el evento e1 marcado T1 = 10:03 y más abajo, sobre P2, el evento e2 marcado T2 = 10:00
+    por qué el reloj de la máquina no sirve para ordenar: e1 ocurre antes que e2, pero el reloj de P1 está adelantado y le pone 10:03, mientras que a e2 le toca 10:00
     <span class="figura-ref">pizarra pág. 5, fig. 1</span>
   </figcaption>
 </figure>
@@ -53,7 +53,7 @@ Tenemos un proceso uno y un proceso dos. Necesitamos calcular el tiempo de un la
   <img src="{{ '/assets/clase-08/round-trip-get-time.svg' | relative_url }}" alt="El round-trip de get_time">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el round-trip de get_time — tres viajes posibles con el mismo TA y el mismo TB sobre P1: ida rápida, pareja y lenta; T2 cae a distinta altura en cada uno, y la estimación T1, a mitad de camino entre TA y TB, solo acierta en el viaje parejo
+    por qué no se puede medir el clock skew: con el mismo TA y el mismo TB, el T2 del otro reloj puede haberse leído en cualquier punto del viaje, y la estimación al medio, T1, solo acierta si la ida y la vuelta tardaron lo mismo
     <span class="figura-ref">pizarra pág. 5, fig. 2 / notas pág. 4, fig. 2</span>
   </figcaption>
 </figure>
@@ -89,7 +89,7 @@ El ejemplo mínimo son tres líneas de tiempo: en el medio el servidor de timest
   <img src="{{ '/assets/clase-08/secuenciador-centralizado.svg' | relative_url }}" alt="El secuenciador centralizado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el secuenciador centralizado — tres líneas de tiempo verticales, el proceso uno, el secuenciador en el medio y el proceso dos; cada proceso le pide un timestamp, recibe T1 o T2 y se lo pone a su evento
+    el secuenciador centralizado: en vez de usar su propio reloj, cada proceso le pide un timestamp al secuenciador y se lo pone a su evento, así que T1 y T2 salen del mismo reloj
     <span class="figura-ref">pizarra pág. 5, fig. 3 / notas pág. 5, fig. 1</span>
   </figcaption>
 </figure>

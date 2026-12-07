@@ -31,7 +31,7 @@ Las reglas son tres, con una aclaración previa: todos los contadores arrancan e
   <img src="{{ '/assets/clase-08/reglas-vector-clocks.svg' | relative_url }}" alt="Las reglas VC1 a VC4">
   <figcaption>
     <span class="figura-label">Figura</span>
-    las reglas de los relojes vectoriales — inicialización en cero, incremento de la posición propia antes de cada evento, envío del vector completo en cada mensaje, y la actualización al recibir tomando el máximo componente a componente
+    las reglas de los relojes vectoriales: el vector arranca en cero, cada proceso incrementa su posición antes de cada evento, cada mensaje lleva el vector completo, y al recibir se toma el máximo componente a componente
     <span class="figura-ref">reglas VC1 a VC4 del Coulouris, recortadas en pizarra pág. 8</span>
   </figcaption>
 </figure>
@@ -42,7 +42,7 @@ Es mucho más fácil verlo con un ejemplo. Tenemos tres procesos y todos arranca
   <img src="{{ '/assets/clase-08/vector-clocks-ejemplo.svg' | relative_url }}" alt="La figura 14.7 del Coulouris">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el ejemplo numérico de los relojes vectoriales — tres procesos con los vectores anotados sobre cada evento: (1,0,0) y (2,0,0) en el primero, el mensaje que lleva (2,0,0) hasta (2,1,0) y después (2,2,0) en el segundo, el evento aislado (0,0,1) en el tercero, y el segundo mensaje que lo lleva a (2,2,2)
+    los relojes vectoriales en la figura 14.7 del Coulouris: cada evento anota su vector; m1 lleva (2,0,0) al segundo proceso, que queda en (2,1,0), y m2 lleva (2,2,0) al tercero, que tenía (0,0,1) y pasa a (2,2,2)
     <span class="figura-ref">figura 14.7 del Coulouris, recortada en pizarra pág. 8</span>
   </figcaption>
 </figure>
@@ -81,7 +81,7 @@ El nodo elegido es lo que el paper llama el coordinador, y lo que hace es increm
   <img src="{{ '/assets/clase-08/primera-escritura.svg' | relative_url }}" alt="La primera escritura en Dynamo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la primera escritura — tres réplicas, el put que entra por el nodo del medio, que pasa a ser el coordinador e incrementa su posición dejando el vector (0,1,0), y los dos arcos que replican clave, valor y vector
+    la primera escritura de una clave: el nodo que recibe el put pasa a ser el coordinador, incrementa su posición, queda en (0,1,0) y replica clave, valor y vector a los otros dos
     <span class="figura-ref">notas pág. 9, fig. 1 / pizarra pág. 9, fig. 1</span>
   </figcaption>
 </figure>
@@ -104,7 +104,7 @@ Pero lo interesante es qué pasa cuando llega ese request. Tenemos de vuelta los
   <img src="{{ '/assets/clase-08/update.svg' | relative_url }}" alt="El update con el contexto">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el update — el get que devuelve el valor junto con el vector (0,1,0) dentro del contexto opaco, el put que lo devuelve intacto y entra por un coordinador distinto, el vector que pasa a (1,1,0) al aceptarse, y la propagación a las réplicas que verifican la precedencia
+    el update con contexto: el get devuelve v1 junto con el vector (0,1,0), el cliente lo devuelve intacto en el put de v2, y el coordinador que lo recibe queda en (1,1,0) y lo propaga; las réplicas ven que (0,1,0) lo precede y reemplazan la versión
     <span class="figura-ref">notas pág. 9, figs. 2 y 3 / pizarra pág. 9, fig. 2</span>
   </figcaption>
 </figure>
@@ -129,7 +129,7 @@ S1 hace lo que ya sabemos que hace un coordinador: guarda el valor localmente e 
   <img src="{{ '/assets/clase-08/escrituras-concurrentes.svg' | relative_url }}" alt="Dos escrituras concurrentes">
   <figcaption>
     <span class="figura-label">Figura</span>
-    dos escrituras concurrentes — tres réplicas S1, S2 y S3, un put entrando por S1, en verde, y otro por S3, en rojo, al mismo tiempo; S1 quedando en (1,1,0) y S3 en (0,1,1), y los dos arcos de replicación cruzada
+    dos escrituras concurrentes: S1 queda en (1,1,0) y S3 en (0,1,1), y cuando a cada uno le llega el vector del otro, ninguno precede al otro
     <span class="figura-ref">notas pág. 10, fig. 1 / pizarra pág. 9, fig. 3</span>
   </figcaption>
 </figure>
@@ -146,7 +146,7 @@ Lo que termina pasando es que en los dos servidores quedan las dos versiones. Qu
   <img src="{{ '/assets/clase-08/ambas-versiones.svg' | relative_url }}" alt="Las dos versiones guardadas en S1 y S3">
   <figcaption>
     <span class="figura-label">Figura</span>
-    las dos versiones guardadas — S1 y S3 guardan, bajo la misma clave, v2 con el vector (1,1,0), en verde, y v3 con (0,1,1), en rojo
+    las dos versiones guardadas: como las escrituras fueron concurrentes, S1 y S3 no eligen ninguna y guardan las dos bajo la misma clave, cada una con su vector
     <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>
@@ -167,7 +167,7 @@ Mirado desde arriba, ¿qué estamos resolviendo con todo esto? Un split brain. S
   <img src="{{ '/assets/clase-08/split-brain-reconciliado.svg' | relative_url }}" alt="El split brain reconciliado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el split brain que se reconcilia — durante la partición cada mitad atiende a su propio cliente y guarda su versión, v1 o v2; cuando vuelve la red todos los nodos quedan con las dos, y el merge del cliente las combina en v3
+    el split brain reconciliado: durante la partición cada mitad acepta su propia escritura, v1 o v2; cuando vuelve la red todos los nodos quedan con las dos versiones, y el cliente las combina en v3
     <span class="figura-ref">notas pág. 10, fig. 2</span>
   </figcaption>
 </figure>
