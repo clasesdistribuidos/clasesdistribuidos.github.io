@@ -28,10 +28,10 @@ A primera vista no parece grave: tras el delete, el primer frontend que acceda n
 Pero cuando se trata de un tweet —o un post de Facebook— al que acceden literalmente miles de veces por segundo, pasa otra cosa. Ese miss no le ocurre a un frontend: les ocurre a miles de servidores a la vez. Todos se encuentran el miss, todos van al mismo tiempo a la base y todos tratan de actualizar al mismo tiempo el memcache.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-12/thundering-herd.png' | relative_url }}" alt="Muchos frontends contra un memcache al borrarse la clave">
+  <img src="{{ '/assets/clase-12/thundering-herd.svg' | relative_url }}" alt="Muchos frontends contra un memcache al borrarse la clave">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la estampida — cuatro frontends con flechas hacia un único memcache, la etiqueta delete() sobre la clave borrada, y las flechas que atraviesan el memcache y van todas juntas contra el cilindro de la base de datos
+    la estampida: al borrarse una clave caliente, los mil frontends que la estaban leyendo dan miss a la vez y van todos juntos contra la base
     <span class="figura-ref">notas pág. 8 / pizarra pág. 7</span>
   </figcaption>
 </figure>
@@ -58,20 +58,22 @@ Para entender qué hace memcache con ese número hay que mirar su tabla interna:
 
 Eso permite lo siguiente. Si otro cliente hace un `get` de la misma clave, memcache ve en la tabla que alguien ya la pidió. El valor sigue sin estar, así que la respuesta sigue siendo un miss; pero en vez de pasarle un lease, como ya entregó uno, le responde `retry`. El paper lo plantea del lado del servidor y con un número concreto: memcache entrega un lease para una misma clave **una sola vez cada diez segundos**, y todo cliente que pida esa clave dentro de esa ventana tiene que esperar en lugar de salir a buscar el valor.
 
-<figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-12/mecanismo-de-leases.png' | relative_url }}" alt="Leases: miss con lease, miss con retry y la tabla de memcache">
-  <figcaption>
-    <span class="figura-label">Figura</span>
-    el mecanismo de leases — el cliente 1 hace get(k) y recibe (miss, lease) de 64 bits; el cliente 2 hace get(k) y recibe (miss, retry); al costado, la tabla interna de memcache con las columnas clave, valor y lease, con la clave y el lease ya cargados y el valor todavía vacío
-    <span class="figura-ref">notas pág. 8 / pizarra pág. 7</span>
-  </figcaption>
-</figure>
-
 Esa señal quiere decir que el cliente tiene que esperar unos milisegundos, porque todo ocurre muy rápido: existe solo para evitar el pico, y en unos milisegundos se resuelve. Espera cien milisegundos, por ejemplo, y reintenta. Lo crítico —y por eso tiene que estar bien implementado— es que mientras tanto no intenta acceder a la base ni actualizar nada: espera a que el cliente 1 deje el memcache actualizado.
 
 El cliente 1, entretanto, va a la base, lee el valor y manda un `set` como antes: la clave, el valor, y ahora también el lease que le habían devuelto. Ese tercer argumento es la novedad. Memcache vuelve a la tabla, se fija si la clave está y si el lease coincide con el que entregó. Si no coincide, no tiene por qué creerle: ese cliente no es el que salió a buscar el valor. Con el lease correcto, solo entonces memcache pone el valor. Después puede dejar el lease o borrarlo; probablemente no importe demasiado.
 
 El desenlace es el esperado. La próxima vez que el cliente 2 haga un `get`, encuentra un valor de verdad, ni miss ni retry. Se resolvió el thundering herd: solo el cliente 1 vino, no encontró la clave, fue a la base y la dejó actualizada. Del cliente 2 al N se quedaron en memcache, nunca accedieron a la base, y se evitó la estampida.
+
+Todo el mecanismo cabe en un diagrama de tiempo, con una línea vertical punteada para cada cliente, para memcache y para la base, y el tiempo corriendo hacia abajo. Las flechas llenas son pedidos y las punteadas, respuestas; cada vez que la tabla de memcache cambia, aparece dibujada sobre su línea, tal como queda en ese momento.
+
+<figure class="figura figura-con-imagen">
+  <img src="{{ '/assets/clase-12/mecanismo-de-leases.svg' | relative_url }}" alt="Leases: miss con lease, retry y la tabla de memcache">
+  <figcaption>
+    <span class="figura-label">Figura</span>
+    el mecanismo de leases: memcache le da el lease L1 solo al primero que da miss y a los demás les pide que reintenten; cuando C1 vuelve con el valor y L1 la fila se completa, y el próximo get de C2 ya lo encuentra
+    <span class="figura-ref">notas pág. 8 / pizarra pág. 7</span>
+  </figcaption>
+</figure>
 
 ## Leases y optimistic locking
 
@@ -87,15 +89,6 @@ Lo que tendría que haber pasado es fácil de perder de vista. Después de ese d
 
 Y el resultado es el peor de todos: `V2` en la base y `V1` en el caché. Si la clave no tiene TTL, `V1` queda para siempre, y ningún hit sobre ella va a leer el valor actualizado.
 
-<figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-12/lease-como-optimistic-locking.png' | relative_url }}" alt="El set con un lease borrado por un delete">
-  <figcaption>
-    <span class="figura-label">Figura</span>
-    la tercera race condition — dos columnas; C1 hace get(k) → (miss, lease) y read de la base → V1; en el medio C2 hace write k=V2 y delete(k), que tacha la fila entera de la tabla clave/valor/lease; el set(k, V1, lease) de C1 falla porque ese lease ya no existe
-    <span class="figura-ref">notas pág. 8 / pizarra pág. 8</span>
-  </figcaption>
-</figure>
-
 Esto no es privativo de este diseño: puede pasar con cualquier caché, o en cualquier situación con el mismo dato guardado en dos lugares. Otros cachés ofrecen herramientas para este caso. Redis, por ejemplo, implementa optimistic locking con `WATCH`: si la clave observada cambia antes del `EXEC`, la transacción se aborta.
 
 Lo que sí sabemos es lo que hizo Facebook, y aquí está el giro: termina siendo una especie de optimistic locking, y no hubo que construir nada, porque el mecanismo ya estaba. El miss devuelve un lease, como acabamos de ver; estaba pensado para el thundering herd, pero el hecho es que lo devuelve.
@@ -103,6 +96,15 @@ Lo que sí sabemos es lo que hizo Facebook, y aquí está el giro: termina siend
 La pieza que faltaba está en el delete. En la tabla interna —clave, valor, lease—, con el miss del cliente 1 se cargaron la clave y el lease, con el valor vacío. Cuando llega el delete del cliente 2, memcache —y esto es lo fundamental— borra la entrada entera: clave, valor y lease, todo junto, igual que antes.
 
 La consecuencia es directa. El `set` del cliente 1 da error, porque manda `V1` con un lease que ya no existe en la tabla. Y con evitar ese set alcanza: después vendrá otro cliente, leerá de la base, obtendrá un lease nuevo y dejará el valor correcto.
+
+<figure class="figura figura-con-imagen">
+  <img src="{{ '/assets/clase-12/lease-como-optimistic-locking.svg' | relative_url }}" alt="El set con un lease que un delete ya borró">
+  <figcaption>
+    <span class="figura-label">Figura</span>
+    el lease como optimistic locking: el delete de C2 borra la fila con el lease incluido, así que cuando llega el set de C1, con el V1 viejo y L1, memcache lo rechaza
+    <span class="figura-ref">notas pág. 8 / pizarra pág. 8</span>
+  </figcaption>
+</figure>
 
 Verificar ese lease es prácticamente lo mismo que vimos con Zookeeper en la clase 7. Tratamos de setear un valor y verificamos, de paso, que nada haya cambiado mientras tanto; el lease hace las veces de la versión del optimistic locking. Al no encontrarla, la operación tira un error de concurrencia, que es exactamente lo que queríamos: los threads se combinaron mal, y el sistema se da cuenta.
 

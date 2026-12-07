@@ -1,0 +1,17 @@
+\input{estilo}
+% Mejorada: el mismo círculo con la cola adentro, ahora con la entrada y la
+% salida: entran más de los que salen (λ, la flecha gruesa; δ, la fina) y
+% los que llegan se apilan al final de la cola, en celdas de borde punteado.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \def\c{0.38}
+  \draw[fill=relleno] (0,0) circle (2.2);
+  \foreach \i in {0,...,7} {
+    \ifnum\i<5 \def\borde{solid}\else\def\borde{dashed}\fi
+    \draw[\borde, fill=white] ({1.4-\c*(\i+1)},-0.35) rectangle ++(\c,0.7);
+    \fill ({1.4-\c*(\i+0.5)},0) circle (1.5pt);
+  }
+  \draw[->, line width=1.6pt] (-4.2,0) -- node[above] {$\lambda$} (-2.35,0);
+  \draw[msg] (1.5,0) -- (3.6,0) node[pos=0.8, above] {$\delta$};
+\end{tikzpicture}\end{figura}
+\end{document}

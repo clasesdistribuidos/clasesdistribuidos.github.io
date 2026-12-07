@@ -1,0 +1,26 @@
+\input{estilo}
+% Mejorada: las dos regiones con las mismas tres filas (frontends, memcaches,
+% bases), alineadas con las llaves de la izquierda; la secundaria tiene su
+% fila de memcache, que en las notas falta. Las bases son cilindros
+% numerados por partición. La escritura cross región va del frontend del
+% secondary a la base 2 del primary, y la replicación lleva esa partición a
+% la base 2 del secondary: el camino completo de la escritura. Rótulos en castellano; primary y secondary quedan.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[mq/.style={caja, minimum width=8mm, minimum height=7mm, font=\scriptsize}]
+  \foreach \t/\y in {{frontends stateless}/1.6, {memcache shardeado}/0.4, {base particionada}/-0.9} {
+    \node[anchor=east] at (-0.35,\y) {\t};
+    \draw[llave=4pt, draw=tinta] (-0.2,\y-0.45) -- (-0.2,\y+0.45);
+  }
+  \foreach \r/\x/\n in {p/0.2/primary, s/5.6/secondary} {
+    \draw[marco] (\x,-1.75) rectangle (\x+3.6,2.25);
+    \node[anchor=south] at (\x+1.8,2.25) {\n};
+    \foreach \i in {1,2,3} {
+      \node[mq] (\r f\i) at (\x+0.8*\i+0.2,1.6) {FE};
+      \node[mq] (\r m\i) at (\x+0.8*\i+0.2,0.4) {MC};
+    }
+    \foreach \i/\dx in {1/1.2, 2/2.4} \node[bd, minimum width=7mm, minimum height=9mm, font=\scriptsize] (\r d\i) at (\x+\dx,-0.9) {\i};
+  }
+  \draw[msg] (sf1.west) -- (4.7,1.6) -- node[etiq, above, sloped] {escritura} (4.7,-0.9) -- (pd2.east);
+  \draw[msg] (pd2.south) to[bend right=25] node[etiq, below] {replicación} (sd2.south);
+\end{tikzpicture}\end{figura}
+\end{document}

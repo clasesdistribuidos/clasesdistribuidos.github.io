@@ -1,0 +1,25 @@
+\input{estilo}
+% Mejorada: la región con dos clusters iguales, cada uno con su fila de
+% frontends y su fila de memcaches (tres y tres), y debajo, compartidas, la
+% base y mcsqueal leyendo de ella. Un frontend escribe en la base (update) y
+% mcsqueal manda el delete a los dos clusters, con las dos flechas
+% simétricas, desde mcsqueal centrado entre los dos. El update y los delete en verde, como en las notas (pedido en la revisión).
+\begin{document}
+\begin{figura}\begin{tikzpicture}[mq/.style={caja, minimum width=8mm, minimum height=7mm, font=\scriptsize}]
+  \foreach \c/\x in {a/0, b/4.0} {
+    \draw[marco] (\x,0) rectangle (\x+3.2,2.6);
+    \node[anchor=south] at (\x+1.6,2.6) {cluster};
+    \foreach \i in {1,2,3} {
+      \node[mq] (\c f\i) at (\x+0.8*\i,1.95) {FE};
+      \node[mq] (\c m\i) at (\x+0.8*\i,0.7) {MC};
+    }
+  }
+  \node[caja] (s) at (3.6,-2.2) {mcsqueal};
+  \node[bd] (b) at (1.4,-2.2) {};
+  \draw[msg] (b.east) -- (s.west);
+  \draw[msg, segundo] (af1.west) -- (-0.4,1.95) |- node[pos=0.25, left, text=segundo] {update} (b.west);
+  \draw[segundo] (s.north) -- node[right, text=segundo] {delete} (3.6,-0.6);
+  \draw[msg, segundo] (1.6,-0.6) -- (5.6,-0.6) -- (5.6,0);
+  \draw[msg, segundo] (1.6,-0.6) -- (1.6,0);
+\end{tikzpicture}\end{figura}
+\end{document}

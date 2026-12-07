@@ -1,0 +1,34 @@
+\input{estilo}
+% Mejorada: las dos variantes como filas de una tabla, con la misma entrada
+% (λ = 10 p/h) y las mismas columnas L y W, para que se vea que el resultado
+% no cambia aunque cambie el adentro: una cola de cinco y un consultorio, o
+% seis consultorios en paralelo. Agregado: el encabezado de la tabla.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[pac/.style={fill=tinta, circle, inner sep=0pt, minimum size=3.2pt}]
+  \def\c{0.42}
+  \node at (7.0,1.0) {\var{L}}; \node at (8.5,1.0) {\var{W}};
+  \draw[suave, line width=0.5pt] (0,0.6) -- (9.3,0.6);
+  % fila 1: una cola de cinco y un médico
+  \draw[msg] (0,-0.5) -- node[above] {$\lambda$ = 10 \unid{p/h}} (1.9,-0.5);
+  \foreach \i in {0,...,4} {
+    \draw[fill=white] ({2.0+\c*\i},-0.75) rectangle ++(\c,0.5);
+    \node[pac] at ({2.0+\c*(\i+0.5)},-0.5) {};
+  }
+  \draw[msg] (4.1,-0.5) -- (4.4,-0.5);
+  \node[consultorio] (m) at (4.75,-0.5) {};
+  \draw[msg] (m.east) -- (6.1,-0.5);
+  \node at (7.0,-0.5) {6}; \node at (8.5,-0.5) {36 \unid{min}};
+  \draw[suave, line width=0.5pt] (0,-1.35) -- (9.3,-1.35);
+  % fila 2: seis consultorios en paralelo
+  \begin{scope}[yshift=-2.0cm]
+    \draw (0,-1.75) -- node[above] {$\lambda$ = 10 \unid{p/h}} (2.6,-1.75);
+    \foreach \i in {0,...,5} {
+      \node[consultorio, minimum width=6mm, minimum height=6mm] (c\i) at (3.6,{-0.7*\i}) {};
+      \draw[msg] (2.6,-1.75) |- (c\i.west);
+      \draw (c\i.east) -| (4.6,-1.75);
+    }
+    \draw[msg] (4.6,-1.75) -- (6.1,-1.75);
+    \node at (7.0,-1.75) {6}; \node at (8.5,-1.75) {36 \unid{min}};
+  \end{scope}
+\end{tikzpicture}\end{figura}
+\end{document}

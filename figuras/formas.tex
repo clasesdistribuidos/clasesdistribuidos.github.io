@@ -186,3 +186,16 @@
 
 % Reservadas, se diseñan con la primera clase que las use:
 %   árbol (Zookeeper, Merkle) — clase 3
+
+% clase 12
+% Una base de datos como nodo: el mismo cilindro que \pic{base}, pero las
+% flechas llegan a su borde y el rótulo va adentro; \node[bd] (b) {\var{V}};
+% El consultorio de la teoría de colas: la caja con la cruz; \node[consultorio] {};
+\tikzset{
+  bd/.style={cylinder, shape border rotate=90, aspect=1.3, draw=tinta,
+    cylinder uses custom fill, cylinder body fill=relleno, cylinder end fill=relleno!50!white,
+    minimum width=10mm, minimum height=12mm, inner sep=1pt, font=\small},
+  consultorio/.style={caja, minimum width=7mm, minimum height=7mm,
+    path picture={\draw[line width=1.1pt] (path picture bounding box.center)
+      +(0,-2mm) -- +(0,2mm) +(-2mm,0) -- +(2mm,0);}},
+}

@@ -1,0 +1,24 @@
+\input{estilo}
+% Mejorada: los frontends en columna con la llave de los mil, todos contra
+% el mismo memcache, al que le llega el delete(k) desde arriba. Cada flecha
+% atraviesa el memcache: entra como un get y sale, en rojo, contra la base,
+% donde llegan todas juntas. Se saca el C1, C2, Cn de la pizarra, que es de
+% los leases.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[caja, minimum width=14mm, minimum height=28mm] (m) at (4.0,0) {memcache};
+  \node[bd, minimum width=14mm, minimum height=17mm] (b) at (8.0,0) {};
+  \draw[msg] (4.0,2.4) node[above, font=\ttfamily\small] {delete(k)} -- (m.north);
+  \foreach \y [count=\i] in {2.1,0.9,-0.9,-2.1} {
+    \node[caja] (f\i) at (0.6,\y) {frontend};
+    \pgfmathsetmacro\ya{\y*0.55}
+    \pgfmathsetmacro\yb{\y*0.42}
+    \pgfmathsetmacro\yc{\y*0.13}
+    \draw[msg] (f\i.east) -- (m.west |- 0,\ya);
+    \draw[msg, acento] (m.east |- 0,\yb) -- (b.west |- 0,\yc);
+  }
+  \node at (0.6,0.1) {$\vdots$};
+  \draw[llave=6pt, draw=tinta] (-0.5,-2.45) -- (-0.5,2.45);
+  \node[anchor=east] at (-0.8,0) {1000};
+\end{tikzpicture}\end{figura}
+\end{document}

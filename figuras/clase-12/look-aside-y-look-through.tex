@@ -1,0 +1,23 @@
+\input{estilo}
+% Mejorada: las dos filas con la misma geometría —la app, el caché y la
+% base en las mismas columnas— para que la diferencia se lea en las
+% flechas: en look-aside la app habla con el caché y, por separado, con la
+% base, por debajo del caché; en look-through solo con el caché, que es el
+% que va a la base. El caché de look-aside es memcache; el de look-through,
+% un caché genérico.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[pieza/.style={caja, minimum width=18mm, minimum height=9mm}]
+  \newcommand\fila[4]{
+    \node[anchor=east] at (-1.6,#1) {#2};
+    \node[pieza] (a#4) at (0,#1) {app};
+    \node[pieza] (c#4) at (3.2,#1) {#3};
+    \node[bd] (b#4) at (6.4,#1) {};
+  }
+  \fila{0}{look-aside}{memcache}{A}
+  \draw[msg] (aA) -- (cA);
+  \draw[msg] (aA.north) -- ++(0,0.65) -| (bA.north);
+  \fila{-2.2}{look-through}{caché}{T}
+  \draw[msg] (aT) -- (cT);
+  \draw[msg] (cT) -- (bT);
+\end{tikzpicture}\end{figura}
+\end{document}

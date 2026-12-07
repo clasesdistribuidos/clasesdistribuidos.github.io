@@ -1,0 +1,21 @@
+\input{estilo}
+% Mejorada: muchos clientes en lugar de uno, el load balancer, tres
+% servidores HTTP stateless (como dice el pie) y una única base relacional,
+% a la que llegan todos. Los rótulos van debajo de cada capa, alineados.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \foreach \y in {1.1,-0.1,-1.3} \pic[scale=0.7] at (0,\y-0.35) {persona};
+  \node[caja, minimum width=6mm, minimum height=32mm] (lb) at (1.9,0) {};
+  \foreach \y in {1.1,-0.1,-1.3} \draw[msg] (0.45,\y+0.1) -- (lb.west |- 0,\y+0.1);
+  \foreach \i/\y in {1/1.1, 2/0, 3/-1.1} {
+    \node[caja, minimum width=9mm] (s\i) at (4.0,\y) {};
+    \draw[msg] (lb.east) -- (s\i.west);
+  }
+  \node[bd] (b) at (6.6,0) {};
+  \foreach \i in {1,2,3} \draw[msg] (s\i.east) -- (b.west);
+  \path (0,-2.3) node[etiq, align=center] {clientes}
+        (lb.center |- 0,-2.3) node[etiq, align=center] {load\\balancer}
+        (s3.center |- 0,-2.3) node[etiq, align=center] {servidores HTTP\\stateless}
+        (b.center |- 0,-2.3) node[etiq, align=center] {base\\relacional};
+\end{tikzpicture}\end{figura}
+\end{document}

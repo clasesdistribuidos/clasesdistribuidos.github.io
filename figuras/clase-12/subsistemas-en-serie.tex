@@ -1,0 +1,26 @@
+\input{estilo}
+% Mejorada: las mismas piezas que las variantes del consultorio (celdas,
+% puntos, consultorios), ahora con cada subsistema en su recuadro punteado,
+% la misma λ = 10 p/h entrando, pasando de uno al otro y saliendo, y las
+% cuentas de cada uno debajo de su recuadro.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[pac/.style={fill=tinta, circle, inner sep=0pt, minimum size=3.2pt},
+    sub/.style={draw=suave, dashed, rounded corners=3pt, line width=0.5pt}]
+  \def\c{0.42}
+  \draw[msg] (0,0) -- node[above] {$\lambda$ = 10} (1.6,0);
+  \foreach \i in {0,...,3} {
+    \draw[fill=white] ({2.0+\c*\i},-0.25) rectangle ++(\c,0.5);
+    \node[pac] at ({2.0+\c*(\i+0.5)},0) {};
+  }
+  \draw[sub] (1.75,-0.85) rectangle (3.93,0.85);
+  \draw (3.93,0) -- node[above] {$\lambda$ = 10} (5.85,0);
+  \foreach \i/\y in {a/0.45, b/-0.45} {
+    \node[consultorio] (\i) at (6.6,\y) {};
+    \draw[msg] (5.85,0) |- (\i.west); \draw (\i.east) -| (7.35,0);
+  }
+  \draw[sub] (5.5,-0.85) rectangle (7.7,0.85);
+  \draw[msg] (7.35,0) -- (7.7,0) -- node[above] {$\lambda$ = 10} (9.3,0);
+  \node[align=center] at (2.84,-1.75) {\var{L}\textsubscript{\var{c}} = 4\\[3pt]\var{W}\textsubscript{\var{c}} = 4/10 = 0,4 \unid{h}};
+  \node[align=center] at (6.6,-1.75) {\var{L}\textsubscript{\var{m}} = 2\\[3pt]\var{W}\textsubscript{\var{m}} = 2/10 = 0,2 \unid{h}};
+\end{tikzpicture}\end{figura}
+\end{document}

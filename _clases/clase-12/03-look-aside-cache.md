@@ -24,15 +24,26 @@ El primero es el que venimos usando sin nombrarlo. Se llama look-aside, mirar pa
 El segundo se parece al de los procesadores, y quien haya visto cachés de CPU lo va a reconocer. Se llama look-through, mirar a través. La aplicación se conecta solo con el caché, y el caché con la base: siempre se accede a la base a través del caché. Esa caja del medio no se puede rotular memcached, porque memcached no funciona así: va un caché genérico, una pieza que hay que construir para el caso.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-12/look-aside-y-look-through.png' | relative_url }}" alt="Look-aside y look-through">
+  <img src="{{ '/assets/clase-12/look-aside-y-look-through.svg' | relative_url }}" alt="Look-aside y look-through">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los dos tipos de caché — look-aside, con la app conectada por separado al caché y a la base; look-through, con la app, el caché y la base encadenados en línea recta
+    los dos tipos de caché: en look-aside la app habla por separado con el caché y con la base; en look-through solo habla con el caché, que es el que va a la base
     <span class="figura-ref">notas pág. 5 / pizarra pág. 5</span>
   </figcaption>
 </figure>
 
 Esa segunda forma requiere pensarla mucho más, y se ve al preguntarse qué tiene que saber hacer la caja del medio. Tiene que tener lógica de negocio, porque hace una traducción. La aplicación le manda las operaciones típicas de un caché, un `get` de una clave y nada más. Si no la tiene, el caché tiene que saber armar la query, ir a la base, obtener el dato, guardárselo y devolvérselo al cliente.
+
+En el mismo diagrama de tiempo que usamos para el look-aside, con una línea por componente y el tiempo hacia abajo, el miss del look-through cambia de dueño: la app manda un solo `get`, y es el caché el que sale a buscar el valor.
+
+<figure class="figura figura-con-imagen">
+  <img src="{{ '/assets/clase-12/look-through-miss.svg' | relative_url }}" alt="El miss del look-through como diagrama de tiempo">
+  <figcaption>
+    <span class="figura-label">Figura</span>
+    el miss del look-through: la app manda un solo get, y es el caché el que arma la query, va a la base y devuelve el valor
+    <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
+  </figcaption>
+</figure>
 
 A cambio hay una ventaja real, que anticipa buena parte de lo que sigue: look-through se lleva dentro de esa capa los problemas de consistencia con los que vamos a tropezar. En look-aside hay datos de un lado y del otro, con la base como fuente de verdad, y esos dos conjuntos se van a desincronizar: de ahí salen las race conditions. Look-through esconde ese asunto en la capa intermedia.
 
@@ -45,10 +56,10 @@ Esa dispersión no es exclusiva de Facebook: cualquier servicio de escala global
 Dentro de cada región hay tres capas. Arriba, los servidores de frontend, una capa stateless: los mismos Apache o nginx del principio. En el medio, un cluster de memcache shardeado: no se guarda todo en cada memcache, sino que la información se distribuye entre ellos, parecido a como se distribuían los datos en MapReduce. Abajo, la base de datos, con dos propiedades superpuestas. Está particionada: distintos usuarios viven en distintas bases, aunque el paper no especifica el criterio; es razonable imaginar que sea por usuario. Y esas bases están replicadas a la otra región.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-12/arquitectura-de-facebook.jpg' | relative_url }}" alt="Las regiones primary y secondary de Facebook">
+  <img src="{{ '/assets/clase-12/arquitectura-de-facebook.svg' | relative_url }}" alt="Las regiones primary y secondary de Facebook">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la arquitectura de Facebook — dos regiones, primary y secondary, cada una con una fila de frontends stateless, una fila de memcaches shardeados y las bases particionadas; la flecha de escritura cross región desde el frontend del secondary hasta la base del primary, y la flecha de replicación primary-backup entre las bases
+    la arquitectura de Facebook: dos regiones con frontends stateless, memcaches shardeados y bases particionadas; una escritura que llega al secondary viaja a la base del primary, y la replicación la trae de vuelta a la base del secondary
     <span class="figura-ref">notas pág. 5 / pizarra pág. 5 / figura 2 del paper</span>
   </figcaption>
 </figure>
@@ -63,14 +74,18 @@ Esa primera cuestión ya alcanza para ver que el asunto no es simple: entre regi
 
 Dentro de una región, la pregunta es cómo funciona una lectura. Escribamos el algoritmo del look-aside tal cual, porque de esas pocas líneas salen todos los problemas del resto de la clase. Queremos hacer un `read` de la clave `k`. La clave puede representar cualquier dato: qué se guarda bajo ella lo define la lógica de Facebook —un usuario, la dirección de la foto de perfil, lo que sea—. Solo importa que haya una clave y un valor. Primero tratamos de obtener el valor del caché con un `get(k)` a memcache. Si vuelve nulo, vamos a la base: un fetch que en la práctica será un `select`, o lo que corresponda. Con el valor en la mano lo guardamos en el caché con un `set(k, v)`, y solo entonces lo devolvemos. Es lo mismo que describimos en palabras, un algoritmo que se habrá visto en varias materias.
 
-<figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-12/algoritmos-read-write.png' | relative_url }}" alt="Los algoritmos read y write del look-aside">
-  <figcaption>
-    <span class="figura-label">Figura</span>
-    los algoritmos read(k) y write(k,v) del look-aside, con la anotación de a qué componente le habla cada línea y el delete marcado como invalidación de caché
-    <span class="figura-ref">notas pág. 5 / pizarra pág. 9 / figura 1 del paper</span>
-  </figcaption>
-</figure>
+```
+read(k):
+    v = get(k)              # memcache
+    if v is null:
+        v = fetch_db(k)     # base
+        set(k, v)           # memcache
+    return v
+
+write(k, v):
+    write_db(k, v)          # base
+    delete(k)               # memcache: invalidación
+```
 
 Cada línea le habla a un componente distinto, y ahí está la sustancia: el `get` y el `set` van a memcache; el fetch del medio va a la base. Son los dos componentes que van a interactuar, y van a generar problemas muy pronto, porque se desincronizan apenas haya varios usuarios haciendo lo mismo al mismo tiempo.
 
@@ -89,15 +104,24 @@ Es una distinción que se pasa por alto con frecuencia notable. Un error común 
 Alcanza con dos clientes y la versión mal programada del frontend, la que hace `set` en lugar de `delete`. El cliente 1 escribe `X = 1` en la base. El cliente 2, con el mismo algoritmo, escribe `X = 2` en la base y hace su `set(X, 2)` en el caché. Y entonces llega el cliente 1, atrasado con su segundo paso, y lo sobrescribe con `set(X, 1)`. Al final, en la base `X` vale 2, que se escribió segundo, y en memcache vale 1. Una inconsistencia importante: con un TTL, memcache eventualmente se limpia, pero puede tardar media hora en limpiar ese `X = 1`.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-12/race-condition-set.png' | relative_url }}" alt="Race condition entre dos sets al caché">
+  <img src="{{ '/assets/clase-12/race-condition-set.svg' | relative_url }}" alt="Race condition entre dos sets al caché">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la primera race condition — dos columnas, C1 y C2; C1 escribe X=1 en la base, C2 escribe X=2 y hace set(X,2), y C1 llega tarde con su set(X,1); el resultado es memcache con X=1 y la base con X=2
+    la primera race condition, con set en lugar de delete: el set(x, 1) de C1 llega después del de C2, y memcache queda con 1 mientras la base tiene 2
     <span class="figura-ref">notas pág. 6 / pizarra pág. 9</span>
   </figcaption>
 </figure>
 
 Si en cambio ponemos `delete(X)` y `delete(X)`, no pasa nada. Como dice el paper, el `delete` es idempotente: el orden no importa. Se borra dos veces, y la segunda probablemente ni haya nada que borrar. Después, el primero que lea se encuentra el caché vacío, va a la base, lee el valor actualizado —el 2— y solo entonces lo setea. Más adelante vamos a ver que las lecturas también pueden producir una race condition, pero al menos aquí los valores no quedan al revés.
+
+<figure class="figura figura-con-imagen">
+  <img src="{{ '/assets/clase-12/race-condition-delete.svg' | relative_url }}" alt="La misma traza con delete en lugar de set">
+  <figcaption>
+    <span class="figura-label">Figura</span>
+    la misma traza con delete: borrar es idempotente, así que el orden en que llegan los delete no importa, y el próximo que lea trae el 2 de la base
+    <span class="figura-ref">notas pág. 6 / pizarra pág. 9</span>
+  </figcaption>
+</figure>
 
 La raíz de todos los males es que esto termina siendo una pequeña transacción distribuida: escribir algo en una base y después en otra, que es memcache, que aunque esté en memoria y no sea persistente es igualmente un storage de datos. Y las cosas pueden fallar en el medio. Puede escribirse en la base y que memcache falle y después reviva: el dato quedó en la base pero no en el caché. Eso no es tan terrible, porque la próxima lectura no lo va a encontrar en memcache, irá a la base y lo actualizará. Al revés sí puede haber problemas: si se actualiza primero memcache y después la base, y en la base no queda, el problema es mucho más serio.
 

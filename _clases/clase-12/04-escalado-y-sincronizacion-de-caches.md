@@ -21,15 +21,6 @@ Al describir la arquitectura dijimos que el cluster de memcache está shardeado 
 
 En su versión más simple cabe en una línea. A la clave se le hace un `MD5`, y a ese hash, módulo 3 si tenemos tres memcaches. Eso da el índice del servidor —cero, uno o dos— donde guardamos el valor. La próxima vez, la misma cuenta nos lleva al mismo lugar.
 
-<figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-12/sharding-de-memcache.png' | relative_url }}" alt="Un frontend con tres shards de memcache">
-  <figcaption>
-    <span class="figura-label">Figura</span>
-    el sharding de memcache — un frontend con tres flechas hacia MC1, MC2 y MC3, y al costado la regla MD5(k) % 3 = índice del shard
-    <span class="figura-ref">notas pág. 6 / pizarra pág. 5</span>
-  </figcaption>
-</figure>
-
 Con eso el diagrama se lee distinto: esos memcaches alineados no son réplicas, son shards.
 
 ¿Por qué shardear un caché? Porque cada memcache es una máquina con memoria y una hash table dentro. Si nos quedamos sin memoria, la única salida es partir eso en varias máquinas: usar la memoria de muchas y repartir los requests entre ellas.
@@ -41,10 +32,10 @@ La cuenta del `MD5` con módulo es, por otra parte, la versión didáctica. La t
 Queda una última pieza, también del paper. Dentro de cada región arman muchos clusters. Cada cluster es uno de esos bloques que en el diagrama aparecen uno delante del otro: un conjunto de frontends y un conjunto de shards de memcache, y de esa pieza hay varias copias. Los requests llegan aleatoriamente a los distintos clusters, y así le agregan capacidad al sistema.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-12/clusters-en-una-region.jpg' | relative_url }}" alt="Dos clusters de frontends y memcaches en una región">
+  <img src="{{ '/assets/clase-12/clusters-en-una-region.svg' | relative_url }}" alt="Dos clusters de frontends y memcaches en una región">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los clusters dentro de una región — dos bloques idénticos, cada uno con su conjunto de frontends arriba y su conjunto de shards de memcache abajo, y debajo la base con mcsqueal, que recibe el update y manda el delete a los dos
+    los clusters dentro de una región: cada cluster tiene sus frontends y sus memcaches, la base es una sola, y mcsqueal, que ve el update en la base, manda el delete a los memcaches de los dos clusters
     <span class="figura-ref">notas pág. 7</span>
   </figcaption>
 </figure>
@@ -64,10 +55,10 @@ La solución que adoptaron es muy interesante. La base de datos —MySQL en este
 El mecanismo sale de ahí. Cuando mandamos un update en la región primaria —el write se traduce, dentro de la base, en un update—, ese update llega por la replicación al log de la otra región. mcsqueal lo detecta, infiere qué clave tiene que invalidar y hace el `delete` contra el memcache de esa región. La invalidación viaja montada sobre la replicación que ya existía.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-12/invalidacion-cross-region.png' | relative_url }}" alt="Invalidación cross región con mcsqueal leyendo el WAL">
+  <img src="{{ '/assets/clase-12/invalidacion-cross-region.svg' | relative_url }}" alt="Invalidación cross región con mcsqueal">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la invalidación cross región — dos regiones; en la primaria el frontend escribe en la base y hace el delete contra su memcache local; la base se replica a la región secundaria, donde mcsqueal está conectado al WAL, detecta el update y dispara el delete contra el memcache remoto
+    la invalidación cross región, con los pasos en el orden en que ocurren: el frontend primario escribe V2 y borra su memcache local; la replicación lleva V2 a la base secundaria, donde mcsqueal ve el update y borra el V1 que quedaba en el memcache remoto
     <span class="figura-ref">notas pág. 6 / pizarra pág. 5</span>
   </figcaption>
 </figure>
@@ -114,11 +105,13 @@ En el paso tres empieza el problema. Llega un read al segundo frontend, justo so
 
 Ahí ocurre la race condition. La clave es el delay: lo que escribimos en otra región tarda un tiempo en llegar a la actual. El segundo frontend se encuentra con una réplica que todavía no recibió el cambio, lee un valor desactualizado y con él actualiza el memcache local. Quedamos otra vez en un estado inconsistente. Y ese frontend no hizo nada mal: siguió el algoritmo al pie de la letra y fue a la fuente que tenía disponible, solo que esa fuente todavía no se había enterado. Si nada se elimina automáticamente, esa clave queda desactualizada en memcache para siempre.
 
+En un diagrama de tiempo se ve dónde está el hueco. Cada máquina tiene su línea vertical punteada, agrupadas por región, y el tiempo corre hacia abajo; las flechas llenas son pedidos y las punteadas, respuestas. La escritura va en verde y la lectura en azul, cada una con sus pasos numerados, y al pie de cada línea queda el valor con que termina. La replicación llega a la réplica antes del `set`, pero después de la lectura, que ya se llevó `V1`.
+
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-12/replica-atrasada.png' | relative_url }}" alt="Race condition con la réplica atrasada">
+  <img src="{{ '/assets/clase-12/replica-atrasada.svg' | relative_url }}" alt="Race condition con la réplica atrasada, como diagrama de tiempo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la race condition de la réplica atrasada — dos regiones; el frontend del secondary escribe cross región contra la base del primary y borra su caché local; un segundo frontend lee, no encuentra nada, lee la réplica todavía atrasada y reinstala el valor viejo; la flecha de replicación rotulada &quot;se retrasa&quot;
+    la race condition de la réplica atrasada: FE2 lee la réplica antes de que le llegue la replicación y reinstala V1 en memcache, que queda con el valor viejo mientras las dos bases ya tienen V2; la escritura va en verde y la lectura, en azul
     <span class="figura-ref">notas pág. 7 / pizarra pág. 6</span>
   </figcaption>
 </figure>
@@ -130,10 +123,10 @@ También cambia la lectura, con un paso más. El `get(k)` da miss, y normalmente
 Con eso el frontend sabe que no puede tomar el camino local. Tiene que hacer una lectura con consistencia fuerte, y eso significa leer del master. Mientras el marcador esté activo no se puede leer de la réplica local, que está desactualizada. Va al master, lee de ahí, y solo con ese valor puede actualizar el memcache sin que pase nada.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-12/algoritmo-con-marcador.png' | relative_url }}" alt="Escritura y lectura con el remote marker">
+  <img src="{{ '/assets/clase-12/algoritmo-con-marcador.svg' | relative_url }}" alt="Escritura y lectura con el remote marker">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el algoritmo con marcador — a la izquierda el frontend que escribe, con set(RK), update_master y delete(k); a la derecha el frontend que lee, con get(k) → miss, get(RK) → hit y la lectura redirigida al primary
+    el algoritmo con remote marker: el que escribe marca la clave con set(rk) antes de ir al master, y el que lee, después de un miss, se fija en rk; si está, lee del master, y si no, de la réplica local; en verde, lo que agrega el marcador
     <span class="figura-ref">notas pág. 7 / pizarra pág. 6</span>
   </figcaption>
 </figure>

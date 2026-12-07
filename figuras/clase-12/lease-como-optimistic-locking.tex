@@ -1,0 +1,37 @@
+\input{estilo}
+% Rehecha como diagrama de tiempo (pedido en la revisión), con la misma
+% geometría que el mecanismo de leases. C1 recibe miss y L1 y lee V1 de la
+% base; en el medio C2 escribe V2 y hace el delete, que borra la fila entera
+% (la tabla queda vacía); el set de C1 con L1 llega tarde y memcache lo
+% rechaza, porque ese lease ya no existe.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[op/.style={font=\ttfamily\footnotesize, inner sep=1.5pt}]
+  % el número de un paso va al lado del origen de la flecha: \npaso[lado]{x}{y}{n}
+  \newcommand\npaso[4][left]{\node[paso, #1=1pt] at (#2,#3) {#4};}
+  % \msj[estilo]{x desde}{x hasta}{y}{rótulo}{posición del rótulo}
+  \newcommand\msj[6][msg]{\draw[#1] (#2,#4) -- node[op, above, sloped, pos=#6] {#5} (#3,#4-0.25);}
+  % la tabla de memcache en ese momento, sobre su línea de vida: \tablita{y}{fila}
+  % filetes de libro (booktabs): grueso arriba y abajo, fino bajo el encabezado
+  \newcommand\tablita[2]{\matrix[tabla, fill=relleno, column sep=4mm, inner xsep=4pt, inner ysep=1pt,
+      nodes={minimum height=4.6mm, font=\footnotesize}, row 1/.style={nodes={text=suave}},
+      ampersand replacement=\&] (t) at (3.0,#1) {\var{k} \& \var{v} \& lease\\ #2\\};
+    \draw[line width=0.8pt] (t.north west) -- (t.north east) (t.south west) -- (t.south east);
+    \draw[line width=0.3pt] (t-1-1.south -| t.west) -- (t-1-1.south -| t.east);}
+  \foreach \x/\t in {0/\var{C}\textsubscript{1}, 3.0/memcache, 6.0/base, 9.0/\var{C}\textsubscript{2}} {
+    \draw[vida] (\x,0) -- (\x,-7.1);
+    \node[etiq, above] at (\x,0) {\t};
+  }
+  \msj{0}{3.0}{-0.5}{get(k)}{0.5}            \npaso{0}{-0.5}{1}
+  \msj[respuesta]{3.0}{0}{-1.0}{miss, L\textsubscript{1}}{0.5}
+  \tablita{-1.75}{\var{k} \& \& \var{L}\textsubscript{1}}
+  \msj{0}{6.0}{-2.5}{select}{0.75}            \npaso{0}{-2.5}{2}
+  \msj[respuesta]{6.0}{0}{-3.0}{V\textsubscript{1}}{0.6}
+  \msj{9.0}{6.0}{-3.5}{write(k, V\textsubscript{2})}{0.5}   \npaso[right]{9.0}{-3.5}{3}
+  % el delete baja el doble que el write, que recorre la mitad: misma pendiente
+  \draw[msg] (9.0,-4.0) -- node[op, above, sloped, pos=0.25] {delete(k)} (3.0,-4.5);       \npaso[right]{9.0}{-4.0}{4}
+  \tablita{-5.2}{\phantom{\var{k}} \& \& }
+  \msj[msg, acento]{0}{3.0}{-6.0}{\color{acento}set(k, V\textsubscript{1}, L\textsubscript{1})}{0.5}  \npaso{0}{-6.0}{5}
+  \pic at (3.0,-6.25) {rechazo};
+  \msj[respuesta, acento]{3.0}{0}{-6.5}{\color{acento}error}{0.5}
+\end{tikzpicture}\end{figura}
+\end{document}

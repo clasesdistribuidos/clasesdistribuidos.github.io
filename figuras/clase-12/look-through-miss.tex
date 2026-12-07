@@ -1,0 +1,20 @@
+\input{estilo}
+% Agregada al apunte (pedida en la revisión): el miss del look-through, con
+% la misma geometría que el del look-aside. La app solo habla con el caché,
+% que arma la query, va a la base, guarda el valor y lo devuelve.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % \msj[estilo]{x desde}{x hasta}{y}{rótulo}: un mensaje que baja un poco
+  \newcommand\msj[5][msg]{\draw[#1] (#2,#4) -- node[cod, above, sloped] {#5} (#3,#4-0.25);}
+  % los largos, de la app a la base, con el rótulo entre la pieza del medio y la base
+  \newcommand\msjlargo[6][msg]{\draw[#1] (#2,#4) -- node[cod, above, sloped, pos=#6] {#5} (#3,#4-0.25);}
+  \foreach \x/\t in {0/app, 2.4/caché, 4.8/base} {
+    \draw[vida] (\x,0) -- (\x,-2.8);
+    \node[etiq, above] at (\x,0) {\t};
+  }
+  \msj{0}{2.4}{-0.5}{get(k)}
+  \msj{2.4}{4.8}{-1.1}{query}
+  \msj[respuesta]{4.8}{2.4}{-1.7}{v}
+  \msj[respuesta]{2.4}{0}{-2.3}{v}
+\end{tikzpicture}\end{figura}
+\end{document}

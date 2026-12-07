@@ -1,0 +1,17 @@
+\input{estilo}
+% Mejorada (pedida en la revisión): el hit del look-aside como diagrama de
+% tiempo. El get vuelve con el valor y la base no interviene.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % \msj[estilo]{x desde}{x hasta}{y}{rótulo}: un mensaje que baja un poco
+  \newcommand\msj[5][msg]{\draw[#1] (#2,#4) -- node[cod, above, sloped] {#5} (#3,#4-0.25);}
+  % los largos, de la app a la base, con el rótulo entre la pieza del medio y la base
+  \newcommand\msjlargo[6][msg]{\draw[#1] (#2,#4) -- node[cod, above, sloped, pos=#6] {#5} (#3,#4-0.25);}
+  \foreach \x/\t in {0/app, 2.4/memcache, 4.8/base} {
+    \draw[vida] (\x,0) -- (\x,-1.6);
+    \node[etiq, above] at (\x,0) {\t};
+  }
+  \msj{0}{2.4}{-0.5}{get(k)}
+  \msj[respuesta]{2.4}{0}{-1.1}{v}
+\end{tikzpicture}\end{figura}
+\end{document}

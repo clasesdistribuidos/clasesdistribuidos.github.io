@@ -1,0 +1,17 @@
+\input{estilo}
+% Mejorada: el café dibujado como una casa, con la gente entrando a λ y la
+% incógnita L adentro; al costado los dos datos y la cuenta, alineados en
+% el igual.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \draw[fill=relleno] (1.4,-0.8) -- (1.4,0.6) -- (2.6,1.5) -- (3.8,0.6) -- (3.8,-0.8) -- cycle;
+  \node at (2.6,-0.05) {\var{L} = ?};
+  \draw[msg] (-0.4,-0.1) -- node[above] {$\lambda$} (1.4,-0.1);
+  \node[anchor=west] at (5.0,0.3) {%
+    \begin{tabular}{@{}r@{ = }l@{}}
+      $\lambda$ & 45 personas/hora\\[2pt]
+      \var{W} & 25 \unid{min}\\[2pt]
+      \var{L} & $\lambda$\var{W} = 45 \unid{p/h} $\cdot$ $\frac{25}{60}$ \unid{h} = 18,75 personas
+    \end{tabular}};
+\end{tikzpicture}\end{figura}
+\end{document}
