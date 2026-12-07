@@ -25,7 +25,7 @@ El ejemplo que mejor lo muestra es un sistema distribuido que a primera vista no
   <img src="{{ '/assets/clase-10/sistema-de-reserva.svg' | relative_url }}" alt="El frontend con sus flechas al sistema de asientos y al de tickets">
   <figcaption>
     <span class="figura-label">Figura</span>
-    El sistema de reserva: el frontend reserva el asiento 2B en el sistema de asientos y emite el ticket en el sistema de tickets, dos sistemas separados
+    el sistema de reserva: el frontend reserva el asiento 2B en el sistema de asientos y emite el ticket en el sistema de tickets, dos sistemas separados
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
@@ -40,7 +40,7 @@ Un diagrama de tiempo separa lo que puede funcionar bien de lo que puede funcion
   <img src="{{ '/assets/clase-10/implementacion-naive.svg' | relative_url }}" alt="Diagrama de secuencia de la implementación naïve con sus puntos de falla">
   <figcaption>
     <span class="figura-label">Figura</span>
-    La implementación naïve y sus tres puntos de falla: el frontend muere con el asiento ya reservado (1), falla el emit (2), o tickets se cae con el emit recibido y antes de responder (3)
+    la implementación naïve y sus tres puntos de falla: el frontend muere con el asiento ya reservado (1), falla el emit (2), o tickets se cae con el emit recibido y antes de responder (3)
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
@@ -94,7 +94,7 @@ Si ejecutamos Tx1 primero obtenemos 11 y 9: primero se modificó y después se i
   <img src="{{ '/assets/clase-10/ordenes-seriales.svg' | relative_url }}" alt="Tx1 y Tx2, los dos órdenes seriales y la ejecución entrelazada">
   <figcaption>
     <span class="figura-label">Figura</span>
-    Tx1 y Tx2 en sus dos órdenes seriales y entrelazadas: en serie imprimen (11, 9) o (10, 10), los dos resultados legales; entrelazadas imprimen (11, 10), que no sale de ningún orden serial
+    los órdenes seriales de Tx1 y Tx2: en serie imprimen (11, 9) o (10, 10), los dos resultados legales; entrelazadas imprimen (11, 10), que no sale de ningún orden serial
     <span class="figura-ref">notas pág. 2 / pizarra pág. 2</span>
   </figcaption>
 </figure>

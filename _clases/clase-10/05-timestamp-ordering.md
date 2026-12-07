@@ -32,7 +32,7 @@ Llegamos a la parte más interesante, porque es la ocasión de ver en concreto e
   <img src="{{ '/assets/clase-10/orden-serial-por-timestamps.svg' | relative_url }}" alt="Transacciones ordenadas por timestamp, una aceptada y otra rechazada">
   <figcaption>
     <span class="figura-label">Figura</span>
-    El orden serial por timestamps: la transacción con 14 llega después de la 12 y entra al final (1); la 13 llega cuando la 14 ya se ejecutó y no entra (2)
+    el orden serial por timestamps: la transacción con 14 llega después de la 12 y entra al final (1); la 13 llega cuando la 14 ya se ejecutó y no entra (2)
     <span class="figura-ref">notas pág. 6 / pizarra pág. 7</span>
   </figcaption>
 </figure>
@@ -64,7 +64,7 @@ El storage node guarda para cada ítem el último timestamp con que se escribió
   <img src="{{ '/assets/clase-10/validacion-del-timestamp.svg' | relative_url }}" alt="Dos prepares contra el timestamp de un ítem en el storage node">
   <figcaption>
     <span class="figura-label">Figura</span>
-    La validación del timestamp en el storage node: un prepare sobre k₁ con 11 se acepta porque es mayor que el 10 de la fila, y uno con 9 se rechaza
+    la validación del timestamp en el storage node: un prepare sobre k₁ con 11 se acepta porque es mayor que el 10 de la fila, y uno con 9 se rechaza
     <span class="figura-ref">notas pág. 7 / pizarra pág. 7</span>
   </figcaption>
 </figure>
@@ -90,7 +90,7 @@ El razonamiento es: si hubiera aceptado ese valor y después hubiera ejecutado e
   <img src="{{ '/assets/clase-10/thomas-write-rule.svg' | relative_url }}" alt="La Thomas write rule">
   <figcaption>
     <span class="figura-label">Figura</span>
-    La Thomas write rule: el prepare con 9 llega tarde, pero la escritura con 10 es un put que lo pisa entero, así que se acepta igual y nunca llega a materializarse
+    la Thomas write rule: el prepare con 9 llega tarde, pero la escritura con 10 es un put que lo pisa entero, así que se acepta igual y nunca llega a materializarse
     <span class="figura-ref">notas pág. 7 / pizarra pág. 8</span>
   </figcaption>
 </figure>
@@ -111,7 +111,7 @@ La solución que armaron es exclusiva de este paper: guardar el max delete por p
   <img src="{{ '/assets/clase-10/max-delete-timestamp.svg' | relative_url }}" alt="El max delete timestamp y los prepares que acepta o rechaza">
   <figcaption>
     <span class="figura-label">Figura</span>
-    El max delete timestamp: cada clave vive de su escritura a su delete, y el max delete queda en el delete más grande, 15. El prepare con 16 entra; los de 14 y 12 se rechazan, y el de 12 es un falso positivo, porque k₃ se borró en 9
+    el max delete timestamp: cada clave vive de su escritura a su delete, y el max delete queda en el delete más grande, 15; el prepare con 16 entra y los de 14 y 12 se rechazan, el de 12 como falso positivo, porque k₃ se borró en 9
     <span class="figura-ref">notas pág. 7 / pizarra pág. 8</span>
   </figcaption>
 </figure>

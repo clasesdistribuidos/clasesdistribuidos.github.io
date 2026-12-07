@@ -25,7 +25,7 @@ Tomemos el hilo de todas las transacciones: la uno, la dos, y así. Entre transa
   <img src="{{ '/assets/clase-10/snapshot-entre-transacciones.svg' | relative_url }}" alt="El snapshot read entre dos transacciones">
   <figcaption>
     <span class="figura-label">Figura</span>
-    El snapshot read cae en la línea entre dos transacciones, no adentro de una: lee el estado que dejó TS₁, antes de TS₂
+    el snapshot read: cae en la línea entre dos transacciones, no adentro de una, y lee el estado que dejó TS₁ antes de TS₂
     <span class="figura-ref">notas pág. 8 / pizarra pág. 9</span>
   </figcaption>
 </figure>
@@ -36,7 +36,7 @@ Qué **no** es un snapshot read es más fácil de pensar, y se parece al primer 
   <img src="{{ '/assets/clase-10/lectura-que-no-es-snapshot.svg' | relative_url }}" alt="Dos lecturas que caen en transacciones distintas">
   <figcaption>
     <span class="figura-label">Figura</span>
-    Una lectura que no es snapshot: el get de x cae antes de TS₂ y el de y después, así que lee x = 1 e y = 2, un estado que nunca existió
+    la lectura que no es snapshot: el get de x cae antes de TS₂ y el de y después, así que lee x = 1 e y = 2, un estado que nunca existió
     <span class="figura-ref">notas pág. 8 / pizarra pág. 9</span>
   </figcaption>
 </figure>
@@ -69,7 +69,7 @@ Esa escritura tiene que ser rechazada, pero con los datos que tenemos no podemos
   <img src="{{ '/assets/clase-10/dos-timestamps-del-item.svg' | relative_url }}" alt="Un ítem con timestamp de escritura y de lectura">
   <figcaption>
     <span class="figura-label">Figura</span>
-    Los dos timestamps del ítem: el get con 12 se acepta y sube el timestamp de lectura a 12; después, el put con 11 se rechaza porque 11 es menor que 12
+    los dos timestamps del ítem: el get con 12 se acepta y sube el timestamp de lectura a 12; después, el put con 11 se rechaza porque 11 es menor que 12
     <span class="figura-ref">notas pág. 8 / pizarra pág. 9</span>
   </figcaption>
 </figure>
@@ -86,7 +86,7 @@ Mismas transacciones de antes: `x = 1` e `y = 1` de un lado y `x = 2` e `y = 2` 
   <img src="{{ '/assets/clase-10/two-phase-read.svg' | relative_url }}" alt="Las dos fases del two-phase read">
   <figcaption>
     <span class="figura-label">Figura</span>
-    El two-phase read: el commit de TS₂ cae en medio de la fase 1, que lee x = 1 antes e y = 2 después; la fase 2 lee 2 y 2, las lecturas no coinciden y el cliente reintenta
+    el two-phase read: el commit de TS₂ cae en medio de la fase 1, que lee x = 1 antes e y = 2 después; la fase 2 lee 2 y 2, las lecturas no coinciden y el cliente reintenta
     <span class="figura-ref">notas pág. 9 / pizarra pág. 10</span>
   </figcaption>
 </figure>
