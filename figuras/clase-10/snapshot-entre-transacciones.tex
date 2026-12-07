@@ -1,0 +1,13 @@
+\input{estilo}
+% La tira de orden-serial-por-timestamps, con las transacciones en su orden
+% serial. El snapshot read cae en una línea divisoria, que se marca en verde:
+% el estado entre una transacción y la siguiente. La pizarra deja dos celdas
+% vacías al final; acá la tira sigue abierta, en gris.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \tiracontorno[1.7]{t}{(0,0)}{TS\textsubscript{1}, TS\textsubscript{2}, TS\textsubscript{3}}
+  \draw[suave, line width=0.5pt] (5.1,0) -- (5.9,0) (5.1,0.9) -- (5.9,0.9);
+  \draw[segundo, line width=1.6pt] (1.7,-0.15) -- (1.7,1.05);
+  \draw[msg, segundo] (1.7,-1.3) node[below, text=segundo] {snapshot read} -- (1.7,-0.2);
+\end{tikzpicture}\end{figura}
+\end{document}

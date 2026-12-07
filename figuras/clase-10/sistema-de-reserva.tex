@@ -1,0 +1,16 @@
+\input{estilo}
+% Fiel a la pizarra pág. 1: el usuario, el frontend y las dos llamadas
+% numeradas a asientos y a tickets.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \pic at (-3.4,1.6) {persona};
+  \node[caja, minimum width=24mm] (f) at (0,2.1) {frontend};
+  \draw[msg] (-2.8,2.1) -- (f);
+  \node[caja, minimum width=24mm] (a) at (-2.2,0) {asientos};
+  \node[caja, minimum width=24mm] (t) at (2.2,0) {tickets};
+  \draw[msg] (f.south west) ++(0.3,0) -- node[cod, left=2pt, pos=0.45] {reserve(2B)} (a.north);
+  \draw[msg] (f.south east) ++(-0.3,0) -- node[cod, right=2pt, pos=0.45] {emit(…, 2B)} (t.north);
+  \node[paso] at (-1.25,1.45) {1};
+  \node[paso] at (1.25,1.45) {2};
+\end{tikzpicture}\end{figura}
+\end{document}

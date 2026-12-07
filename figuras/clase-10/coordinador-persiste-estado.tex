@@ -1,0 +1,29 @@
+\input{estilo}
+% La línea del coordinador, como el TC de two-phase-commit y con sus colores
+% (prepare en verde, commit en rojo): los prepares a todos, los OK que vuelven (no están en la pizarra) y los commits. Entre las
+% dos tandas, el estado se escribe en el log antes del primer commit, y la
+% flecha punteada es la lectura del que lo reemplaza al revivir.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[y=0.9cm]
+  \node at (0,0.35) {TC};
+  \draw[vida] (0,0) -- (0,-5.6);
+  % prepares y sus OK
+  \begin{scope}[every node/.style={etiq, text=segundo}]
+    \foreach \d in {0,0.35,0.7} \draw[msg, segundo] (0,-0.5) -- (3.0,-0.5-\d);
+    \node[right] at (3.0,-0.5) {prepare};
+    \foreach \d in {0,0.35,0.7} \draw[respuesta, segundo] (3.0,-1.6-\d) -- (0,-2.6);
+    \node[right] at (3.0,-1.6) {ok};
+  \end{scope}
+  % el estado, al log, antes del primer commit
+  \node[evento] at (0,-2.9) {};
+  \pic at (-2.6,-3.75) {base};
+  \draw[msg] (0,-2.9) -- node[etiq, above] {estado} (-2.0,-2.9);
+  \draw[respuesta] (-2.0,-3.35) -- node[etiq, below] {al revivir} (0,-3.35);
+  \node[etiq, below] at (-2.6,-4.0) {log};
+  % commits
+  \begin{scope}[every node/.style={etiq, text=acento}]
+    \foreach \d in {0,0.35,0.7} \draw[msg, acento] (0,-3.9) -- (3.0,-3.9-\d);
+    \node[right] at (3.0,-3.9) {commit};
+  \end{scope}
+\end{tikzpicture}\end{figura}
+\end{document}

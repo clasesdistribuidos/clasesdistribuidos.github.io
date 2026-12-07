@@ -1,0 +1,26 @@
+\input{estilo}
+% La línea de vida del participante como en two-phase-commit, con sus colores:
+% el prepare y el OK en verde, el commit en rojo, y el tramo grueso entre el OK y el commit. Se
+% agrega la escritura a disco antes del OK, que el texto pide y la pizarra
+% anota con palabras. Las dos llaves llevan los rótulos del pie; lo demás de
+% las notas (reboots, "quizás los otros ya commitearon") queda para el texto.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node at (0,0.35) {\var{P}};
+  \draw[vida] (0,0) -- (0,-4.6);
+  \draw[msg, segundo] (-2.4,-0.9) -- node[etiq, above, text=segundo] {prepare} (0,-0.9);
+  % guarda en disco antes de responder
+  \draw[msg] (0,-1.1) -- (0.95,-1.1);
+  \pic[scale=0.55] at (1.35,-1.55) {base};
+  \draw[respuesta, segundo] (0,-1.75) -- node[etiq, above, text=segundo] {ok} (-2.4,-1.75);
+  \draw[msg, acento] (-2.4,-4.0) -- node[etiq, above, text=acento] {commit} (0,-4.0);
+  % el tramo comprometido
+  \draw[line width=2.2pt] (0,-1.75) -- (0,-4.0);
+  \node[evento] at (0,-1.75) {};
+  % los dos regímenes
+  \draw[llave=5pt, draw=tinta] (2.2,-0.1) -- (2.2,-1.65);
+  \draw[llave=5pt, draw=tinta] (2.2,-1.85) -- (2.2,-4.0);
+  \node[anchor=west, align=left] at (2.55,-0.875) {puede abortar\\unilateralmente};
+  \node[anchor=west, align=left] at (2.55,-2.925) {comprometido\\a hacer commit};
+\end{tikzpicture}\end{figura}
+\end{document}

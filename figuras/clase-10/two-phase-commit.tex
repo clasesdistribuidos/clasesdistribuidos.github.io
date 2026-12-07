@@ -1,0 +1,36 @@
+\input{estilo}
+% La disposición de la pizarra pág. 5, con los colores de la pizarra (prepare
+% en verde, commit en rojo, el TxID en rojo), corregida en tres cosas: las
+% operaciones son pedidos (trazo lleno; en la pizarra, punteadas como
+% respuestas); el punto de no retorno lo tiene cada participante, no solo P2;
+% y empieza cuando el participante responde OK al prepare, no cuando le llega.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[y=0.9cm]
+  \def\C{0} \def\Pa{4.4} \def\Pb{8.8}
+  \node[align=center] at (\C,0.5) {transaction\\coordinator};
+  \node at (\Pa,0.35) {\var{P}\textsubscript{1}};
+  \node at (\Pb,0.35) {\var{P}\textsubscript{2}};
+  \foreach \x in {\C,\Pa,\Pb} \draw[vida] (\x,0) -- (\x,-8.2);
+  \node[anchor=east] at (-0.3,-1.2) {transaction ID \textcolor{acento}{TxID}};
+  \draw[msg] (\C,-0.4) -- node[etiq, above] {writes, reads (\textcolor{acento}{TxID})} (\Pa,-0.4);
+  \draw[msg] (\C,-0.9) -- node[etiq, above, pos=0.75] {writes (\textcolor{acento}{TxID})} (\Pb,-0.9);
+  \begin{scope}[segundo, every node/.style={etiq, text=segundo}]
+    \draw[msg, segundo] (\C,-1.8) -- node[above, sloped] {prepare} (\Pa,-2.3);
+    \draw[respuesta, segundo] (\Pa,-2.4) -- node[below, sloped] {ok} (\C,-2.9);
+    \draw[msg, segundo] (\C,-3.2) -- node[above, pos=0.7] {prepare} (\Pb,-3.4);
+    \draw[respuesta, segundo] (\Pb,-3.5) -- node[above, pos=0.6] {ok} (\C,-3.95);
+  \end{scope}
+  \draw (-1.6,-4.4) -- (9.6,-4.4);
+  \begin{scope}[acento, every node/.style={etiq, text=acento}]
+    \draw[msg, acento] (\C,-4.8) -- node[above, sloped] {commit} (\Pa,-5.3);
+    \draw[respuesta, acento] (\Pa,-5.4) -- node[below, sloped] {ok} (\C,-5.9);
+    \draw[msg, acento] (\C,-6.4) -- node[above, pos=0.75] {commit} (\Pb,-6.9);
+    \draw[respuesta, acento] (\Pb,-7.0) -- node[above, pos=0.6] {ok} (\C,-7.5);
+  \end{scope}
+  % el punto de no retorno de cada participante: de su OK al prepare al commit
+  \draw[line width=2.4pt] (\Pa,-2.4) -- (\Pa,-5.3);
+  \draw[line width=2.4pt] (\Pb,-3.5) -- (\Pb,-6.9);
+  \draw[->] (\Pb+0.1,-3.6) to[out=-20, in=170] (\Pb+0.9,-4.9) node[right, align=left] {punto de\\no retorno};
+  \node[align=left, anchor=west] at (\Pb+0.6,-2.4) {\underline{todos} deben\\estar OK para\\avanzar};
+\end{tikzpicture}\end{figura}
+\end{document}

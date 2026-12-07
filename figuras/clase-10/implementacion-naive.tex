@@ -1,0 +1,30 @@
+\input{estilo}
+% El camino feliz completo, con los tres puntos de falla del texto donde los
+% pone la pizarra: (1) el frontend muere con el asiento ya reservado; (2) en el
+% emit, entre el frontend y tickets; (3) tickets se cae después de recibir el
+% emit y antes de responder. La respuesta de tickets llega: las cruces son
+% lugares donde puede fallar, no una corrida que falla. El unreserve de la
+% pizarra queda para el texto: dibujado después de un OK que llegó, confunde.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[y=0.9cm]
+  \def\F{0} \def\A{3.4} \def\T{6.8}
+  \foreach \x/\t in {\F/frontend, \A/asientos, \T/tickets} {
+    \node at (\x,0.4) {\t};
+    \draw[vida] (\x,0) -- (\x,-5.0);
+  }
+  \draw[msg] (-1.6,-0.3) -- (\F,-0.3);
+  \draw[msg] (\F,-0.5) -- node[cod, above, sloped] {reserve(2B)} (\A,-1.1);
+  \draw[respuesta] (\A,-1.3) -- node[cod, above, sloped] {ok} (\F,-1.9);
+  \draw[msg] (\F,-2.7) -- node[cod, above, sloped, pos=0.72] {emit(…, 2B)} (\T,-3.3);
+  \draw[respuesta] (\T,-4.1) -- node[cod, above, sloped, pos=0.15] {ok} (\F,-4.7);
+  % (1) el frontend muere con el asiento reservado
+  \pic[scale=0.7] at (\F,-2.3) {rechazo};
+  \node[paso] at (\F-0.55,-2.3) {1};
+  % (2) falla el emit
+  \pic[scale=0.7] at ($(\F,-2.7)!0.28!(\T,-3.3)$) {rechazo};
+  \node[paso] at ($($(\F,-2.7)!0.28!(\T,-3.3)$)+(0,-0.55)$) {2};
+  % (3) tickets se cae con el emit recibido, antes de responder
+  \pic[scale=0.7] at (\T,-3.7) {rechazo};
+  \node[paso] at (\T+0.55,-3.7) {3};
+\end{tikzpicture}\end{figura}
+\end{document}

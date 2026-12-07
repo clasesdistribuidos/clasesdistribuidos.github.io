@@ -1,0 +1,31 @@
+\input{estilo}
+% Esquemática, como la pizarra pág. 6, con los nombres completos: el request
+% router y el partition metadata, el router abierto a los tres grupos de
+% storage nodes, cada pila un grupo de replicación numerado, y la tabla de
+% rangos a la derecha con el grupo de cada rango. La pizarra solo tiene la fila 0 – 100 y flechas de la
+% tabla a cada pila; acá se completan tres filas y la columna reemplaza a las
+% flechas, que se leían como un flujo. La tabla lleva de título partition
+% metadata, que es quien la guarda. Los números: el router primero consulta el
+% partition metadata (1) y después manda el put a los storage nodes (2).
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \newcommand\pila[3]{\foreach \d in {0.2,0.1}
+      \draw[fill=relleno] ($(#1)+(\d,-\d)$) +(-0.7,-0.4) rectangle +(0.7,0.4);
+    \node[caja, align=center, minimum width=14mm, minimum height=8mm, fill=relleno] (#2) at (#1) {grupo\textsubscript{#3}};}
+  \pic at (-1.2,-0.4) {persona};
+  \node[caja, align=center] (rr) at (1.6,0) {request\\router};
+  \node[caja, align=center] (pm) at (1.6,-2.4) {partition\\metadata};
+  \draw[msg] (-0.6,0) -- node[etiq, above] {put} (rr);
+  \draw[msg] (rr) -- node[paso, left=2mm] {1} (pm);
+  \pila{5.6,1.5}{a}{1} \pila{5.6,0}{b}{2} \pila{5.6,-1.5}{c}{3}
+  \node[anchor=south] (sn) at ($(a.north)+(0.1,0.05)$) {storage nodes};
+  \draw[msg] (rr.east) -- node[etiq, above, pos=0.7] {put} (b.west);
+  \node[paso] at ($(rr.east)!0.5!(3.5,0)+(0,0.4)$) {2};
+  \draw[msg] (3.5,0) |- (a.west);
+  \draw[msg] (3.5,0) |- (c.west);
+  % la tabla de rangos: qué storage node tiene cada rango
+  \matrix[tabla, draw, inner sep=3pt, column sep=4mm] (t) at (9.9,0 |- sn.south) [anchor=north] {rango & grupo\\ 0 – 100 & grupo\textsubscript{1}\\ 100 – 200 & grupo\textsubscript{2}\\ 200 – 300 & grupo\textsubscript{3}\\};
+  \draw (t.west |- t-1-1.south) -- (t.east |- t-1-1.south);
+  \node[anchor=south] at (t.north) {partition metadata};
+\end{tikzpicture}\end{figura}
+\end{document}

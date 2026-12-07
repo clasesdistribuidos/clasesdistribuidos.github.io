@@ -1,0 +1,31 @@
+\input{estilo}
+% La figura 1 del paper, con todos sus componentes y en el mismo lugar, en el
+% estilo del sitio: flechas finas en lugar de las gruesas del paper, cajas del
+% mismo tamaño y alineadas, y el transaction coordinator, que es lo nuevo, en
+% verde. Cada storage node lleva sus discos en una fila; las flechas entre
+% ellos son las del paper.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \tikzset{c/.style={caja, align=center, minimum width=24mm, minimum height=10mm}}
+  \pic at (-0.3,-0.45) {persona};
+  \node[ellipse, draw, fill=relleno, minimum width=18mm, minimum height=11mm] (red) at (1.9,0) {red};
+  \node[c] (rr) at (4.8,0) {request\\router};
+  \node[c, draw=segundo, fill=segundo!10, text=segundo] (tc) at (7.8,0) {transaction\\coordinator};
+  \node[c] (au) at (4.8,-2.3) {authentication\\system};
+  \node[c] (md) at (7.8,-2.3) {metadata\\system};
+  \foreach \y/\n in {2.3/s1, 0/s2, -2.3/s3} {
+    \node[caja, minimum width=28mm, minimum height=13mm] (\n) at (11.6,\y) {};
+    \node[anchor=north, font=\small] at (\n.north) {storage node};
+    \foreach \x in {-0.75,0,0.75} \pic[scale=0.32] at (11.6+\x,\y-0.45) {base};
+  }
+  \draw[msg] (0.3,0) -- (red);
+  \draw[msg] (red) -- (rr);
+  \draw[msg] (rr) -- (tc);
+  \draw[msg] (rr) -- (au);
+  \draw[msg] (rr.south east) -- (md.north west);
+  \draw[msg, segundo] (tc) -- (md);
+  \draw[msg, segundo] (tc) -- (s2);
+  \draw[msg] (s2) -- (s1);
+  \draw[msg] (s2) -- (s3);
+\end{tikzpicture}\end{figura}
+\end{document}

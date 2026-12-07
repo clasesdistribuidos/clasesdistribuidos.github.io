@@ -1,0 +1,22 @@
+\input{estilo}
+% La disposición de validacion-del-timestamp, con la columna nueva: el get
+% con 12 pasa y deja su timestamp en TS_R (los dos en verde), y el put con 11
+% se rechaza porque 11 < 12, aunque sea mayor que el 10 de TS_W.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \matrix[tabla, column sep=7mm] (t) at (8.4,0) {K & V & TS\textsubscript{W} & TS\textsubscript{R}\\ \var{x} & 2 & 10 & |[text=segundo]| 12\\};
+  \filete{t}{4}
+  \draw[marco] ($(t.north west)+(-0.25,0.15)$) rectangle ($(t.south east)+(0.25,-0.15)$);
+  \node[anchor=south] at ($(t.north)+(0,0.15)$) {SN};
+  \coordinate (sn) at ($(t.west)+(-0.25,0)$);
+  % el get
+  \node[anchor=east] (p1) at (3.6,0.55) {get(\var{x}), TS = 12};
+  \draw[msg] (p1.east) -- ($(sn)+(0,0.25)$);
+  \pic[scale=0.7] at (4.2,0.95) {ok};
+  % el put
+  \node[anchor=east] (p2) at (3.6,-0.55) {put(\var{x}, 3), TS = 11};
+  \draw[msg] (p2.east) -- ($(sn)+(0,-0.25)$);
+  \pic[scale=0.6] at (4.45,-0.95) {rechazo};
+  \node[etiq, text=acento, anchor=west] at (4.75,-0.95) {11 < 12};
+\end{tikzpicture}\end{figura}
+\end{document}

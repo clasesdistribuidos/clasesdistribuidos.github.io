@@ -1,0 +1,28 @@
+\input{estilo}
+% El two-phase commit de two-phase-commit, con su disposición y sus colores
+% (prepare en verde, commit en rojo), para que se lea la diferencia: no hay
+% parte de operaciones, y cada prepare lleva adentro las operaciones de ese
+% storage node group. Se agregan los OK del commit, que el texto cuenta entre los
+% doce mensajes. La nota "prepare(operaciones)" queda para el texto.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[y=0.9cm]
+  \def\C{0} \def\Pa{4.4} \def\Pb{8.8}
+  \node[align=center] at (\C,0.5) {transaction\\coordinator};
+  \node[align=center] at (\Pa,0.5) {storage node\\group\textsubscript{1}};
+  \node[align=center] at (\Pb,0.5) {storage node\\group\textsubscript{2}};
+  \foreach \x in {\C,\Pa,\Pb} \draw[vida] (\x,0) -- (\x,-6.6);
+  \begin{scope}[segundo, every node/.style={etiq, text=segundo}]
+    \draw[msg, segundo] (\C,-0.3) -- node[cod, above, sloped, text=segundo] {prepare(put, del)} (\Pa,-0.8);
+    \draw[respuesta, segundo] (\Pa,-0.9) -- node[below, sloped] {ok} (\C,-1.4);
+    \draw[msg, segundo] (\C,-1.7) -- node[cod, above, pos=0.7, text=segundo] {prepare(put)} (\Pb,-1.9);
+    \draw[respuesta, segundo] (\Pb,-2.0) -- node[above, pos=0.6] {ok} (\C,-2.45);
+  \end{scope}
+  \draw (-0.9,-2.9) -- (9.6,-2.9);
+  \begin{scope}[acento, every node/.style={etiq, text=acento}]
+    \draw[msg, acento] (\C,-3.3) -- node[above, sloped] {commit} (\Pa,-3.8);
+    \draw[respuesta, acento] (\Pa,-3.9) -- node[below, sloped] {ok} (\C,-4.4);
+    \draw[msg, acento] (\C,-4.9) -- node[above, pos=0.75] {commit} (\Pb,-5.4);
+    \draw[respuesta, acento] (\Pb,-5.5) -- node[above, pos=0.6] {ok} (\C,-6.0);
+  \end{scope}
+\end{tikzpicture}\end{figura}
+\end{document}

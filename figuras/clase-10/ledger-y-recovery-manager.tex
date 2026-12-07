@@ -1,0 +1,25 @@
+\input{estilo}
+% La historia del texto en un solo dibujo: el primer TC escribe su estado en el
+% ledger y se muere (sombreado y con borde punteado; en la pizarra está vivo);
+% el recovery manager escanea el ledger, encuentra la transacción trabada y le
+% manda su TxID a otro TC. Los números siguen ese orden. La tabla del ledger
+% queda para el texto.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[caja, draw=suave, densely dotted, fill=suave!20, text=suave] (tc1) at (0,0) {TC\textsubscript{1}};
+  \node[caja, align=center] (rm) at (3.6,0) {recovery\\manager};
+  \node[caja] (tc2) at (7.2,0) {TC\textsubscript{2}};
+  \draw[msg] (rm) -- node[etiq, above] {TxID} node[paso, below=1.5mm] {3} (tc2);
+  % el ledger
+  \pic at (3.6,-3.3) {base};
+  \node[etiq, below] at (3.6,-3.45) {ledger};
+  \draw[msg] (tc1.south) -- node[etiq, below left] {escribe} node[paso, above right=1mm] {1} (3.0,-2.3);
+  \draw[msg] (rm.south) -- node[paso, left=2mm] {2} (3.6,-2.0);
+  % el reloj del scan, al costado de su flecha
+  \begin{scope}[shift={(3.95,-1.05)}]
+    \draw[fill=white] (0,0) circle (0.2);
+    \draw[line width=0.6pt] (0,0) -- (0,0.13) (0,0) -- (0.1,0);
+  \end{scope}
+  \node[etiq, right] at (4.2,-1.05) {scan};
+\end{tikzpicture}\end{figura}
+\end{document}

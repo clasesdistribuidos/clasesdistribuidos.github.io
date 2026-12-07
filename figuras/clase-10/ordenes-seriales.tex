@@ -1,0 +1,42 @@
+\input{estilo}
+% Una comparativa: las mismas cinco operaciones en tres órdenes, cada uno en
+% su columna, con lo que imprime Tx2 al pie. Los dos seriales llevan el tilde
+% y el entrelazado la cruz; en la pizarra el entrelazado va aparte, con una
+% flecha "no es legal" hacia los resultados válidos. Tx1 en tinta y Tx2 en
+% verde, como en la pizarra.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \tikzset{o/.style={cod, anchor=west, font=\ttfamily\small, inner sep=1pt}}
+  % las dos transacciones, arriba
+  \node[anchor=east] at (-0.2,0) {Tx\textsubscript{1}};
+  \draw (0,0.45) -- (0,-0.45);
+  \node[o] at (0.2,0.22) {ADD(x, 1)};
+  \node[o] at (0.2,-0.22) {ADD(y, -1)};
+  \begin{scope}[xshift=5.4cm]
+    \node[anchor=east, text=segundo] at (-0.2,0) {Tx\textsubscript{2}};
+    \draw[segundo] (0,0.68) -- (0,-0.68);
+    \node[o, text=segundo] at (0.2,0.44) {V1 = GET(x)};
+    \node[o, text=segundo] at (0.2,0) {V2 = GET(y)};
+    \node[o, text=segundo] at (0.2,-0.44) {PRINT(V1, V2)};
+  \end{scope}
+  \node[etiq, text=suave, anchor=west] at (2.5,0.95) {al empezar, \var{x} = 10, \var{y} = 10};
+  % las tres ejecuciones, con la misma altura por operación
+  \newcommand\uno[2]{\node[o] at (#1) {#2};}
+  \newcommand\dos[2]{\node[o, text=segundo] at (#1) {#2};}
+  \foreach \x/\t in {0/{Tx\textsubscript{1}, luego Tx\textsubscript{2}}, 3.6/{Tx\textsubscript{2}, luego Tx\textsubscript{1}}, 7.2/entrelazada}
+    \node[anchor=west] at (\x-0.1,-1.6) {\t};
+  \draw[suave, line width=0.4pt] (-0.1,-1.95) -- (10.0,-1.95);
+  \uno{0,-2.4}{ADD(x, 1)}      \uno{0,-2.85}{ADD(y, -1)}
+  \dos{0,-3.3}{V1 = GET(x)}    \dos{0,-3.75}{V2 = GET(y)}   \dos{0,-4.2}{PRINT(V1, V2)}
+  \dos{3.6,-2.4}{V1 = GET(x)}  \dos{3.6,-2.85}{V2 = GET(y)} \dos{3.6,-3.3}{PRINT(V1, V2)}
+  \uno{3.6,-3.75}{ADD(x, 1)}   \uno{3.6,-4.2}{ADD(y, -1)}
+  \uno{7.2,-2.4}{ADD(x, 1)}    \dos{7.2,-2.85}{V1 = GET(x)}
+  \dos{7.2,-3.3}{V2 = GET(y)}  \uno{7.2,-3.75}{ADD(y, -1)}  \dos{7.2,-4.2}{PRINT(V1, V2)}
+  % lo que imprime cada una
+  \foreach \x/\r in {0/{11, 9}, 3.6/{10, 10}, 7.2/{11, 10}}
+    \node[draw, minimum width=15mm, minimum height=7mm] (r\x) at (\x+0.9,-5.1) {\r};
+  \pic[scale=0.8] at (1.85,-5.05) {ok};
+  \pic[scale=0.8] at (5.45,-5.05) {ok};
+  \pic[scale=0.8] at (9.15,-5.1) {rechazo};
+\end{tikzpicture}\end{figura}
+\end{document}
