@@ -1,0 +1,30 @@
+\input{estilo}
+% Mejorada: el primary en el medio; el primer intento (abajo) no llega a la
+% tercera réplica y le deja un hueco, el reintento (arriba) llega a las tres y
+% deja el registro duplicado en las otras dos. Flechas curvas, como en la pizarra.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[fila/.style={celda, minimum width=1.8cm, minimum height=6mm, font=\footnotesize, draw=none, fill=none}]
+  % cada línea se traza una sola vez: si las celdas dibujan su borde, el que
+  % comparten con la vecina o con la caja sale más grueso
+  \fill[suave!25] (6.4,0.8) rectangle (8.2,1.4);
+  \foreach \x/\r in {0/réplica, 3.2/primary, 6.4/réplica} {
+    \draw (\x,0) rectangle (\x+1.8,3.6);
+    \foreach \y in {0.8,1.4,2.0} \draw (\x,\y) -- (\x+1.8,\y);
+    \node[above=2pt] at (\x+0.9,3.6) {\r};
+  }
+  \foreach \x in {0, 3.2} {
+    \node[fila] at (\x,1.4) {A};
+    \node[fila] at (\x,0.8) {A};
+  }
+  \node[fila] at (6.4,1.4) {A};
+    \draw[msg] (3.1,1.7) to[bend right=35] (1.9,1.7);
+  \draw[msg] (3.1,1.1) to[bend right=35] (1.9,1.1);
+  \draw[msg] (5.1,1.7) to[bend left=35] (6.3,1.7);
+  \draw[msg] (5.1,1.1) to[bend left=35] (5.88,1.12);
+  \pic at (6.15,1.05) {rechazo};
+  \node[etiq, anchor=west] at (8.4,1.7) {reintento};
+  \node[etiq, anchor=west] at (8.4,1.1) {intento};
+  \draw[llave=5pt] (-0.15,0.8) -- (-0.15,2.0);
+  \node[etiq, anchor=east] at (-0.45,1.4) {duplicado};
+\end{tikzpicture}\end{figura}
+\end{document}

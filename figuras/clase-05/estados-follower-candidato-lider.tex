@@ -1,0 +1,20 @@
+\input{estilo}
+% Mejorada: la figura 4 del paper de Raft (Ongaro y Ousterhout), con los
+% rótulos en castellano. Un nodo arranca como follower; si vence su timeout
+% pasa a candidato; con los votos de la mayoría llega a leader. El candidato que
+% vuelve a vencer su timeout arranca otra elección, y el que descubre un leader
+% o un term nuevo vuelve a follower, igual que el leader que ve un term mayor.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[estado/.style={caja, minimum width=24mm, minimum height=10mm, text height=2.2ex, text depth=0.5ex},
+    r/.style={etiq, align=center}]
+  \node[estado] (f) at (0,0) {follower};
+  \node[estado] (c) at (6.0,0) {candidato};
+  \node[estado] (l) at (12.0,0) {líder};
+  \draw[msg] (-2.6,0) -- node[r, above] {inicio} (f);
+  \draw[msg] ($(f.east)+(0,0.2)$) -- node[r, above] {timeout,\\inicia elección} ($(c.west)+(0,0.2)$);
+  \draw[msg] ($(c.west)+(0,-0.2)$) -- node[r, below] {descubre al líder\\o un term nuevo} ($(f.east)+(0,-0.2)$);
+  \draw[msg] ($(c.north)+(0.45,0)$) .. controls +(0.35,1.0) and +(-0.35,1.0) .. node[r, above] {timeout,\\nueva elección} ($(c.north)+(-0.45,0)$);
+  \draw[msg] (c) -- node[r, above] {votos de\\la mayoría} (l);
+  \draw[msg] ($(l.south)+(-0.3,0)$) to[bend left=22] node[r, below] {descubre un term mayor} ($(f.south)+(0.3,0)$);
+\end{tikzpicture}\end{figura}
+\end{document}

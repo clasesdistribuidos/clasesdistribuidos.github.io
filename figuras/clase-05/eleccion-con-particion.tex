@@ -1,0 +1,24 @@
+\input{estilo}
+% Mejorada: el pentágono de candidato-request-vote, sin girar y con S1 en el
+% vértice de la izquierda. La partición deja tres nodos de un lado y dos del
+% otro. Cada candidato pide el voto a sus vecinos de su lado y los votos vuelven
+% en verde. S1 llega a tres y es líder (doble círculo); S4 se queda en dos, en rojo.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[lider] (s1) at (162:2.2) {\var{S}\textsubscript{1}};
+  \foreach \i/\a in {2/90, 3/18, 4/-54, 5/-126}
+    \node[nodo] (s\i) at (\a:2.2) {\var{S}\textsubscript{\i}};
+  \draw[msg] (s1) -- (s2);
+  \draw[msg] (s1) -- (s5);
+  \draw[msg] (s4) -- (s3);
+  \draw[respuesta, draw=segundo] (s2) to[bend right=30] (s1);
+  \draw[respuesta, draw=segundo] (s5) to[bend left=30] (s1);
+  \draw[respuesta, draw=segundo] (s3) to[bend left=30] (s4);
+  \node[left=3pt, text=segundo] at (s1.west) {3 votos};
+  \node[right=3pt, text=acento] at (s4.east) {2 votos};
+  \pic[rotate=-18, yscale=2.9] at (0.52,-0.17) {particion};
+  \draw[llave=6pt] (-0.3,-2.5) -- (-2.55,-2.5) node[midway, below=7pt] {no degradada};
+  \draw[llave=6pt] (2.55,-2.5) -- (0.5,-2.5) node[midway, below=7pt] {degradada};
+  \node[anchor=west] at (3.2,1.6) {\var{M} = 3};
+\end{tikzpicture}\end{figura}
+\end{document}

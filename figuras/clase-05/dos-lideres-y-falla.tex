@@ -1,0 +1,44 @@
+\input{estilo}
+% Mejorada: el mismo orden que replicacion-con-falla (S1, S2, S3) y la misma
+% forma de las entradas. Las franjas de cada term, a la izquierda. Cada caída,
+% como en replicacion-con-falla: la línea de vida sigue un tramo y termina en
+% una cruz, y se corta mientras el servidor está caído. Al pie, el log en que
+% queda cada uno como en logs-divergentes: el 4 y el 5 resaltados y lo que le
+% falta a S1, como fantasma.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[e/.style={celda, anchor=center, minimum width=6mm, minimum height=6mm, font=\footnotesize}]
+  \foreach \x/\s in {0/1, 3/2, 6/3} \node at (\x,0.35) {\var{S}\textsubscript{\s}};
+  \node[etiq, above=9pt] at (6,0.35) {líder 1};
+  \node[etiq, above=9pt] at (3,0.35) {líder 2};
+  % las franjas de los terms
+  \foreach \y in {-3.0, -4.6} \draw[suave, line width=0.5pt] (-1.9,\y) -- (6.6,\y);
+  \foreach \t/\y in {3/-1.5, 4/-3.8, 5/-5.4} \node[etiq, text=suave, anchor=west] at (-1.9,\y) {term \t};
+  % líneas de vida, con los cortes de cada caída
+  \draw[vida] (0,0) -- (0,-6.3);
+  \draw[vida] (3,0) -- (3,-4.15);
+  \draw[vida] (6,0) -- (6,-2.6) (6,-4.8) -- (6,-5.95);
+  % term 3: leader S3
+  \node[e] (a) at (6,-0.5) {3};
+  \node[e] (b) at (3,-0.9) {3};
+  \node[e] (c) at (0,-2.3) {3};
+  \draw[msg] (a) -- (b); \draw[msg] (a) -- (c);
+  \node[e] (d) at (6,-1.8) {3};
+  \node[e] (f) at (3,-2.3) {3};
+  \draw[msg] (d) -- (f);
+  \pic at (6,-2.75) {rechazo};
+  % term 4: leader S2
+  \node[e] at (3,-3.5) {4};
+  \pic at (3,-4.3) {rechazo};
+  % term 5: vuelve S3
+  \node[e] at (6,-5.3) {5};
+  \pic at (6,-6.1) {rechazo};
+  % cómo quedan los logs
+  \begin{scope}[celda/.append style={minimum width=6mm, minimum height=6mm, font=\footnotesize}]
+    \node[celda] at (-0.9,-7.3) {3};
+    \draw[dashed, draw=suave] (-0.3,-7.3) rectangle (0.9,-6.7) (0.3,-7.3) -- (0.3,-6.7);
+    \tiracontorno[0.6]{l2}{(2.1,-7.3)}{3,3,4}
+    \tiracontorno[0.6]{l3}{(5.1,-7.3)}{3,3,5}
+  \end{scope}
+  \foreach \s in {2,3} \draw[line width=1.6pt] (l\s-3.south west) rectangle (l\s-3.north east);
+\end{tikzpicture}\end{figura}
+\end{document}
