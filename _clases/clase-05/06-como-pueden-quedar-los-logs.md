@@ -30,7 +30,7 @@ Empecemos por el estado al que queremos llegar. Tenemos tres servidores, S1, S2 
   </figcaption>
 </figure>
 
-¿Cómo se llega ahí? Dibujemos las tres líneas de tiempo y asumamos que el líder es S2. Podría ser S3 también; con S1 como líder, en cambio, no se llega a ninguna parte. Al principio los tres logs están vacíos. El líder toma la primera entrada del término 3, la guarda en su log y se la envía a los otros dos, que la escriben. Después aparece una segunda: la escribe localmente y se la envía a uno, que también la escribe. Y cuando va a enviársela al otro, muere. Así quedamos exactamente con los tres logs descritos arriba. Lo que importa es eso: ese estado, que parece un accidente improbable, es alcanzable.
+¿Cómo se llega ahí? Dibujemos las tres líneas de tiempo, con un cuadrado por cada entrada que un servidor escribe en su log, con el término adentro, y una cruz donde una máquina muere. Asumamos que el líder es S2. Podría ser S3 también; con S1 como líder, en cambio, no se llega a ninguna parte. Al principio los tres logs están vacíos. El líder toma la primera entrada del término 3, la guarda en su log y se la envía a los otros dos, que la escriben. Después aparece una segunda: la escribe localmente y se la envía a uno, que también la escribe. Y cuando va a enviársela al otro, muere. Así quedamos exactamente con los tres logs descritos arriba. Lo que importa es eso: ese estado, que parece un accidente improbable, es alcanzable.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-05/replicacion-con-falla.svg' | relative_url }}" alt="El líder replica dos entradas y muere antes de mandarle la segunda a S₁">
