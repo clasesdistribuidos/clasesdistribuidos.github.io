@@ -1,0 +1,15 @@
+\input{estilo}
+% Mejorada: los cinco nodos en los vértices de un pentágono, el candidato en
+% el vértice de la izquierda, sin girar el pentágono. Pide el voto a los otros cuatro, y sus dos vecinos le responden
+% que sí (en verde): con el propio son tres, la mayoría de cinco.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \foreach \i/\a in {1/162, 2/90, 3/18, 4/-54, 5/-126}
+    \node[nodo] (s\i) at (\a:2.2) {\var{S}\textsubscript{\i}};
+  \node[left=3pt] at (s1.west) {candidato};
+  \foreach \i in {2,...,5} \draw[msg] (s1) -- (s\i);
+  \path (s1) -- (s3) node[etiq, pos=0.55, sloped, above] {request vote};
+  \draw[respuesta, draw=segundo] (s2) to[bend right=30] (s1);
+  \draw[respuesta, draw=segundo] (s5) to[bend left=30] node[etiq, midway, below left, text=segundo] {voto} (s1);
+\end{tikzpicture}\end{figura}
+\end{document}

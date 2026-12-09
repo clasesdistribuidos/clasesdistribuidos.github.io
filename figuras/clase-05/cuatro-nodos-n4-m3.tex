@@ -1,0 +1,13 @@
+\input{estilo}
+% Mejorada: el rayo rojo de las otras figuras, y debajo de cada mitad una
+% llave: las dos son minoría, dos nodos, menos que M = 3.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[n/.style={nodo}]
+  \foreach \x [count=\i] in {0, 1.3, 3.5, 4.8} \node[n] (n\i) at (\x,0) {};
+  \pic at (2.4,0) {particion};
+  \foreach \a/\b in {1/2, 3/4}
+    \draw[llave=5pt] ($(n\b.south east)+(0.1,-0.25)$) -- ($(n\a.south west)+(-0.1,-0.25)$)
+      node[midway, below=6pt, text=acento, align=center] {minoría\\2 < \var{M}};
+  \node[align=left, anchor=west] at (6.0,0) {\var{N} = 4\\\var{M} = 3};
+\end{tikzpicture}\end{figura}
+\end{document}

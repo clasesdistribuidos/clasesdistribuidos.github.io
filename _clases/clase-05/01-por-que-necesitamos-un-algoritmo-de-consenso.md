@@ -26,10 +26,10 @@ El punto de partida es una pregunta que quedó pendiente de la clase pasada, con
 Un chunk vive replicado en tres chunkservers. El cliente le envía un registro al sistema; ese registro se escribe primero en el primary, y el primary después trata de escribirlo en los dos peers que tienen las otras copias. A uno se lo envía y llega. Cuando intenta enviárselo al otro, puede fallar la conexión, no llegar nunca la respuesta, reintentar todo lo que quiera y que la respuesta siga sin llegar. ¿Qué hace el Google File System? Le informa al cliente que la operación falló y delega en él la recuperación.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-05/gfs-append-sin-atomicidad.png' | relative_url }}" alt="Tres réplicas de un chunk con el append fallido en la tercera">
+  <img src="{{ '/assets/clase-05/gfs-append-sin-atomicidad.svg' | relative_url }}" alt="Tres réplicas de un chunk con un append que falla en una y se reintenta">
   <figcaption>
     <span class="figura-label">Figura</span>
-    las tres réplicas de un chunk; el append llega a las dos primeras y en la tercera queda tachado
+    el append de GFS sin atomicidad: el primer intento llega a dos de las tres réplicas y en la tercera deja un hueco; el reintento llega a las tres, y en las dos primeras el registro queda duplicado
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
@@ -64,10 +64,10 @@ Hay un segundo problema que estos algoritmos vienen a resolver, y estaba en los 
 El problema es directo: ese nodo era una máquina, y si moría, moría todo el sistema. ¿Cómo se evita? Que en vez de ser uno sean varios. Se soluciona con replicación.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-05/spf-y-split-brain.png' | relative_url }}" alt="El punto único de falla y la cadena hacia el split brain">
+  <img src="{{ '/assets/clase-05/spf-y-split-brain.svg' | relative_url }}" alt="Un nodo privilegiado como punto único de falla, y la replicación que lleva al split brain">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el nodo privilegiado rotulado SPF con sus nodos pequeños dispuestos debajo, y al lado la cadena coordinador/master → replicación → split brain
+    el punto único de falla: un nodo privilegiado, el coordinador de MapReduce o el master de GFS, del que dependen todos los demás; replicarlo para que deje de serlo abre la puerta al split brain
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
@@ -76,17 +76,17 @@ Solo que aquí tenemos un problema del huevo y la gallina. Ese nodo era único j
 
 El split brain es lo que ocurre cuando, en un sistema distribuido con replicación, los nodos se descoordinan y el sistema empieza a comportarse como si fuera dos sistemas. El estado avanza por los dos lados y diverge, y después no hay forma automática de unificarlo —y quizás tampoco haya forma razonable—. Pensemos en un sistema financiero donde la cuenta de alguien tiene un valor en un lugar y otro distinto en otro. Ya no hay forma técnica de determinar cuál es el saldo correcto. Eso es mucho más indeseable que perder disponibilidad, y por eso el objetivo de todo lo que sigue es evitarlo a toda costa: es una situación irreconciliable.
 
-El ejemplo merece verse de nuevo. Sobre un diagrama de tiempo, un cliente envía un pedido de escritura del valor 15. La nomenclatura —la misma del MIT— es `Wx15`: un write del valor 15 en la variable x. Después ese cliente intenta escribir lo mismo en la otra réplica. Las réplicas son dos, S1 y S2, y supongamos que con ellas estamos tratando de resolver ingenuamente el problema del nodo central: implementar una máquina de estados replicada, pero de forma manual.
+El ejemplo merece verse de nuevo, ahora sobre un diagrama de tiempo, la convención de dibujo que ya usamos en la primera clase: el tiempo corre de arriba hacia abajo, cada participante es una línea vertical, su línea de vida, y cada mensaje es una flecha de una línea a otra; un mensaje que no llega termina en una cruz. Un cliente envía un pedido de escritura del valor 15. La nomenclatura —la misma del MIT— es `Wx15`: un write del valor 15 en la variable x. Después ese cliente intenta escribir lo mismo en la otra réplica. Las réplicas son dos, S1 y S2, y supongamos que con ellas estamos tratando de resolver ingenuamente el problema del nodo central: implementar una máquina de estados replicada, pero de forma manual.
 
 Le escribimos el 15 a uno y también al otro. Si el otro responde afirmativamente, la operación se completa. El problema es cuando no responde. Y como vimos en la primera clase, el caso feliz —irónicamente— es que ese servidor haya muerto: se quemó el disco, se cortó la energía del rack. Ahí a lo sumo perdimos alta disponibilidad: seguimos operando con un servidor.
 
 Pero una no respuesta puede ser otra cosa: que la red se haya particionado. No falló el servidor, sino un router, un switch, cualquier componente de red en el medio. ¿Qué implica? Que quizás nos quedaron algunos clientes de un lado de la red y otros del otro —pensemos en dos data centers—. Del otro lado quedó el cliente dos, que quiere escribir un valor distinto, digamos 20, y que también está intentando enviarle su escritura al otro servidor, y a él también le falla.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-05/particion-o-caida.png' | relative_url }}" alt="Diagrama de tiempo de una partición entre dos servidores">
+  <img src="{{ '/assets/clase-05/particion-o-caida.svg' | relative_url }}" alt="Diagrama de tiempo de dos clientes que escriben a los dos lados de una partición">
   <figcaption>
     <span class="figura-label">Figura</span>
-    diagrama de tiempo de la partición: C1 envía Wx15 a S1 y su segundo intento hacia S2 muere en una X; C2 envía Wx20 a S2 y su intento hacia S1 muere en otra X; entre las dos líneas de vida, el rayo de la partición, y al pie las dos opciones indistinguibles
+    partición o caída: C₁ escribe x = 15 en S₁ y C₂ escribe x = 20 en S₂, y el intento de cada uno hacia el otro servidor se pierde en la partición; el cliente no puede distinguir si ese servidor se cayó o quedó del otro lado, y cada lado termina con un valor distinto de x
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>

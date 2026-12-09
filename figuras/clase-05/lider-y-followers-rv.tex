@@ -1,0 +1,16 @@
+\input{estilo}
+% Mejorada: la misma geometría que candidato-request-vote, el pentágono sin
+% girar con el candidato en el vértice de la izquierda. El candidato, que pasó
+% al term 2, manda RequestVote a los cuatro followers; sus dos vecinos le dan
+% el voto (en verde) y con el propio llega a la mayoría.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[nodo] (s1) at (162:2.2) {C};
+  \foreach \i/\a in {2/90, 3/18, 4/-54, 5/-126} \node[nodo] (s\i) at (\a:2.2) {F};
+  \node[left=3pt, align=center] at (s1.west) {candidato\\[-1pt]{\footnotesize term 2}};
+  \foreach \i in {2,...,5} \draw[msg] (s1) -- (s\i);
+  \path (s1) -- (s3) node[etiq, pos=0.55, sloped, above] {request vote};
+  \draw[respuesta, draw=segundo] (s2) to[bend right=30] (s1);
+  \draw[respuesta, draw=segundo] (s5) to[bend left=30] node[etiq, midway, below left, text=segundo] {voto} (s1);
+\end{tikzpicture}\end{figura}
+\end{document}

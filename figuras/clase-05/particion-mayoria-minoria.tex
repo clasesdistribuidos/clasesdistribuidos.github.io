@@ -1,0 +1,25 @@
+\input{estilo}
+% Mejorada: las dos filas, cada una con su partición, su mayoría encerrada en
+% verde y las llaves de mayoría y minoría debajo de cada una. N y M a la
+% izquierda de cada fila. Los nodos, alineados en una sola grilla.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[n/.style={nodo, minimum size=7mm}]
+  \foreach \y/\r/\k/\m/\N/\M in {2.4/a/3/2/3/2, 0/b/5/3/5/3} {
+    \node[anchor=east, align=left] at (-0.9,\y) {\var{N} = \N\\\var{M} = \M};
+    \foreach \i in {1,...,\k} {
+      \pgfmathsetmacro\x{(\i-1)*1.2 + (\i>\m ? 1.0 : 0)}
+      \node[n] (n\r-\i) at (\x,\y) {};
+    }
+    \begin{scope}[on background layer]
+      \node[grupo, fit=(n\r-1)(n\r-\m)] {};
+    \end{scope}
+    \pgfmathsetmacro\c{(\m-0.5)*1.2 + 0.5}
+    \pic at (\c,\y) {particion};
+    \draw[llave=5pt] ($(n\r-\m.south east)+(0.15,-0.45)$) -- ($(n\r-1.south west)+(-0.15,-0.45)$)
+      node[midway, below=6pt, etiq] {mayoría};
+    \pgfmathtruncatemacro\p{\m+1}
+    \draw[llave=5pt] ($(n\r-\k.south east)+(0.15,-0.45)$) -- ($(n\r-\p.south west)+(-0.15,-0.45)$)
+      node[midway, below=6pt, etiq] {minoría};
+  }
+\end{tikzpicture}\end{figura}
+\end{document}

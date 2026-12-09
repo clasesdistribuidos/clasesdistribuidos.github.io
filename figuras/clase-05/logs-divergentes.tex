@@ -1,0 +1,19 @@
+\input{estilo}
+% Mejorada: la misma geometría que logs-iguales, con una columna más. El 4 y
+% el 5, que difieren en el mismo índice, con borde grueso; los dos
+% casilleros que le faltan a S1, como fantasma.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[celda/.append style={minimum width=6mm, minimum height=6mm}]
+  \foreach \i in {1,2,3} \node[etiq, text=suave] at (\i*0.6-0.3,1.05) {\i};
+  \node[etiq, text=suave, anchor=east] at (-0.35,1.05) {índice};
+  % una sola celda: \tiracontorno no anda con una
+  \node[anchor=east] at (-0.35,0.3) {\var{S}\textsubscript{1}};
+  \node[celda, minimum width=0.6cm] at (0,0) {3};
+  \draw[dashed, draw=suave] (0.6,0) rectangle (1.8,0.6) (1.2,0) -- (1.2,0.6);
+  \node[anchor=east] at (-0.35,-0.6) {\var{S}\textsubscript{2}};
+  \tiracontorno[0.6]{r2}{(0,-0.9)}{3,3,4}
+  \node[anchor=east] at (-0.35,-1.5) {\var{S}\textsubscript{3}};
+  \tiracontorno[0.6]{r3}{(0,-1.8)}{3,3,5}
+  \foreach \s in {2,3} \draw[line width=1.6pt] (r\s-3.south west) rectangle (r\s-3.north east);
+\end{tikzpicture}\end{figura}
+\end{document}

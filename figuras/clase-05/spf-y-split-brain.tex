@@ -1,0 +1,23 @@
+\input{estilo}
+% Mejorada, pegada a la pizarra: el nodo privilegiado con sus subordinados, los
+% dos nombres que recibe (coordinador en MapReduce, master en GFS) y, de una
+% llave, la cadena replicación ⟹ split brain.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[nodo] (m) at (1.35,1.5) {};
+  \foreach \x [count=\i] in {0, 0.9, 1.8, 2.7} {
+    \node[componente] (s\i) at (\x,0) {};
+    \draw[control] (s\i) -- (m);
+  }
+  \node at (1.35,-0.8) {punto único de falla};
+  % los dos nombres, con las flechas encolumnadas
+  \foreach \y/\sis/\nombre in {1.1/MapReduce/coordinador, 0.3/GFS/master} {
+    \node[anchor=east] at (5.9,\y) {\sis};
+    \draw[->] (6.05,\y) -- (6.75,\y);
+    \node[anchor=west] at (6.9,\y) {\nombre};
+  }
+  \draw[llave=6pt] (9.55,1.45) -- (9.55,-0.05);
+  \node[anchor=west] (r) at (9.95,0.7) {replicación};
+  \draw[implica] ([xshift=0.25cm]r.east) -- ++(0.9,0) node[anchor=west, xshift=0.2cm] {split brain};
+\end{tikzpicture}\end{figura}
+\end{document}

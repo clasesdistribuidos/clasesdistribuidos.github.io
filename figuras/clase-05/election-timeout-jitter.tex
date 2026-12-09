@@ -1,0 +1,23 @@
+\input{estilo}
+% Mejorada: un solo eje de tiempo que arranca con el último heartbeat. Una fila
+% por servidor: el tramo hasta ET_min, igual para todos, en gris, y el jitter
+% de cada uno en tinta, hasta que se le vence el timeout (ET). El primero en vencer (S5), en verde.
+% Debajo del eje, ET_min y la llave del jitter máximo.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \def\emin{3.5}\def\emax{7.5}
+  \foreach \i/\e/\y/\c in {1/6.4/0/tinta, 3/5.3/-0.7/tinta, 5/4.3/-1.4/segundo} {
+    \node[anchor=east] at (-0.2,\y) {\var{S}\textsubscript{\i}};
+    \draw[suave, line width=1.6pt] (0,\y) -- (\emin,\y);
+    \draw[line width=1.6pt, draw=\c] (\emin,\y) -- (\e,\y);
+    \muesca[line width=1.2pt, draw=\c]{(\e,\y)}
+    \node[etiq, right=2pt, text=\c] at (\e,\y) {ET};
+  }
+  \draw[->] (0,-2.1) -- (8.4,-2.1);
+  \draw[msg] (0,0.9) node[above, etiq] {heartbeat} -- (0,0.15);
+  \draw[suave, dashed, line width=0.5pt] (\emin,0.3) -- (\emin,-2.1);
+  \draw[suave, dashed, line width=0.5pt] (\emax,0.3) -- (\emax,-2.1);
+  \node[below=3pt] at (\emin,-2.1) {ET\textsubscript{min}};
+  \draw[llave=6pt, draw=tinta] (\emax,-3.05) -- (\emin,-3.05) node[midway, below=7pt] {jitter};
+\end{tikzpicture}\end{figura}
+\end{document}

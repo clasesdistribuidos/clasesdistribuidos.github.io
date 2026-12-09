@@ -1,0 +1,19 @@
+\input{estilo}
+% Mejorada: el log de cada servidor como una tira, con el índice arriba y el
+% term adentro de cada celda; el casillero que le falta a S1, como fantasma.
+% La llave marca los que pueden ser líder (las flechas de la pizarra).
+\begin{document}
+\begin{figura}\begin{tikzpicture}[celda/.append style={minimum width=6mm, minimum height=6mm}]
+  \foreach \i in {1,2} \node[etiq, text=suave] at (\i*0.6-0.3,1.05) {\i};
+  \node[etiq, text=suave, anchor=east] at (-0.35,1.05) {índice};
+  % una sola celda: \tiracontorno no anda con una
+  \node[anchor=east] at (-0.35,0.3) {\var{S}\textsubscript{1}};
+  \node[celda, minimum width=0.6cm] at (0,0) {3};
+  \draw[dashed, draw=suave] (0.6,0) rectangle (1.2,0.6);
+  \node[anchor=east] at (-0.35,-0.6) {\var{S}\textsubscript{2}};
+  \tiracontorno[0.6]{r2}{(0,-0.9)}{3,3}
+  \node[anchor=east] at (-0.35,-1.5) {\var{S}\textsubscript{3}};
+  \tiracontorno[0.6]{r3}{(0,-1.8)}{3,3}
+  \draw[llave=6pt] (1.45,-0.3) -- (1.45,-1.8) node[midway, right=7pt] {pueden ser líder};
+\end{tikzpicture}\end{figura}
+\end{document}

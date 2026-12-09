@@ -1,0 +1,44 @@
+\input{estilo}
+% Mejorada: las tres máquinas con sus dos pisos, la app (con su base de datos)
+% y Raft (con su log), y el rol debajo de cada una. La entrada nueva, en verde
+% en los tres logs. Los mensajes numerados en el orden del apunte: el put del
+% cliente, el pase a Raft, append entries, ack, el commit que sube a la app del
+% leader, el ok al cliente, el commit a los followers y el que sube en cada uno.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[piso/.style={caja, minimum width=32mm, minimum height=15mm},
+    celda/.append style={minimum height=5mm}, n/.style={paso, fill=white, solid}]
+  \foreach \x/\r [count=\m] in {0/follower, 7.0/líder, 14.0/follower} {
+    \draw[marco] (\x-1.8,-1.55) rectangle (\x+1.8,2.55);
+    \node[below=2pt, text height=2.2ex, text depth=0.5ex] at (\x,-1.55) {\r};
+    \node[piso] (app\m) at (\x,1.4) {};
+    \node[etiq, anchor=north west] at ($(app\m.north west)+(0.08,-0.08)$) {app};
+    \pic[scale=0.62] at (\x+0.6,1.0) {base};
+    \node[piso] (raft\m) at (\x,-0.6) {};
+    \node[etiq, anchor=north west] at ($(raft\m.north west)+(0.08,-0.08)$) {Raft};
+    \tiracontorno[0.3]{l\m}{(\x-1.35,-1.15)}{,,,,,}
+    \node[celda, minimum width=0.3cm, fill=segundo!25] at (\x+0.45,-1.15) {};
+    \draw[msg, draw=segundo] (\x+0.6,-0.6) -- (\x+0.6,0.65);
+  }
+  % 1 y 6: el cliente
+  \node[caja] (c) at (7.0,4.1) {\var{C}\textsubscript{1}};
+  \draw[msg] ($(c.south)+(-0.3,0)$) -- node[n, pos=0.45] {1} ($(app2.north)+(-0.3,0)$);
+  \node[cod, anchor=east] at (6.4,3.1) {put(k, v)};
+  \draw[respuesta] ($(app2.north)+(0.3,0)$) -- node[n, pos=0.55] {6} ($(c.south)+(0.3,0)$);
+  \node[etiq, anchor=west] at (7.6,3.1) {ok};
+  % 2: la app le pasa la operación a Raft
+  \draw[msg] ($(app2.south)+(-0.9,0)$) -- node[n, midway, left=2pt] {2} ($(raft2.north)+(-0.9,0)$);
+  % 5: el commit sube a la app del leader; 8: y en los followers
+  \node[n, left=2pt] at (7.0+0.6,0.4) {5};
+  \node[etiq, text=segundo, right=2pt, font=\scriptsize] at (7.0+0.6,0.4) {commit};
+  \foreach \x in {0, 14.0} \node[n, left=2pt] at (\x+0.6,0.4) {8};
+  % 3, 4 y 7: entre los pisos de Raft; cada número del lado de quien lo manda
+  \foreach \s/\t/\b/\d in {west/east/1/-1, east/west/3/1} {
+    \draw[msg] ($(raft2.\s)+(0,0.35)$) -- node[etiq, above=2pt, font=\scriptsize] {append entries} ($(raft\b.\t)+(0,0.35)$);
+    \draw[respuesta] (raft\b.\t) -- node[etiq, above=2pt, font=\scriptsize] {ack} (raft2.\s);
+    \draw[msg] ($(raft2.\s)+(0,-0.35)$) -- node[etiq, below=2pt, font=\scriptsize] {commit} ($(raft\b.\t)+(0,-0.35)$);
+    \node[n] at ($(raft2.\s)+(\d*0.5,0.35)$) {3};
+    \node[n] at ($(raft\b.\t)+(-\d*0.5,0)$) {4};
+    \node[n] at ($(raft2.\s)+(\d*0.5,-0.35)$) {7};
+  }
+\end{tikzpicture}\end{figura}
+\end{document}

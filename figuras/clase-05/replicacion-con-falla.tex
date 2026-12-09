@@ -1,0 +1,32 @@
+\input{estilo}
+% Mejorada: S1, S2 y S3 en el orden de las tablas, con el líder en el medio.
+% Replica la primera entrada a los dos y la segunda solo a S3, y muere antes de
+% mandársela a S1: su línea de vida sigue un poco y termina en una cruz. Al
+% pie, el log en que queda cada uno; a S1 le falta la segunda entrada, que va
+% como fantasma.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[e/.style={celda, anchor=center, minimum width=6mm, minimum height=6mm, font=\footnotesize}]
+  \foreach \x/\s in {0/1, 3/2, 6/3} {
+    \node at (\x,0.35) {\var{S}\textsubscript{\s}};
+  }
+  \node[etiq, above=9pt] at (3,0.35) {líder};
+  \draw[vida] (0,0) -- (0,-3.6); \draw[vida] (6,0) -- (6,-3.6);
+  \draw[vida] (3,0) -- (3,-2.75);
+  \node[e] (a) at (3,-0.6) {3};
+  \node[e] (b) at (0,-1.2) {3};
+  \node[e] (c) at (6,-1.2) {3};
+  \draw[msg] (a) -- (b); \draw[msg] (a) -- (c);
+  \node[e] (d) at (3,-1.9) {3};
+  \node[e] (f) at (6,-2.5) {3};
+  \draw[msg] (d) -- (f);
+  % el líder cae: la cruz al final de su línea de vida
+  \pic at (3,-2.9) {rechazo};
+  \begin{scope}[celda/.append style={minimum width=6mm, minimum height=6mm, font=\footnotesize}]
+    \node[celda] at (-0.6,-4.4) {3};
+    % la entrada que no le llegó a S1, como fantasma
+    \draw[dashed, draw=suave] (0,-4.4) rectangle (0.6,-3.8);
+    \tiracontorno[0.6]{l2}{(2.4,-4.4)}{3,3}
+    \tiracontorno[0.6]{l3}{(5.4,-4.4)}{3,3}
+  \end{scope}
+\end{tikzpicture}\end{figura}
+\end{document}

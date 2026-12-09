@@ -1,0 +1,28 @@
+\input{estilo}
+% Mejorada: los cinco nodos en un pentágono, el leader caído arriba (gris,
+% con el borde punteado). Sus dos
+% vecinos son candidatos; cada uno recibe el voto del nodo de abajo de su lado
+% (verde) y el pedido al otro se le niega. Ninguno llega a tres. A la derecha,
+% los terms como una tira, con el 4 vacante.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[nodo, fill=suave!25, densely dotted] (s1) at (90:2.2) {\var{S}\textsubscript{1}};
+  \foreach \i/\a in {2/18, 3/-54, 4/-126, 5/162}
+    \node[nodo] (s\i) at (\a:2.2) {\var{S}\textsubscript{\i}};
+  \node[right=2pt] at (s2.east) {C};
+  \node[left=2pt] at (s5.west) {C};
+  \draw[respuesta, draw=segundo] (s3) -- (s2);
+  \draw[respuesta, draw=segundo] (s4) -- (s5);
+  % los pedidos cruzados: la punta llega justo antes de la cruz
+  \draw[msg] (s2) -- ($(s4)!0.56!(s2)$); \pic at ($(s4)!0.5!(s2)$) {rechazo};
+  \draw[msg] (s5) -- ($(s3)!0.56!(s5)$); \pic at ($(s3)!0.5!(s5)$) {rechazo};
+  \begin{scope}[shift={(4.0,0.2)}]
+    \node[anchor=south west] at (0,0.6) {term};
+    \fill[suave!25] (2.1,-0.45) rectangle (2.8,0.45);
+    \begin{scope}[celda/.append style={fill=none}]
+      \tiracontorno[0.7]{t}{(0,-0.45)}{1,2,3,{},5}
+    \end{scope}
+    \node[below=2pt] at (t-4.south) {vacante};
+  \end{scope}
+\end{tikzpicture}\end{figura}
+\end{document}
