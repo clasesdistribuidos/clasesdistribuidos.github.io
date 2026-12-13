@@ -1,0 +1,23 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % los mismos cinco nodos que en servicio-de-configuracion, en tres rondas: en verde los que ya saben; las flechas, los intercambios que lo propagan
+  \tikzset{sabe/.style={draw=segundo, fill=segundo!30}}
+  \foreach \k/\sabe in {1/{1,2}, 2/{1,2,3,5}, 3/{1,2,3,4,5}} {
+    \begin{scope}[xshift={(\k-1)*4.4cm}]
+      \foreach \i/\ang in {1/90, 2/162, 3/234, 4/306, 5/18}
+        \node[componente] (n\i) at (\ang:1.5) {};
+      \foreach \i in \sabe \node[componente, sabe] at (n\i) {};
+      \node[etiq] at (0,-2.1) {ronda \k};
+    \end{scope}
+  }
+  \draw[<->, shorten <=3mm, shorten >=3mm] (90:1.5) -- (162:1.5);
+  \begin{scope}[xshift=4.4cm]
+    \draw[<->, shorten <=3mm, shorten >=3mm] (90:1.5) -- (18:1.5);
+    \draw[<->, shorten <=3mm, shorten >=3mm] (162:1.5) -- (234:1.5);
+  \end{scope}
+  \begin{scope}[xshift=8.8cm]
+    \draw[<->, shorten <=3mm, shorten >=3mm] (18:1.5) -- (306:1.5);
+  \end{scope}
+\end{tikzpicture}\end{figura}
+\end{document}

@@ -1,0 +1,32 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % los dos árboles, enfrentados por la raíz. Lo que difiere, en rojo; la
+  % mitad que coincide se descarta y queda en gris, con todo lo que cuelga de
+  % ella. Difiere una sola fila, la sexta.
+  \def\h{0.55}
+  \newcommand\tablakv[1]{\begin{scope}[shift={#1}]
+    \fill[acento!15] (0,2*\h) rectangle (1.4,3*\h);
+    \draw (0,0) rectangle (1.4,8*\h);
+    \draw (0.7,0) -- (0.7,8*\h);
+    \foreach \i in {1,...,7} \draw (0,{\i*\h}) -- (1.4,{\i*\h});
+  \end{scope}}
+  \tikzset{distinto/.style={draw=acento, fill=acento!15},
+    descartado/.style={draw=suave, fill=white}}
+  \tikzset{a-0-1/.style=distinto, a-1-2/.style=distinto, a-2-3/.style=distinto, a-3-6/.style=distinto,
+    a-1-1/.style=descartado, a-2-1/.style=descartado, a-2-2/.style=descartado, a-2-4/.style=descartado,
+    a-3-1/.style=descartado, a-3-2/.style=descartado, a-3-3/.style=descartado, a-3-4/.style=descartado,
+    a-3-5/.style=descartado, a-3-7/.style=descartado, a-3-8/.style=descartado}
+  \tikzset{b-0-1/.style=distinto, b-1-2/.style=distinto, b-2-3/.style=distinto, b-3-6/.style=distinto,
+    b-1-1/.style=descartado, b-2-1/.style=descartado, b-2-2/.style=descartado, b-2-4/.style=descartado,
+    b-3-1/.style=descartado, b-3-2/.style=descartado, b-3-3/.style=descartado, b-3-4/.style=descartado,
+    b-3-5/.style=descartado, b-3-7/.style=descartado, b-3-8/.style=descartado}
+  \tablakv{(0,0)}
+  \arbol[\h]{a}{(5.4,4*\h)}{3}{-1}
+  \arbol[\h]{b}{(6.8,4*\h)}{3}{1}
+  \tablakv{(10.8,0)}
+  \node[font=\small] at ($(a-0-1)!0.5!(b-0-1)$) {≠};
+  \node[above, font=\small] at (0.7,8*\h) {\var{S}\textsubscript{1}};
+  \node[above, font=\small] at (11.5,8*\h) {\var{S}\textsubscript{2}};
+\end{tikzpicture}\end{figura}
+\end{document}

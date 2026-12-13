@@ -1,0 +1,15 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \tikzset{servicio/.style={caja, minimum width=26mm, minimum height=12mm, align=center}}
+  \pic at (0,2.45) {persona};
+  \node[etiq, below] at (0,2.4) {usuario};
+  \node[servicio] (s) at (4.4,3) {servicio cloud};
+  \node[servicio] (m) at (4.4,0) {metering};
+  \node[servicio] (b) at (0,0) {billing};
+  \draw[<->] (0.6,3) -- (s);
+  \draw[msg] (s) -- (m);
+  \draw[msg] (m) -- (b);
+  \draw[msg] (b) -- node[right, font=\small] {\$} (0,1.95);
+\end{tikzpicture}\end{figura}
+\end{document}

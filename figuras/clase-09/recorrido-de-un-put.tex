@@ -1,0 +1,19 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % la misma geometría que arquitectura-de-dynamodb, con el recorrido
+  \tikzset{bloque/.style={caja, minimum width=24mm, minimum height=11mm, align=center}}
+  \pic at (0,-0.5) {persona};
+  \node[etiq, below] at (0,-0.55) {cliente};
+  \node[bloque] (r) at (3.4,0) {request router};
+  \node[bloque] (m) at (3.4,-2.6) {partition\\metadata};
+  \foreach \i/\y in {1/1.6, 2/0, 3/-1.6} \node[bloque] (s\i) at (7.6,\y) {storage node};
+  \begin{scope}[on background layer]\node[grupo, fit=(s1)(s3)] (g) {};\end{scope}
+  \node[etiq, anchor=west] at ([xshift=3mm]g.east |- s2) {líder};
+  \draw[msg] (0.6,0) node[cod, above right] {put(k, v)} -- (r);
+  \draw[msg] ([xshift=-3mm]r.south) -- node[cod, left] {MD5(k)} ([xshift=-3mm]m.north);
+  \draw[respuesta] ([xshift=3mm]m.north) -- node[etiq, right, align=left] {\var{S}\textsubscript{1}, \var{S}\textsubscript{2}, \var{S}\textsubscript{3}} ([xshift=3mm]r.south);
+  \draw[msg] (r) -- node[cod, above] {put} (s2);
+  \draw[msg] (s2) -- (s1); \draw[msg] (s2) -- (s3);
+\end{tikzpicture}\end{figura}
+\end{document}

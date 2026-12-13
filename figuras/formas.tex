@@ -229,9 +229,6 @@
 \newcommand\resaltar[2][segundo!22]{\begin{scope}[on background layer]
   \fill[#1] (#2.south west) rectangle (#2.north east);\end{scope}}
 
-% Reservadas, se diseñan con la primera clase que las use:
-%   árbol de Merkle — clase 3 (el de Zookeeper es directorio, clase 7)
-
 % clase 12
 % Una base de datos como nodo: el mismo cilindro que \pic{base}, pero las
 % flechas llegan a su borde y el rótulo va adentro; \node[bd] (b) {\var{V}};
@@ -244,3 +241,35 @@
     path picture={\draw[line width=1.1pt] (path picture bounding box.center)
       +(0,-2mm) -- +(0,2mm) +(-2mm,0) -- +(2mm,0);}},
 }
+
+% clase 9
+% Un árbol de hashes (Merkle), acostado: un nodo es un hash, y cada uno se une
+% con una línea a su padre. \node[hash] {\var{h}\textsubscript{12}};
+% \arbol arma uno binario completo:
+%   \arbol[separación]{nombre}{(raíz)}{niveles}{paso}
+% paso es lo que se corre en x cada nivel, de la raíz a las hojas: negativo
+% deja las hojas a la izquierda. Deja los nodos nombre-nivel-i (la raíz es
+% nombre-0-1, la primera hoja nombre-niveles-1, arriba), y a cada uno, y a la
+% línea que lo une con su padre, le aplica el estilo nombre-nivel-i si está
+% definido: \tikzset{a-1-2/.style={draw=suave}}.
+\tikzset{
+  hash/.style={draw=tinta, fill=relleno, rounded corners=1.5pt, minimum width=5mm,
+    minimum height=5mm, inner sep=1.5pt, font=\scriptsize},
+}
+\newcommand\arbol[5][0.55]{\begin{scope}[shift={#3}]
+  \foreach \L in {0,...,#4} {
+    \pgfmathtruncatemacro\arbolN{2^\L}
+    \pgfmathsetmacro\arbolS{#1*2^(#4-\L)}
+    \pgfmathsetmacro\arbolX{(#5)*\L}
+    \pgfmathtruncatemacro\arbolA{\L-1}
+    \foreach \i in {1,...,\arbolN} {
+      \pgfmathsetmacro\arbolY{((\arbolN+1)/2-\i)*\arbolS}
+      \pgfmathtruncatemacro\arbolP{(\i+1)/2}
+      \edef\arbolNodo{\noexpand\node[hash, #2-\L-\i/.try] (#2-\L-\i) at (\arbolX,\arbolY) {};}
+      \arbolNodo
+      \ifnum\L>0
+        \edef\arbolRama{\noexpand\draw[#2-\L-\i/.try, fill=none] (#2-\L-\i) -- (#2-\arbolA-\arbolP);}
+        \arbolRama
+      \fi
+    }}
+\end{scope}}
