@@ -1,0 +1,21 @@
+\input{estilo}
+% Mejorada: la primera parte del ejemplo 4, sola. Wx0 y después Wx1 en C1,
+% Wx2 solapada con Wx1 en C2, y C3 que lee Rx2 y después Rx1: con las
+% marcas, el orden Wx0, Wx2, Rx2, Wx1, Rx1, linealizable. Las marcas de Wx2
+% y Rx2 bien separadas, que es donde está la clave. La segunda parte es
+% ejemplo-4-lecturas-cruzadas, con la misma entrada.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \cliente{0}{1}  \cliente{-0.9}{2}  \cliente{-1.8}{3}
+  \transaccion{0}{1.0}{2.2}{\opx{W}{0}}
+  \transaccion{0}{2.8}{6.2}{\opx{W}{1}}
+  \transaccion{-0.9}{3.2}{6.8}{\opx{W}{2}}
+  \transaccion{-1.8}{2.8}{4.4}{\opx{R}{2}}
+  \transaccion{-1.8}{5.0}{6.8}{\opx{R}{1}}
+  \muesca[punto]{(1.95,0)}  \muesca[punto]{(4.9,0)}
+  \muesca[punto]{(3.5,-0.9)}
+  \muesca[punto]{(4.15,-1.8)}  \muesca[punto]{(5.35,-1.8)}
+  \node[anchor=west] (o) at (7.8,-0.9) {\opx{W}{0} \flecha\ \opx{W}{2} \flecha\ \opx{R}{2} \flecha\ \opx{W}{1} \flecha\ \opx{R}{1}};
+  \pic at ($(o.east)+(0.2,0)$) {ok};
+\end{tikzpicture}\end{figura}
+\end{document}

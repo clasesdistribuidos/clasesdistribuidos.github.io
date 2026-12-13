@@ -1,0 +1,17 @@
+\input{estilo}
+% Mejorada: la segunda mitad del contador de las notas, con optimistic
+% locking: el read devuelve también la versión y el write la manda; el de C2
+% llega con la versión vieja y falla (en rojo), relee y reintenta, y el
+% contador queda en 3 (en verde). Misma geometría que contador-sin-version.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[o/.style={cod, anchor=west}]
+  \node at (0.6,0.6) {\var{C}\textsubscript{1}};  \node at (3.6,0.6) {\var{C}\textsubscript{2}};
+  \node[o] at (0,0) {read(C) \flecha\ (1, V1)};
+  \node[o] at (3.0,-0.6) {read(C) \flecha\ (1, V1)};
+  \node[o] at (0,-1.2) {write(C, 2, V1)};
+  \node[o] at (3.0,-1.8) {write(C, 2, V1) \textcolor{acento}{\flecha\ error}};
+  \node[o] at (3.0,-2.4) {read(C) \flecha\ (2, V2)};
+  \node[o] at (3.0,-3.0) {write(C, 3, V2)};
+  \node[text=segundo] at (3.0,-4.2) {\var{C} = 3};
+\end{tikzpicture}\end{figura}
+\end{document}

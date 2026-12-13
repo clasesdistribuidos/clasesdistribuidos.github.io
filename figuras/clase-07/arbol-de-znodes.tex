@@ -1,0 +1,19 @@
+\input{estilo}
+% Mejorada: la misma figura, con los paths en letra de código y el trazo
+% del resto de las figuras; los nodos sin hijos dibujados de /app2 quedan
+% sugeridos con la línea de puntos, en gris.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[zn/.style={circle, draw, fill=relleno, minimum size=6.5mm, inner sep=0pt},
+    hx/.style={regular polygon, regular polygon sides=6, draw, fill=relleno, minimum size=7mm, inner sep=0pt}]
+  \node[zn] (r) at (0,0) {};
+  \node[zn] (a1) at (-1.8,-1.2) {};  \node[zn] (a2) at (1.8,-1.2) {};
+  \foreach \x/\i in {-3.55/1, -1.8/2, -0.05/3} \node[hx] (p\i) at (\x,-2.5) {};
+  \draw (r) -- (a1)  (r) -- (a2);
+  \foreach \i in {1,2,3} \draw (a1) -- (p\i);
+  \draw[dotted, draw=suave, line width=1pt] (a2.south) -- ++(0,-1.4);
+  \node[cod, right=3pt] at (r.east) {/};
+  \node[cod, left=3pt] at (a1.west) {/app1};
+  \node[cod, right=3pt] at (a2.east) {/app2};
+  \foreach \i in {1,2,3} \node[cod, below=3pt] at (p\i.south) {/app1/p\_\i};
+\end{tikzpicture}\end{figura}
+\end{document}

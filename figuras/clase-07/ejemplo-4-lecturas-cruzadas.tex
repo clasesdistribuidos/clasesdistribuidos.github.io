@@ -1,0 +1,17 @@
+\input{estilo}
+% Mejorada: la segunda parte del ejemplo 4, con la misma entrada que
+% ejemplo-4 y C4, que lee las dos al revés que C3. No hay marcas posibles:
+% en lugar del orden, la cruz, en la misma columna.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \cliente{0}{1}  \cliente{-0.9}{2}  \cliente{-1.8}{3}  \cliente{-2.7}{4}
+  \transaccion{0}{1.0}{2.2}{\opx{W}{0}}
+  \transaccion{0}{2.8}{6.2}{\opx{W}{1}}
+  \transaccion{-0.9}{3.2}{6.8}{\opx{W}{2}}
+  \transaccion{-1.8}{2.8}{4.4}{\opx{R}{2}}
+  \transaccion{-1.8}{5.0}{6.8}{\opx{R}{1}}
+  \transaccion{-2.7}{2.8}{4.4}{\opx{R}{1}}
+  \transaccion{-2.7}{5.0}{6.8}{\opx{R}{2}}
+  \pic at (8.0,-1.35) {rechazo};
+\end{tikzpicture}\end{figura}
+\end{document}

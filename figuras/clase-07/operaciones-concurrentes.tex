@@ -1,0 +1,15 @@
+\input{estilo}
+% Mejorada: los dos casos con los mismos segmentos, para que la diferencia
+% esté solo en lo leído y en dónde caen las marcas; cada orden queda a la
+% altura de su caso, con la marca verde de legal.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \foreach \y/\v/\mw/\mr/\a/\b in {0/1/2.6/3.2/{\opx{W}{1}}/{\opx{R}{1}}, -2.3/0/3.2/2.6/{\opx{R}{0}}/{\opx{W}{1}}} {
+    \cliente{\y}{1}  \cliente{\y-0.9}{2}
+    \transaccion{\y}{1.0}{3.8}{\opx{W}{1}}       \muesca[punto]{(\mw,\y)}
+    \transaccion{\y-0.9}{2.0}{4.8}{\opx{R}{\v}}  \muesca[punto]{(\mr,\y-0.9)}
+    \node[anchor=west] (o) at (6.6,\y-0.45) {\a\ \flecha\ \b};
+    \pic at ($(o.east)+(0.2,0)$) {ok};
+  }
+\end{tikzpicture}\end{figura}
+\end{document}

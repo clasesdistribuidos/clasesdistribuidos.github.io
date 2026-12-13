@@ -1,0 +1,40 @@
+\input{estilo}
+% Mejorada: el camino de una escritura condicional, en el orden correcto y
+% sin el caso de la falla. 1, el pedido llega al líder; 2, va al log; 3, se
+% replica y se comitea (la entrada en verde); 4, recién al aplicarla al árbol
+% se chequea la versión; 5, se responde ok o, si la versión no coincide,
+% error (en rojo), aunque la entrada ya esté en el log de todos. La misma composición que
+% lectura-escrita-al-log, con el árbol de znodes en lugar de la base.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[caja] (c) at (-3.4,1.6) {\var{C}\textsubscript{1}};
+  \draw[marco] (0,-2.1) rectangle (4.6,2.2);
+  \node[font=\small, above=2pt] at (2.3,2.2) {líder};
+  \draw (0,0) -- (4.6,0);
+  \pic[scale=1.3] at (3.35,1.75) {directorio};
+  \begin{scope}[celda/.append style={fill=none}]
+    \tiracontorno[0.7]{log}{(0.4,-1.5)}{{},{},{},{},\opx{W}{1}}
+  \end{scope}
+  \resaltar{log-5}
+  % 1 y 2: el pedido llega al líder y va al log
+  \draw[msg, rounded corners=4pt] (c.east |- 0,1.4) -- (0.3,1.4)
+    -- (0.3,-0.3) -| ($(log-5.north)+(-0.15,0)$);
+  \node[below, cod] at (-1.15,1.4) {W(x, 1, V1)};
+  \node[paso] at (-1.15,0.6) {1};
+  \node[paso] at (0.75,0.6) {2};
+  % 3: se replica y se comitea
+  \node[nodo] (f1) at (7.0,0.1) {\var{F}\textsubscript{1}};
+  \node[nodo] (f2) at (7.0,-2.2) {\var{F}\textsubscript{2}};
+  \foreach \f in {f1, f2} {
+    \draw[msg] (log-5.east) to[bend left=12] (\f);
+    \draw[respuesta] (\f) to[bend left=12] (log-5.east);
+  }
+  \node[paso] at (7.0,-1.05) {3};
+  % 4: al aplicar la entrada al árbol, se chequea la versión
+  \draw[msg, draw=segundo] ($(log-5.north)+(0.15,0)$) -- ++(0,1.2);
+  \node[paso] at (4.2,-0.45) {4};
+  % 5: la respuesta
+  \draw[respuesta] (2.55,1.75) -- node[above, etiq, pos=0.72] {ok / \textcolor{acento}{error}} (c.east |- 0,1.75);
+  \node[paso] at (-1.15,2.45) {5};
+\end{tikzpicture}\end{figura}
+\end{document}

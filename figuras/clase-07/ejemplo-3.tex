@@ -1,0 +1,15 @@
+\input{estilo}
+% Mejorada: las marcas en el mejor lugar posible, como lo razona el texto
+% (Wx2 y Rx2 lo más a la izquierda que se puede), y aun así Rx1 queda
+% después de Wx2: el orden termina en una lectura ilegal, en rojo.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \cliente{0}{1}  \cliente{-0.9}{2}  \cliente{-1.8}{3}
+  \transaccion{0}{1.0}{2.8}{\opx{W}{1}}       \muesca[punto]{(1.6,0)}
+  \transaccion{0}{3.4}{5.4}{\opx{W}{2}}       \muesca[punto]{(3.7,0)}
+  \transaccion{-0.9}{1.8}{4.4}{\opx{R}{2}}    \muesca[punto]{(3.95,-0.9)}
+  \transaccion{-1.8}{4.8}{5.6}{\textcolor{acento}{\opx{R}{1}}}  \muesca[punto]{(5.15,-1.8)}
+  \node[anchor=west] (o) at (6.6,-0.9) {\opx{W}{1} \flecha\ \opx{W}{2} \flecha\ \opx{R}{2} \flecha\ \textcolor{acento}{\opx{R}{1}}};
+  \pic at ($(o.east)+(0.4,0)$) {rechazo};
+\end{tikzpicture}\end{figura}
+\end{document}

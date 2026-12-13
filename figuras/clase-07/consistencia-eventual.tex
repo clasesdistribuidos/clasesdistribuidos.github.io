@@ -1,0 +1,20 @@
+\input{estilo}
+% Mejorada: la misma historia de la figura anterior, en gris, y más
+% adelante las lecturas que ya devuelven el valor correcto, en verde, con
+% una llave: eventualmente.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \cliente{0}{1}
+  \begin{scope}[draw=suave, text=suave]
+    \transaccion[w]{0}{1.0}{3.4}{\opx{W}{1}}
+    \transaccion[r]{0}{4.0}{5.6}{\opx{R}{1}}
+    \transaccion[s]{0}{6.2}{7.8}{\opx{R}{0}}
+  \end{scope}
+  \node[text=suave] at (8.75,0) {\dots};
+  \begin{scope}[draw=segundo, text=segundo]
+    \transaccion[a]{0}{9.7}{11.3}{\opx{R}{1}}
+    \transaccion[b]{0}{11.9}{13.5}{\opx{R}{1}}
+  \end{scope}
+  \draw[llave] (13.5,-0.3) -- (9.7,-0.3) node[midway, below=6pt, etiq, text=suave] {eventualmente};
+\end{tikzpicture}\end{figura}
+\end{document}
