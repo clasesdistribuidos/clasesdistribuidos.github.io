@@ -23,15 +23,6 @@ La historia explica buena parte de lo que sigue. Las bases no relacionales se ha
 
 Cuando veamos la arquitectura vamos a comprobar que no tiene prácticamente nada que ver con la que estudiamos. Conserva la idea general de Dynamo, y nada más; conviene no confundirlos.
 
-<figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-09/genealogia-de-dynamodb.png' | relative_url }}" alt="SimpleDB lleva a DynamoDB; la flecha desde Dynamo, tachada">
-  <figcaption>
-    <span class="figura-label">Figura</span>
-    la genealogía de DynamoDB — SimpleDB da lugar a DynamoDB, y la flecha que vendría de Dynamo aparece tachada con una cruz: del paper de 2007 viene el nombre, no la arquitectura
-    <span class="figura-ref">pizarra pág. 6</span>
-  </figcaption>
-</figure>
-
 La primera diferencia está en la abstracción que se ofrece. Dynamo no tenía tablas: era simplemente un key-value store. DynamoDB incorpora la tabla, la que cualquiera conoce, con sus columnas. Lo importante es que tiene una clave, y esa clave determina cómo se shardea todo.
 
 La figura 1 del paper muestra la evolución del servicio: se parte del paper de Dynamo, varios años después sale DynamoDB, y con el tiempo se le incorporan nuevas funcionalidades. De todas ellas vamos a estudiar una en particular: las transacciones. Primero veremos cómo las implementa DynamoDB, y después, en la última clase de bases de datos distribuidas, cómo las implementa Spanner. Son dos formas completamente diferentes.
@@ -40,7 +31,7 @@ La figura 1 del paper muestra la evolución del servicio: se parte del paper de 
   <img src="{{ '/assets/clase-09/dynamodb-linea-de-tiempo.svg' | relative_url }}" alt="Línea de tiempo de DynamoDB, de 2007 a 2021">
   <figcaption>
     <span class="figura-label">Figura</span>
-    figura 1 del paper de DynamoDB — la línea de tiempo del servicio, desde el paper de Dynamo hasta DynamoDB y las funcionalidades que se le fueron agregando
+    la línea de tiempo de DynamoDB, figura 1 del paper: del paper de Dynamo en 2007 al lanzamiento de DynamoDB en 2012, y las funcionalidades que se le fueron agregando después; en verde, las transacciones, que vamos a estudiar
     <span class="figura-ref">del paper, referenciada en notas pág. 6</span>
   </figcaption>
 </figure>
@@ -55,7 +46,7 @@ Y aquí aparece la diferencia que importa: no hay ningún anillo. Hay un espacio
   <img src="{{ '/assets/clase-09/hash-de-la-partition-key.svg' | relative_url }}" alt="El hash de la partition key sobre el espacio de 0 a 2^128 − 1">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el hash de la partition key sobre el espacio de direcciones — la partition key entra a una función de hash, y el hash cae en un punto del eje que va de 0 a 2¹²⁸ − 1; el eje está partido en cinco particiones de tamaños distintos y arbitrarios, y al costado la advertencia de que no se usa consistent hashing
+    el hash de la partition key: cae en un punto del espacio que va de 0 a 2¹²⁸ − 1, partido en cinco particiones de tamaños distintos; es un segmento y no un anillo, así que no hay consistent hashing
     <span class="figura-ref">notas pág. 6 / pizarra pág. 6</span>
   </figcaption>
 </figure>
@@ -79,7 +70,7 @@ Lo que sí nos interesa es la otra pieza, el **partition metadata system**: una 
   <img src="{{ '/assets/clase-09/arquitectura-de-dynamodb.svg' | relative_url }}" alt="Request router, storage nodes y partition metadata">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la arquitectura de DynamoDB, figura 4 del paper — el cliente, el request router, la columna de tres storage nodes que forman el grupo de replicación, y abajo el partition metadata system; con la advertencia de que aquí no hay ningún anillo
+    la arquitectura de DynamoDB, figura 4 del paper: el request router le pregunta al partition metadata system dónde vive la clave y manda el pedido al grupo de replicación de tres storage nodes que la guarda; no hay ningún anillo
     <span class="figura-ref">notas pág. 7</span>
   </figcaption>
 </figure>
@@ -90,7 +81,7 @@ Esa gran tabla tiene dos columnas: el rango del hash y los storage nodes que le 
   <img src="{{ '/assets/clase-09/partition-metadata.svg' | relative_url }}" alt="La tabla de rangos de hash y storage nodes">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la tabla del partition metadata system — dos columnas, rango de hash y storage nodes: del 0 al 1000 van S1, S2 y S3; del 1001 al 5000, S4, S8 y S10; y así hasta cubrir el espacio completo
+    la tabla del partition metadata system: cada rango de hash con los tres storage nodes que lo guardan, desde 0 hasta FF…F
     <span class="figura-ref">pizarra pág. 7 / notas pág. 7</span>
   </figcaption>
 </figure>
@@ -113,7 +104,7 @@ Si es un put, todo es igual hasta que el router se lo manda a un storage node. A
   <img src="{{ '/assets/clase-09/recorrido-de-un-put.svg' | relative_url }}" alt="El put del cliente al storage node líder">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el recorrido completo de un put — el cliente llega al request router, el router consulta el partition metadata con MD5 de la clave, y manda el put al storage node líder, que lo replica en las otras dos réplicas del grupo
+    el recorrido de un put: el request router le manda al partition metadata el MD5 de la clave, este le responde en qué storage nodes está, y el router le manda el put al líder, que lo replica en los otros dos
     <span class="figura-ref">pizarra pág. 7</span>
   </figcaption>
 </figure>
@@ -125,10 +116,10 @@ Por dentro, un storage node tiene dos piezas que ya conocemos de Raft.
 Una es un **write-ahead log**, que es justamente lo que se replica con los otros pares del grupo. La otra es un **B-tree**, donde terminan guardados los datos, porque es fácil de acceder y resuelve rápido gets y puts. No es esencial que sea un B-tree —podría ser un hash gigante, o cualquier estructura que resuelva el acceso por clave en un puñado de saltos de disco—, pero el conjunto es el mismo que en Raft: una mitad es el log replicado y la otra es la aplicación con sus datos, ambas dentro de la misma máquina. Nosotros lo dibujábamos invertido; en el paper aparece en horizontal.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-09/dynamodb-storage-node.svg' | relative_url }}" alt="El storage node: write-ahead log, B-tree y SSD">
+  <img src="{{ '/assets/clase-09/dynamodb-storage-node.svg' | relative_url }}" alt="El storage node: B-tree, write-ahead log, SSD y S3">
   <figcaption>
     <span class="figura-label">Figura</span>
-    figura 2 del paper de DynamoDB — el interior de un storage node: el write-ahead log replicado y el B-tree donde viven los datos
+    el storage node, figura 2 del paper: su storage replica, con el B-tree donde viven los datos y el write-ahead log que se replica, guardada en el SSD; el log, además, se archiva en S3
     <span class="figura-ref">del paper, referenciada en notas pág. 7</span>
   </figcaption>
 </figure>
