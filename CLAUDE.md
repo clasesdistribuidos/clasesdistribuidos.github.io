@@ -198,7 +198,9 @@ clase 4 (`coordinador-por-dentro` salió del apunte), la clase 5, la clase 7
 (`algoritmo-del-lock` pasó a ser un bloque de código, `servicio-como-caja-negra`
 y `anillo-consistent-hashing` salieron del apunte, y `ejemplo-4`,
 `servicio-de-configuracion` y `contador-distribuido` se partieron en dos
-figuras cada una), la clase 8 (con `ambas-versiones`, agregada al apunte), la clase 10, la clase 11, la clase 12 (`algoritmos-read-write` pasó a ser un
+figuras cada una), la clase 8 (con `ambas-versiones`, agregada al apunte), la clase 9
+(`tecnicas-de-dynamo` pasó a ser una tabla, y `group-membership`,
+`genealogia-de-dynamodb` y `disponibilidad-no-uniforme` salieron del apunte), la clase 10, la clase 11, la clase 12 (`algoritmos-read-write` pasó a ser un
 bloque de código, `sharding-de-memcache` salió del apunte, y los diagramas de
 tiempo de look-aside, look-through y leases se sumaron en la revisión), la clase 13 y la clase 14 (salvo `low-watermark-lag`, un gráfico de
 datos medidos del paper). El resto sigue con el recorte, aunque su `.tex`

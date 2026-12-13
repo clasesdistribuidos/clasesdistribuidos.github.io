@@ -1,0 +1,24 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % la frontera, en gris; de un lado el auto-admin, del otro la grilla de
+  % storage nodes. El partition metadata queda sobre la frontera: es un
+  % subsistema aparte, que escribe el control plane y lee el data plane.
+  % 1: registra; 2: configura los tres elegidos, en verde
+  \node[caja, minimum width=20mm, minimum height=12mm] (aa) at (2.2,1.3) {auto-admin};
+  \draw[msg] (-0.2,1.3) node[left, cod] {create table} -- (aa);
+  \draw[suave, dashed] (4.2,-0.35) -- (4.2,3.9);
+  \node[font=\small, anchor=south] at (2.2,3.4) {control plane};
+  \node[font=\small, anchor=south] at (7.3,3.4) {data plane};
+  \node[caja, minimum width=20mm, minimum height=11mm, align=center] (pm) at (4.2,-1.0) {partition\\metadata};
+  \tikzset{sn/.style={draw=tinta, fill=white, minimum width=6mm, minimum height=7mm}}
+  \foreach \c in {0,1,2} \foreach \r in {0,1,2}
+    \node[sn] (n\c\r) at ({6.2+1.1*\c},{3.0-1.15*\r}) {};
+  \foreach \n in {n00, n11, n22} \node[sn, draw=segundo, fill=segundo!15] at (\n) {};
+  \draw[msg] (aa.south) to[out=-90, in=180] node[paso, pos=0.5, fill=white] {1} (pm.west);
+  \draw[msg] ([yshift=2mm]aa.east) to[out=15, in=180] (n00.west);
+    % la del medio va por el hueco entre filas y entra entre columnas: no cruza ninguno
+  \draw[msg] (aa.east) -- node[paso, pos=0.45, fill=white] {2} (6.55,1.3) to[out=0, in=180] (n11.west);
+  \draw[msg] ([yshift=-2mm]aa.east) to[out=-12, in=200] (n22.south west);
+\end{tikzpicture}\end{figura}
+\end{document}

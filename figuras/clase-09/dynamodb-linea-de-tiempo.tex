@@ -1,0 +1,28 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % figura 1 del paper de DynamoDB: un año cada 1,2 cm, salvo el salto de 2007 a
+  % 2012, cortado. Los hitos se alternan arriba y abajo; el año, junto al eje.
+  % En verde las transacciones, lo que la clase va a estudiar.
+  \newcommand\hito[5][tinta]{% [color] x, 1 arriba o -1 abajo, año, rótulo
+    \node[evento=#1] at (#2,0) {};
+    \ifnum#3>0
+      \node[etiq, anchor=south, align=center, text=#1] at (#2,0.15) {#5\\[1pt]\textcolor{suave}{#4}};
+    \else
+      \node[etiq, anchor=north, align=center, text=#1] at (#2,-0.15) {\textcolor{suave}{#4}\\[1pt]#5};
+    \fi}
+  \draw (-0.6,0) -- (0.85,0);
+  \draw (0.8,-0.15) -- (0.95,0.15) (1.0,-0.15) -- (1.15,0.15);
+  \draw[->] (1.1,0) -- (13.7,0) node[etiq, right] {hoy};
+  \hito{0}{1}{2007}{paper de Dynamo}
+  \hito{1.8}{-1}{2012}{DynamoDB}
+  \hito{3.0}{1}{2013}{índices\\secundarios}
+  \hito{4.2}{-1}{2014}{documentos\\JSON}
+  \hito{5.4}{1}{2015}{streams}
+  \hito{6.6}{-1}{2016}{capacidad\\adaptativa}
+  \hito{7.8}{1}{2017}{cifrado en reposo\\tablas globales\\backup y restore}
+  \hito[segundo]{9.0}{-1}{2018}{transacciones\\\textcolor{tinta}{tablas on-demand}}
+  \hito{11.4}{1}{2020}{PartiQL}
+  \hito{12.6}{-1}{2021}{tablas de acceso\\poco frecuente}
+\end{tikzpicture}\end{figura}
+\end{document}

@@ -1,0 +1,32 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \def\h{0.6} \def\dx{1.35}
+  \newcommand\hh[1]{\var{h}\textsubscript{#1}}
+  % la tabla de S1, siete filas: la última queda sin par
+  \draw (0,0) rectangle (2,7*\h);
+  \draw (1,0) -- (1,7*\h);
+  \foreach \i in {1,...,7} {
+    \ifnum\i<7 \draw (0,{(7-\i)*\h}) -- (2,{(7-\i)*\h}); \fi
+    \node[font=\small] at (0.5,{(7.5-\i)*\h}) {\var{k}\textsubscript{\i}};
+    \node[font=\small] at (1.5,{(7.5-\i)*\h}) {\var{v}\textsubscript{\i}};
+    \node[hash] (a\i) at (2.9,{(7.5-\i)*\h}) {\hh{\i}};
+    \draw[->, draw=suave] (2.05,{(7.5-\i)*\h}) -- (a\i.west);
+  }
+  \node[above, font=\small] at (1,7*\h) {\var{S}\textsubscript{1}};
+  \node[etiq, text=suave, above=1pt] at (a1.north) {MD5};
+  % de a pares, nivel por nivel
+  \foreach \a/\b/\t in {1/2/12, 3/4/34, 5/6/56} {
+    \node[hash] (b\a) at (2.9+\dx,{(7-\a)*\h}) {\hh{\t}};
+    \draw (a\a.east) -- (b\a.west) (a\b.east) -- (b\a.west);
+  }
+  \node[hash] (b7) at (2.9+\dx,0.5*\h) {\hh{7}};
+  \draw (a7.east) -- (b7.west);
+  \node[hash] (c1) at (2.9+2*\dx,5*\h) {\hh{1234}};
+  \node[hash] (c2) at (2.9+2*\dx,1.5*\h) {\hh{567}};
+  \draw (b1.east) -- (c1.west) (b3.east) -- (c1.west) (b5.east) -- (c2.west) (b7.east) -- (c2.west);
+  \node[hash, minimum height=6mm] (r) at (2.9+3*\dx+0.2,3.25*\h) {\hh{1…7}};
+  \draw (c1.east) -- (r.west) (c2.east) -- (r.west);
+  \node[etiq, above=2pt] at (r.north) {hash raíz};
+\end{tikzpicture}\end{figura}
+\end{document}

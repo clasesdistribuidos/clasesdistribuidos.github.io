@@ -28,10 +28,10 @@ Eso lleva a un criterio de diseño muy aplicado en servicios para muchos cliente
 Las operaciones de cada lado ya dan una idea. En el data plane están put item, get item, update y delete: poner, leer, modificar y borrar un item. Del otro lado hay operaciones de otra naturaleza, que no tocan ningún item: create table, create index, update table. Y en ambos casos hay muchas más.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-09/operaciones-de-cada-plano.png' | relative_url }}" alt="Operaciones del control plane frente a las del data plane">
+  <img src="{{ '/assets/clase-09/operaciones-de-cada-plano.svg' | relative_url }}" alt="Operaciones del control plane frente a las del data plane">
   <figcaption>
     <span class="figura-label">Figura</span>
-    las operaciones de cada plano, una columna frente a la otra — del lado del data plane put item, get item y delete; del lado del control plane create table, create index y update table; con la conclusión de que tienen distintos requisitos funcionales y no funcionales
+    las operaciones de cada plano: el control plane crea y modifica tablas e índices, y el data plane lee, escribe y borra ítems
     <span class="figura-ref">pizarra pág. 8</span>
   </figcaption>
 </figure>
@@ -39,15 +39,6 @@ Las operaciones de cada lado ya dan una idea. En el data plane están put item, 
 La primera intuición es que, aunque el servicio tenga un SLA de disponibilidad y latencia, las dos categorías no necesitan la misma disponibilidad. Si los usuarios no pueden escribir ni leer items van a estar insatisfechos, y con razón: esa mitad necesita alta disponibilidad. Pero si se cae cinco minutos, o incluso una hora, la parte que crea tablas y las actualiza, no es tan terrible.
 
 Es decir, las dos partes tienen **distintos requisitos**: son dos subsistemas con requisitos funcionales y no funcionales diferentes. Funcionales, evidentemente, porque atienden operaciones distintas. Pero lo interesante es que la disponibilidad, un requisito no funcional, no es uniforme en todo el sistema.
-
-<figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-09/disponibilidad-no-uniforme.png' | relative_url }}" alt="El control plane se cae, el data plane sigue funcionando">
-  <figcaption>
-    <span class="figura-label">Figura</span>
-    la disponibilidad no es uniforme — dos cajas lado a lado, el control plane que se cae y el data plane que sigue funcionando
-    <span class="figura-ref">notas pág. 8 / pizarra pág. 8</span>
-  </figcaption>
-</figure>
 
 Con eso podemos definir los términos. El **data plane** son los requests en tiempo real sobre los datos. Cuando un cliente contrata a un proveedor de cloud, lo que contrata es básicamente el data plane: el SLA y las garantías son sobre él, y es lo que paga y le interesa. El **control plane** gestiona el sistema mismo: crear, administrar y monitorear tablas. A escala cloud ninguna de esas tareas puede quedar en manos humanas, así que hace falta un subsistema dedicado.
 
@@ -60,10 +51,10 @@ Seguir un create table desde que entra muestra para qué sirve esta separación.
 El auto-admin lo hace en dos movimientos. Primero registra en el partition metadata los storage nodes elegidos, para que dónde vive cada rango quede asentado antes de que alguien lo necesite. Después les manda a los elegidos la configuración inicial para inicializar la tabla en esos tres lugares.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-09/create-table.png' | relative_url }}" alt="El create table del auto-admin cruzando hacia el data plane">
+  <img src="{{ '/assets/clase-09/create-table.svg' | relative_url }}" alt="El create table del auto-admin hacia el partition metadata y los storage nodes">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el create table cruzando la frontera — el pedido entra al auto-admin; una curva parte el dibujo en dos mitades rotuladas control plane y data plane; del auto-admin sale una flecha hacia abajo al partition metadata y otras tres que cruzan la curva y aterrizan cada una en un storage node distinto de una grilla de nueve
+    el create table cruzando la frontera entre los planos: el auto-admin registra en el partition metadata los tres storage nodes elegidos y después les manda la configuración inicial; el partition metadata queda en la frontera, porque lo escribe el control plane y lo lee el data plane
     <span class="figura-ref">pizarra pág. 8 / notas pág. 8</span>
   </figcaption>
 </figure>

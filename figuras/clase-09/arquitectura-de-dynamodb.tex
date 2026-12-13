@@ -1,0 +1,17 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % la misma geometría que recorrido-de-un-put
+  \tikzset{bloque/.style={caja, minimum width=24mm, minimum height=11mm, align=center}}
+  \pic at (0,-0.5) {persona};
+  \node[etiq, below] at (0,-0.55) {cliente};
+  \node[bloque] (r) at (3.4,0) {request router};
+  \node[bloque] (m) at (3.4,-2.6) {partition\\metadata};
+  \foreach \i/\y in {1/1.6, 2/0, 3/-1.6} \node[bloque] (s\i) at (7.6,\y) {storage node};
+  \begin{scope}[on background layer]\node[grupo, fit=(s1)(s3)] (g) {};\end{scope}
+  \node[etiq, text=segundo, below=2pt] at (g.south) {grupo de replicación};
+  \draw[msg] (0.6,0) -- (r);
+  \draw[msg] (r) -- node[paso, right=3pt] {1} (m);
+  \draw[msg] (r) -- node[paso, above=3pt] {2} (s2);
+\end{tikzpicture}\end{figura}
+\end{document}

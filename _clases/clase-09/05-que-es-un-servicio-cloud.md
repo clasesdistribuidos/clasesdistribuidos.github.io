@@ -40,10 +40,10 @@ Cuando a uno le toca usar DynamoDB —y es probable que en algún momento de la 
 El escalado también lo manejan ellos. La actualización del software depende del sistema, pero en la mayoría uno no se tiene que preocupar por actualizar el sistema operativo de lo que corre su tabla. Después viene la tolerancia a fallas, y aquí hay algo casi paradójico: si la maneja Amazon, parece que esta clase no tuviera sentido, porque llevamos dos meses hablando de tolerancia a fallas y, si uno usa Dynamo, se olvida del tema. Aunque hay un matiz: si uno quiere trabajar en Amazon, tiene que aprender cómo funciona y todas las técnicas que la implementan, que también se usan a pequeña escala. Con la replicación pasa lo mismo. Y la lista es más larga: estos son apenas algunos ejemplos de lo que un servicio fully managed resuelve por el cliente.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-09/cliente-contra-la-api.jpg' | relative_url }}" alt="El cliente contra la API de DynamoDB">
+  <img src="{{ '/assets/clase-09/cliente-contra-la-api.svg' | relative_url }}" alt="El cliente contra la API de DynamoDB">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el cliente contra la API de DynamoDB — el cliente a la izquierda, la flecha rotulada API, la caja del servicio a la derecha, y al costado la lista de lo que el cliente ya no hace: aprovisionamiento, escalado, actualización del software, tolerancia a fallas, replicación
+    el cliente contra la API de DynamoDB: el cliente solo ve la API, y del aprovisionamiento, el escalado, la actualización del software, la tolerancia a fallas y la replicación se ocupa el servicio
     <span class="figura-ref">notas pág. 5</span>
   </figcaption>
 </figure>
@@ -91,10 +91,10 @@ El tercero es DynamoDB, una base de datos, que combina dos dimensiones: storage 
 Esto tiene una consecuencia arquitectónica, y es lo más interesante. El usuario se conecta en abstracto con el servicio cloud y lo usa. Pero internamente estas empresas tuvieron que inventar otros servicios para que el cobro por uso sea posible. El servicio cloud le manda datos a un servicio que suele llamarse *metering*, el equivalente del medidor de gas de una casa: le va mandando las métricas de uso de cada usuario. En Dynamo, donde se cobran requests por segundo, le reporta cada cierto tiempo cuántos requests hizo cada usuario. El metering agrega todos esos datos y se los pasa al servicio de *billing*, que los combina con los precios, hace todas las complicaciones contables, y el resultado vuelve al usuario: la factura, que después hay que pagar.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-09/circuito-del-cobro.png' | relative_url }}" alt="Usuario, servicio cloud, metering y billing">
+  <img src="{{ '/assets/clase-09/circuito-del-cobro.svg' | relative_url }}" alt="Usuario, servicio cloud, metering y billing">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el circuito del cobro — el usuario y el servicio cloud arriba, con una flecha de doble punta entre ellos; del servicio baja una flecha al metering, del metering una flecha horizontal al billing, y del billing sube al usuario la flecha de la factura, rotulada con el signo $
+    el circuito del cobro: el usuario usa el servicio cloud, el metering mide cuánto lo usó y el billing le pasa la factura
     <span class="figura-ref">notas pág. 6 / pizarra pág. 6</span>
   </figcaption>
 </figure>

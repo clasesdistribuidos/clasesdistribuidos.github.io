@@ -1,0 +1,25 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % la preference list, como en la clase 8: la banda verde sobre el anillo
+  \def\R{2.4} \def\d{0.38} \def\a{-5} \def\b{-118}
+  \draw[segundo, fill=segundo!10]
+    (\a:\R+\d) arc[start angle=\a, end angle=\b, radius=\R+\d]
+    arc[start angle=\b, end angle=\b-180, radius=\d]
+    arc[start angle=\b, end angle=\a, radius=\R-\d]
+    arc[start angle=\a+180, end angle=\a, radius=\d];
+  \anillo
+  \claveanillo{32}
+  \node[etiq, text=segundo, anchor=south west] at (34:\R+0.25) {\var{k}};
+  \draw[->, segundo] (27:\R+0.6) arc[start angle=27, end angle=-8, radius=\R+0.6];
+  % los rótulos van afuera de la banda
+  \foreach \ang/\n/\pos in {-15/1/west, -62/2/north west, -108/3/north} {
+    \nodoanillo[segundo]{\ang}{}{center}
+    \node[etiq, text=segundo, anchor=\pos] at (\ang:\R+\d+0.08) {\var{S}\textsubscript{\n}};
+  }
+  \node[etiq, text=segundo, anchor=north west] at (-85:\R+0.75) {preference list};
+  % el que sigue en el anillo, para cuando uno de los tres no responde
+  \draw[->, dashed] (-122:\R+0.6) arc[start angle=-122, end angle=-178, radius=\R+0.6];
+  \nodoanillo{185}{\var{S}\textsubscript{4}}{east}
+\end{tikzpicture}\end{figura}
+\end{document}

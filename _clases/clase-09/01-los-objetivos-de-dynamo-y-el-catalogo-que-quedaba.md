@@ -8,14 +8,13 @@ nav_order: 1
 
 En el paper de Dynamo hay una tabla, la tabla uno, que resume todas las técnicas de sistemas distribuidos que usa el sistema. Se parece mucho a nuestro propio programa: son casi las mismas técnicas que nos interesan, algunas mucho más que otras.
 
-<figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-09/tecnicas-de-dynamo.jpg' | relative_url }}" alt="Tabla 1 del paper de Dynamo: problemas, técnicas y ventajas">
-  <figcaption>
-    <span class="figura-label">Figura</span>
-    Table 1 del paper de Dynamo — las cinco técnicas (consistent hashing, relojes vectoriales, sloppy quorum con hinted handoff, anti-entropy con Merkle trees, gossip) con el problema que resuelve cada una y su ventaja
-    <span class="figura-ref">pizarra pág. 1, recorte del paper</span>
-  </figcaption>
-</figure>
+| Problema | Técnica | Ventaja |
+|:--|:--|:--|
+| particionado | consistent hashing | escalabilidad incremental |
+| alta disponibilidad para escrituras | relojes vectoriales, con reconciliación en las lecturas | el tamaño de las versiones no depende de la tasa de actualizaciones |
+| fallas temporarias | sloppy quorum y hinted handoff | alta disponibilidad y durabilidad aunque algunas réplicas no estén disponibles |
+| recuperación de fallas permanentes | anti-entropía con árboles de Merkle | sincroniza en segundo plano las réplicas que divergieron |
+| membresía y detección de fallas | protocolo de membresía y detección de fallas basado en gossip | preserva la simetría y evita un registro centralizado de los miembros y de qué nodos están vivos |
 
 Parte de esa tabla ya está cubierta. Casi toda la clase pasada hablamos de la alta disponibilidad basada en relojes vectoriales, y vimos algo de consistent hashing, aunque eso ya se sabía de antes y no fuimos muy a fondo. Quedan las otras, que vamos a ver más por arriba: no son tan fundamentales, pero hacen falta para que el paper quede completo.
 
