@@ -11,10 +11,11 @@ Con la definición disponible, volvamos a Raft. El tema no es tan evidente: en p
 No alcanza por situaciones como la que vimos la clase pasada. Imaginemos un líder y, repentinamente, una partición de red. Del otro lado se elige un nuevo líder, y esa mitad comienza a avanzar. Y entonces llega un cliente y lee del líder —o, más precisamente, de quien cree ser líder—: ese nodo le responde un valor que puede estar desactualizado, uno que del otro lado ya cambió. Dirigirse al líder no es suficiente, al menos no ante fallas, y se requieren condiciones adicionales. El caso debería resultar claro: leímos de un líder que en realidad es una especie de follower desactualizado, y que eventualmente se va a convertir en follower.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-07/cluster-particionado.png' | relative_url }}" alt="El cluster partido en dos, con el cliente del lado del líder viejo">
+  <img src="{{ '/assets/clase-07/cluster-particionado.svg' | relative_url }}" alt="El cluster partido en dos, con el cliente del lado del líder viejo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el cluster particionado — de un lado el líder viejo que sigue creyendo que es líder y el cliente que le manda una lectura y recibe un valor desactualizado, del otro lado el nuevo líder elegido y su mitad avanzando — dibujada en vivo, sin respaldo en las notas
+    el cluster particionado: del lado de dos nodos quedó el líder viejo, que todavía cree serlo, y el cliente que le lee recibe x = 0; del lado de tres ya hay un líder nuevo, con x = 1
+    <span class="figura-ref">dibujada en vivo; no está en las notas</span>
   </figcaption>
 </figure>
 
@@ -23,10 +24,11 @@ La pregunta es cómo garantizar que las lecturas sean linealizables. Y la respue
 Veámoslo dibujando solamente al líder. Le llega una lectura de `x`, y supongamos que sobre ese nodo tenemos la base de datos efectiva. La forma rápida sería que la lectura se dirija directamente, lea y devuelva el valor. La estrictamente linealizable es contraintuitiva: lo primero que hace el líder es escribirla en el log, con el ID de la operación, enviarla a los vecinos y recibir un quórum; solo entonces volvemos a la capa superior y, como se trata de una lectura, simplemente se realiza y se devuelve. No estamos modificando la base de datos: le indicamos que complete la operación por la que el cliente esperó todo ese tiempo, después de todo el intercambio con los vecinos y su confirmación, como si se tratara de una escritura.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-07/lectura-escrita-al-log.png' | relative_url }}" alt="El líder con la base de datos y el log">
+  <img src="{{ '/assets/clase-07/lectura-escrita-al-log.svg' | relative_url }}" alt="El líder con la base de datos y el log, y dos followers">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el líder solo, con la base de datos arriba y el log abajo — llega la lectura Rx, se escribe la entrada de la lectura en el log, se replica a los vecinos y se espera el quórum, y solo después se hace la lectura sobre la base de datos y se responde al cliente — dibujada en vivo, sin respaldo en las notas
+    la lectura escrita en el log: el pedido entra al log del líder como una entrada más, un no-op; se replica a los followers y, con el quórum, se lee de la base y se responde
+    <span class="figura-ref">dibujada en vivo; no está en las notas</span>
   </figcaption>
 </figure>
 

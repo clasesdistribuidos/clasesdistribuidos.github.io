@@ -28,23 +28,15 @@ La otra propuesta, la que adoptaron varias empresas, es encapsular el algoritmo 
 El contraste se aprecia mejor en un diagrama. En lugar de la aplicación con Raft por debajo, tenemos la aplicación sola comunicándose por la red con un servicio: una caja negra, el sistema de coordinación, que va a ser Zookeeper. Se comunica con RPC, con REST o con el protocolo que sea, y cuál sea no introduce diferencias, porque lo que define al servicio es que del otro lado de la red hay una interfaz bien definida, una API. Es comparable a un servidor web: algo separado de la aplicación, con la red en el medio. Nunca accedemos al algoritmo de consenso directamente, sino a través de esa interfaz.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-07/zookeeper-como-servicio.png' | relative_url }}" alt="La App hablándole por la red a Zookeeper">
+  <img src="{{ '/assets/clase-07/zookeeper-como-servicio.svg' | relative_url }}" alt="La aplicación hablándole por la red a Zookeeper">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la opción del servicio separado — la App hablándole por la red, con RPC o REST, a Zookeeper, una caja con los nodos comunicándose entre sí adentro; al costado, el objetivo: encapsular Raft en un servicio separado — dibujada en vivo, sin respaldo en las notas
+    Zookeeper como servicio: la aplicación le habla por la red, con RPC o REST, a una caja negra de la que solo ve la API; adentro, en segundo plano, hay un cluster con consenso
+    <span class="figura-ref">dibujada en vivo; no está en las notas</span>
   </figcaption>
 </figure>
 
 El diagrama puede inducir a confusión en un punto: esa caja representa un sistema, no una máquina. Es la que va a contener los cinco nodos comunicándose entre sí.
-
-<figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-07/servicio-como-caja-negra.jpg' | relative_url }}" alt="Una app hablándole por RPC a un cuadrado con cinco nodos adentro">
-  <figcaption>
-    <span class="figura-label">Figura</span>
-    la caja negra — una caja rotulada App con una flecha RPC hacia un cuadrado grande que contiene cinco nodos sueltos
-    <span class="figura-ref">notas pág. 4, fig. 1</span>
-  </figcaption>
-</figure>
 
 La consecuencia práctica es considerable: toda la parte difícil del trabajo ya la resolvieron los autores de Zookeeper. Si el servicio falla, uno recurre a quienes lo mantienen. Como usuarios lo tenemos encapsulado, del mismo modo que si usáramos cualquier otro sistema: el objetivo es ese. En el diagrama conviene anotar "Raft" entre comillas, porque no se trata de Raft; de hecho, Raft apareció después que Zookeeper. Lo que hay allí es un algoritmo de consenso integrado en un servicio separado.
 
@@ -66,21 +58,14 @@ El segundo ejemplo es la elección de líder. Parece sencilla, pero a esta altur
 
 El tercero es la membresía de grupo: un repositorio donde se registra qué elementos integran un grupo. Un caso particular es un cluster de máquinas y la pregunta de cuáles son sus componentes. Aquí conviene conectar con algo ya visto: Dynamo, o el consistent hashing, donde se arma un anillo y los elementos se distribuyen alrededor. Lo que probablemente no se mencionó es que, para que eso funcione, todas las máquinas deben saber dónde están todas, que son cinco, y enterarse si alguna falla. Eso suele denominarse la configuración del sistema: qué máquinas hay y qué se conecta con qué. Y puede delegarse a un sistema como Zookeeper.
 
-<figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-07/anillo-consistent-hashing.png' | relative_url }}" alt="Nodos dispuestos en anillo">
-  <figcaption>
-    <span class="figura-label">Figura</span>
-    el anillo de consistent hashing, con las máquinas distribuidas alrededor y las cosas que se mandan al anillo — dibujada en vivo, sin respaldo en las notas
-  </figcaption>
-</figure>
-
 Para pasar a ejemplos más concretos, conviene volver al Google File System. Allí teníamos varios chunkservers y el master, que contenía toda la información general del sistema. El problema era que el master constituía el punto débil: si fallaba, fallaba todo el sistema. Eso puede evolucionar: que no sea una máquina única, un único punto de falla, sino un sistema distribuido reducido con consenso en su interior. Ese sistema podría ser Zookeeper, o Chubby, o el ALF de Amazon, y de ese modo se incorpora tolerancia a fallas. Aparentemente es algo de ese estilo lo que hicieron con la versión siguiente del GFS, denominada Colossus.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-07/google-file-system.png' | relative_url }}" alt="Los chunkservers y el master hecho de un grupo con consenso">
+  <img src="{{ '/assets/clase-07/google-file-system.svg' | relative_url }}" alt="El master de GFS solo, y apoyado en Zookeeper">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el Google File System — los chunkservers por un lado y el master por otro, con la comunicación entre ellos y el master marcado como único punto de falla, y al lado la evolución en la que ese master se reemplaza por un mini sistema distribuido con consenso adentro — dibujada en vivo, sin respaldo en las notas
+    el master de GFS: solo, es el único punto de falla; la evolución es que le delegue su estado a un servicio de coordinación como Zookeeper, y que otro master pueda tomar su lugar
+    <span class="figura-ref">dibujada en vivo; no está en las notas</span>
   </figcaption>
 </figure>
 
@@ -97,10 +82,10 @@ Con eso ya sabemos para qué sirve. Su funcionamiento presenta poca novedad —s
 Dibujemos tres máquinas, y asignémosle a cada una dos mitades. La superior podemos denominarla Zookeeper propiamente dicho, y la inferior implementa ZAB. Arriba la estructura es un storage un tanto oculto: uno imaginaría una gran base de datos, pero lo que hay es una base de datos pequeña con estructura de file system. Abajo, el elemento principal de ZAB es un log. Esos logs se comunican entre sí y las operaciones se aplican en la capa superior —el file system de cada nodo— del mismo modo que en Raft. Es la estructura que vamos a construir en el TP2 y el TP3, y cada réplica contiene exactamente lo mismo.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-07/arquitectura-de-zookeeper.jpg' | relative_url }}" alt="Tres máquinas con el árbol de nodos arriba y el log abajo">
+  <img src="{{ '/assets/clase-07/arquitectura-de-zookeeper.svg' | relative_url }}" alt="Tres máquinas con el árbol de znodes arriba y el log abajo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la arquitectura de Zookeeper — tres máquinas en fila, cada una dividida en dos mitades, arriba un árbol de nodos rotulado ZOOKEEPER y abajo una tira de celdas que es el log de ZAB, con flechas de doble punta entre máquinas contiguas
+    la arquitectura de Zookeeper: tres réplicas iguales, cada una con el árbol de znodes arriba, que es Zookeeper propiamente dicho, y el log de ZAB abajo; lo que se comunica entre ellas son los logs
     <span class="figura-ref">notas pág. 4, fig. 2</span>
   </figcaption>
 </figure>
@@ -108,10 +93,11 @@ Dibujemos tres máquinas, y asignémosle a cada una dos mitades. La superior pod
 El paper expresa exactamente eso: la figura ilustra la estructura jerárquica de los nodos, que se asemejan mucho a un file system. Cada nodo puede contener un dato además del nombre, y los paths se forman igual que en un file system. Y hay un punto importante: eso no introduce ninguna diferencia. Es simplemente la manera en que está implementado ese storage de la capa superior, y la optimización de cómo hacerlo eficiente constituye otro tema que no vamos a abordar.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-07/arbol-de-znodes.png' | relative_url }}" alt="Árbol jerárquico de znodes con dos subárboles">
+  <img src="{{ '/assets/clase-07/arbol-de-znodes.svg' | relative_url }}" alt="Árbol jerárquico de znodes con dos subárboles">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la estructura jerárquica de los nodos — el árbol con los paths de las distintas cosas y los nodos que pueden tener un dato adentro además del nombre — figura 1 del paper de Zookeeper, §2.2
+    el árbol de znodes: los nodos se nombran con paths, como en un file system, y cada uno puede guardar un dato además del nombre
+    <span class="figura-ref">figura 1 del paper de Zookeeper, §2.2</span>
   </figcaption>
 </figure>
 

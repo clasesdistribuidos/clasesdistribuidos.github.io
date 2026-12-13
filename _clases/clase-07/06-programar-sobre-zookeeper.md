@@ -29,6 +29,15 @@ Con dos clientes ya se advierte qué puede fallar. El cliente uno actúa como l�
 
 Para comprender por qué, hay que representar el ZXID de cada escritura, el índice dentro del log. Supongamos que `A = V1` se materializó en la posición 100, `B = V2` en la 101 y `A = V3` en la 102. El follower del que el cliente dos está leyendo se encuentra en la 101, algo desactualizado, de modo que al leer `A` observa el valor vigente en la 101: `V1`, porque el `V3` está en la 102 y esa entrada no le llegó. Y `B` vale `V2`, que también rige desde la 101. El cliente dos lee `A = V1` y `B = V2` y considera que esa es la configuración. Es incorrecto: se trata de media configuración anterior y media nueva.
 
+<figure class="figura figura-con-imagen">
+  <img src="{{ '/assets/clase-07/servicio-de-configuracion-sin-ready.svg' | relative_url }}" alt="Escritor y lector de la configuración, sin el nodo ready">
+  <figcaption>
+    <span class="figura-label">Figura</span>
+    la configuración sin ready: el lector lee de un follower que quedó en la 101 y obtiene A de la 100 y B de la 101, media configuración vieja y media nueva
+    <span class="figura-ref">notas pág. 6, fig. 1</span>
+  </figcaption>
+</figure>
+
 Lo que debemos hacer es leer cuando el cliente uno ya terminó de actualizar todo. Y el mecanismo que ellos explican es un nodo auxiliar, `/ready`. El escritor, al concluir las tres escrituras, realiza un `create` de ese nodo, que en principio no contiene información: es simplemente un nodo de sincronización. Y esa operación queda en la posición 103.
 
 Del lado del lector, antes de leer hay que invocar `exists`. Si el nodo todavía no existe, `exists` no bloquea: devuelve `false`. Pero tampoco hace falta un loop que lo consulte repetidamente, porque se le puede pedir un watch —la primitiva que aparece en la subsección siguiente— y la notificación avisa cuando el nodo aparece. Eventualmente va a aparecer, porque el escritor lo creó. El paper apoya en eso el ejemplo completo, y agrega un argumento: las notificaciones están ordenadas respecto de las lecturas, de modo que un cliente que está observando el nodo recibe el evento de notificación antes de poder leer el estado nuevo. Por eso el watch alcanza para no leer una configuración parcialmente actualizada.
@@ -36,10 +45,10 @@ Del lado del lector, antes de leer hay que invocar `exists`. Si el nodo todavía
 Y cuando `exists` devuelve `true` disponemos de una garantía que antes no teníamos: estamos leyendo de un lugar cuyo ZXID es 103 como mínimo. Entonces, al solicitarle las dos lecturas a ese mismo lugar, vamos a obtener el último valor de `A`, que es `V3`, y el de `B`, que es `V2`.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-07/servicio-de-configuracion.jpg' | relative_url }}" alt="Traza del servicio de configuración con sus ZXID">
+  <img src="{{ '/assets/clase-07/servicio-de-configuracion.svg' | relative_url }}" alt="Escritor y lector de la configuración, con el nodo ready">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la traza completa del ejemplo — a la izquierda la columna de operaciones del escritor con su ZXID (100 setData(A,V1), 101 setData(B,V2), 102 setData(A,V3), 103 create(&quot;/ready&quot;)), la flecha de sincronización que baja hacia la columna del lector (exists(&quot;/ready&quot;), read(A), read(B)), y a la derecha los dos resultados: sin el nodo ready se lee V1 desde la posición 100 y V2 desde la 101, y con el ready en 103 se leen V3 y V2, las dos desde la 103
+    la configuración con ready: el lector pide exists con un watch, que devuelve false; cuando el escritor crea /ready en la 103 llega la notificación, y recién ahí lee A y B, las dos de la 103
     <span class="figura-ref">notas pág. 6, fig. 1</span>
   </figcaption>
 </figure>
@@ -75,10 +84,10 @@ Aquí intervienen los watches. Se pasa `watch = true`, y eso significa que cuand
 Cómo gestionamos ese aviso depende de lo que estemos intentando hacer. Pero en este ejemplo, cuando se modifica el `ready` —si existía y se modificó, significa que alguien lo borró— hay que volver al principio: un `goto start`, que expresado así resulta poco elegante, pero es exactamente eso. Nos disponemos a esperar nuevamente que el nodo exista, y solo así vamos a alcanzar su existencia en la segunda ronda, y allí lo leemos otra vez. Esa es la función de los watches: enterarnos de cuándo algo se modificó, para poder actualizarnos.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-07/uso-de-watches.jpg' | relative_url }}" alt="Traza de dos rondas de escritura con un watch sobre el nodo ready">
+  <img src="{{ '/assets/clase-07/uso-de-watches.svg' | relative_url }}" alt="Traza de dos rondas de escritura con un watch sobre el nodo ready">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la traza de las dos rondas con watches — a la izquierda dos bloques de escritura con su ZXID (97 delete(ready), 98 setData(A), 99 setData(B), 100 create(ready); 101 delete(ready), 102 setData(A), 103 setData(B), 104 create(ready)) y a la derecha el lector: exists(ready, watch=true) satisfecho en la 100, read(A) leído de la 98, la flecha de notify con ZXID 101 que sale del delete de la segunda ronda, y el abort y retry con la flecha que vuelve al exists; al margen, la anotación de lo que se evita: leer A de la 98 junto con B de la 103
+    los watches en dos rondas: el lector ve /ready en la 100 y lee A de la 98; el delete de la segunda ronda le manda el notify antes de que lea B, que ya vendría de la 103, así que aborta y vuelve a empezar
     <span class="figura-ref">notas pág. 6, fig. 2</span>
   </figcaption>
 </figure>
@@ -93,6 +102,15 @@ La pregunta de partida es cómo se construye un contador si no disponemos de una
 
 Y simultáneamente el otro cliente hace exactamente lo mismo: lee el mismo valor, realiza un `write` de `C + 1`, y Zookeeper lo acepta. Dos clientes lo incrementaron: debería haber quedado en tres, y quedó en dos.
 
+<figure class="figura figura-con-imagen">
+  <img src="{{ '/assets/clase-07/contador-sin-version.svg' | relative_url }}" alt="El contador distribuido sin optimistic locking">
+  <figcaption>
+    <span class="figura-label">Figura</span>
+    el contador sin optimistic locking: los dos clientes leen 1 y escriben 2, y se pierde un incremento
+    <span class="figura-ref">notas pág. 6, fig. 3</span>
+  </figcaption>
+</figure>
+
 Una forma de resolverlo eran los mutexes del sistema operativo: se coloca un mutex, eso se convierte en una sección crítica, y el problema queda resuelto. Pero nada de eso existe en un sistema distribuido, y los locks distribuidos resultan excesivos para este caso.
 
 Lo que emplea Zookeeper es optimistic locking. El `read` de `C` devuelve el valor y además la versión, que es más simple de lo que el nombre sugiere: un número que cambia cada vez que se ejecuta un `write` sobre el dato, con lo cual el próximo que lo lea va a obtener una versión distinta. Normalmente se incrementa, pero para este ejemplo eso ni siquiera importa.
@@ -104,10 +122,10 @@ Lo relevante es lo que ocurre con el otro cliente. En su lectura obtuvo el valor
 Eso se resuelve como siempre en el optimistic locking: reintentando. Al leerlo nuevamente va a obtener el valor dos y la versión dos, y en ese momento sí va a funcionar. Lo cual significa que todo esto debería estar dentro de un loop, iterando hasta que eventualmente resulte exitoso.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-07/contador-distribuido.jpg' | relative_url }}" alt="El contador distribuido, sin optimistic locking y con él">
+  <img src="{{ '/assets/clase-07/contador-distribuido.svg' | relative_url }}" alt="El contador distribuido con optimistic locking">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el contador distribuido en dos versiones, con una columna para el cliente C1 y otra para C2 — arriba, sin optimistic locking: los dos hacen read(C) → 1 y los dos hacen write(C,2), y se pierde un incremento; abajo, con optimistic locking: los dos hacen read(C) → (1, V1), C1 hace write(C,2,V1) y funciona, y C2 hace write(C,2,V1) y recibe error, y reintenta
+    el contador con optimistic locking: la lectura devuelve también la versión y la escritura la manda; la de C₂ llega con la versión vieja y da error, y al reintentar con la nueva el contador queda en 3
     <span class="figura-ref">notas pág. 6, fig. 3</span>
   </figcaption>
 </figure>
@@ -125,10 +143,10 @@ Queda un detalle de implementación, que puede aparecer o no en el TP3: cuándo 
 Hay que proceder a la inversa: primero agregar al log lo que pretendemos escribir, ese `x = 1` con su versión, enviarlo a todas las réplicas, y solo cuando retorna verificar la versión, porque en ese caso sí respetamos el orden del log. Allí es donde se manifiesta la linealizabilidad de las escrituras. La verificación debe ubicarse al final porque en ese momento tenemos la garantía de que la versión ya incorporó todos los cambios anteriores: si lo estamos aplicando nosotros, sabemos que lo previo ya fue aplicado. Si verificamos apenas llega el pedido, no disponemos de esa garantía.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-07/cuando-se-chequea-la-version.jpg' | relative_url }}" alt="Una escritura condicional llegando a una máquina de Zookeeper">
+  <img src="{{ '/assets/clase-07/cuando-se-chequea-la-version.svg' | relative_url }}" alt="El camino de una escritura condicional por el líder">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la escritura condicional llegando a una máquina de Zookeeper, dibujada con el árbol de nodos arriba y el log abajo — en el log ya hay una entrada anterior pendiente de aplicar y la nueva entrada se agrega al final, para mostrar que la versión hay que chequearla después de pasar por el log y no cuando llega el pedido
+    cuándo se chequea la versión: la escritura condicional llega al líder, va al log, se replica y se comitea, y recién al aplicarla al árbol se compara la versión; la respuesta puede ser ok o error
     <span class="figura-ref">notas pág. 7, fig. 1</span>
   </figcaption>
 </figure>
@@ -148,10 +166,10 @@ La otra son los nodos secuenciales. Dicho sea de paso, allí sí podría haberse
 ¿Cómo implementamos entonces un lock distribuido? Lo que ellos proponen es lo siguiente. Hay un directorio donde todo aquel que pretenda obtener el lock debe escribir un archivo con el mismo prefijo; abreviándolo como `L`, lo que se va formando es `L1`, `L2`, `L3`, `L4`. Ubiquémonos en la posición de alguien que pretende obtener el lock, porque una vez obtenido podemos realizar lo que necesitemos sabiendo que operamos en exclusividad, y después lo liberamos.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-07/cola-de-locks.jpg' | relative_url }}" alt="La lista de nodos lock-1 a lock-4, el último marcado como efímero">
+  <img src="{{ '/assets/clase-07/cola-de-locks.svg' | relative_url }}" alt="Los nodos lock-1 a lock-4 en cola, cada uno con un watch sobre el anterior">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la cola de locks en el directorio — la lista de nodos `lock-1`, `lock-2`, `lock-3` y `lock-4` uno debajo del otro, y una flecha que señala al último con la etiqueta `EFÍMERO`
+    la cola de locks: los hijos de /lock, efímeros y secuenciales; lock-1 tiene el lock, y cada uno de los demás pone un watch sobre el anterior
     <span class="figura-ref">notas pág. 7, fig. 2</span>
   </figcaption>
 </figure>
@@ -170,7 +188,8 @@ Pueden presentarse casos menos favorables: por ejemplo, que la máquina que ten�
   <img src="{{ '/assets/clase-07/algoritmo-del-lock.png' | relative_url }}" alt="El pseudocódigo del lock del paper de Zookeeper">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el algoritmo del lock — el `create` del nodo efímero y secuencial en el directorio, el listado de los hijos, la salida si el nuestro es el primero, y si no el watch sobre el nodo inmediatamente anterior y el `goto` que vuelve al listado de los hijos; anotado al margen, que sirve también para la elección de líder — el pseudocódigo del paper de Zookeeper, mostrado en clase
+    el algoritmo del lock: el create del nodo efímero y secuencial en el directorio, el listado de los hijos, la salida si el nuestro es el primero y, si no, el watch sobre el nodo inmediatamente anterior y el goto que vuelve al listado; anotado al margen, que sirve también para la elección de líder
+    <span class="figura-ref">pseudocódigo del paper de Zookeeper, mostrado en clase</span>
   </figcaption>
 </figure>
 
