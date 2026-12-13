@@ -195,7 +195,7 @@ página: una figura también puede terminar así en vez de redibujarse), la clas
 2 (salvo `leslie-lamport` y `dean-y-ghemawat`, que son fotos, y
 `tweet-jeff-dean` y `figure-1-anotada`, que son capturas), la clase 3, la
 clase 4 (`coordinador-por-dentro` salió del apunte), la clase 5, la clase 7
-(salvo `algoritmo-del-lock`, una captura del paper; `servicio-como-caja-negra`
+(`algoritmo-del-lock` pasó a ser un bloque de código, `servicio-como-caja-negra`
 y `anillo-consistent-hashing` salieron del apunte, y `ejemplo-4`,
 `servicio-de-configuracion` y `contador-distribuido` se partieron en dos
 figuras cada una), la clase 8 (con `ambas-versiones`, agregada al apunte), la clase 10, la clase 11, la clase 12 (`algoritmos-read-write` pasó a ser un
