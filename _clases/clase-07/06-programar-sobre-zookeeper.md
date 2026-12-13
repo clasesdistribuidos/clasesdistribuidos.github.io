@@ -55,7 +55,7 @@ Y cuando `exists` devuelve `true` disponemos de una garantía que antes no tení
 
 Lo que hay que advertir es que ese nodo funciona como mecanismo de sincronización de los logs. El cliente, cuando invoca `exists` y espera, no va a utilizar en absoluto el contenido de `/ready`; el nodo en sí no le interesa. Lo que consigue al esperarlo es sincronizar el log del follower con lo que él necesita.
 
-Dicho con más precisión: aquí la configuración se escribe una sola vez en el sistema, y pretendemos leer al menos desde el punto donde ya está escrito todo. Si sabemos por definición que `ready` se crea cuando el escritor concluyó con toda la configuración, debemos comenzar a leer al menos desde allí. Ese `exists` bloquea hasta que el escritor creó el nodo, y eso determina que el ZXID desde el que leemos sea 103 como mínimo. Puede ser mayor, pero eso no es relevante.
+Dicho con más precisión: aquí la configuración se escribe una sola vez en el sistema, y pretendemos leer al menos desde el punto donde ya está escrito todo. Si sabemos por definición que `ready` se crea cuando el escritor concluyó con toda la configuración, debemos comenzar a leer al menos desde allí. Esperar la notificación del watch, que llega recién cuando el escritor creó el nodo, determina que el ZXID desde el que leemos sea 103 como mínimo. Puede ser mayor, pero eso no es relevante.
 
 Y si es 103, todas las lecturas posteriores van a operar sobre una versión de Zookeeper que ya nos resulta adecuada, porque cada operación con ZXID establece un concepto de versión: cada snapshot de la base de datos está asociado a uno de esos ZXID. De la 103 en adelante ya está disponible toda la información que necesitamos, con lo cual podemos leer `A` y `B`, o `B` y `A`, en el orden que prefiramos.
 
