@@ -1,0 +1,29 @@
+\input{estilo}
+% Mejorada: el antes y el después, con los mismos tres chunkservers. A la
+% izquierda el master solo, el único punto de falla, en rojo. A la derecha el
+% mismo master, que ya no guarda él solo el estado: se lo delega a un
+% servicio de coordinación, la caja de ZooKeeper de zookeeper-como-servicio.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \foreach \ox/\c/\t in {0/a/acento,7.0/b/tinta} {
+    \node[caja, draw=\t] (m\c) at (\ox,0) {master};
+    \foreach \x [count=\i] in {-1.8,0,1.8} {
+      \node[caja, minimum width=9mm] (cs\c\i) at (\ox+\x,-2.2) {CS};
+      \draw[control] (m\c.south) -- (cs\c\i.north);
+    }
+    \draw[llave] (\ox+2.25,-2.7) -- (\ox-2.25,-2.7) node[midway, below=6pt, etiq, text=suave] {chunkservers};
+  }
+  % antes: una máquina
+  \node[etiq, text=acento, above=3pt] at (ma.north) {único punto de falla};
+  % después: el estado en un servicio de coordinación
+  \draw[marco, fill=relleno] (5.8,1.0) rectangle (8.2,3.0);
+  \node[font=\small, above=2pt] at (7.0,3.0) {ZooKeeper};
+  \begin{scope}[shift={(7.0,1.94)}, rz/.style={nodo, draw=suave, fill=white, minimum size=4.5mm}]
+    \node[rz, double=white, double distance=1pt] (r1) at (90:0.68) {};
+    \foreach \i/\a in {2/18, 3/-54, 4/-126, 5/162} \node[rz] (r\i) at (\a:0.68) {};
+    \foreach \i in {2,...,5} \draw[draw=suave, line width=0.5pt] (r1) -- (r\i);
+  \end{scope}
+  \draw[<->, >=Stealth] (mb.north) -- (7.0,1.0);
+  \draw[implica] (2.9,0) -- (4.5,0);
+\end{tikzpicture}\end{figura}
+\end{document}

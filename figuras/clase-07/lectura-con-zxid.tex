@@ -1,0 +1,32 @@
+\input{estilo}
+% Mejorada: el segundo log que nombra el texto, el del leader, al lado del
+% follower atrasado. El follower no tiene la 100 (la celda punteada): la
+% espera hasta que el leader se la manda, y recién entonces responde, con el
+% ZXID. La condición va abajo, en una línea.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[caja] (c) at (-3.6,1.7) {\var{C}\textsubscript{1}};
+  % el follower, sin la 100
+  \maquinazk{f}{(0,0)}{{},{},{}}
+  \draw[dashed, draw=suave] (f-3.south east) rectangle ++(0.5,0.5);
+  \node[font=\small, above=2pt] at (1.3,2.4) {follower};
+  % el leader, con la 100
+  \maquinazk{l}{(5.0,0)}{{},{},{},{\opx{W}{1}}}
+  \resaltar{l-4}
+  \node[font=\small, above=2pt] at (6.3,2.4) {líder};
+  \foreach \m in {f, l} \foreach \k/\n in {1/97, 2/98, 3/99}
+    \node[etiq, text=suave, below=4pt] at (\m-\k.south |- 0,0) {\n};
+  \node[etiq, text=suave, below=4pt] at (2.05,0) {100};
+  \node[etiq, text=segundo, below=4pt] at (l-4.south |- 0,0) {100};
+  % 1: la lectura, con el último ZXID que vio el cliente
+  \draw[msg] (c.east |- 0,1.9) -- node[above, etiq] {\op{R}{x}, ZXID = 100} (0,1.9);
+  \node[paso] at (-1.4,2.45) {1};
+  % 2: el follower espera la 100
+  \draw[msg] (5.0,0.53) -- (2.3,0.53);
+  \node[paso] at (3.65,0.95) {2};
+  % 3: responde
+  \draw[respuesta] (0,1.5) -- node[below, etiq] {\var{x} = 1, ZXID = 100} (c.east |- 0,1.5);
+  \node[paso] at (-1.4,0.95) {3};
+  \node[etiq, anchor=north west] at (0,-0.55) {commit index ≥ ZXID; si no, espera};
+\end{tikzpicture}\end{figura}
+\end{document}

@@ -1,0 +1,27 @@
+\input{estilo}
+% Mejorada: la segunda mitad de la traza de las notas, con el nodo ready, las
+% operaciones del escritor y del lector intercaladas en el orden en que
+% ocurren. El lector llama a exists antes de que exista /ready: no bloquea,
+% devuelve false (en rojo) y deja un watch. Espera (los puntos) hasta que el
+% create de la 103 dispara el notify; recién ahí lee A y B de la 103, la
+% configuración completa (en verde). Misma geometría que servicio-de-configuracion-sin-ready.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[etiq, text=suave] at (0,0.6) {ZXID};
+  \foreach \z/\o/\k in {100/{setData(A, V1)}/0, 101/{setData(B, V2)}/2, 102/{setData(A, V3)}/3, 103/{create("/ready")}/4} {
+    \node[etiq] at (0,-0.6*\k) {\z};
+    \node[cod, anchor=west] (w\k) at (0.5,-0.6*\k) {\o};
+  }
+  \node[cod, anchor=west] (e) at (4.9,-0.6) {exists("/ready", watch=true)};
+  \draw[->] (e.east) -- ++(0.6,0) node[cod, text=acento, anchor=west] {false};
+  \coordinate (d) at (e.south -| 5.45,0);
+  \draw[dotted, line width=1.3pt, draw=suave] (d) -- (d |- 0,-2.2);
+  \draw[->] (w4.east) ++(0.15,0) -- node[below=3pt, etiq] {notify} (d |- 0,-2.4);
+  \foreach \v/\o/\k in {V3/A/5, V2/B/6} {
+    \node[cod, anchor=west] (r) at (4.9,-0.6*\k) {read(\o)};
+    \draw[->] (r.east) -- (7.0,-0.6*\k);
+    \node[cod, text=segundo, anchor=west] at (7.2,-0.6*\k) {\v};
+    \node[etiq, anchor=west] at (8.0,-0.6*\k) {103};
+  }
+\end{tikzpicture}\end{figura}
+\end{document}

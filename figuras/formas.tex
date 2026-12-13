@@ -184,8 +184,53 @@
   archivo/.default=tinta,
 }
 
+% clase 7
+% Historias de ejecución de clientes (linealizabilidad), como las de
+% transacciones de la clase 11: una fila por cliente, la primera arriba. Cada
+% operación es un \transaccion, del request al response, y su punto de
+% ejecución es la marca roja del texto: \muesca[punto]{(x,y)}.
+%   \cliente{y}{1}             C₁ a la izquierda, en x = 0
+%   \opx{W}{1}                 Wx1: la operación sobre x, con su valor
+\tikzset{punto/.style={draw=acento, line width=1.2pt}}
+\newcommand\cliente[3][0]{\node[anchor=west] at (#1,#2) {\var{C}\textsubscript{#3}};}
+\newcommand\opx[2]{\var{#1}\textsubscript{\var{x}#2}}
+% Una máquina de Zookeeper como la dibuja la pizarra: el árbol de znodes
+% arriba y el log de ZAB abajo. \maquinazk[ancho]{m}{(x,y)}{a, b, {}} pone la
+% esquina de abajo a la izquierda en (x,y) y mide 2,6 × 2,4; deja m, el marco,
+% para las flechas, m-arbol, la raíz del árbol, y las celdas m-1, m-2, …
+% \resaltar[color]{m-3} rellena una celda, detrás de su contenido.
+\tikzset{arbolito/.pic={
+  \draw (0,0) -- (-0.32,-0.42) (0,0) -- (0.32,-0.42) -- (0.32,-0.84);
+  \foreach \p in {(0,0), (-0.32,-0.42), (0.32,-0.42), (0.32,-0.84)}
+    \draw[fill=white] \p circle (0.09);}}
+% El árbol de znodes como un listado de directorios: una barra por entrada,
+% con codos de la de arriba a sus hijas, sin nodos. El ancla es la raíz,
+% arriba al centro. \maquinazk usa \arbolzk, que es este; la versión fiel de
+% la pizarra pone \def\arbolzk{arbolito}.
+\tikzset{directorio/.pic={
+  \begin{scope}[shift={(-0.5,0)}]
+    \foreach \n/\f in {0/0, 1/1, 2/2, 2/3, 1/4, 2/5}
+      \fill[suave, rounded corners=0.6pt] (0.28*\n+0.04, -0.19*\f-0.025) rectangle +(0.42, 0.05);
+    \foreach \n/\a/\b in {0/0/4, 1/1/3, 1/4/5}
+      \draw[line width=0.5pt] (0.28*\n+0.12, -0.19*\a-0.06) |- (0.28*\n+0.26, -0.19*\b);
+    \foreach \n/\f in {1/1, 2/2, 1/4}
+      \draw[line width=0.5pt] (0.28*\n-0.16, -0.19*\f) -- (0.28*\n-0.02+0.04, -0.19*\f);
+  \end{scope}}}
+\def\arbolzk{directorio}
+\newcommand\maquinazk[4][0.5]{\begin{scope}[shift={#3}]
+  \node[marco, minimum width=2.6cm, minimum height=2.4cm, anchor=south west, inner sep=0pt] (#2) at (0,0) {};
+  \draw (0,1.05) -- (2.6,1.05);
+  \pic at (1.3,2.1) {\arbolzk};
+  \coordinate (#2-arbol) at (1.3,2.1);
+  \begin{scope}[celda/.append style={minimum height=5mm, fill=none, font=\scriptsize}]
+    \tiracontorno[#1]{#2}{(0.3,0.28)}{#4}
+  \end{scope}
+\end{scope}}
+\newcommand\resaltar[2][segundo!22]{\begin{scope}[on background layer]
+  \fill[#1] (#2.south west) rectangle (#2.north east);\end{scope}}
+
 % Reservadas, se diseñan con la primera clase que las use:
-%   árbol (Zookeeper, Merkle) — clase 3
+%   árbol de Merkle — clase 3 (el de Zookeeper es directorio, clase 7)
 
 % clase 12
 % Una base de datos como nodo: el mismo cilindro que \pic{base}, pero las

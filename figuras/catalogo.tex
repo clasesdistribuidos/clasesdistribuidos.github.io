@@ -95,5 +95,14 @@
   % --- clase 12: la base como nodo y el consultorio
   \node[bd] at (13.2,-21.5) {\var{V}};                     \node[nombre] at (13.2,-22.4) {bd};
   \node[consultorio] at (15.0,-21.5) {};                    \node[nombre] at (15.0,-22.4) {consultorio};
+  % --- clase 7: historias de clientes y máquinas de Zookeeper
+  \fila{-23.6}{historias de clientes y Zookeeper};
+  \cliente[-0.6]{-24.8}{1}
+  \transaccion{-24.8}{0.6}{2.6}{\opx{W}{1}}  \muesca[punto]{(1.3,-24.8)}
+                                                            \node[nombre, align=center] at (1.0,-25.8) {\textbackslash cliente, \textbackslash opx\\punto};
+  \maquinazk[0.66]{m}{(4.0,-26.4)}{{},{\var{x} = 1},{}}  \resaltar{m-2}
+                                                            \node[nombre, align=center] at (5.3,-26.8) {\textbackslash maquinazk[ancho]\{m\}\{(x,y)\}\{a, b\}\\\textbackslash resaltar\{m-2\}};
+  \pic at (9.4,-24.4) {directorio};                         \node[nombre] at (9.4,-25.8) {directorio};
+  \pic at (11.6,-24.4) {arbolito};                          \node[nombre] at (11.6,-25.8) {arbolito};
 \end{tikzpicture}\end{figura}
 \end{document}

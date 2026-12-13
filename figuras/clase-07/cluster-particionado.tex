@@ -1,0 +1,20 @@
+\input{estilo}
+% Mejorada: el pentágono de la clase 5, sin girar y con la misma partición:
+% tres nodos de un lado y dos del otro. El leader viejo quedó del lado de
+% dos; el cliente le lee y recibe el valor desactualizado (en rojo), mientras
+% del lado de tres el leader nuevo, en el vértice de la izquierda, ya tiene
+% x = 1.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[lider] (n) at (162:2.2) {};
+  \node[lider] (l) at (-54:2.2) {};
+  \foreach \a in {90, 18, -126} \node[nodo] at (\a:2.2) {};
+  \node[etiq, below=2pt] at (n.south) {líder nuevo};
+  \node[etiq, left=3pt] at (n.west) {\var{x} = 1};
+  \node[etiq, below=2pt] at (l.south) {líder viejo};
+  \pic[rotate=-18, yscale=2.9] at (0.52,-0.17) {particion};
+  \node[caja] (c) at (5.0,-1.78) {\var{C}\textsubscript{1}};
+  \draw[msg] (c.west |- 0,-1.63) -- node[above] {\op{R}{x}} (l.east |- 0,-1.63);
+  \draw[respuesta, draw=acento] (l.east |- 0,-1.93) -- node[below, text=acento] {\var{x} = 0} (c.west |- 0,-1.93);
+\end{tikzpicture}\end{figura}
+\end{document}
