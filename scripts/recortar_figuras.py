@@ -68,8 +68,9 @@ FUENTE_POR_CLASE = {3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 10, 9: 11, 10: 12, 11: 14,
 # Recortes que son fotos aunque salgan de la pizarra, y por lo tanto van en
 # jpeg. El peso no alcanza para distinguirlos: la foto de Lamport pesa 234 KB en
 # png y el diagrama de capas de la clase 1, que es todo trazo y tiene que
-# quedarse en png, pesa 238 KB.
-FOTOS = {(2, "leslie-lamport")}
+# quedarse en png, pesa 238 KB. El único caso era la foto de Lamport, que ahora
+# sale de Wikimedia Commons y no de acá.
+FOTOS: set = set()
 
 # La otra mitad del mismo problema: recortes que son puro trazo y se pasan del
 # umbral de peso, así que el criterio automático los mandaría a jpeg y se
@@ -126,7 +127,8 @@ FIGURAS_POR_CLASE = {
     2: [
         # Es una foto, no un trazo: se corta a medida y no se ciñe, porque el
         # fondo claro del follaje confundiría al ceñido.
-        ("leslie-lamport",              ("pizarra", 1),  (82, 159, 244, 364),     False),
+        # La pizarra pág. 1 (la foto de Lamport) no se recorta: va el original de
+        # Wikimedia Commons, de uso libre, que tiene mejor resolución.
         ("recursos-no-compartidos",     ("pizarra", 1),  (380, 150, 1241, 400),   True),
         ("maquina-de-estados-orden",    ("pizarra", 1),  (330, 555, 1000, 880),   True),
         ("capas-y-middleware",          ("pizarra", 2),  (285, 40, 950, 300),     True),

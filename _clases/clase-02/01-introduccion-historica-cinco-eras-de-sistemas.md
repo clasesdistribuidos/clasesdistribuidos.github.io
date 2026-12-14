@@ -32,7 +32,7 @@ La figura central de esa era es Leslie Lamport, y lo más fácil es presentarlo 
   <figcaption>
     <span class="figura-label">Figura</span>
     Leslie Lamport, la figura central de la era de los fundamentos teóricos
-    <span class="figura-ref">pizarra pág. 1</span>
+    <span class="figura-ref">foto de su sitio personal, de uso libre, vía <a href="https://commons.wikimedia.org/wiki/File:Leslie_Lamport.jpg">Wikimedia Commons</a></span>
   </figcaption>
 </figure>
 
