@@ -75,11 +75,14 @@ Hay un caso célebre de esa misma idea. En 2010, la Fuerza Aérea de los Estados
 Algo parecido ocurre hoy con las GPUs. Todos los entrenamientos de redes neuronales se están haciendo con clústeres de máquinas que tienen muchísimas GPUs. Y ahí aparece una sutileza que conecta con la distinción del principio: las GPUs que entrenan redes neuronales se parecen más al modelo de memoria compartida, porque hay distintas clases de memoria pero es una máquina donde la GPU tiene acceso directo a la memoria. Lo que hacen las empresas es combinar esas máquinas entre sí para poder entrenar entre muchas y escalar el entrenamiento. Y ahí terminan combinándose las dos cosas a la vez: la multiprogramación con el sistema distribuido.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-01/clusters.jpg' | relative_url }}" alt="Un rack temprano de Google y el pasillo de un data center moderno">
+  <div class="figura-fotos">
+    <img src="{{ '/assets/clase-01/rack-google-1999.jpg' | relative_url }}" style="--ar: 0.604" alt="El primer servidor de producción de Google">
+    <img src="{{ '/assets/clase-01/datacenter-bing-maps.jpg' | relative_url }}" style="--ar: 1.5" alt="El pasillo de un data center de Microsoft">
+  </div>
   <figcaption>
     <span class="figura-label">Figura</span>
-    dos fotos de clústeres: arriba, un rack temprano de Google con las placas al aire y los cables desordenados; abajo, el pasillo de un data center moderno con racks a ambos lados
-    <span class="figura-ref">pizarra pág. 6</span>
+    dos clústeres: el primer servidor de producción de Google, de 1999, un rack de PCs comunes con las placas al aire y los cables desordenados, y el pasillo de un data center moderno de Microsoft, con racks a ambos lados
+    <span class="figura-ref">fotos de <a href="https://commons.wikimedia.org/wiki/File:Google%E2%80%99s_First_Production_Server.jpg">Steve Jurvetson</a> y <a href="https://commons.wikimedia.org/wiki/File:Microsoft_Bing_Maps%27_datacenter_-_Flickr_-_Robert_Scoble.jpg">Robert Scoble</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span>
   </figcaption>
 </figure>
 

@@ -95,7 +95,9 @@ FIGURAS_POR_CLASE = {
         ("enlace-dos-nodos",               ("pizarra", 4),  (800, 40, 1100, 265),    True),
         ("capas-osi-tcpip-materia",        ("pizarra", 4),  (30, 395, 1235, 950),    True),
         ("multiprocesador-vs-distribuido", ("pizarra", 5),  (60, 70, 1040, 580),     True),
-        ("clusters",                       ("pizarra", 6),  (150, 190, 1105, 1490),  True),
+        # La pizarra pág. 6 (dos fotos de clústeres) no se recorta: la de abajo
+        # tiene copyright. En su lugar van rack-google-1999.jpg y
+        # datacenter-bing-maps.jpg, de Wikimedia Commons (CC BY 2.0); no salen de acá.
         # La pizarra pág. 7 (el diagrama de inundación de S. Halpern) no se recorta:
         # tiene copyright. En su lugar va titanic-plano-lateral.png, el plano de
         # 1911 en dominio público, bajado de Wikimedia Commons; no sale de acá.
