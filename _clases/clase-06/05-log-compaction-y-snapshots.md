@@ -36,10 +36,10 @@ Y después toma el log y elimina todo lo anterior a ese punto, liberando el espa
 Hay un detalle de la representación que conviene aclarar para no confundirse con los índices: el tramo eliminado se considera conceptualmente existente. No se reinicia la numeración; esa entrada sigue siendo la 13, y desde allí continúa. Simplemente el log se eliminó desde ese punto hacia atrás.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-06/log-compaction.svg' | relative_url }}" alt="El log compactado en un snapshot en el índice 12">
+  <img src="{{ '/assets/clase-06/log-compaction.svg' | relative_url }}" alt="El log antes y después de compactarlo en un snapshot">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el compaction en un antes y un después, en un servidor dividido en aplicación arriba y Raft abajo — antes, el estado de la aplicación y el log del 9 al 17 con el punto de snapshot en el 12; después, el snapshot del 12, en verde, guardado desde la aplicación, y el log desde el 13, con el tramo previo en línea de puntos
+    log compaction: el estado de la aplicación hasta el índice 12 se guarda como snapshot, y el log se descarta hasta ahí y sigue desde el 13
     <span class="figura-ref">notas pág. 4, fig. 1 / pizarra pág. 5, fig. 1</span>
   </figcaption>
 </figure>
@@ -50,7 +50,7 @@ Las ventajas son evidentes. Cuando un servidor caiga y deba recuperarse, restaur
   <img src="{{ '/assets/clase-06/restore.svg' | relative_url }}" alt="Restore desde el snapshot y replay del log">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el restore — el servidor dividido en aplicación arriba y Raft abajo, con el log desde el 13 y el snapshot del 12, y las dos flechas numeradas: ① del snapshot a la aplicación y ② del replay del log a la aplicación
+    el restore: primero el snapshot del 12 vuelve a la aplicación, y después se le aplica el log desde el 13
     <span class="figura-ref">notas pág. 5, fig. 1 / pizarra pág. 5, fig. 2</span>
   </figcaption>
 </figure>
@@ -69,7 +69,7 @@ Veamos un ejemplo sencillo. Dos servidores, S1 y S2, y en algún lugar estará e
   <img src="{{ '/assets/clase-06/log-eliminado.svg' | relative_url }}" alt="Un follower atrasado frente a un log ya compactado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los dos logs comparados — S1 con dos entradas y S2 con varias, las cinco primeras en línea de puntos y la llave «eliminado» debajo
+    un follower atrasado: S₁ tiene dos entradas, pero el líder S₂ ya eliminó las cinco primeras de su log y no se las puede mandar
     <span class="figura-ref">notas pág. 5, fig. 2 / pizarra pág. 6, fig. 1</span>
   </figcaption>
 </figure>
@@ -85,10 +85,10 @@ Le envía una operación diferente, `InstallSnapshot`. Hasta este punto todo el 
 El receptor realiza dos acciones. La primera: en el caso habitual su log ya no le resulta útil y puede eliminarlo por completo. Hay una excepción: si el snapshot cubre solo un prefijo de su log —por ejemplo, por una retransmisión—, conserva las entradas posteriores al snapshot (figura 13 del paper). La segunda: recibe el snapshot, lo almacena en algún lugar —quizás ni siquiera lo almacene— y se lo transfiere a la capa de aplicación, que debe restaurarlo. A esa altura vamos a estar con un snapshot en la posición 12 del log anterior, porque ese 12 es lo que nos lo indica. Y después falta lo que va del 13 en adelante, que el líder debe enviarle para que lo aplique. Eso viaja por separado: la operación nueva transporta únicamente el snapshot, junto con el índice y el término hasta los que está aplicado, y si el snapshot es grande se divide en fragmentos y viaja en varios mensajes. Las entradas siguientes vuelven por el `AppendEntries` habitual, con el mecanismo que ya conocemos, una vez que el follower quedó posicionado en el 12.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-06/install-snapshot.svg' | relative_url }}" alt="El líder envía su snapshot al follower con InstallSnapshot">
+  <img src="{{ '/assets/clase-06/install-snapshot.svg' | relative_url }}" alt="El líder le manda su snapshot al follower con InstallSnapshot">
   <figcaption>
     <span class="figura-label">Figura</span>
-    las dos cajas de líder y follower: el líder le manda su snapshot del 12 con `InstallSnapshot` (①), el follower lo pasa a su aplicación, y después le llegan por `AppendEntries` las entradas desde el 13 (②) a su log nuevo
+    InstallSnapshot: el líder le manda al follower su snapshot del 12, que pasa a la aplicación, y después le manda por AppendEntries las entradas desde el 13
     <span class="figura-ref">notas pág. 5, fig. 3 / pizarra pág. 6, fig. 2</span>
   </figcaption>
 </figure>

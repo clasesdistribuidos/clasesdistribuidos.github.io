@@ -40,10 +40,10 @@ El escenario concreto es el peor que puede ocurrirnos: el follower le responde a
 Aquí conviene un cambio de perspectiva que ordena todo el asunto: estas situaciones siempre hay que analizarlas desde el punto de vista del cliente, y en este caso hay que considerar que el líder es el cliente que le está enviando datos al follower. Si el follower responde OK, el líder cuenta con esa garantía: el OK significa que la entrada está en el disco del otro, no en su memoria.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-06/lider-persiste-y-responde.svg' | relative_url }}" alt="El líder recibe la entrada, la replica y recibe el OK">
+  <img src="{{ '/assets/clase-06/lider-persiste-y-responde.svg' | relative_url }}" alt="El líder persiste la entrada, la replica y recibe el OK">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el líder —doble círculo, con la marca verde— recibe la entrada del cliente C₁ (1), la guarda en su disco (2) y se la envía al follower (3), que la guarda en el suyo (4) y recién entonces responde OK (5): el líder como cliente del follower
+    el líder como cliente del follower: recibe la entrada de C₁ y la guarda en su disco; se la manda al follower, que también la guarda en el suyo, y recién entonces le responde OK
     <span class="figura-ref">pizarra pág. 4, fig. 1</span>
   </figcaption>
 </figure>
