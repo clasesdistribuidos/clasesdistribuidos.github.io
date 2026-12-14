@@ -196,9 +196,11 @@ clase 6, con `x=` e `y=` en bp en las opciones del dibujo). Las vistas previas s
 miran a 144 dpi, que es como se ve el SVG al 100 %.
 
 Se adopta figura por figura, cuando el usuario elige el redibujo. Hoy usan SVG
-la clase 1 (salvo `clusters`, `titanic-inundacion` y `aws-s3-comunicado`, que
-son fotos y capturas, y `memoria-dispositivos`, que pasó a ser una tabla en la
-página: una figura también puede terminar así en vez de redibujarse), la clase
+la clase 1 (salvo `clusters` y `aws-s3-comunicado`, que son fotos y
+capturas; `titanic-plano-lateral`, el plano de 1911 en dominio público que
+reemplazó al diagrama con copyright de la pizarra; y `memoria-dispositivos`,
+que pasó a ser una tabla en la página: una figura también puede terminar así
+en vez de redibujarse), la clase
 2 (salvo `leslie-lamport` y `dean-y-ghemawat`, que son fotos, y
 `tweet-jeff-dean`, que es una captura), la clase 3, la
 clase 4 (`coordinador-por-dentro` salió del apunte), la clase 5, la clase 6
