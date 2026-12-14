@@ -28,7 +28,7 @@ La razón es que así es más fácil. La alternativa sería pasarle al coordinad
 Del lado del coordinador, lo primero que hace cuando recibe un job es armarse un plan de trabajo con los parámetros que ya conocemos: con tres mappers y dos reducers, una primera fase con M1, M2 y M3 —cada uno con su input— y una segunda con R1 y R2.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-02/figure-1-anotada.jpg' | relative_url }}" alt="La Figure 1 del paper anotada">
+  <img src="{{ '/assets/clase-02/figure-1-anotada.svg' | relative_url }}" alt="La Figure 1 del paper: el esquema de ejecución">
   <figcaption>
     <span class="figura-label">Figura</span>
     la Figure 1 del paper anotada — el coordinador sobre el master, los heartbeats sobre la flecha del worker hacia él, y al costado el plan de trabajo en dos fases: primero M1, M2 y M3 con el worker 1 asignado a M1, después R1 y R2
