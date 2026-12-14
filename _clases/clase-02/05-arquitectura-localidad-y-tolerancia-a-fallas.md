@@ -31,7 +31,7 @@ Del lado del coordinador, lo primero que hace cuando recibe un job es armarse un
   <img src="{{ '/assets/clase-02/figure-1-anotada.svg' | relative_url }}" alt="La Figure 1 del paper: el esquema de ejecución">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la Figure 1 del paper anotada — el coordinador sobre el master, los heartbeats sobre la flecha del worker hacia él, y al costado el plan de trabajo en dos fases: primero M1, M2 y M3 con el worker 1 asignado a M1, después R1 y R2
+    el esquema de ejecución de MapReduce, la figura 1 del paper: el programa del usuario lanza al master y a los workers, el master les asigna maps y reduces, los mappers leen sus splits y escriben en el disco local, y los reducers leen de ahí y escriben el output
     <span class="figura-ref">pizarra pág. 10</span>
   </figcaption>
 </figure>
