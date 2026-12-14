@@ -128,6 +128,10 @@ se quedan: la primera es el pie, la segunda dice de dónde salió el dibujo.
 
 El `alt` va corto: el pie ya describe la figura en detalle y está ahí al lado.
 
+Dos fotos en una misma figura van lado a lado y a la misma altura: los dos
+`<img>` adentro de un `<div class="figura-fotos">`, cada uno con
+`style="--ar: <ancho/alto>"` (ver `rack-google-1999` en la clase 1).
+
 **Código pendiente.** La misma estructura, con `class="figura figura-codigo"` y
 la etiqueta `Código pendiente`.
 
@@ -196,9 +200,10 @@ clase 6, con `x=` e `y=` en bp en las opciones del dibujo). Las vistas previas s
 miran a 144 dpi, que es como se ve el SVG al 100 %.
 
 Se adopta figura por figura, cuando el usuario elige el redibujo. Hoy usan SVG
-la clase 1 (salvo `clusters` y `aws-s3-comunicado`, que son fotos y
-capturas; `titanic-plano-lateral`, el plano de 1911 en dominio público que
-reemplazó al diagrama con copyright de la pizarra; y `memoria-dispositivos`,
+la clase 1 (salvo `aws-s3-comunicado`, que es una captura; `rack-google-1999`
+y `datacenter-bing-maps`, dos fotos CC BY de Wikimedia Commons, y
+`titanic-plano-lateral`, el plano de 1911 en dominio público, que reemplazaron
+a imágenes con copyright de la pizarra; y `memoria-dispositivos`,
 que pasó a ser una tabla en la página: una figura también puede terminar así
 en vez de redibujarse), la clase
 2 (salvo `leslie-lamport` y `dean-y-ghemawat`, que son fotos, y
