@@ -200,7 +200,7 @@ la clase 1 (salvo `clusters`, `titanic-inundacion` y `aws-s3-comunicado`, que
 son fotos y capturas, y `memoria-dispositivos`, que pasó a ser una tabla en la
 página: una figura también puede terminar así en vez de redibujarse), la clase
 2 (salvo `leslie-lamport` y `dean-y-ghemawat`, que son fotos, y
-`tweet-jeff-dean` y `figure-1-anotada`, que son capturas), la clase 3, la
+`tweet-jeff-dean`, que es una captura), la clase 3, la
 clase 4 (`coordinador-por-dentro` salió del apunte), la clase 5, la clase 6
 (con `eleccion-en-la-mitad-mayor` y las tres del ejemplo extenso, que salen de
 la figura 7 del paper, agregadas al apunte), la clase 7
