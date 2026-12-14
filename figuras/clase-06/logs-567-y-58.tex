@@ -1,0 +1,15 @@
+\input{estilo}
+% Mejorada: los tres logs como tiras, sin índices. La última entrada de cada
+% uno, la que decide la primera condición, recuadrada: el 7 de S1 en rojo, que
+% pierde aunque S1 sea el más largo, y los 8 en verde.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[x=28.8889bp, y=28bp, celda/.append style={minimum height=21bp}]
+  \foreach \s/\y in {1/2, 2/1, 3/0}
+    \node[font=\small, anchor=east] at (-0.25,\y+0.375) {S\textsubscript{\s}};
+  \tiracontorno[0.9]{s1}{(0,2)}{5,6,7}
+  \tiracontorno[0.9]{s2}{(0,1)}{5,8}
+  \tiracontorno[0.9]{s3}{(0,0)}{5,8}
+  \draw[acento, line width=1.3pt] (s1-3.south west) rectangle (s1-3.north east);
+  \foreach \s in {2,3} \draw[segundo, line width=1.3pt] (s\s-2.south west) rectangle (s\s-2.north east);
+\end{tikzpicture}\end{figura}
+\end{document}

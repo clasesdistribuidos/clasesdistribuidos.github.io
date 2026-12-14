@@ -1,0 +1,18 @@
+\input{estilo}
+% Mejorada: los dos logs alineados por índice. Las primeras cinco entradas de
+% S2, el líder, ya se eliminaron: en gris punteado, con la llave. S1 necesita
+% la 3, que ya no existe.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[x=28.8889bp, y=28bp, celda/.append style={minimum height=21bp}]
+  \foreach \i in {1,...,8} \node[etiq] at ({(\i-1)*0.9+0.45},2.2) {\i};
+  \foreach \s/\y in {1/1.25, 2/0}
+    \node[font=\small, anchor=east] at (-0.25,\y+0.375) {S\textsubscript{\s}};
+  \node[etiq, anchor=east] at (-0.85,0.375) {líder};
+  \tiracontorno[0.9]{s1}{(0,1.25)}{3,3}
+  \begin{scope}[celda/.append style={draw=suave, dashed, text=suave}]
+    \tira[0.9]{e}{(0,0)}{3,3,3,3,3}
+  \end{scope}
+  \tiracontorno[0.9]{s2}{(4.5,0)}{3,3,3}
+  \draw[llave=6pt] (4.45,-0.12) -- (0.05,-0.12) node[midway, below=7pt, font=\small, text=tinta] {eliminado};
+\end{tikzpicture}\end{figura}
+\end{document}

@@ -1,0 +1,33 @@
+\input{estilo}
+% Mejorada: antes y después de compactar, en dos servidores partidos en app y
+% Raft, con el log en las mismas columnas. Antes: el estado de la app y el log
+% del 9 al 17, con el punto de snapshot después del 12. Después: el snapshot,
+% el mismo cilindro que el estado pero en verde y con su 12, y el log que
+% arranca en el 13, con lo anterior como fantasma. Medidas enteras en bp.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[x=30bp, y=30bp, celda/.append style={minimum height=15bp, minimum width=15bp, font=\footnotesize}]
+  \newcommand\servidor[1]{%
+    \draw[marco] (#1,0) rectangle ++(7,4.2);
+    \draw (#1,2.4) -- ++(7,0);
+    \node[etiq, anchor=north west] at (#1+0.1,4.1) {app};
+    \node[etiq, anchor=north west] at (#1+0.1,2.3) {Raft};
+    \node[bd] at (#1+6,3.3) {};}
+  % antes
+  \servidor{0}
+  \tiracontorno[0.5]{l}{(0.6,1.1)}{,,,,,,,,}
+  \foreach \i [count=\k] in {9,...,17} \node[etiq, font=\scriptsize] at (l-\k.north) [above=1pt] {\i};
+  \draw[marca, draw=segundo] (l-4.south east) -- (l-4.north east);
+  \draw[msg, draw=segundo] ($(l-4.south east)+(0,-0.5)$) node[etiq, text=segundo, below=1pt] {punto de snapshot} -- ($(l-4.south east)+(0,-0.05)$);
+  % después
+  \draw[implica] (7.3,2.1) -- (8.1,2.1);
+  \servidor{8.4}
+  \begin{scope}[celda/.append style={draw=suave, dashed}]
+    \foreach \k in {1,...,4} \node[celda] at ({9.0+(\k-1)*0.5},1.1) {};
+  \end{scope}
+  \tiracontorno[0.5]{c}{(11.0,1.1)}{,,,,}
+  \foreach \i [count=\k] in {13,...,17} \node[etiq, font=\scriptsize] at (c-\k.north) [above=1pt] {\i};
+  \node[bd, draw=segundo, cylinder body fill=segundo!12, cylinder end fill=segundo!6] (snap) at (14.4,1.2) {};
+  \node[etiq, draw=segundo, text=segundo, inner sep=1.5bp, anchor=south east] at (snap.north west) {12};
+  \draw[respuesta, draw=segundo] (14.4,2.75) -- (snap.north);
+\end{tikzpicture}\end{figura}
+\end{document}

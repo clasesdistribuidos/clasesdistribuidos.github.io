@@ -2,10 +2,24 @@
 \usepackage{tikz}
 \pagestyle{empty}
 \newsavebox\fig
-\newenvironment{figura}{\begin{lrbox}{\fig}}{\end{lrbox}%
-  \paperwidth=\dimexpr\wd\fig+12pt\relax \paperheight=\dimexpr\ht\fig+\dp\fig+12pt\relax
+% El borde de la figura cae en un punto PostScript (bp) entero, y el margen es
+% de 6 bp: así una línea en una coordenada entera en bp cae siempre en la misma
+% fracción de píxel, horizontal o vertical, y todas se ven del mismo grosor
+% (en el sitio 1 bp son 2 px). Hace falta además que las medidas de la figura
+% sean enteras en bp, como las celdas de la clase 6.
+\makeatletter
+% (pgf acumula el contorno en registros globales y esto corre adentro de un
+% grupo: de ahí los \global)
+\newcommand\figurabp{\tikzset{every picture/.append style={execute at end picture={%
+  \pgfmathsetlength\pgf@picminx{floor(\pgf@picminx/1bp)*1bp}\global\pgf@picminx=\pgf@picminx
+  \pgfmathsetlength\pgf@picminy{floor(\pgf@picminy/1bp)*1bp}\global\pgf@picminy=\pgf@picminy
+  \pgfmathsetlength\pgf@picmaxx{ceil(\pgf@picmaxx/1bp)*1bp}\global\pgf@picmaxx=\pgf@picmaxx
+  \pgfmathsetlength\pgf@picmaxy{ceil(\pgf@picmaxy/1bp)*1bp}\global\pgf@picmaxy=\pgf@picmaxy}}}}
+\makeatother
+\newenvironment{figura}{\begin{lrbox}{\fig}\figurabp}{\end{lrbox}%
+  \paperwidth=\dimexpr\wd\fig+12bp\relax \paperheight=\dimexpr\ht\fig+\dp\fig+12bp\relax
   \pagewidth=\paperwidth \pageheight=\paperheight \hoffset=-1in \voffset=-1in
-  \shipout\vbox{\kern6pt\hbox{\kern6pt\usebox\fig}}}
+  \shipout\vbox{\kern6bp\hbox{\kern6bp\usebox\fig}}}
 \usepackage{fontspec}
 % CM Bright, la letra de las figuras de las Feynman Lectures, en su versión
 % OpenType (CMU Bright, de cm-unicode). Las OTF están en figuras/fuentes/ y

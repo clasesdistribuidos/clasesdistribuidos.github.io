@@ -139,8 +139,12 @@
 
 % Una tira de celdas, como el log: \tira[ancho]{nombre}{(origen)}{a, b, {x\\y}}.
 % El origen es la esquina de abajo a la izquierda; deja los nodos nombre-1, …
-\newcommand\tira[4][1.4]{\foreach \c [count=\i] in {#4}
-  \node[celda, minimum width=#1cm] (#2-\i) at ($#3+({(\i-1)*#1},0)$) {\c};}
+% El ancho va en la unidad x del dibujo, cm si no se cambió (clase 6: con
+% x=28bp y anchos enteros en bp las líneas caen parejas en píxeles; ver estilo.tex).
+\makeatletter
+\newcommand\tira[4][1.4]{\pgfpointxy{#1}{0}\edef\tiraW{\the\pgf@x}\foreach \c [count=\i] in {#4}
+  \node[celda, minimum width=\tiraW] (#2-\i) at ($#3+({(\i-1)*#1},0)$) {\c};}
+\makeatother
 
 % clase 3: la misma tira, pero con el contorno y los separadores trazados una
 % sola vez. En \tira cada celda dibuja su borde, y el que comparten dos celdas
@@ -149,7 +153,7 @@
   \tira[#1]{#2}{#3}{#4}\end{scope}
   \foreach \c [count=\i] in {#4} {\xdef\tiraK{\i}}
   \draw (#2-1.south west) rectangle (#2-\tiraK.north east);
-  \foreach \i in {2,...,\tiraK} \draw (#2-\i.south west) -- (#2-\i.north west);}
+  \ifnum\tiraK>1 \foreach \i in {2,...,\tiraK} \draw (#2-\i.south west) -- (#2-\i.north west);\fi}
 
 % El filete bajo el encabezado de una \matrix[tabla]: \filete{t}{columnas}
 \newcommand\filete[2]{\draw ($(#1-1-1.south west)+(-2mm,0)$) -- ($(#1-1-#2.south east)+(2mm,0)$);}
@@ -273,3 +277,20 @@
       \fi
     }}
 \end{scope}}
+
+% clase 6
+% Un pedido y su respuesta entre dos nodos, como dos flechas paralelas:
+% la ida sólida de a a b, la vuelta punteada de b a a, cada rótulo de su lado.
+%   \idayvuelta[opciones]{a}{b}{rótulo de la ida}{rótulo de la vuelta}
+% Las flechas se acortan 4,6 mm, el radio de un nodo; para otra cosa, pasar
+% shorten <=…, shorten >=… en las opciones. Las opciones valen para las dos.
+\newcommand\idayvuelta[5][]{%
+  \draw[msg, shorten <=4.6mm, shorten >=4.6mm, #1] ($(#2)!1.3mm!90:(#3)$) --
+    node[etiq, auto] {#4} ($(#3)!1.3mm!-90:(#2)$);
+  \draw[respuesta, shorten <=4.6mm, shorten >=4.6mm, #1] ($(#3)!1.3mm!90:(#2)$) --
+    node[etiq, auto] {#5} ($(#2)!1.3mm!-90:(#3)$);}
+% La entrada guardada en el log de un nodo, la marca verde de la
+% pizarra, en el centro del nodo: \entrada{n}
+\newcommand\entrada[1]{\fill[segundo] (#1) circle (2.2pt);}
+% (en un \foreach, entre llaves: \foreach \i in {1,2} {\entrada{s\i}}; sin
+% ellas el \foreach se come todo hasta el próximo punto y coma)

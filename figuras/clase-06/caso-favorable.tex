@@ -1,0 +1,17 @@
+\input{estilo}
+% Mejorada: dos logs que coinciden en el índice 11, los dos con un 3. Las dos
+% celdas en verde; el líder, S2, le manda el 6 al
+% índice 12 de S1. Las celdas iguales a la tabla del AppendEntries.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[x=28.8889bp, y=28bp, celda/.append style={minimum height=21bp}]
+  \foreach \i in {10,...,12} \node[etiq] at ({(\i-10)*0.9+0.45},2.3) {\i};
+  \foreach \s/\y in {1/1.25, 2/0}
+    \node[font=\small, anchor=east] at (-0.25,\y+0.375) {S\textsubscript{\s}};
+  \node[etiq, anchor=east] at (-0.85,0.375) {líder};
+  \tiracontorno[0.9]{s1}{(0,1.25)}{3,3}
+  \tiracontorno[0.9]{s2}{(0,0)}{3,3,6}
+  \foreach \s in {1,2} \draw[segundo, line width=1.3pt] (s\s-2.south west) rectangle (s\s-2.north east);
+  \draw[suave, dashed] (1.8,1.25) rectangle ++(0.9,0.75);
+  \draw[msg] (s2-3.east) to[out=0, in=0, looseness=1.6] (2.7,1.625);
+\end{tikzpicture}\end{figura}
+\end{document}
