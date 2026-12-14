@@ -28,10 +28,10 @@ Empecemos con el ejemplo habitual de cinco nodos, con el que se visualiza casi t
 El líder les envía esa entrada a dos vecinos con un `AppendEntries`. Los dos la agregan a su log y responden afirmativamente. Con esas dos respuestas el líder comitea la entrada, y recién entonces le responde OK al cliente. Ese OK significa que la entrada está comiteada, es decir, que está por lo menos en una mayoría de nodos.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-06/cluster-put-y-ack.png' | relative_url }}" alt="Cluster de cinco con el líder recibiendo un PUT y replicándolo">
+  <img src="{{ '/assets/clase-06/cluster-put-y-ack.svg' | relative_url }}" alt="Cluster de cinco con el líder recibiendo un PUT y replicándolo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    cluster de cinco nodos, el líder al centro marcado con doble círculo, el cliente C1 enviándole un PUT, flechas AE hacia dos vecinos y OK de vuelta, más el OK final al cliente; tres nodos con marca verde y dos vacíos
+    cluster de cinco nodos con el líder S1 —doble círculo— recibiendo el PUT del cliente C1 y respondiéndole OK, el AE hacia S2 y S5 con su OK de vuelta; los tres con la marca verde de la entrada y los otros dos vacíos
     <span class="figura-ref">notas pág. 1, fig. 1 / pizarra pág. 1, fig. 1</span>
   </figcaption>
 </figure>
@@ -43,10 +43,10 @@ Fijemos el estado antes de introducir la falla. El líder está actualizado y do
 La primera falla que introducimos es una partición de red, de manera tal que el líder queda de un lado con un solo vecino y los otros tres quedan del otro lado.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-06/cluster-particionado.png' | relative_url }}" alt="El cluster de cinco cruzado por una partición">
+  <img src="{{ '/assets/clase-06/cluster-particionado.svg' | relative_url }}" alt="El cluster de cinco cruzado por una partición">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el mismo cluster de cinco cruzado por la línea roja de la partición, con el líder viejo y un follower de un lado y tres nodos del otro
+    el mismo cluster de cinco cruzado por la línea roja de la partición: de un lado el líder viejo S1 y S2, a quien el cliente le sigue hablando; del otro S3, S4 y S5, con S5 como líder nuevo
     <span class="figura-ref">notas pág. 1, fig. 2 / pizarra pág. 1, fig. 2</span>
   </figcaption>
 </figure>
@@ -91,11 +91,12 @@ El resto del proceso es ordenado. El candidato les envía `RequestVote` a los ot
 
 La dirección de la asimetría es fácil de confundir mirando el diagrama. El nodo que tiene la marca verde nunca vota a favor del candidato desactualizado: siempre lo rechaza. Es al revés: son los desactualizados los que votan a favor del actualizado.
 
-<figure class="figura">
+<figure class="figura figura-con-imagen">
+  <img src="{{ '/assets/clase-06/eleccion-en-la-mitad-mayor.svg' | relative_url }}" alt="S4 candidato del lado mayor de la partición">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la mitad mayor de la partición eligiendo líder, con el candidato desactualizado juntando su voto propio y el del otro desactualizado y recibiendo un NO del nodo con la marca verde, y al costado la secuencia de términos 7, 8 vacante y 9
-    <span class="figura-ref">notas pág. 1, fig. 2</span>
+    la mitad mayor de la partición eligiendo líder: S4, desactualizado, se postula; S3, también desactualizado, le dice que sí, y S5, que tiene la marca verde, le dice que no. S1 y S2 quedan en gris del otro lado
+    <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>
 
@@ -114,10 +115,10 @@ Los cuatro nodos que quedan dejan de recibir heartbeats y van a iniciar una elec
 Numeremos los nodos: S2, S3, S4 y S5 son los cuatro que siguen en funcionamiento, y S2 es el que tiene la marca verde.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-06/lider-caido.jpg' | relative_url }}" alt="Cluster de cinco con el líder S1 tachado">
+  <img src="{{ '/assets/clase-06/lider-caido.svg' | relative_url }}" alt="Cluster de cinco con el líder S1 caído">
   <figcaption>
     <span class="figura-label">Figura</span>
-    cluster de cinco nodos con el líder S1 tachado en rojo, S2 con la marca verde y S3, S4 y S5 vacíos
+    cluster de cinco nodos con el líder S1 caído, en gris y punteado, la entrada solo en S1 y en S2, y S3, S4 y S5 vacíos
     <span class="figura-ref">notas pág. 1, fig. 3</span>
   </figcaption>
 </figure>
@@ -137,10 +138,10 @@ Ese es el primer caso, y el más llamativo de los dos: muestra bien las situacio
 El caso sencillo es que el candidato sea, por ejemplo, S3. Les envía `RequestVote` a todos. S2 lo rechaza, porque S3 no está más actualizado que él, pero S4 y S5 votan a favor, y con esos dos votos se transforma en el nuevo líder. Tres de los cuatro ya están sincronizados entre sí, así que con ellos no hay nada que hacer; con el restante sí: el nuevo líder le va a eliminar esa entrada a S2.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-06/candidato-si-y-no.png' | relative_url }}" alt="S3 candidato recibiendo dos sí y un no">
+  <img src="{{ '/assets/clase-06/candidato-si-y-no.svg' | relative_url }}" alt="S3 candidato recibiendo dos sí y un no">
   <figcaption>
     <span class="figura-label">Figura</span>
-    cluster de cinco con S1 tachado, S3 rotulado como candidato, flechas rotuladas &quot;sí&quot; hacia S4 y S5 y una flecha rotulada &quot;NO&quot; hacia S2
+    el mismo cluster con S1 caído y S3 candidato: S4 y S5 le responden que sí y S2, que tiene la marca verde, le responde que no
     <span class="figura-ref">pizarra pág. 2, fig. 1</span>
   </figcaption>
 </figure>

@@ -188,13 +188,22 @@ La letra imita la de las figuras de las *Feynman Lectures*: Computer Modern
 Bright, con los rótulos en mayúsculas y las variables en oblicua minúscula.
 Las fuentes están en `figuras/fuentes/`, así que compila sin instalar nada.
 
+En una grilla —un log, una tabla— las líneas salen del mismo grosor en
+pantalla solo si caen en coordenadas enteras en bp: en el sitio 1 bp son 2 px,
+y una línea que cae entre dos píxeles se ve más gruesa. `estilo.tex` lleva el
+borde de la figura a un bp entero; las medidas las pone cada figura (en la
+clase 6, con `x=` e `y=` en bp en las opciones del dibujo). Las vistas previas se
+miran a 144 dpi, que es como se ve el SVG al 100 %.
+
 Se adopta figura por figura, cuando el usuario elige el redibujo. Hoy usan SVG
 la clase 1 (salvo `clusters`, `titanic-inundacion` y `aws-s3-comunicado`, que
 son fotos y capturas, y `memoria-dispositivos`, que pasó a ser una tabla en la
 página: una figura también puede terminar así en vez de redibujarse), la clase
 2 (salvo `leslie-lamport` y `dean-y-ghemawat`, que son fotos, y
 `tweet-jeff-dean` y `figure-1-anotada`, que son capturas), la clase 3, la
-clase 4 (`coordinador-por-dentro` salió del apunte), la clase 5, la clase 7
+clase 4 (`coordinador-por-dentro` salió del apunte), la clase 5, la clase 6
+(con `eleccion-en-la-mitad-mayor` y las tres del ejemplo extenso, que salen de
+la figura 7 del paper, agregadas al apunte), la clase 7
 (`algoritmo-del-lock` pasó a ser un bloque de código, `servicio-como-caja-negra`
 y `anillo-consistent-hashing` salieron del apunte, y `ejemplo-4`,
 `servicio-de-configuracion` y `contador-distribuido` se partieron en dos
