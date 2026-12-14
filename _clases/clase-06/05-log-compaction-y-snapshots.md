@@ -63,7 +63,7 @@ Es una técnica similar a la de las bases de datos, aunque allí resulta más di
 
 Queda un último detalle, y es el que mayor dificultad va a presentar a la hora de implementar el trabajo práctico: eliminar entradas del log introduce un problema considerable.
 
-Veamos un ejemplo sencillo. Dos servidores, S1 y S2, y en algún lugar estará el tercero. S1 tiene apenas dos entradas; S2 tiene varias, pero las primeras están dibujadas en otro color, y ese color significa algo preciso: ese tramo del log fue eliminado, ya no existe, no está en disco ni en ningún otro lugar.
+Veamos un ejemplo sencillo. Dos servidores, S1 y S2, y en algún lugar estará el tercero. S1 tiene apenas dos entradas; S2 tiene varias, pero las primeras están dibujadas en línea de puntos, y eso significa algo preciso: ese tramo del log fue eliminado, ya no existe, no está en disco ni en ningún otro lugar.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-06/log-eliminado.svg' | relative_url }}" alt="Un follower atrasado frente a un log ya compactado">
