@@ -96,7 +96,9 @@ FIGURAS_POR_CLASE = {
         ("capas-osi-tcpip-materia",        ("pizarra", 4),  (30, 395, 1235, 950),    True),
         ("multiprocesador-vs-distribuido", ("pizarra", 5),  (60, 70, 1040, 580),     True),
         ("clusters",                       ("pizarra", 6),  (150, 190, 1105, 1490),  True),
-        ("titanic-inundacion",             ("pizarra", 7),  (145, 40, 1075, 845),    True),
+        # La pizarra pág. 7 (el diagrama de inundación de S. Halpern) no se recorta:
+        # tiene copyright. En su lugar va titanic-plano-lateral.png, el plano de
+        # 1911 en dominio público, bajado de Wikimedia Commons; no sale de acá.
         ("aws-s3-comunicado",              ("pizarra", 9),  (50, 215, 1180, 555),    True),
         # La pizarra pág. 8 quedó sin dibujo: el monigote está solo en las notas.
         ("transparencia-usuario",          ("notas", 3),    (420, 1550, 870, 1770),  False),
