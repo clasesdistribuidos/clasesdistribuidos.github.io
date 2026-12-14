@@ -1,0 +1,12 @@
+\input{estilo}
+% Mejorada: el pentágono de la sección, con S1, el líder, caído: gris y punteado, como en la clase 5; la entrada
+% quedó solo en S1 y en S2, así que no estaba comiteada.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[caido/.style={lider, draw=suave, fill=suave!25, double=suave!25, line width=0.6pt, dash pattern=on 3pt off 2.2pt}]
+  \foreach \i/\a/\f/\r in {1/162/caido/above, 2/234/nodo/below, 3/306/nodo/below,
+      4/18/nodo/right, 5/90/nodo/above}
+    \node[\f, label={[etiq]\r:S\textsubscript{\i}}] (s\i) at (\a:2) {};
+  \fill[suave] (s1) circle (2.2pt);
+  \entrada{s2}
+\end{tikzpicture}\end{figura}
+\end{document}

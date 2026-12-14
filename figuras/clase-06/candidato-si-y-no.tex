@@ -1,0 +1,17 @@
+\input{estilo}
+% Mejorada: el pentágono de la sección. S3, candidato, les pide el voto a los
+% otros tres: S4 y S5 responden que sí y S2, que tiene la entrada, que no.
+% La respuesta va en la flecha de vuelta, punteada.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[caido/.style={lider, draw=suave, fill=suave!25, double=suave!25, line width=0.6pt, dash pattern=on 3pt off 2.2pt}]
+  \foreach \i/\a/\f/\r in {1/162/caido/above, 2/234/nodo/below, 3/306/nodo/below,
+      4/18/nodo/right, 5/90/nodo/above}
+    \node[\f, label={[etiq]\r:S\textsubscript{\i}}] (s\i) at (\a:2) {};
+  \fill[suave] (s1) circle (2.2pt);
+  \entrada{s2}
+  \node[font=\small] at (s3) {\var{C}};
+  \idayvuelta{s3}{s4}{}{sí}
+  \idayvuelta{s3}{s5}{}{sí}
+  \idayvuelta[text=acento]{s3}{s2}{}{no}
+\end{tikzpicture}\end{figura}
+\end{document}

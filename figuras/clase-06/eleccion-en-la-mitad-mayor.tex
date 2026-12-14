@@ -1,0 +1,21 @@
+\input{estilo}
+% Agregada: no está en la pizarra ni en las notas; el profesor la contó de
+% palabra. El pentágono de las figuras anteriores, con la mitad menor en gris.
+% S4, desactualizado, es candidato en el término 8: S3 lo vota y S5, el que
+% tiene la entrada, lo rechaza.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \foreach \i/\a/\f/\r in {3/306/nodo/below, 4/18/nodo/right, 5/90/nodo/above}
+    \node[\f, label={[etiq]\r:S\textsubscript{\i}}] (s\i) at (\a:2) {};
+  \begin{scope}[draw=suave, text=suave]
+    \node[lider, draw=suave, label={[etiq, text=suave]above:S\textsubscript{1}}] (s1) at (162:2) {};
+    \node[nodo, draw=suave, label={[etiq, text=suave]below:S\textsubscript{2}}] (s2) at (234:2) {};
+  \end{scope}
+  \foreach \i in {1,2} \fill[segundo!45] (s\i) circle (2.2pt);
+  {\entrada{s5}}
+  \node[font=\small] at (s4) {\var{C}};
+  \pic[rotate=12, yscale=3.6] at (-0.35,0.2) {particion};
+  \idayvuelta{s4}{s3}{}{sí}
+  \idayvuelta[text=acento]{s4}{s5}{}{no}
+\end{tikzpicture}\end{figura}
+\end{document}

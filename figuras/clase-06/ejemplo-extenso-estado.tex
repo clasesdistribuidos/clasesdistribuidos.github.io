@@ -1,0 +1,38 @@
+\input{estilo}
+% Agregada: no está en la pizarra; la figura 7 del paper, que el profesor
+% dibujó en vivo y no quedó en el export. Índices 1 a 12, el líder caído
+% arriba (gris y punteado, como el nodo caído de la clase 5) y A a F debajo.
+% Generada junto con comiteadas: medidas enteras en bp, ver estilo.tex.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[x=1bp, y=1bp, celda/.append style={minimum height=18bp, font=\footnotesize}]
+  \foreach \i in {1,...,12} \node[etiq] at ({(\i-0.5)*21},28) {\i};
+  \node[font=\small, anchor=east] at (-6,9) {\textcolor{suave}{líder}};
+  \begin{scope}[draw=suave, dash pattern=on 3bp off 2bp, celda/.append style={fill=suave!25}]
+    \tiracontorno[21]{rL}{(0,0)}{1,1,1,4,4,5,5,6,6,6}
+  \end{scope}
+  \node[font=\small, anchor=east] at (-6,-23) {A};
+  \begin{scope}[celda/.append style={fill=white}]
+    \tiracontorno[21]{rA}{(0,-32)}{1,1,1,4,4,5,5,6,6}
+  \end{scope}
+  \node[font=\small, anchor=east] at (-6,-47) {B};
+  \begin{scope}[celda/.append style={fill=white}]
+    \tiracontorno[21]{rB}{(0,-56)}{1,1,1,4}
+  \end{scope}
+  \node[font=\small, anchor=east] at (-6,-71) {C};
+  \begin{scope}[celda/.append style={fill=white}]
+    \tiracontorno[21]{rC}{(0,-80)}{1,1,1,4,4,5,5,6,6,6,6}
+  \end{scope}
+  \node[font=\small, anchor=east] at (-6,-95) {D};
+  \begin{scope}[celda/.append style={fill=white}]
+    \tiracontorno[21]{rD}{(0,-104)}{1,1,1,4,4,5,5,6,6,6,7,7}
+  \end{scope}
+  \node[font=\small, anchor=east] at (-6,-119) {E};
+  \begin{scope}[celda/.append style={fill=white}]
+    \tiracontorno[21]{rE}{(0,-128)}{1,1,1,4,4,4,4}
+  \end{scope}
+  \node[font=\small, anchor=east] at (-6,-143) {F};
+  \begin{scope}[celda/.append style={fill=white}]
+    \tiracontorno[21]{rF}{(0,-152)}{1,1,1,2,2,2,3,3,3,3,3}
+  \end{scope}
+\end{tikzpicture}\end{figura}
+\end{document}

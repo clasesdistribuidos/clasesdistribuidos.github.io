@@ -26,10 +26,10 @@ La primera: el término de la última entrada del log del candidato tiene que se
 Enunciado así, de manera escueta, confunde más de lo que aclara. Veamos un ejemplo de tres servidores, sin índices porque no son relevantes: lo único que importa son los términos. S1 tiene tres entradas, de los términos 5, 6 y 7; S2 tiene dos, de los términos 5 y 8; S3 tiene lo mismo que S2. El contraste es lo que interesa: S1 es el más largo, pero su última entrada es del término 7; los otros dos son más cortos, pero su última entrada es del 8.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-06/logs-567-y-58.png' | relative_url }}" alt="Logs 5 6 7, 5 8 y 5 8">
+  <img src="{{ '/assets/clase-06/logs-567-y-58.svg' | relative_url }}" alt="Logs 5 6 7, 5 8 y 5 8">
   <figcaption>
     <span class="figura-label">Figura</span>
-    tabla de logs de S1, S2 y S3 con los términos `5 6 7` / `5 8` / `5 8`, sin índices
+    tres logs para la restricción de elección: S₁ tiene el más largo, pero su última entrada es del término 7; la de S₂ y la de S₃ es del 8, y por eso son ellos los que pueden ser elegidos
     <span class="figura-ref">notas pág. 3, fig. 1 / pizarra pág. 3, fig. 2</span>
   </figcaption>
 </figure>
@@ -45,10 +45,10 @@ El razonamiento inmediato es equivocado, y vale la pena verlo caer. Podría pens
 Y con eso ya estamos en el término ocho. ¿Cómo lo saben los nodos? Porque estuvieron intercambiando mensajes mientras votaban previamente, y esos mensajes les fueron informando el término.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-06/traza-cronologica.jpg' | relative_url }}" alt="Secuencia de fallas y elecciones que lleva a esos logs">
+  <img src="{{ '/assets/clase-06/traza-cronologica.svg' | relative_url }}" alt="La secuencia de caídas y elecciones que lleva a esos logs">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la traza cronológica de cómo se llega a esa tabla — S1 líder escribe el 6, falla, se recupera, vuelve a ser líder y escribe el 7, falla, y S2 es elegido líder en el término 8 con S3 actualizando su término; términos recuadrados, líneas verdes para &quot;líder/recuperación&quot; y rojas para &quot;falla&quot;
+    cómo se llega a esos logs: S₁, líder, replica el 5; después escribe el 6 y el 7, cada uno en un término distinto, y se cae antes de replicarlos; en el término 8 S₂ es elegido líder y su 8 llega a S₃
     <span class="figura-ref">notas pág. 3, fig. 2</span>
   </figcaption>
 </figure>
@@ -65,11 +65,12 @@ Veamos ahora el ejemplo más extenso y complejo del paper: la figura 7. Un clust
 
 Fijemos el estado, porque sin tenerlo presente nada de lo que sigue puede seguirse. Quedan seis máquinas y vamos a observar los índices 1 a 12. La que cayó tenía diez entradas: tres del término 1, dos del 4, dos del 5 y tres del 6. A tiene nueve: lo mismo, salvo que le falta la última, así que su última entrada es del término 6. B tiene cuatro: los tres 1 y un 4. C tiene once: todo lo de la máquina caída más una entrada adicional del término 6, cuatro 6 en total, con lo cual su última también es del 6. D tiene doce: hasta el índice 10 lo mismo que la caída, y después dos entradas del término 7. E tiene siete: tres 1 y cuatro 4. Y F, la inferior, tiene once, y son las que más se apartan del resto: tres 1, tres 2 y cinco 3, así que su última entrada es del término 3.
 
-<figure class="figura">
+<figure class="figura figura-con-imagen">
+  <img src="{{ '/assets/clase-06/ejemplo-extenso-estado.svg' | relative_url }}" alt="Los logs de la figura 7 del paper">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el estado inicial del ejemplo extenso — el cluster de siete con el líder caído arriba y los logs de A, B, C, D, E y F sobre los índices 1 a 12
-    <span class="figura-ref">figura 7 del paper</span>
+    el ejemplo extenso, la figura 7 del paper: siete máquinas, el líder caído arriba, en gris, y los logs de A a F sobre los índices 1 a 12
+    <span class="figura-ref">agregada al apunte a partir de la figura 7 del paper; no está en la pizarra</span>
   </figcaption>
 </figure>
 
@@ -89,11 +90,12 @@ El caso de D lo muestra con claridad. La máquina de los 7 también puede ser el
 
 Observemos el mismo diagrama desde otro ángulo y preguntémonos cuáles entradas estaban comiteadas. Las tres primeras, las del término 1, están en todos los nodos. El 4 está en muchos lugares. Los dos 5 están en cinco máquinas. Y los dos 6 también alcanzan mayoría, y para esa cuenta hay que contar a la máquina que cayó. De los índices 1 a 9, entonces, todo está comiteado, y esas son las entradas que no podrían eliminarse nunca. Del índice 10 en adelante ya no hay garantía alguna.
 
-<figure class="figura">
+<figure class="figura figura-con-imagen">
+  <img src="{{ '/assets/clase-06/ejemplo-extenso-comiteadas.svg' | relative_url }}" alt="Las entradas comiteadas del ejemplo extenso">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el mismo ejemplo con la línea que marca las entradas comiteadas — los índices 1 a 9, contando el log de la máquina caída para la cuenta de mayorías; del 10 en adelante, sin garantía
-    <span class="figura-ref">figura 7 del paper</span>
+    lo comiteado en el ejemplo extenso: hasta el índice 9, las entradas del líder están en una mayoría de los siete, contando el log de la máquina caída; del 10 en adelante no hay garantía
+    <span class="figura-ref">agregada al apunte a partir de la figura 7 del paper; no está en la pizarra</span>
   </figcaption>
 </figure>
 
@@ -129,11 +131,12 @@ Y como todo se conecta con todo, este ejemplo se cierra sobre el primero de la c
 
 Y si cae también esa máquina, la última que tenía el log completo, entonces ya no va a elegirse ningún líder, porque se supera el límite de la mayoría: quedan tres máquinas en funcionamiento y necesitamos por lo menos cuatro para poder seguir avanzando. En ese punto el sistema queda bloqueado, sin líder. Y eso es lo importante: no se trata de que se elija un líder que elimine entradas comiteadas, sino de que no se elige ninguno.
 
-<figure class="figura">
+<figure class="figura figura-con-imagen">
+  <img src="{{ '/assets/clase-06/ejemplo-extenso-truncado.svg' | relative_url }}" alt="A, ya líder, sincroniza a C y a F">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la asimetría del truncado sobre el ejemplo extenso — arriba, C aceptando en el índice 10 la entrada del término 8 con `prevLogIndex` 9 y `prevLogTerm` 6 y truncando en un solo paso los dos 6 que le sobraban; abajo, F rechazando índice por índice hasta el punto de coincidencia y recibiendo después el bloque completo
-    <span class="figura-ref">figura 7 del paper</span>
+    truncar y rebobinar: A, ya líder, le manda a C la entrada del término 8 con prevLogIndex = 9, y C, que coincide ahí, descarta en un solo paso los dos 6 que le sobraban; con F retrocede de a un índice hasta el 3 y después le manda todo el bloque desde el 4
+    <span class="figura-ref">agregada al apunte a partir de la figura 7 del paper; no está en la pizarra</span>
   </figcaption>
 </figure>
 
