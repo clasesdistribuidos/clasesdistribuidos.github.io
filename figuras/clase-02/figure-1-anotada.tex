@@ -1,0 +1,48 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}[x=0.016cm, y=-0.0145cm,
+    el/.style={ellipse, draw=tinta, fill=white, minimum width=13mm, minimum height=6.5mm, inner sep=1pt, font=\small},
+    gris/.style={->, draw=suave, line width=0.5pt},
+    asig/.style={->, dotted, line width=0.8pt},
+    paso/.style={etiq, font=\scriptsize, fill=white, inner sep=1pt},
+    sp/.style={draw=tinta, fill=relleno, minimum width=13mm, minimum height=6.45mm, inner sep=0pt, outer sep=0pt, font=\scriptsize}]
+  % la figura 1 del paper, traducida
+  \node[el, align=center, minimum width=17mm, minimum height=9mm, font=\scriptsize] (u) at (578,70) {programa\\del usuario};
+  \node[el] (m) at (578,237) {master};
+  \foreach \i/\y in {1/385, 2/533, 3/681} \node[el] (w\i) at (291,\y) {worker};
+  \foreach \i/\y in {1/468, 2/555} \node[el] (r\i) at (865,\y) {worker};
+  \foreach \i in {0,...,4} \node[sp] (s\i) at (67,{426+\i*44.5}) {split \i};
+  % los archivos intermedios en el disco local de cada mapper
+  \foreach \i/\y in {1/385, 2/533, 3/681} {
+    \draw[fill=relleno] (556,\y-33) rectangle (600,\y+33);
+    \draw (578,\y-33) -- (578,\y+33);
+    \coordinate (f\i) at (556,\y);  \coordinate (g\i) at (600,\y);
+  }
+  \foreach \i/\y in {0/463, 1/558}
+    \node[sp, minimum width=15mm, minimum height=8mm, align=center] (o\i) at (1117,\y) {output \i};
+  % (1) fork y (2) asignar
+  \draw[asig] (u) -- node[paso, pos=0.45] {(1) fork} (m);
+  \draw[asig] (u.south west) -- node[paso, pos=0.2] {(1) fork} (w1.north east);
+  \draw[asig] (u.south east) -- node[paso, pos=0.2] {(1) fork} (r1.north);
+  \draw[asig] (m.south west) -- node[paso, align=center, pos=0.45] {(2)\\asigna\\map} (w1.north east);
+  \draw[asig] (m.south east) -- node[paso, align=center, pos=0.4] {(2)\\asigna\\reduce} (r1.north);
+  % el camino de los datos que el paper destaca, y el resto en gris
+  \draw[->] (s2.east) -- node[paso, above] {(3) lee} (w2);
+  \draw[->] (w2) -- node[paso, above] {(4) escritura local} (f2);
+  \draw[->] (g2) -- node[paso, above=2pt, sloped, pos=0.5] {(5) lectura remota} (r1);
+  \draw[->] (r1) -- node[paso, above=2pt] {(6) escribe} (o0);
+  \draw[gris] (s0.east) to[out=0, in=180] (w1);
+  \draw[gris] (s1.east) to[out=0, in=220] (w1);
+  \draw[gris] (s3.east) to[out=0, in=200] (w2);
+  \draw[gris] (s3.east) to[out=0, in=110] (w3);
+  \draw[gris] (s4.east) to[out=0, in=200] (w2);
+  \draw[gris] (w1) -- (f1);  \draw[gris] (w3) -- (f3);
+  \draw[gris] (g1) to[out=0, in=160] (r1);  \draw[gris] (g1) to[out=0, in=150] (r2);
+  \draw[gris] (g2) -- (r2);
+  \draw[gris] (g3) to[out=0, in=200] (r1);  \draw[gris] (g3) to[out=0, in=210] (r2);
+  \draw[gris] (r2) -- (o1);
+  % los rótulos de las columnas
+  \foreach \x/\t in {67/input, 291/fase map, 578/{archivos intermedios\\(en discos locales)}, 865/fase reduce, 1117/output}
+    \node[align=center, font=\small] at (\x,790) {\t};
+\end{tikzpicture}\end{figura}
+\end{document}
