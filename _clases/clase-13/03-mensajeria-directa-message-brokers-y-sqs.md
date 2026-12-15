@@ -157,7 +157,8 @@ while True:
         continue
     msg = mensajes[0]
     procesar(msg)          # tu lógica
-    sqs.delete_message(QueueUrl=url, ReceiptHandle=msg["ReceiptHandle"])
+    sqs.delete_message(QueueUrl=url,
+                       ReceiptHandle=msg["ReceiptHandle"])
 ```
 
 Llama siempre a la operación de recibir. Cuando recibe, le llegan los mensajes disponibles —hasta un tope, que en SQS son diez por llamada—. Si no hay, el bucle sigue dando vueltas; en un programa real habría que poner un `sleep` para no consumir CPU de manera desmedida. Si hay, lo procesa —qué significa procesar depende del caso: leerlo, agregarlo a una base de datos, entre otras posibilidades— y después lo borra. Recibir y, al terminar, confirmar: esas son las dos cosas que el consumidor tiene que hacer.

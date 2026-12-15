@@ -66,19 +66,22 @@ Client program
  4      end ← GET_TIME (SECONDS)
  5      return end - start
  6
- 7  procedure GET_TIME (unit)            // the client stub for GET_TIME
+    // the client stub for GET_TIME
+ 7  procedure GET_TIME (unit)
  8      SEND_MESSAGE (NameForTimeService, {"Get time", unit})
  9      response ← RECEIVE_MESSAGE (NameForClient)
 10      return CONVERT2INTERNAL (response)
 
 Service program
 
- 1  procedure TIME_SERVICE ()            // the service stub for GET_TIME
+    // the service stub for GET_TIME
+ 1  procedure TIME_SERVICE ()
  2      do forever
  3          request ← RECEIVE_MESSAGE (NameForTimeService)
  4          opcode ← GET_OPCODE (request)
  5          unit ← GET_ARGUMENT (request)
- 6          if opcode = "Get time" and (unit = SECONDS or unit = MINUTES) then
+ 6          if opcode = "Get time" and
+                    (unit = SECONDS or unit = MINUTES) then
  7              response ← {"ok", GET_TIME (unit)}
  8          else
  9              response ← {"Bad request"}
