@@ -50,3 +50,9 @@ cd "$OUT"
 latexmk -pdf -interaction=nonstopmode -halt-on-error "$NOMBRE.tex" >/dev/null \
   || { tail -40 "$NOMBRE.log"; exit 1; }
 echo "$OUT/$NOMBRE.pdf"
+
+# Las notas del margen que quedaron encima de una figura (ver margen.py y
+# AJUSTES en libro.lua). Avisa, pero no corta el build.
+if [ "$LIBRO_CLASE" = kaobook ]; then
+  python3 "$HERE/margen.py" "$OUT/$NOMBRE" || true
+fi

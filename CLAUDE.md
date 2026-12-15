@@ -292,9 +292,32 @@ hay un arreglo: con LaTeX 2025-11 o más nuevo, cualquier figura con pie
 entraba en un bucle infinito (issue 316 de kaobook). Además el `\marginnote`
 de kaobook no acepta párrafos, así que el filtro los separa con `\notapar`. Y el
 template carga `marginfix`, que kao.sty deja comentado: sin él, una nota
-larga al pie de la página se corta en vez de pasar a la siguiente. No evita
-que una nota se monte sobre el pie de una figura, que no es una nota sino
-parte de la figura flotante.
+larga al pie de la página se corta en vez de pasar a la siguiente.
+
+`marginfix` no ve las figuras flotantes, que también usan el margen: el pie
+de una figura de la columna va ahí, y una figura ancha lo ocupa entero. Una
+nota puede quedar encima de una figura. Las figuras siguen siendo flotantes:
+fijarlas en su lugar dejaría un hueco al pie de la página cada vez que una no
+entra, y hoy ninguna se va más lejos que la página siguiente. Lo que se hace
+es corregir esos casos de a uno. Al final de cada build, `margen.py` lista
+las notas que se pisan con algo: cada nota y cada figura anota en el `.aux` en
+qué página y a qué altura quedó (`\marcapos`). Hay tres arreglos, en
+`libro.lua`, y cada uno reconoce la nota o la figura por sus primeras
+palabras:
+
+- `AJUSTES`, con un número: mueve la nota esa cantidad de renglones. La
+  cuenta es desde el párrafo del que cuelga, no desde donde la había dejado
+  `marginfix`. Una nota movida queda fuera de la cuenta de `marginfix`, y
+  `margen.py` avisa también si se sale de la caja de texto.
+- `AJUSTES`, con `{ parrafos = k }`: la cuelga de otro párrafo, para cuando
+  en su página no hay lugar y conviene que pase a la de al lado.
+- `PIE_ABAJO`: el pie de una figura de la columna va debajo, en la columna, y
+  deja libre el margen.
+
+Hay que mirar las páginas después de cada cambio: un arreglo corre el texto
+y puede dejar sin sentido otro. Como cualquier cambio en los apuntes también
+corre las páginas del capítulo, conviene hacerlo al final, con los apuntes ya
+estables.
 
 Necesita pandoc 3 o más nuevo, `rsvg-convert` y PyYAML. Con TeX Live basic,
 además, estos paquetes, con `sudo` y desde una terminal en la que se pueda

@@ -15,11 +15,62 @@ Las figuras van a su tamaño natural, con un tope del 42 % del alto de página,
 y el código va sin resaltado de sintaxis.
 ]]
 
+local CLASE = os.getenv("LIBRO_CLASE") or "kaobook"
+
+-- Marcas de posición (solo kaobook): \marcapos, del template, anota en el
+-- .aux la página y la altura en que quedó cada nota y cada figura, y
+-- margen.py lista las que se pisan en el margen. La marca va con un nombre:
+-- n12 es la nota 12 y f7, w7 o m7 la figura 7 (en la columna, ancha o en el
+-- margen); :t es el borde de arriba, :c el primer renglón del pie y :e el
+-- último renglón.
+local function marca(nombre)
+  if CLASE ~= "kaobook" then return "" end
+  return "\\marcapos{" .. nombre .. "}"
+end
+
 local function latex(blocks)
   return pandoc.write(pandoc.Pandoc(blocks), "latex")
 end
 
-local function margin_note(div)
+-- Notas movidas a mano porque se pisaban con una figura (las lista
+-- margen.py). Cada una se reconoce por sus primeras palabras. Un número la
+-- mueve esa cantidad de renglones: negativo sube, positivo baja. Una nota
+-- movida así queda fuera de la cuenta de marginfix, así que después hay que
+-- volver a correr margen.py. { parrafos = k } la cuelga de otro párrafo: el
+-- k-ésimo siguiente, o con k negativo el k-ésimo anterior, salteando el
+-- código y las figuras que haya en el medio; sirve cuando en su página no
+-- hay lugar y conviene que pase a la de al lado. Si el texto de una nota
+-- cambia y deja de coincidir, build.sh avisa.
+local AJUSTES = {
+  ["El Titanic tenía quince mamparos estancos"] = -2,                   -- clase 1
+  ["El paper confirma esto y agrega dos precisiones"] = -30,            -- clase 2
+  ["El propio Eric Brewer matizó después esa formulación"] = -2,        -- clase 8
+  ["Los tres desacoples y la figura vienen de Patrick"] = -35,          -- clase 13
+  ["El encuadre como balanceo de carga es de Martin Kleppmann"] = -4,  -- clase 13
+  ["La definición del paper es recursiva y coincide"] = -7,             -- clase 14
+  -- habla del código que está justo antes: al párrafo que lo presenta
+  ["Quien vaya al paper a buscar las dos versiones"] = { parrafos = -1 },  -- clase 14
+  -- a donde aparece Dataflow, en la página siguiente
+  ["MillWheel descartó mandar el watermark junto"] = { parrafos = 3 },     -- clase 14
+}
+local AJUSTE_USADO = {}
+
+local function ajuste(div)
+  if CLASE ~= "kaobook" then return {} end
+  local texto = pandoc.utils.stringify(div)
+  for inicio, valor in pairs(AJUSTES) do
+    if texto:sub(1, #inicio) == inicio then
+      AJUSTE_USADO[inicio] = true
+      return type(valor) == "number" and { renglones = valor } or valor
+    end
+  end
+  return {}
+end
+
+local NNOTA = 0
+
+local function margin_note(div, aj)
+  NNOTA = NNOTA + 1
   local body = latex(div.content):gsub("%s+$", "")
   -- Los párrafos de una nota se separan con \notapar (un \par que define el
   -- template): el \marginnote de kaobook no acepta en su argumento ni una
@@ -28,7 +79,11 @@ local function margin_note(div)
   if div.classes:includes("pendiente") then
     body = "\\itshape " .. body
   end
-  return pandoc.RawInline("latex", "\\marginnote{" .. body .. "}")
+  local mover = aj.renglones
+  local id = (mover and "a" or "n") .. NNOTA  -- a: movida a mano
+  local opt = mover and ("[*" .. mover .. "]") or ""
+  return pandoc.RawInline("latex", "\\marginnote" .. opt .. "{" .. marca(id .. ":t")
+    .. body .. marca(id .. ":e") .. "}")
 end
 
 local NOTE = { nota = true, pendiente = true, caption = true }
@@ -43,24 +98,47 @@ end
 
 -- Nota al margen: anclarla a un párrafo vecino, así no deja un renglón vacío.
 local function attach_notes(blocks)
-  local out, pending = pandoc.List(), {}
+  local out, pending, despues = pandoc.List(), {}, {}
   for _, b in ipairs(blocks) do
     if is_note(b) then
+      local aj = ajuste(b)
+      local nota, k = margin_note(b, aj), aj.parrafos
       local prev = out[#out]
-      if prev and prev.t == "Para" then
-        prev.content:insert(margin_note(b))
+      if k and k < 0 then         -- el k-ésimo párrafo anterior
+        local i, vistos = #out, 0
+        while i > 0 do
+          if out[i].t == "Para" then
+            vistos = vistos + 1
+            if vistos == -k then break end
+          end
+          i = i - 1
+        end
+        if i > 0 then out[i].content:insert(nota) else table.insert(pending, nota) end
+      elseif k and k > 0 then     -- el k-ésimo siguiente
+        table.insert(despues, { falta = k, nota = nota })
+      elseif prev and prev.t == "Para" then
+        prev.content:insert(nota)
       else
-        table.insert(pending, margin_note(b))
+        table.insert(pending, nota)
       end
     else
-      if #pending > 0 and b.t == "Para" then
-        for k = #pending, 1, -1 do b.content:insert(1, pending[k]) end
-        pending = {}
+      if b.t == "Para" then
+        if #pending > 0 then
+          for k = #pending, 1, -1 do b.content:insert(1, pending[k]) end
+          pending = {}
+        end
+        local siguen = {}
+        for _, d in ipairs(despues) do
+          d.falta = d.falta - 1
+          if d.falta == 0 then b.content:insert(d.nota) else table.insert(siguen, d) end
+        end
+        despues = siguen
       end
       out:insert(b)
     end
   end
   for _, n in ipairs(pending) do out:insert(pandoc.Para({ n })) end
+  for _, d in ipairs(despues) do out:insert(pandoc.Para({ d.nota })) end
   return out
 end
 
@@ -68,7 +146,6 @@ end
 -- todas mida lo mismo, y el ancho decide adónde van (prep.py lo pasa en bp
 -- como atributo "ancho"). Si no entran, se achican hasta el ancho disponible.
 -- build.sh pasa la clase en LIBRO_CLASE: kaobook (por defecto) o tufte-book.
-local CLASE = os.getenv("LIBRO_CLASE") or "kaobook"
 local MEDIDAS = {  -- margen, columna y ancho completo en bp, en A4
   ["tufte-book"] = { 140.5, 304.4, 468.3 },
   kaobook = { 135.7, 304.4, 457.7 },
@@ -96,6 +173,36 @@ local function fotos_lado_a_lado(src, otras, ar)
   return table.concat(partes, "\\hfill\n")
 end
 
+local NFIG = 0
+
+-- Figuras de la columna con el pie debajo, en la columna, en vez de al
+-- margen: cuando el pie se pisa con una nota larga y la nota no tiene adónde
+-- moverse. Se reconocen por las primeras palabras del pie y build.sh avisa si
+-- alguna deja de coincidir, igual que con AJUSTES.
+local PIE_ABAJO = {
+  ["La validación del timestamp en el storage node"] = true,  -- clase 10
+  ["Opción 2, una cola aparte de retry"] = true,             -- clase 13
+  ["El master, que adentro son cinco réplicas"] = true,      -- clase 14
+}
+
+local function pie_abajo(fig)
+  local texto = pandoc.utils.stringify(fig.caption.long)
+  for inicio in pairs(PIE_ABAJO) do
+    if texto:sub(1, #inicio) == inicio then
+      AJUSTE_USADO[inicio] = true
+      return true
+    end
+  end
+end
+
+-- El pie con las marcas del primer y el último renglón. La versión corta,
+-- sin marcas, es la que va a la lista de figuras.
+local function pie(tipo, cap)
+  local id = tipo .. NFIG
+  if CLASE ~= "kaobook" then return "\\caption{" .. cap .. "}" end
+  return "\\caption[" .. cap .. "]{" .. marca(id .. ":c") .. cap .. marca(id .. ":e") .. "}"
+end
+
 local function figure(fig)
   local src, ancho, otras, ar
   fig:walk({ Image = function(img)
@@ -104,12 +211,13 @@ local function figure(fig)
     otras, ar = img.attributes.otras, img.attributes.ar
   end })
   if not src then return nil end
+  NFIG = NFIG + 1
   local cap = latex(fig.caption.long):gsub("%s+$", "")
   if otras then
     return pandoc.RawBlock("latex", table.concat({
       "\\begin{figure}[!htbp]",
       fotos_lado_a_lado(src, otras, ar),
-      "\\caption{" .. cap .. "}",
+      pie("f", cap),
       "\\end{figure}",
     }, "\n"))
   end
@@ -125,11 +233,22 @@ local function figure(fig)
       w = string.format("%.1fbp", math.min(ancho, COMPLETO))
     end
   end
+  local tipo = ({ marginfigure = "m", figure = "f" })[env] or "w"
+  local antes, despues = "", ""
+  if tipo == "f" and CLASE == "kaobook" and pie_abajo(fig) then
+    -- g: el pie no va al margen (margen.py no la cuenta). floatrow lee la
+    -- posición del pie al abrir el entorno, así que \thisfloatsetup adentro
+    -- no tiene efecto: se cambia antes, en un grupo.
+    tipo = "g"
+    antes = "{\\floatsetup[figure]{capposition=bottom,margins=centering,floatwidth=\\textwidth}\n"
+    despues = "}"
+  end
   return pandoc.RawBlock("latex", table.concat({
-    "\\begin{" .. env .. "}" .. opt,
+    antes .. "\\begin{" .. env .. "}" .. opt,
+    marca(tipo .. NFIG .. ":t"),
     "\\includegraphics[width=" .. w .. ",height=0.42\\textheight,keepaspectratio]{" .. src .. "}",
-    "\\caption{" .. cap .. "}",
-    "\\end{" .. env .. "}",
+    pie(tipo, cap),
+    "\\end{" .. env .. "}" .. despues,
   }, "\n"))
 end
 
@@ -210,7 +329,22 @@ local function code_inline(c)
   end
 end
 
+local function avisar_ajustes()
+  if CLASE ~= "kaobook" then return end
+  for inicio in pairs(AJUSTES) do
+    if not AJUSTE_USADO[inicio] then
+      io.stderr:write("libro.lua: ningún ajuste coincide con la nota «" .. inicio .. "»\n")
+    end
+  end
+  for inicio in pairs(PIE_ABAJO) do
+    if not AJUSTE_USADO[inicio] then
+      io.stderr:write("libro.lua: ninguna figura tiene el pie «" .. inicio .. "»\n")
+    end
+  end
+end
+
 return {
   { Figure = figure, CodeBlock = code, Code = code_inline },
   { Blocks = attach_notes },
+  { Pandoc = function() avisar_ajustes() end },
 }

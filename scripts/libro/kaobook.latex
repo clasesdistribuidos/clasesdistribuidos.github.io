@@ -57,6 +57,23 @@
 % poco más los espacios en vez de salirse.
 \setlength{\emergencystretch}{3em}
 
+% Marcas de posición. marginfix acomoda las notas del margen pero no ve
+% las figuras flotantes, que también lo usan (el pie, o la figura entera si
+% es ancha), y una nota puede quedar encima. Cada nota y cada figura anota
+% en el .aux en qué página y a qué altura quedó (ver libro.lua), y margen.py
+% lista las que se pisan.
+\makeatletter
+\def\libropos#1#2#3#4{}
+% Y dónde empieza y termina la caja de texto, medido desde abajo de la hoja,
+% para avisar si una nota movida a mano se sale.
+\def\libroarea#1#2{}
+\AtBeginDocument{\immediate\write\@auxout{\string\libroarea
+  {\the\dimexpr\paperheight-1in-\topmargin-\headheight-\headsep\relax}
+  {\the\dimexpr\paperheight-1in-\topmargin-\headheight-\headsep-\textheight\relax}}}
+\DeclareRobustCommand\marcapos[1]{\pdfsavepos
+  \write\@auxout{\string\libropos{#1}{\the\ReadonlyShipoutCounter}{\thepage}{\the\pdflastypos}}}
+\makeatother
+
 % Separa los párrafos de una nota al margen (ver libro.lua)
 \newcommand\notapar{\par}
 
