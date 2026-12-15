@@ -1,18 +1,29 @@
 #!/usr/bin/env bash
-# Arma los apuntes como libro en PDF, con la clase tufte-book.
+# Arma los apuntes como libro en PDF, con la clase kaobook.
 #
-#   scripts/libro/build.sh [RUTA_AL_REPO]   ->  scripts/libro/build/apuntes-tufte.pdf
+#   scripts/libro/build.sh [RUTA_AL_REPO]   ->  scripts/libro/build/apuntes-kaobook.pdf
+#
+# kaobook no está en TeX Live: va en scripts/libro/kaobook/ (ver su README).
+# Con LIBRO_CLASE=tufte-book arma la versión anterior, con tufte-book, en
+# build/apuntes-tufte.pdf.
 #
 # Sin argumento usa el repo en el que está. Conviene correrlo sobre un checkout
 # limpio de main (git worktree add --detach ... origin/main), no sobre una branch
 # con cambios a medias. Necesita pandoc >= 3, rsvg-convert (librsvg), python3
-# con PyYAML y TeX Live con latexmk y tufte-latex; la lista completa de
-# paquetes está en el CLAUDE.md.
+# con PyYAML y TeX Live con latexmk; la lista completa de paquetes está en el
+# CLAUDE.md.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "${1:-$HERE/../..}" && pwd)
 OUT="$HERE/build"
 mkdir -p "$OUT"
+export LIBRO_CLASE="${LIBRO_CLASE:-kaobook}"
+case "$LIBRO_CLASE" in
+  kaobook)    NOMBRE=apuntes-kaobook
+              export TEXINPUTS="$HERE/kaobook:${TEXINPUTS:-}" ;;
+  tufte-book) NOMBRE=apuntes-tufte ;;
+  *) echo "LIBRO_CLASE: kaobook o tufte-book" >&2; exit 2 ;;
+esac
 
 # pdflatex no lee SVG: cada assets/**/*.svg pasa a PDF en build/svg/, con la
 # misma ruta, y prep.py cambia la extensión en el markdown.
@@ -28,14 +39,14 @@ pandoc "$OUT/libro.md" \
   --from markdown \
   --to latex \
   --standalone \
-  --template "$HERE/tufte-book.latex" \
-  --lua-filter "$HERE/tufte.lua" \
+  --template "$HERE/$LIBRO_CLASE.latex" \
+  --lua-filter "$HERE/libro.lua" \
   --top-level-division=chapter \
   -V repo="$REPO" \
   -V svgdir="$OUT/svg" \
-  -o "$OUT/apuntes-tufte.tex"
+  -o "$OUT/$NOMBRE.tex"
 
 cd "$OUT"
-latexmk -pdf -interaction=nonstopmode -halt-on-error apuntes-tufte.tex >/dev/null \
-  || { tail -40 apuntes-tufte.log; exit 1; }
-echo "$OUT/apuntes-tufte.pdf"
+latexmk -pdf -interaction=nonstopmode -halt-on-error "$NOMBRE.tex" >/dev/null \
+  || { tail -40 "$NOMBRE.log"; exit 1; }
+echo "$OUT/$NOMBRE.pdf"

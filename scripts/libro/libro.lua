@@ -1,0 +1,118 @@
+--[[
+Filtro pandoc para el libro, con kaobook o tufte-book (LIBRO_CLASE).
+
+  ::: nota / ::: pendiente / ::: caption  -> \marginnote{...}
+      (se cuelga del párrafo anterior; si no hay, del siguiente)
+  Figure                                  -> marginfigure, figure o figure*,
+                                             según el ancho (ver figure)
+  CodeBlock                               -> Verbatim a ancho completo
+
+Decisión propia: las notas van al margen sin número (\marginnote). Las dos
+clases prefieren sidenotes numeradas, ancladas a una palabra, pero los apuntes
+usan bloques {: .nota } y no footnotes, así que no hay dónde poner el número.
+Las figuras van a su tamaño natural, con un tope del 42 % del alto de página,
+y el código va sin resaltado de sintaxis.
+]]
+
+local function latex(blocks)
+  return pandoc.write(pandoc.Pandoc(blocks), "latex")
+end
+
+local function margin_note(div)
+  local body = latex(div.content):gsub("%s+$", "")
+  -- Los párrafos de una nota se separan con \notapar (un \par que define el
+  -- template): el \marginnote de kaobook no acepta en su argumento ni una
+  -- línea en blanco ni un \par.
+  body = body:gsub("\n%s*\n", "\\notapar\n")
+  if div.classes:includes("pendiente") then
+    body = "\\itshape " .. body
+  end
+  return pandoc.RawInline("latex", "\\marginnote{" .. body .. "}")
+end
+
+local NOTE = { nota = true, pendiente = true, caption = true }
+
+local function is_note(b)
+  if b.t ~= "Div" then return false end
+  for _, c in ipairs(b.classes) do
+    if NOTE[c] then return true end
+  end
+  return false
+end
+
+-- Nota al margen: anclarla a un párrafo vecino, así no deja un renglón vacío.
+local function attach_notes(blocks)
+  local out, pending = pandoc.List(), {}
+  for _, b in ipairs(blocks) do
+    if is_note(b) then
+      local prev = out[#out]
+      if prev and prev.t == "Para" then
+        prev.content:insert(margin_note(b))
+      else
+        table.insert(pending, margin_note(b))
+      end
+    else
+      if #pending > 0 and b.t == "Para" then
+        for k = #pending, 1, -1 do b.content:insert(1, pending[k]) end
+        pending = {}
+      end
+      out:insert(b)
+    end
+  end
+  for _, n in ipairs(pending) do out:insert(pandoc.Para({ n })) end
+  return out
+end
+
+-- Las figuras TikZ se muestran a su tamaño natural, para que la letra de
+-- todas mida lo mismo, y el ancho decide adónde van (prep.py lo pasa en bp
+-- como atributo "ancho"). Si no entran, se achican hasta el ancho disponible.
+-- build.sh pasa la clase en LIBRO_CLASE: kaobook (por defecto) o tufte-book.
+local CLASE = os.getenv("LIBRO_CLASE") or "kaobook"
+local MEDIDAS = {  -- margen, columna y ancho completo en bp, en A4
+  ["tufte-book"] = { 140.5, 304.4, 468.3 },
+  kaobook = { 135.7, 304.4, 457.7 },
+}
+local MARGEN, COLUMNA, COMPLETO = table.unpack(MEDIDAS[CLASE])
+local HASTA_MARGEN, HASTA_COLUMNA = 160, 338  -- achicar como mucho ~0,9
+
+local function figure(fig)
+  local src, ancho
+  fig:walk({ Image = function(img)
+    src = img.src
+    ancho = tonumber(img.attributes.ancho)
+  end })
+  if not src then return nil end
+  local cap = latex(fig.caption.long):gsub("%s+$", "")
+  local env, w, opt = "figure", "\\linewidth", "[!htbp]"
+  if ancho then
+    if ancho <= HASTA_MARGEN then
+      env, opt = "marginfigure", ""
+      w = string.format("%.1fbp", math.min(ancho, MARGEN))
+    elseif ancho <= HASTA_COLUMNA then
+      w = string.format("%.1fbp", math.min(ancho, COLUMNA))
+    else
+      env = "figure*"
+      w = string.format("%.1fbp", math.min(ancho, COMPLETO))
+    end
+  end
+  return pandoc.RawBlock("latex", table.concat({
+    "\\begin{" .. env .. "}" .. opt,
+    "\\includegraphics[width=" .. w .. ",height=0.42\\textheight,keepaspectratio]{" .. src .. "}",
+    "\\caption{" .. cap .. "}",
+    "\\end{" .. env .. "}",
+  }, "\n"))
+end
+
+-- El bloque a ancho completo se llama fullwidth en tufte-book y widepar en kaobook.
+local ANCHO = CLASE == "kaobook" and "widepar" or "fullwidth"
+
+local function code(cb)
+  return pandoc.RawBlock("latex",
+    "\\begin{" .. ANCHO .. "}\n\\begin{Verbatim}[fontsize=\\footnotesize]\n"
+    .. cb.text .. "\n\\end{Verbatim}\n\\end{" .. ANCHO .. "}")
+end
+
+return {
+  { Figure = figure, CodeBlock = code },
+  { Blocks = attach_notes },
+}

@@ -14,6 +14,10 @@
 \usepackage{fancyvrb}
 \usepackage{xcolor}
 \usepackage{booktabs}
+% Las tablas markdown: pandoc las escribe como longtable, con anchos de
+% columna calculados con \real (calc) y >{...} (array).
+\usepackage{longtable,array,calc}
+\newcounter{none} % las tablas sin caption no suman al contador
 \usepackage{xurl}
 % Castellano: los cortes de palabras y los nombres (Índice, Figura, Parte…).
 % es-minimal deja todo lo demás como lo pone la clase: sangría, títulos,
@@ -25,6 +29,9 @@
 \usepackage{microtype}
 \usepackage{amssymb}
 
+% Separa los párrafos de una nota al margen (ver libro.lua)
+\newcommand\notapar{\par}
+
 % Lo que pandoc asume que existe
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \makeatletter
@@ -33,32 +40,30 @@
   \ifdim\@tempdima>\linewidth\resizebox{\linewidth}{!}{#1}\else#1\fi}
 \makeatother
 
-% Caracteres Unicode que aparecen en los apuntes (pdflatex no los trae)
-\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
-\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
-\DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
-\DeclareUnicodeCharacter{2225}{\ensuremath{\parallel}}
-\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
-\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
-\DeclareUnicodeCharacter{2081}{\ensuremath{_1}}
-\DeclareUnicodeCharacter{2082}{\ensuremath{_2}}
-\DeclareUnicodeCharacter{2083}{\ensuremath{_3}}
-\DeclareUnicodeCharacter{2084}{\ensuremath{_4}}
-\DeclareUnicodeCharacter{2085}{\ensuremath{_5}}
-\DeclareUnicodeCharacter{2099}{\ensuremath{_n}}
-\DeclareUnicodeCharacter{2070}{\ensuremath{^0}}
-\DeclareUnicodeCharacter{2078}{\ensuremath{^8}}
-\DeclareUnicodeCharacter{2460}{\textcircled{\scriptsize 1}}
-\DeclareUnicodeCharacter{2461}{\textcircled{\scriptsize 2}}
-\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
-\DeclareUnicodeCharacter{2717}{\ensuremath{\times}}
+% figure* pone el pie al margen arriba o abajo del dibujo, con \smash: sin
+% altura. Las notas al margen que vienen después no lo ven y se le encima.
+% Acá es la misma definición de tufte-common.def sin el \smash, así el pie
+% cuenta en el alto de la figura (cuesta un blanco en la columna, a su lado).
+\makeatletter
+\renewcommand{\@tufte@float@fullwidth}[3][0pt]{%
+  \ifthenelse{\equal{\floatalignment}{b}}%
+    {\ifthenelse{\NOT\boolean{@tufte@symmetric}\OR\boolean{@tufte@float@recto}}%
+      {\hfill\raisebox{#1}{\usebox{#3}}\par\usebox{#2}}%
+      {\raisebox{#1}{\usebox{#3}}\hfill\par\usebox{#2}}}%
+    {\ifthenelse{\NOT\boolean{@tufte@symmetric}\OR\boolean{@tufte@float@recto}}%
+      {\usebox{#2}\par\hfill\raisebox{#1}{\usebox{#3}}}%
+      {\usebox{#2}\par\raisebox{#1}{\usebox{#3}}\hfill}}}
+\makeatother
+
+${ unicode() }
 
 
 \hypersetup{colorlinks=true,allcolors=black!70!blue,pdfauthor={},pdftitle={$title$}}
 \graphicspath{{$repo$/}{$svgdir$/}}
 \setcounter{tocdepth}{1}
 
-\title{$title$}
+% El argumento opcional es el título en texto plano (encabezados y PDF).
+\title[$title$]{$if(tapa)$$tapa$$else$$title$$endif$}
 \author{$if(subtitle)$$subtitle$$else$$author$$endif$}
 \publisher{clasesdistribuidos.github.io}
 

@@ -2,6 +2,7 @@
 """
 Pasada previa: convierte el sitio Jekyll (just-the-docs + kramdown) en UN solo
 markdown "pandoc-friendly", sin Liquid, sin HTML y sin IALs de kramdown.
+El libro es solo la teoría: las clases, sin las prácticas y sin partes.
 
     python3 prep.py RUTA_AL_REPO > libro.md
 
@@ -31,6 +32,8 @@ FIGURE = re.compile(r'<figure class="([^"]*)">(.*?)</figure>', re.S)
 IMG_SRC = re.compile(r"""<img src="\{\{\s*'(/assets/[^']+)'\s*\|\s*relative_url\s*\}\}\"""")
 FIGCAPTION = re.compile(r"<figcaption>(.*?)</figcaption>", re.S)
 SPAN = re.compile(r'<span class="figura-(label|ref)">.*?</span>', re.S)
+VIEWBOX = re.compile(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) [\d.]+"')
+ROOT = None  # la raíz del repo; la fija main()
 LIQUID_URL = re.compile(r"""\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}""")
 
 
@@ -50,9 +53,16 @@ def figure_to_md(m):
     src = IMG_SRC.search(body)
     if src:
         path = src.group(1).lstrip('/')
+        attrs = ""
         if path.endswith('.svg'):
+            # El ancho del dibujo TikZ en bp, el del viewBox: el width del SVG
+            # viene agrandado 1,5x para el sitio. libro.lua elige con él entre
+            # margen, columna y ancho completo, y lo muestra a ese tamaño.
+            vb = VIEWBOX.search((ROOT / path).read_text(encoding="utf-8")[:2000])
+            if vb:
+                attrs = f"{{ancho={vb.group(1)}}}"
             path = path[:-4] + '.pdf'  # build.sh lo convirtió a build/svg/
-        return f"\n![{caption}]({path})\n"
+        return f"\n![{caption}]({path}){attrs}\n"
     kind = "Código pendiente" if "figura-codigo" in m.group(1) else "Figura pendiente"
     return f"\n::: pendiente\n**{kind}:** {caption}\n:::\n"
 
@@ -128,21 +138,36 @@ def collection(root, name):
     return chapters
 
 
+def tapa(title):
+    """El título para la tapa, en LaTeX crudo. La tapa de tufte-book lo pone en
+    versalitas espaciadas y enormes, y "Sistemas Distribuidos I" no entra en
+    un renglón: el "I" quedaba solo abajo. Una palabra de una o dos letras al
+    final va pegada a la anterior, y ese par baja al segundo renglón."""
+    words = title.split()
+    if len(words) > 2 and len(words[-1]) <= 2:
+        words[-2:] = [words[-2] + "~" + words[-1]]
+    if len(words) > 1:
+        title = " ".join(words[:-1]) + r"\\" + words[-1]
+    return f"`{title}`{{=latex}}"
+
+
 def main():
-    root = Path(sys.argv[1])
+    global ROOT
+    root = ROOT = Path(sys.argv[1])
     cfg = yaml.safe_load((root / "_config.yml").read_text(encoding="utf-8"))
-    doc = [
+    # El bloque YAML va en un solo string: el join de abajo mete líneas en
+    # blanco, y pandoc no lo reconoce si al --- de apertura le sigue una.
+    header = "\n".join([
         "---",
         f"title: {cfg['title']!r}",
         f"subtitle: {cfg['description']!r}",
+        # sin !r: repr duplicaría las barras, y en YAML con comillas simples
+        # no hay escapes
+        f"tapa: '{tapa(cfg['title'])}'",
         "lang: es",
         "---",
-        "",
-        "```{=latex}\n\\part{Clases}\n```",
-        *collection(root, "_clases"),
-    ]
-    if (root / "_practicas").is_dir():
-        doc += ["```{=latex}\n\\part{Prácticas}\n```", *collection(root, "_practicas")]
+    ])
+    doc = [header, *collection(root, "_clases")]
     sys.stdout.write("\n\n".join(doc))
 
 

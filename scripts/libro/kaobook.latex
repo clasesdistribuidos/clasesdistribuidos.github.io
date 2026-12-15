@@ -1,0 +1,77 @@
+\documentclass[a4paper,fontsize=10pt,twoside=true,open=any,numbers=noenddot]{kaobook}
+% Template pandoc para kaobook (https://github.com/fmarotta/kaobook), la
+% alternativa a tufte-book: misma idea de margen ancho, sobre KOMA-Script.
+% La clase no está en TeX Live; va en kaobook/, al lado de este template.
+% kaobook ya carga inputenc, fontenc, amssymb, graphicx, xcolor, booktabs,
+% hyperref, microtype y las fuentes (Palatino con newpx, Bera Mono): acá va
+% solo lo que falta.
+%
+% Las figuras las arma floatrow con la configuración de kaobook: figure con el
+% pie al margen, alineado abajo; figure* a ancho completo con el pie debajo;
+% marginfigure en el margen. Las notas son \marginnote, como en tufte.
+
+\usepackage{fancyvrb}
+\usepackage{longtable,array}
+\newcounter{none} % las tablas sin caption no suman al contador
+\usepackage{xurl}
+\usepackage[spanish,es-minimal,es-tabla]{babel}
+
+% Arreglo del bug de kaobook con LaTeX >= 2025-11 (github.com/fmarotta/kaobook
+% issue 316, abierto): al principio de cada figure y table, kao.sty guarda
+% \caption con \let y lo redefine. Con el kernel actual \caption es un comando
+% robusto y la copia queda apuntando a la versión nueva, que se llama a sí
+% misma: "TeX capacity exceeded". Se saca ese código del hook y se vuelve a
+% poner igual, pero copiando el comando con \DeclareCommandCopy.
+\RemoveFromHook{env/figure/begin}[kao]
+\RemoveFromHook{env/table/begin}[kao]
+\NewDocumentCommand\kaofixcaption{}{%
+  \DeclareCommandCopy\oldcaption\caption
+  \RenewDocumentCommand{\caption}{s o m}{%
+    \IfBooleanTF{##1}{\oldcaption*{##3}}%
+      {\IfValueTF{##2}{\oldcaption[##2]{##3}}{\oldcaption{##3}}}%
+    \toggletrue{kaocaption}}}
+\AddToHook{env/figure/begin}{\kaofixcaption}
+\AddToHook{env/table/begin}{\kaofixcaption}
+
+% Separa los párrafos de una nota al margen (ver libro.lua)
+\newcommand\notapar{\par}
+
+% Lo que pandoc asume que existe
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\makeatletter
+\providecommand{\pandocbounded}[1]{%
+  \settowidth{\@tempdima}{#1}%
+  \ifdim\@tempdima>\linewidth\resizebox{\linewidth}{!}{#1}\else#1\fi}
+\makeatother
+
+${ unicode() }
+
+% Los títulos de clase y de sección ya traen su número ("Clase 3 — …",
+% "2. Sharding"): sin numeración de LaTeX. Por eso las figuras se numeran
+% corrido en todo el libro, como en tufte-book, y no por capítulo (saldrían
+% 0.1, 0.2… porque el capítulo no suma).
+\setcounter{secnumdepth}{-1}
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\setchapterstyle{kao}
+
+\hypersetup{colorlinks=true,allcolors=black!70!blue,pdfauthor={},pdftitle={$title$}}
+\graphicspath{{$repo$/}{$svgdir$/}}
+\setcounter{tocdepth}{1}
+
+\titlehead{$if(subtitle)$$subtitle$$endif$}
+\title{$if(tapa)$$tapa$$else$$title$$endif$}
+\publishers{clasesdistribuidos.github.io}
+\date{}
+
+\begin{document}
+% KOMA arma el título del PDF desde \title, que trae el salto de la tapa.
+\hypersetup{pdftitle={$title$}}
+\frontmatter
+\maketitle
+\tableofcontents
+\mainmatter
+
+$body$
+
+\end{document}

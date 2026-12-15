@@ -256,20 +256,33 @@ bundle exec jekyll serve --livereload    # http://127.0.0.1:4000
 
 ## El libro en PDF
 
-`scripts/libro/build.sh` arma los apuntes como un libro estilo Tufte, con la
-clase `tufte-book` de Tufte-LaTeX: notas y pies de figura al margen, Palatino,
-el código a ancho completo. Cada clase es un capítulo y cada página, una
-sección. Las clases y las prácticas van en dos partes. El PDF queda en
-`scripts/libro/build/`, que no se versiona.
+`scripts/libro/build.sh` arma los apuntes como un libro de margen ancho con la
+clase [kaobook](https://github.com/fmarotta/kaobook): notas y pies de figura
+al margen, Palatino, el código a ancho completo. Cada clase es un capítulo y
+cada página, una sección. El libro es solo la teoría: las prácticas no entran,
+y por eso no hay partes, las clases van directo como capítulos. El PDF queda
+en `scripts/libro/build/`, que no se versiona.
 
 Son cuatro piezas. `prep.py` junta todas las páginas en un solo markdown limpio:
 saca el Liquid, el TOC y las IAL de kramdown, y pasa las figuras y las notas a
 una sintaxis que pandoc entiende. Pandoc lo convierte a LaTeX con un template
-propio, `tufte-book.latex`, que no toca la clase y solo la invoca, y con un
-filtro Lua, `tufte.lua`, que manda las notas al margen, arma las figuras y
-pone el código a ancho completo. `build.sh` corre todo y compila con
-`latexmk`. Como `pdflatex` no lee SVG, antes convierte cada `assets/**/*.svg`
-a PDF con `rsvg-convert`.
+propio, `kaobook.latex`, y con un filtro Lua, `libro.lua`, que manda las notas
+al margen, arma las figuras y pone el código a ancho completo. `build.sh`
+corre todo y compila con `latexmk`. Como `pdflatex` no lee SVG, antes
+convierte cada `assets/**/*.svg` a PDF con `rsvg-convert`.
+
+Las figuras TikZ van a su tamaño natural, el del `viewBox` del SVG (el
+`width` viene agrandado 1,5x para el sitio), así la letra mide lo mismo en
+todas, y el ancho decide adónde van: hasta 160 bp al margen, hasta 338 bp en
+la columna y las más anchas a ancho completo. Si no entran, se achican. Las
+fotos y las capturas ocupan el ancho de la columna.
+
+kaobook no está en TeX Live: `kaobook.cls` y `kao.sty` van en
+`scripts/libro/kaobook/`, sin modificar, con su origen en el README de esa
+carpeta. Lo que haya que corregir de la clase se corrige en el template. Hoy
+hay un arreglo: con LaTeX 2025-11 o más nuevo, cualquier figura con pie
+entraba en un bucle infinito (issue 316 de kaobook). Además el `\marginnote`
+de kaobook no acepta párrafos, así que el filtro los separa con `\notapar`.
 
 Necesita pandoc 3 o más nuevo, `rsvg-convert` y PyYAML. Con TeX Live basic,
 además, estos paquetes, con `sudo` y desde una terminal en la que se pueda
@@ -277,12 +290,25 @@ escribir la contraseña:
 
 ```sh
 sudo tlmgr update --self
-sudo tlmgr install latexmk tufte-latex xurl changepage paralist placeins \
-  titlesec xifthen ifmtarg soul sauerj hardwrap bera bidi catchfile \
-  palatino mathpazo helvetic
+sudo tlmgr install latexmk xurl bera options xstring imakeidx hyphenat \
+  needspace marginnote sidenotes chngcntr footmisc footnotebackref \
+  tikzpagenodes ifoddpage floatrow floatrowbytocbasic multirow etoc newpx \
+  newtx fontaxes kastrup tex-gyre mathalpha rsfso rsfs boondox morewrites \
+  enumitem tcolorbox pdfcol tikzfill listingsutf8 environ trimspaces \
+  subfiles import todonotes algorithm2e relsize ccicons glossaries mfirstuc \
+  xfor datatool tracklang nomencl scrhack setspaceenhanced lscapeenhanced
 ```
+
+Si `latexmk` repite un error que ya se arregló, hay que borrar
+`build/*.fdb_latexmk`: a veces reusa el log de la corrida anterior.
+
+La versión anterior, con `tufte-book`, sigue disponible con
+`LIBRO_CLASE=tufte-book` (template `tufte-book.latex`, PDF
+`build/apuntes-tufte.pdf`). Además de los paquetes de arriba, necesita
+`tufte-latex changepage paralist placeins titlesec xifthen ifmtarg soul
+sauerj hardwrap bidi catchfile palatino mathpazo helvetic`.
 
 Conviene correrlo sobre un checkout limpio de `main`, no sobre una branch con
 cambios a medias. Si la compilación se corta por un carácter Unicode que
 `pdflatex` no conoce (`✓`, `→`, `₁`…), se agrega con `\DeclareUnicodeCharacter`
-en el template, junto a los otros.
+en `unicode.latex`, que comparten los dos templates.
