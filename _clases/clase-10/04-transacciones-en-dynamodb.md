@@ -67,7 +67,11 @@ Update updateItem = new Update()
 //Insert the order item in the orders table
 Put putItem = new Put()
         .withTableName("Orders")
-        .withItem("{"OrderId": "OrderUniqueId", "ProductId": "BookUniqueId", "CustomerId": "CustomerUniqueId", "OrderStatus": "CONFIRMED", "OrderCost": 100}")
+        .withItem("{"OrderId": "OrderUniqueId",
+                    "ProductId": "BookUniqueId",
+                    "CustomerId": "CustomerUniqueId",
+                    "OrderStatus": "CONFIRMED",
+                    "OrderCost": 100}")
         .withConditionExpression("attribute_not_exists(OrderId)")
 
 TransactWriteItemsRequest twiReq = new TransactWriteItemsRequest()

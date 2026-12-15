@@ -46,11 +46,13 @@ Implementarlo en abstracto no lleva mucho: alcanza con un pseudocódigo que desp
 Client program
 
  1  procedure MEASURE (func)
- 2      SEND_MESSAGE (NameForTimeService, {"Get time", CONVERT2EXTERNAL(SECONDS)})
+ 2      SEND_MESSAGE (NameForTimeService,
+                      {"Get time", CONVERT2EXTERNAL(SECONDS)})
  3      response ← RECEIVE_MESSAGE (NameForClient)
  4      start ← CONVERT2INTERNAL (response)
  5      func ()                          // invoke the function
- 6      SEND_MESSAGE (NameForTimeService, {"Get time", CONVERT2EXTERNAL(SECONDS)})
+ 6      SEND_MESSAGE (NameForTimeService,
+                      {"Get time", CONVERT2EXTERNAL(SECONDS)})
  7      response ← RECEIVE_MESSAGE (NameForClient)
  8      end ← CONVERT2INTERNAL (response)
  9      return end - start
@@ -62,7 +64,8 @@ Service program
 12          request ← RECEIVE_MESSAGE (NameForTimeService)
 13          opcode ← GET_OPCODE (request)
 14          unit ← CONVERT2INTERNAL (GET_ARGUMENT (request))
-15          if opcode = "Get time" and (unit = SECONDS or unit = MINUTES) then
+15          if opcode = "Get time" and
+                    (unit = SECONDS or unit = MINUTES) then
 16              time ← CONVERT_TO_UNITS (CLOCK, unit)
 17              response ← {"OK", CONVERT2EXTERNAL (time)}
 18          else

@@ -135,6 +135,17 @@ Dos fotos en una misma figura van lado a lado y a la misma altura: los dos
 **Código pendiente.** La misma estructura, con `class="figura figura-codigo"` y
 la etiqueta `Código pendiente`.
 
+**Código.** Los renglones de un bloque de código tienen 66 caracteres o menos,
+que es lo que entra en la columna del libro en PDF (kaobook, en
+`\small\ttfamily`); uno más largo, listings lo parte por la mitad y la
+continuación queda colgando con sangría. Un comentario que no entra al final
+del renglón sube a su propio renglón, arriba del código que comenta y con su
+misma sangría, y una llamada o una condición larga se parte con la
+continuación más adentro que el código que continúa. En el pseudocódigo que
+trae sus propios números de renglón, porque el texto los cita, la continuación
+va sin número: así no se renumera nada y las citas siguen apuntando adonde
+apuntaban.
+
 ## Figuras: de la pizarra al sitio
 
 Las figuras se recortan de lo que el profesor usó en clase. Algunas, además,

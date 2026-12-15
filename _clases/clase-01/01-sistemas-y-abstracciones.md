@@ -190,17 +190,20 @@ Todo esto se materializa de una manera muy concreta apenas uno se sienta a escri
 #include <sys/socket.h>
 
 int main(void) {
-    int s = socket(AF_INET, SOCK_STREAM, 0);    // TCP; para UDP, SOCK_DGRAM
+    // TCP; para UDP, SOCK_DGRAM
+    int s = socket(AF_INET, SOCK_STREAM, 0);
     struct sockaddr_in dir = {
         .sin_family = AF_INET,
         .sin_port = htons(8080),
         .sin_addr.s_addr = htonl(INADDR_ANY),
     };
-    bind(s, (struct sockaddr *) &dir, sizeof dir);   // el socket, a una dirección
+    // el socket, a una dirección
+    bind(s, (struct sockaddr *) &dir, sizeof dir);
     listen(s, 5);
 
     for (;;) {
-        int c = accept(s, NULL, NULL);          // un socket nuevo por cada cliente
+        // un socket nuevo por cada cliente
+        int c = accept(s, NULL, NULL);
         char buf[256];
         ssize_t n = read(c, buf, sizeof buf);
         if (n > 0) printf("recibí: %.*s\n", (int) n, buf);
@@ -219,7 +222,10 @@ int main(void) {
 
 int main(void) {
     int s = socket(AF_INET, SOCK_STREAM, 0);
-    struct sockaddr_in dir = { .sin_family = AF_INET, .sin_port = htons(8080) };
+    struct sockaddr_in dir = {
+        .sin_family = AF_INET,
+        .sin_port = htons(8080),
+    };
     inet_pton(AF_INET, "127.0.0.1", &dir.sin_addr);
     if (connect(s, (struct sockaddr *) &dir, sizeof dir) < 0) {
         perror("connect");
