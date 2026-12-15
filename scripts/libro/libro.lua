@@ -201,7 +201,16 @@ local function code(cb)
     .. cb.text .. "\n\\end{Verbatim}\n\\end{fullwidth}")
 end
 
+-- Una dirección escrita como código en línea (`https://...`) sale con \url,
+-- que con xurl se puede cortar en cualquier carácter; en \texttt no se
+-- corta y se sale de la columna o del margen.
+local function code_inline(c)
+  if c.text:match("^https?://%S+$") then
+    return pandoc.RawInline("latex", "\\url{" .. c.text:gsub("[%%#]", "\\%0") .. "}")
+  end
+end
+
 return {
-  { Figure = figure, CodeBlock = code },
+  { Figure = figure, CodeBlock = code, Code = code_inline },
   { Blocks = attach_notes },
 }

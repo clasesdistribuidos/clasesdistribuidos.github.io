@@ -51,6 +51,12 @@
   {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1
   {←}{{$$\leftarrow$$}}1 {→}{{$$\rightarrow$$}}1}
 
+% Los nombres de código en el texto (AppendEntries, prevLogIndex...) van en
+% monoespaciada y no se cortan en sílabas: si uno cae al final del renglón,
+% TeX lo deja salirse de la columna. Con esto, en esos párrafos estira un
+% poco más los espacios en vez de salirse.
+\setlength{\emergencystretch}{3em}
+
 % Separa los párrafos de una nota al margen (ver libro.lua)
 \newcommand\notapar{\par}
 
