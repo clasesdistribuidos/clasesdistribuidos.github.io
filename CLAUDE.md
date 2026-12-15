@@ -282,7 +282,11 @@ kaobook no está en TeX Live: `kaobook.cls` y `kao.sty` van en
 carpeta. Lo que haya que corregir de la clase se corrige en el template. Hoy
 hay un arreglo: con LaTeX 2025-11 o más nuevo, cualquier figura con pie
 entraba en un bucle infinito (issue 316 de kaobook). Además el `\marginnote`
-de kaobook no acepta párrafos, así que el filtro los separa con `\notapar`.
+de kaobook no acepta párrafos, así que el filtro los separa con `\notapar`. Y el
+template carga `marginfix`, que kao.sty deja comentado: sin él, una nota
+larga al pie de la página se corta en vez de pasar a la siguiente. No evita
+que una nota se monte sobre el pie de una figura, que no es una nota sino
+parte de la figura flotante.
 
 Necesita pandoc 3 o más nuevo, `rsvg-convert` y PyYAML. Con TeX Live basic,
 además, estos paquetes, con `sudo` y desde una terminal en la que se pueda
@@ -296,7 +300,8 @@ sudo tlmgr install latexmk xurl bera options xstring imakeidx hyphenat \
   newtx fontaxes kastrup tex-gyre mathalpha rsfso rsfs boondox morewrites \
   enumitem tcolorbox pdfcol tikzfill listingsutf8 environ trimspaces \
   subfiles import todonotes algorithm2e relsize ccicons glossaries mfirstuc \
-  xfor datatool tracklang nomencl scrhack setspaceenhanced lscapeenhanced
+  xfor datatool tracklang nomencl scrhack setspaceenhanced lscapeenhanced \
+  marginfix
 ```
 
 Si `latexmk` repite un error que ya se arregló, hay que borrar

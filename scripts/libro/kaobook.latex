@@ -37,6 +37,11 @@
 \AddToHook{env/figure/begin}{\kaofixcaption}
 \AddToHook{env/table/begin}{\kaofixcaption}
 
+% marginfix: una nota al margen que no entra al pie de la página pasa a la
+% siguiente en vez de cortarse. kao.sty lo deja comentado porque las notas
+% pueden quedar más lejos de su renglón.
+\usepackage{marginfix}
+
 % Separa los párrafos de una nota al margen (ver libro.lua)
 \newcommand\notapar{\par}
 
