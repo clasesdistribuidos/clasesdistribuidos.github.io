@@ -279,7 +279,7 @@ fotos y las capturas ocupan el ancho de la columna.
 
 El código va en la columna como `lstlisting`, con el estilo `kaolst` de
 kao.sty: renglones numerados, una línea vertical a su izquierda y colores
-según el lenguaje del bloque. En la columna entran unos 62 caracteres: un
+según el lenguaje del bloque. En la columna entran 66 caracteres: un
 renglón más largo se parte en dos, salvo que termine en un comentario, que
 entonces sube a su propio renglón (solo en el libro; el sitio no cambia).
 El pseudocódigo que ya trae sus números, porque el texto los cita, sale sin

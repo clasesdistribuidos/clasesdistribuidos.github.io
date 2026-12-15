@@ -74,6 +74,12 @@
   \write\@auxout{\string\libropos{#1}{\the\ReadonlyShipoutCounter}{\thepage}{\the\pdflastypos}}}
 \makeatother
 
+% Los números de un bloque que trae los suyos (ver separar_numeros en
+% libro.lua): el renglón #1 del bloque muestra el número que diga la tabla
+% \libronum<renglón>, o ninguno, con el mismo estilo que los de kaolst.
+\newcommand\numerolibro[1]{\scriptsize\color{listingnumbers}\ttfamily
+  \ifcsname libronum#1\endcsname\csname libronum#1\endcsname\fi}
+
 % Separa los párrafos de una nota al margen (ver libro.lua)
 \newcommand\notapar{\par}
 

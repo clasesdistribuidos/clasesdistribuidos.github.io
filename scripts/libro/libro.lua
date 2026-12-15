@@ -45,6 +45,7 @@ local AJUSTES = {
   ["El Titanic tenía quince mamparos estancos"] = -2,                   -- clase 1
   ["El paper confirma esto y agrega dos precisiones"] = -30,            -- clase 2
   ["El propio Eric Brewer matizó después esa formulación"] = -2,        -- clase 8
+  ["Es Philip A. Bernstein. El trabajo de referencia"] = -5,            -- clase 10
   ["Los tres desacoples y la figura vienen de Patrick"] = -35,          -- clase 13
   ["El encuadre como balanceo de carga es de Martin Kleppmann"] = -4,  -- clase 13
   ["La definición del paper es recursiva y coincide"] = -7,             -- clase 14
@@ -263,9 +264,9 @@ local LENGUAJES = {  -- marca del bloque en markdown -> lenguaje de listings
 }
 
 -- Un bloque que ya trae sus propios números de renglón (el pseudocódigo de
--- Saltzer en la clase 1, que el texto cita por número): si listings lo
--- numera de nuevo, sale dos veces. Cuenta como numerado si la mayoría de sus
--- renglones con texto empieza con un número.
+-- Saltzer en la clase 1, que el texto cita por número; el lock de Zookeeper
+-- en la clase 7). Cuenta como numerado si la mayoría de sus renglones con
+-- texto empieza con un número.
 local function ya_numerado(texto)
   local con, total = 0, 0
   for linea in texto:gmatch("[^\n]+") do
@@ -277,12 +278,12 @@ local function ya_numerado(texto)
   return total > 0 and con / total > 0.5
 end
 
--- En la columna entran unos 62 caracteres de código. Un renglón más largo
+-- En la columna entran 66 caracteres de código. Un renglón más largo
 -- que termina en un comentario se parte en dos: el comentario sube a su
 -- propio renglón, arriba y con la misma sangría, en vez de que listings lo
 -- corte por la mitad. En el sitio el código no cambia. Si el renglón trae su
 -- propio número (ver ya_numerado), el del comentario va sin número.
-local ENTRAN = 62
+local ENTRAN = 66
 local COMENTARIO = {  -- marca del bloque -> cómo empieza un comentario
   c = "//", cpp = "//", java = "//", text = "//", python = "#", sql = "%-%-",
 }
@@ -304,16 +305,57 @@ local function subir_comentarios(texto, marca)
   return table.concat(salida, "\n")
 end
 
+-- Sus números no pueden ser los de listings, que van del 1 en adelante sin
+-- saltear nada: los del bloque recomienzan, saltean los títulos ("Client
+-- program") y no cuentan los comentarios que subieron a su propio renglón.
+-- Se sacan del texto y se le pasan a listings en una tabla, renglón del
+-- bloque -> número, para que los dibuje donde dibuja los suyos, a la
+-- izquierda de la línea vertical (\numerolibro, en el template). El código
+-- se corre a la izquierda lo que ocupaba la columna de los números.
+local function separar_numeros(texto)
+  local lineas = {}
+  for l in (texto .. "\n"):gmatch("([^\n]*)\n") do table.insert(lineas, l) end
+  local col  -- columna en la que empieza el código de los renglones numerados
+  for _, l in ipairs(lineas) do
+    local pre = l:match("^(%s*%d+%s+)%S")
+    if pre and (not col or #pre < col) then col = #pre end
+  end
+  col = col or 0
+  local salida, numeros = {}, {}
+  for i, l in ipairs(lineas) do
+    local n, resto = l:match("^%s*(%d+)(.*)$")
+    if n and (resto == "" or resto:match("^%s")) then
+      numeros[i] = n
+      l = (l:gsub("%d", " ", #n)):sub(col + 1)
+    elseif l:sub(1, col):match("^%s*$") then
+      l = l:sub(col + 1)
+    end
+    table.insert(salida, l)
+  end
+  return table.concat(salida, "\n"), numeros
+end
+
 local function code(cb)
   if CLASE == "kaobook" then
+    local numerado = ya_numerado(cb.text)
     cb.text = subir_comentarios(cb.text, COMENTARIO[cb.classes[1] or ""])
     local lang = LENGUAJES[cb.classes[1] or ""]
-    local opciones = {}
+    local opciones, antes, despues = {}, "", ""
     if lang then table.insert(opciones, "language={" .. lang .. "}") end
-    if ya_numerado(cb.text) then table.insert(opciones, "numbers=none") end
+    if numerado then
+      local numeros
+      cb.text, numeros = separar_numeros(cb.text)
+      local defs = {}
+      for i, n in pairs(numeros) do
+        table.insert(defs, "\\expandafter\\def\\csname libronum" .. i .. "\\endcsname{" .. n .. "}")
+      end
+      table.sort(defs)
+      antes, despues = "{" .. table.concat(defs, "\n") .. "\n", "}"
+      table.insert(opciones, "numberstyle=\\numerolibro")
+    end
     local opt = #opciones > 0 and ("[" .. table.concat(opciones, ",") .. "]") or ""
-    return pandoc.RawBlock("latex",
-      "\\begin{lstlisting}" .. opt .. "\n" .. cb.text .. "\n\\end{lstlisting}")
+    return pandoc.RawBlock("latex", antes ..
+      "\\begin{lstlisting}" .. opt .. "\n" .. cb.text .. "\n\\end{lstlisting}" .. despues)
   end
   return pandoc.RawBlock("latex",
     "\\begin{fullwidth}\n\\begin{Verbatim}[fontsize=\\footnotesize]\n"
