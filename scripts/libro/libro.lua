@@ -5,7 +5,8 @@ Filtro pandoc para el libro, con kaobook o tufte-book (LIBRO_CLASE).
       (se cuelga del párrafo anterior; si no hay, del siguiente)
   Figure                                  -> marginfigure, figure o figure*,
                                              según el ancho (ver figure)
-  CodeBlock                               -> Verbatim a ancho completo
+  CodeBlock                               -> lstlisting en la columna (kaobook)
+                                             o Verbatim a ancho completo (tufte)
 
 Decisión propia: las notas van al margen sin número (\marginnote). Las dos
 clases prefieren sidenotes numeradas, ancladas a una palabra, pero los apuntes
@@ -132,13 +133,72 @@ local function figure(fig)
   }, "\n"))
 end
 
--- El bloque a ancho completo se llama fullwidth en tufte-book y widepar en kaobook.
-local ANCHO = CLASE == "kaobook" and "widepar" or "fullwidth"
+-- El código. En kaobook va en la columna como lstlisting, con el estilo
+-- kaolst que define kao.sty: renglones numerados, una línea vertical entre
+-- los números y el código, colores, y los renglones largos partidos en dos
+-- (breaklines). En tufte-book va a ancho completo en Verbatim, sin resaltar.
+-- (En kaobook iba en widepar, pero un bloque que cruzaba de una página par a
+-- una impar seguía corrido hacia el lado de la par y se salía de la hoja.)
+local LENGUAJES = {  -- marca del bloque en markdown -> lenguaje de listings
+  python = "Python", sql = "SQL", c = "C", java = "Java", cpp = "C++",
+}
+
+-- Un bloque que ya trae sus propios números de renglón (el pseudocódigo de
+-- Saltzer en la clase 1, que el texto cita por número): si listings lo
+-- numera de nuevo, sale dos veces. Cuenta como numerado si la mayoría de sus
+-- renglones con texto empieza con un número.
+local function ya_numerado(texto)
+  local con, total = 0, 0
+  for linea in texto:gmatch("[^\n]+") do
+    if linea:match("%S") then
+      total = total + 1
+      if linea:match("^%s*%d+%s") then con = con + 1 end
+    end
+  end
+  return total > 0 and con / total > 0.5
+end
+
+-- En la columna entran unos 62 caracteres de código. Un renglón más largo
+-- que termina en un comentario se parte en dos: el comentario sube a su
+-- propio renglón, arriba y con la misma sangría, en vez de que listings lo
+-- corte por la mitad. En el sitio el código no cambia. Si el renglón trae su
+-- propio número (ver ya_numerado), el del comentario va sin número.
+local ENTRAN = 62
+local COMENTARIO = {  -- marca del bloque -> cómo empieza un comentario
+  c = "//", cpp = "//", java = "//", text = "//", python = "#", sql = "%-%-",
+}
+
+local function subir_comentarios(texto, marca)
+  if not marca then return texto end
+  local salida = {}
+  for linea in (texto .. "\n"):gmatch("([^\n]*)\n") do
+    -- el comentario tiene que venir después de código y de al menos un espacio
+    local codigo, comentario = linea:match("^(.-%S)%s+(" .. marca .. "%s.*)$")
+    if codigo and #linea:gsub("\t", "    ") > ENTRAN then
+      local sangria = codigo:match("^(%s*%d*%s*)"):gsub("%d", " ")
+      table.insert(salida, sangria .. comentario)
+      table.insert(salida, codigo)
+    else
+      table.insert(salida, linea)
+    end
+  end
+  return table.concat(salida, "\n")
+end
 
 local function code(cb)
+  if CLASE == "kaobook" then
+    cb.text = subir_comentarios(cb.text, COMENTARIO[cb.classes[1] or ""])
+    local lang = LENGUAJES[cb.classes[1] or ""]
+    local opciones = {}
+    if lang then table.insert(opciones, "language={" .. lang .. "}") end
+    if ya_numerado(cb.text) then table.insert(opciones, "numbers=none") end
+    local opt = #opciones > 0 and ("[" .. table.concat(opciones, ",") .. "]") or ""
+    return pandoc.RawBlock("latex",
+      "\\begin{lstlisting}" .. opt .. "\n" .. cb.text .. "\n\\end{lstlisting}")
+  end
   return pandoc.RawBlock("latex",
-    "\\begin{" .. ANCHO .. "}\n\\begin{Verbatim}[fontsize=\\footnotesize]\n"
-    .. cb.text .. "\n\\end{Verbatim}\n\\end{" .. ANCHO .. "}")
+    "\\begin{fullwidth}\n\\begin{Verbatim}[fontsize=\\footnotesize]\n"
+    .. cb.text .. "\n\\end{Verbatim}\n\\end{fullwidth}")
 end
 
 return {

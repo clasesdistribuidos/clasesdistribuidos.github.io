@@ -258,7 +258,7 @@ bundle exec jekyll serve --livereload    # http://127.0.0.1:4000
 
 `scripts/libro/build.sh` arma los apuntes como un libro de margen ancho con la
 clase [kaobook](https://github.com/fmarotta/kaobook): notas y pies de figura
-al margen, Palatino, el código a ancho completo. Cada clase es un capítulo y
+al margen, Palatino, el código con renglones numerados. Cada clase es un capítulo y
 cada página, una sección. El libro es solo la teoría: las prácticas no entran,
 y por eso no hay partes, las clases van directo como capítulos. El PDF queda
 en `scripts/libro/build/`, que no se versiona.
@@ -267,7 +267,7 @@ Son cuatro piezas. `prep.py` junta todas las páginas en un solo markdown limpio
 saca el Liquid, el TOC y las IAL de kramdown, y pasa las figuras y las notas a
 una sintaxis que pandoc entiende. Pandoc lo convierte a LaTeX con un template
 propio, `kaobook.latex`, y con un filtro Lua, `libro.lua`, que manda las notas
-al margen, arma las figuras y pone el código a ancho completo. `build.sh`
+al margen, arma las figuras y escribe el código. `build.sh`
 corre todo y compila con `latexmk`. Como `pdflatex` no lee SVG, antes
 convierte cada `assets/**/*.svg` a PDF con `rsvg-convert`.
 
@@ -276,6 +276,14 @@ Las figuras TikZ van a su tamaño natural, el del `viewBox` del SVG (el
 todas, y el ancho decide adónde van: hasta 160 bp al margen, hasta 338 bp en
 la columna y las más anchas a ancho completo. Si no entran, se achican. Las
 fotos y las capturas ocupan el ancho de la columna.
+
+El código va en la columna como `lstlisting`, con el estilo `kaolst` de
+kao.sty: renglones numerados, una línea vertical a su izquierda y colores
+según el lenguaje del bloque. En la columna entran unos 62 caracteres: un
+renglón más largo se parte en dos, salvo que termine en un comentario, que
+entonces sube a su propio renglón (solo en el libro; el sitio no cambia).
+El pseudocódigo que ya trae sus números, porque el texto los cita, sale sin
+la numeración de `listings`.
 
 kaobook no está en TeX Live: `kaobook.cls` y `kao.sty` van en
 `scripts/libro/kaobook/`, sin modificar, con su origen en el README de esa
@@ -316,4 +324,6 @@ sauerj hardwrap bidi catchfile palatino mathpazo helvetic`.
 Conviene correrlo sobre un checkout limpio de `main`, no sobre una branch con
 cambios a medias. Si la compilación se corta por un carácter Unicode que
 `pdflatex` no conoce (`✓`, `→`, `₁`…), se agrega con `\DeclareUnicodeCharacter`
-en `unicode.latex`, que comparten los dos templates.
+en `unicode.latex`, que comparten los dos templates. Adentro de un bloque de
+código no alcanza: `listings` no lee UTF-8, y cada carácter que no es ASCII
+va en el `literate` de `kaobook.latex`.

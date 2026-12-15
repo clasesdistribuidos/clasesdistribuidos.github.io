@@ -42,6 +42,15 @@
 % pueden quedar más lejos de su renglón.
 \usepackage{marginfix}
 
+% El código va en lstlisting con el estilo kaolst de kao.sty (ver libro.lua).
+% Con pdflatex, listings no lee UTF-8: cada carácter que no es ASCII se
+% declara acá. Si aparece uno nuevo en un bloque de código, se suma.
+\lstset{literate=
+  {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+  {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1
+  {←}{{$$\leftarrow$$}}1 {→}{{$$\rightarrow$$}}1}
+
 % Separa los párrafos de una nota al margen (ver libro.lua)
 \newcommand\notapar{\par}
 
