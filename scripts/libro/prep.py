@@ -29,6 +29,8 @@ SITE = "https://clasesdistribuidos.github.io"
 FRONT_MATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 DETAILS = re.compile(r"<details\b.*?</details>\s*", re.S)
 FIGURE = re.compile(r'<figure class="([^"]*)">(.*?)</figure>', re.S)
+IMG_TAG = re.compile(r"<img\b[^>]*>")
+AR = re.compile(r"--ar:\s*([\d.]+)")
 IMG_SRC = re.compile(r"""<img src="\{\{\s*'(/assets/[^']+)'\s*\|\s*relative_url\s*\}\}\"""")
 FIGCAPTION = re.compile(r"<figcaption>(.*?)</figcaption>", re.S)
 SPAN = re.compile(r'<span class="figura-(label|ref)">.*?</span>', re.S)
@@ -50,6 +52,16 @@ def figure_to_md(m):
     caption = SPAN.sub("", cap.group(1)) if cap else ""
     caption = " ".join(html.unescape(caption).split())
     caption = caption[:1].upper() + caption[1:]
+    tags = IMG_TAG.findall(body)
+    if len(tags) > 1:
+        # Varias fotos lado a lado (clase 1, los clústeres): en el sitio van a
+        # la misma altura, con la proporción ancho/alto de cada una en --ar.
+        # Pasan como una sola imagen con las demás en "otras" y las
+        # proporciones en "ar"; libro.lua las pone en un renglón.
+        paths = [IMG_SRC.search(t).group(1).lstrip('/') for t in tags]
+        ars = [(AR.search(t) or [None, "1"])[1] for t in tags]
+        return (f"\n![{caption}]({paths[0]})"
+                f"{{otras=\"{','.join(paths[1:])}\" ar=\"{','.join(ars)}\"}}\n")
     src = IMG_SRC.search(body)
     if src:
         path = src.group(1).lstrip('/')

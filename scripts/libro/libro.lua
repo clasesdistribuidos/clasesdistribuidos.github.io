@@ -75,14 +75,43 @@ local MEDIDAS = {  -- margen, columna y ancho completo en bp, en A4
 local MARGEN, COLUMNA, COMPLETO = table.unpack(MEDIDAS[CLASE])
 local HASTA_MARGEN, HASTA_COLUMNA = 160, 338  -- achicar como mucho ~0,9
 
+-- Varias fotos en un renglón, a la misma altura y al ancho de la columna
+-- (prep.py pasa las demás en "otras" y la proporción ancho/alto de cada una
+-- en "ar"). Entre foto y foto queda un 3 % del ancho.
+local SEPARACION = 0.03
+
+local function fotos_lado_a_lado(src, otras, ar)
+  local paths, ars, suma = { src }, {}, 0
+  for p in otras:gmatch("[^,]+") do table.insert(paths, p) end
+  for a in ar:gmatch("[^,]+") do
+    table.insert(ars, tonumber(a)); suma = suma + tonumber(a)
+  end
+  local alto = (1 - SEPARACION * (#paths - 1)) / suma
+  local partes = {}
+  for i, p in ipairs(paths) do
+    table.insert(partes, string.format(
+      "\\includegraphics[height=%.4f\\linewidth]{%s}", alto, p))
+  end
+  return table.concat(partes, "\\hfill\n")
+end
+
 local function figure(fig)
-  local src, ancho
+  local src, ancho, otras, ar
   fig:walk({ Image = function(img)
     src = img.src
     ancho = tonumber(img.attributes.ancho)
+    otras, ar = img.attributes.otras, img.attributes.ar
   end })
   if not src then return nil end
   local cap = latex(fig.caption.long):gsub("%s+$", "")
+  if otras then
+    return pandoc.RawBlock("latex", table.concat({
+      "\\begin{figure}[!htbp]",
+      fotos_lado_a_lado(src, otras, ar),
+      "\\caption{" .. cap .. "}",
+      "\\end{figure}",
+    }, "\n"))
+  end
   local env, w, opt = "figure", "\\linewidth", "[!htbp]"
   if ancho then
     if ancho <= HASTA_MARGEN then
