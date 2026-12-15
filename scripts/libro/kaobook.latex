@@ -1,4 +1,8 @@
-\documentclass[a4paper,fontsize=10pt,twoside=true,open=any,numbers=noenddot]{kaobook}
+\documentclass[a4paper,fontsize=10pt,twoside=true,open=right,
+  cleardoublepage=empty,numbers=noenddot]{kaobook}
+% open=right: cada capítulo empieza en página impar, como en un libro impreso;
+% si el anterior termina en impar queda una par en blanco, y cleardoublepage=empty
+% la deja sin encabezado ni número.
 % Template pandoc para kaobook (https://github.com/fmarotta/kaobook), la
 % alternativa a tufte-book: misma idea de margen ancho, sobre KOMA-Script.
 % La clase no está en TeX Live; va en kaobook/, al lado de este template.
