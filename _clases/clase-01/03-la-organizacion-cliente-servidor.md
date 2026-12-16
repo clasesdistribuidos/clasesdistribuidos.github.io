@@ -43,8 +43,6 @@ El cliente quiere calcular cuánto tarda la ejecución de una función. La secue
 Implementarlo en abstracto no lleva mucho: alcanza con un pseudocódigo que después podría escribirse en cualquier lenguaje.
 
 ```text
-Client program
-
  1  procedure MEASURE (func)
  2      SEND_MESSAGE (NameForTimeService,
                       {"Get time", CONVERT2EXTERNAL(SECONDS)})
@@ -56,9 +54,12 @@ Client program
  7      response ← RECEIVE_MESSAGE (NameForClient)
  8      end ← CONVERT2INTERNAL (response)
  9      return end - start
+```
 
-Service program
+{: .fs-2 .text-grey-dk-000 }
+Programa del cliente: mide cuánto tarda `func` pidiéndole la hora al servicio de tiempo antes y después de llamarla.
 
+```text
 10  procedure TIME_SERVICE ()
 11      do forever
 12          request ← RECEIVE_MESSAGE (NameForTimeService)
@@ -74,7 +75,7 @@ Service program
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Medición con un servidor de tiempo, escrita directamente con mensajes: el programa del cliente y el del servicio.
+Programa del servicio de tiempo: un bucle que recibe pedidos, valida la operación y la unidad, y contesta con la hora o con `"Bad request"`.
 
 Del lado del cliente, la línea 2 es la función del socket: `SEND_MESSAGE` es el `send`, y recibe dos cosas. La primera es el nombre del canal, que en la práctica sería un file descriptor. La segunda es el mensaje que lleva adentro el nombre de la función que queremos ejecutar del otro lado, `"Get time"`. Lo acompaña un parámetro, la unidad en la que pedimos el tiempo, y el servicio la valida: la línea 15 exige que la operación sea la que espera y que la unidad sea segundos o minutos, y si algo de eso falla contesta `"Bad request"`. El ejemplo usa además dos nombres de canal distintos, uno para cada sentido, un detalle que vamos a revisar más adelante.
 
