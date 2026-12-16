@@ -11,7 +11,9 @@ figura deja en el .aux una marca con la página y la altura en que quedó (ver
 
 Las marcas caen en la línea de base de un renglón, así que las alturas son
 aproximadas: se le suma al primer renglón lo que sube la letra y al último lo
-que baja. Algo que aparezca acá hay que mirarlo en el PDF. Sale con 1 si
+que baja. Una nota pegada a un pie, sin blanco entre los dos, también se
+lista: se lee como parte del pie. Algo que aparezca acá hay que mirarlo en el
+PDF. Sale con 1 si
 encuentra alguna superposición.
 """
 import re
@@ -20,7 +22,8 @@ from collections import defaultdict
 from pathlib import Path
 
 SUBE, BAJA = 8.0, 3.0   # pt sobre y bajo la línea de base de un renglón
-HOLGURA = 2.0           # pt de superposición que se dejan pasar
+HOLGURA = 2.0           # pt que una nota movida puede salirse de la caja
+SEPARACION = 4.0        # pt de blanco que una nota deja, como mínimo, con lo demás
 
 base = Path(sys.argv[1] if len(sys.argv) > 1 else
             Path(__file__).parent / "build" / "apuntes-kaobook")
@@ -81,7 +84,7 @@ for hoja, lista in sorted(cosas.items()):
                 continue                # dos figuras: no es cosa del margen
             if a[0] in "nm" and b[0] in "nm":
                 continue                # las acomoda marginfix
-            if min(a1, b1) - max(a0, b0) > HOLGURA:
+            if min(a1, b1) - max(a0, b0) > -SEPARACION:
                 nota, otra = (a, b) if a[0] in "nal" else (b, a)
                 choques.append((hoja, pag, nota, otra, min(a1, b1) - max(a0, b0)))
 
@@ -99,8 +102,9 @@ for hoja, pag, nota, otra, mm in choques:
     cual = "el pie del código" if nota[0] == "l" else "la nota"
     print(f"pág. {pag} (hoja {hoja} del PDF), {mm:.0f} pt: {cual} «{texto(nota)}…»")
     if otra:
-        print(f"    se pisa con {QUE[otra[0]]}: «{texto(otra)}…»")
+        como = "se pisa con" if mm > 0 else "queda pegada a"
+        print(f"    {como} {QUE[otra[0]]}: «{texto(otra)}…»")
     else:
         print("    se sale de la caja de texto: moverla menos")
-print(f"{len(choques)} superposiciones en el margen")
+print(f"{len(choques)} problemas en el margen")
 sys.exit(1 if choques else 0)
