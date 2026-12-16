@@ -113,7 +113,7 @@ reduce (k2, list(v2))  → list(v2)
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Los tipos de map y reduce.
+Tipos de map y reduce.
 
 Esas dos líneas dicen que map recibe una clave y un valor de tipos k1 y v1, y emite una lista de claves y valores de tipos k2 y v2. Y que esos k2 y v2 son los tipos que recibe el reducer: la misma clave y una lista ya agrupada de los valores. La salida de reduce es a su vez una lista de valores de ese mismo tipo v2.
 

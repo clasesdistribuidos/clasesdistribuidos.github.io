@@ -88,7 +88,7 @@ write(k, v):
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-El look-aside cache: la lectura llena el caché cuando la clave no está, y la escritura va a la base e invalida la clave.
+Look-aside cache: la lectura llena el caché cuando la clave no está, y la escritura va a la base e invalida la clave.
 
 Cada línea le habla a un componente distinto, y ahí está la sustancia: el `get` y el `set` van a memcache; el fetch del medio va a la base. Son los dos componentes que van a interactuar, y van a generar problemas muy pronto, porque se desincronizan apenas haya varios usuarios haciendo lo mismo al mismo tiempo.
 

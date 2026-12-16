@@ -63,7 +63,7 @@ RETURNING id, mensaje;
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-La cola como tabla: encolar es un `INSERT`, y recibir es un `UPDATE` que toma un mensaje visible y lo esconde 60 segundos.
+Cola como tabla: encolar es un `INSERT`, y recibir es un `UPDATE` que toma un mensaje visible y lo esconde 60 segundos.
 
 El `send` es trivial: un `INSERT`, una fila nueva, con el mensaje, un ID seguramente autoincremental —no importa cómo se genere— y el visibility timeout en `now()`. Esa es la primera pieza del mecanismo: un timeout puesto en el presente significa que cualquier consumidor que llegue después lo va a encontrar ya en el pasado, y por eso lo va a poder leer.
 

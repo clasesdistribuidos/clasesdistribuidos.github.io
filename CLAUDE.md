@@ -144,10 +144,11 @@ una o dos oraciones que dice qué muestra, en un párrafo chico y gris:
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-El consumidor de SQS: un bucle que recibe un mensaje, lo procesa y recién después lo borra.
+Consumidor de SQS: un bucle que recibe un mensaje, lo procesa y recién después lo borra.
 ````
 
-Arranca en mayúscula y termina en punto, como el de una figura. En el libro
+Arranca con lo que se muestra, sin artículo ("Consumidor de SQS", no "El
+consumidor de SQS"), en mayúscula, y termina en punto. En el libro
 va al margen, numerado por clase ("Código 13.4").
 
 **Código.** Los renglones de un bloque de código tienen 66 caracteres o menos,

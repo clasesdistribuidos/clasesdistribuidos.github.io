@@ -70,7 +70,7 @@ UPDATE users SET name = 'foo' WHERE id = 123 -- KEYS ['users:123']
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Un `UPDATE` que lleva en un comentario la clave de memcache a invalidar.
+Query con la clave de memcache a invalidar en un comentario.
 
 Así se embebe en la query misma la información que después le llega indirectamente a mcsqueal. mcsqueal parsea la query, extrae el comentario y sabe que —además de lo que la query haga dentro de la base, que no se va a poner a analizar— tiene que invalidar la clave `users:123` en todos los cachés que tenga.
 

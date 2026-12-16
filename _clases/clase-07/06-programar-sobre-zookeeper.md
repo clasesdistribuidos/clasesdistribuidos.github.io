@@ -198,7 +198,7 @@ Unlock
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-El lock sobre Zookeeper, como en el paper: cada cliente crea un znode secuencial y espera al que tiene justo antes.
+Lock sobre Zookeeper, como en el paper: cada cliente crea un znode secuencial y espera al que tiene justo antes.
 
 Lo que conviene retener es eso: se va formando una cola de espera para obtener el lock. El código concreto está en el paper, y conviene leerlo con esta idea presente.
 

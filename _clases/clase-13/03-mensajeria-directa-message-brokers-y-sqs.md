@@ -47,7 +47,7 @@ while True:
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-El consumidor con ZeroMQ: espera mensajes en un socket PULL.
+Consumidor con ZeroMQ: espera mensajes en un socket PULL.
 
 Y del lado del productor:
 
@@ -68,7 +68,7 @@ for i in range(10):
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-El productor con ZeroMQ: se conecta al consumidor con un socket PUSH y le manda mensajes.
+Productor con ZeroMQ: se conecta al consumidor con un socket PUSH y le manda mensajes.
 
 Lo primero que salta a la vista es el nombre del objeto: se llama `socket`, pero no es un socket, sino que representa la cola, la caja del medio del dibujo. La diferencia con un socket de verdad está en las tres líneas de `connect`: ese único objeto está conectado a muchos lugares a la vez, un consumidor por línea. Después el productor simplemente le manda mensajes al objeto, y cada consumidor levanta su propio `socket`, que se queda escuchando.
 
@@ -122,7 +122,7 @@ sqs.delete_message(QueueUrl=url, ReceiptHandle=recibo)
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Las tres operaciones de SQS: mandar, recibir y borrar un mensaje.
+Operaciones de SQS: mandar, recibir y borrar un mensaje.
 
 ## Visibility timeout
 
@@ -171,7 +171,7 @@ while True:
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-El consumidor de SQS: un bucle que recibe un mensaje, lo procesa y recién después lo borra.
+Consumidor de SQS: un bucle que recibe un mensaje, lo procesa y recién después lo borra.
 
 Llama siempre a la operación de recibir. Cuando recibe, le llegan los mensajes disponibles —hasta un tope, que en SQS son diez por llamada—. Si no hay, el bucle sigue dando vueltas; en un programa real habría que poner un `sleep` para no consumir CPU de manera desmedida. Si hay, lo procesa —qué significa procesar depende del caso: leerlo, agregarlo a una base de datos, entre otras posibilidades— y después lo borra. Recibir y, al terminar, confirmar: esas son las dos cosas que el consumidor tiene que hacer.
 

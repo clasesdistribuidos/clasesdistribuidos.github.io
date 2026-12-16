@@ -21,7 +21,7 @@ COMMIT
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Una transacción de lectura y escritura: lee x e y y guarda la suma en x.
+Transacción de lectura y escritura: lee x e y y guarda la suma en x.
 
 Visto así no parece algo extraordinario, porque es lo que hacemos todos los días contra cualquier base relacional. Pero aunque para nosotros esté resuelto, internamente, en una base como Postgres, lograrlo es muy complejo: alguien ya lo resolvió, con muchísimo trabajo. Lo que hicieron en Google fue esforzarse mucho para lograr eso mismo en un sistema distribuido. Es muy ambicioso, y por eso el sistema resulta bastante raro.
 

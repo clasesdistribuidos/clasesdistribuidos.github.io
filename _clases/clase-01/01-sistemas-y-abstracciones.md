@@ -92,7 +92,7 @@ read(address, buffer)
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-La interfaz de la memoria: `write` y `read` sobre una dirección.
+Interfaz de la memoria: `write` y `read` sobre una dirección.
 
 | Dispositivos de memoria de hardware | Sistemas de memoria de más alto nivel |
 |:--|:--|
@@ -127,7 +127,7 @@ receive(channel, buffer)
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-La interfaz de un enlace de comunicación: `send` y `receive` sobre un canal.
+Interfaz de un enlace de comunicación: `send` y `receive` sobre un canal.
 
 Inicialmente parecería que es exactamente lo mismo que una memoria. Pero ahí ya hay que ir más allá de la interfaz —que sí es parecida— e ir a la realidad, porque lo que suelen tener abajo los enlaces tiene semánticas muy diferentes. Para empezar, son secuenciales. En la memoria cada "nombre" era una variable o una dirección; en un enlace ese nombre suele ser el nombre del canal, y por ese mismo nombre se mandan cosas una después de la otra, que llegan a veces ordenadas y a veces desordenadas.
 
@@ -220,7 +220,7 @@ int main(void) {
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Un servidor TCP mínimo en C: arma el socket, lo asocia a una dirección y atiende de a un cliente por vez.
+Servidor TCP mínimo en C: arma el socket, lo asocia a una dirección y atiende de a un cliente por vez.
 
 ```c
 // cliente.c
@@ -250,7 +250,7 @@ int main(void) {
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-El cliente en C: se conecta al servidor, le manda un mensaje y lee la respuesta.
+Cliente en C: se conecta al servidor, le manda un mensaje y lee la respuesta.
 
 La pregunta natural es cómo se hace un servidor. Del lado del servidor la respuesta es una secuencia de llamadas al sistema engorrosa para los estándares actuales, aunque conviene recordar que esta es una tecnología muy antigua y que buena parte de su forma se explica por su edad. Lo primero es llamar a `socket()`. Después hay que hacer `bind()`, que asocia ese socket a una dirección. Después `listen()`. Después `accept()`, para aceptar una conexión. Después `read()`. Y eventualmente se lo cierra con `close()`.
 

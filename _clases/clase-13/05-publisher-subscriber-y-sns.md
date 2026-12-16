@@ -55,7 +55,7 @@ sns.publish(TopicArn=arn, Message="hola")
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Las dos operaciones de SNS: suscribirse a un tópico y publicar en él.
+Operaciones de SNS: suscribirse a un tópico y publicar en él.
 
 Dos detalles de ese código. El primero es el `Protocol`, donde asoman los dos casos de uso: `sqs`, `lambda` y `http` son máquinas; `email` y `sms`, personas. El segundo es el valor elegido: `Protocol="sqs"` conecta SNS con una cola de SQS, un patrón muy común y exactamente donde termina esta sección.
 
