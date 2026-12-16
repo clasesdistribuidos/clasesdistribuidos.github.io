@@ -1,0 +1,27 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % both halves on the same grid: memories on top, CPUs below, 3 cm between CPUs
+  % multiprocessor: both CPUs reach the same memory directly
+  \node[caja, minimum width=40mm, minimum height=10mm] (mem) at (1.5,0) {memory};
+  \foreach \x/\n in {0/a, 3/b} {
+    \node[caja] (cpu\n) at (\x,-2) {CPU};
+    \draw (cpu\n) -- (\x,0 |- mem.south);
+  }
+  \node[font=\small] at (1.5,-3.95) {multiprocessor};
+  % distributed system: each CPU with its own memory, joined only by the network
+  \foreach \x/\n in {6.6/c, 9.6/d} {
+    \node[caja] (m\n) at (\x,0) {M};
+    \node[caja] (cpu\n) at (\x,-2) {CPU};
+    \draw (m\n) -- (cpu\n);
+    \node[marco, dashed, draw=suave, fit=(m\n)(cpu\n), inner sep=4mm] {};
+  }
+  \draw (cpuc) -- (cpud);
+  % what doesn't exist: a CPU that writes to the other one's memory
+  \draw[dashed, draw=acento, shorten >=2pt] (cpuc.north east) -- (md.south west);
+  \pic[scale=0.6] at ($(cpuc.north east)!0.5!(md.south west)$) {rechazo};
+  \draw[llave, decoration={mirror}] (7.55,-2.95) -- (8.65,-2.95)
+    node[midway, below=7pt, etiq, text=suave] {network link};
+  \node[font=\small] at (8.1,-3.95) {distributed system};
+\end{tikzpicture}\end{figura}
+\end{document}

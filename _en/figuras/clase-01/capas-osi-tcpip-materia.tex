@@ -1,0 +1,25 @@
+\input{estilo}
+% \capa{x}{first row, from the top}{rows}{text}
+\newcommand\capa[4]{\draw[fill=relleno] (#1,-#2*0.55) rectangle ++(2.8,-#3*0.55);
+  \node[font=\small, align=center] at (#1+1.4,-#2*0.55-#3*0.275) {#4};}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \foreach \t/\x in {OSI/0, {TCP/IP}/4.2, TA050/8.4}
+    \node[font=\small\bfseries, anchor=south] at (\x+1.4,0.1) {\t};
+  % OSI, numbered
+  \foreach \nombre [count=\i from 0] in {application, presentation, session, transport, network, data link, physical} {
+    \capa{0}{\i}{1}{\nombre}
+    \pgfmathtruncatemacro\n{7-\i}
+    \node[etiq, text=suave, anchor=east] at (-0.1,-\i*0.55-0.275) {\n};
+  }
+  % TCP/IP
+  \capa{4.2}{0}{3}{application}
+  \capa{4.2}{3}{1}{transport}
+  \capa{4.2}{4}{1}{network}
+  \capa{4.2}{5}{2}{network access}
+  % the course's model
+  \capa{8.4}{0}{4}{end to end}
+  \capa{8.4}{4}{1}{network}
+  \capa{8.4}{5}{2}{link}
+\end{tikzpicture}\end{figura}
+\end{document}
