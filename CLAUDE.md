@@ -416,8 +416,19 @@ sudo tlmgr install latexmk xurl bera options xstring imakeidx hyphenat \
   enumitem tcolorbox pdfcol tikzfill listingsutf8 environ trimspaces \
   subfiles import todonotes algorithm2e relsize ccicons glossaries mfirstuc \
   xfor datatool tracklang nomencl scrhack setspaceenhanced lscapeenhanced \
-  marginfix
+  marginfix cm-super
 ```
+
+`cm-super` trae las versiones vectoriales de Computer Modern en T1, que el
+libro usa en algunos lugares; sin él salen en mapa de bits y `microtype` corta
+la compilación en la primera página con «auto expansion is only possible with
+scalable fonts».
+
+Si ese error aparece con todo instalado, puede ser un `pdftex.map` de usuario
+que tapa al del sistema (`kpsewhich pdftex.map` muestra cuál se lee): queda de
+haber instalado fuentes con `tlmgr --usermode`, y no se entera de lo que se
+instala después con `sudo`. Se regenera con `updmap-user`, y hay que volver a
+correrlo cada vez que se instalan fuentes en el sistema.
 
 Si `latexmk` repite un error que ya se arregló, hay que borrar
 `build/*.fdb_latexmk`: a veces reusa el log de la corrida anterior.
