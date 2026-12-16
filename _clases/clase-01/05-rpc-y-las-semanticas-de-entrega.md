@@ -58,8 +58,6 @@ En los ochenta se enfatizaba mucho que el engaño fuera total, igual que en el c
 Así termina viéndose el código, sobre el mismo ejemplo del servidor de tiempo, ahora escrito con stubs.
 
 ```text
-Client program
-
  1  procedure MEASURE (func)
  2      start ← GET_TIME (SECONDS)
  3      func ()                          // invoke the function
@@ -71,9 +69,12 @@ Client program
  8      SEND_MESSAGE (NameForTimeService, {"Get time", unit})
  9      response ← RECEIVE_MESSAGE (NameForClient)
 10      return CONVERT2INTERNAL (response)
+```
 
-Service program
+{: .fs-2 .text-grey-dk-000 }
+Programa del cliente con stubs: `MEASURE` llama a `GET_TIME` como a una función local, y el stub del cliente se ocupa de los mensajes.
 
+```text
     // the service stub for GET_TIME
  1  procedure TIME_SERVICE ()
  2      do forever
@@ -89,7 +90,7 @@ Service program
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Medición con stubs: el cliente llama a `GET_TIME` como a una función local, y los stubs se ocupan de los mensajes.
+Programa del servicio con stubs: el stub del servicio recibe el pedido, lo valida y contesta con la hora o con `"Bad request"`.
 
 Comparadas las dos versiones, lo que antes era una función que en el medio tenía que mandar, esperar y convertir ahora se ve como si fuera una llamada local. Las líneas 1 a 5 del programa cliente son una función común y corriente. Todo lo que antes estaba a la vista —el send, el receive, la conversión— quedó encapsulado en las líneas 7 a 10, que son el stub del cliente. Del otro lado ocurre lo simétrico: el programa del servicio es el stub del servicio.
 
