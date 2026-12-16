@@ -379,7 +379,7 @@ kaobook pone con un `\marginnote` aparte. Las figuras siguen siendo flotantes:
 fijarlas en su lugar dejaría un hueco al pie de la página cada vez que una no
 entra, y hoy ninguna se va más lejos que la página siguiente. Lo que se hace
 es corregir esos casos de a uno. Al final de cada build, `margen.py` lista
-las notas que se pisan con algo: cada nota y cada figura anota en el `.aux` en
+las notas que se pisan con algo o le quedan pegadas, sin blanco en el medio: cada nota y cada figura anota en el `.aux` en
 qué página y a qué altura quedó (`\marcapos`). Hay tres arreglos, en
 `libro.lua`, y cada uno reconoce la nota o la figura por sus primeras
 palabras:
