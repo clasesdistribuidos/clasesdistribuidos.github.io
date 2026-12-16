@@ -87,6 +87,9 @@ write(k, v):
     delete(k)               # memcache: invalidación
 ```
 
+{: .fs-2 .text-grey-dk-000 }
+El look-aside cache: la lectura llena el caché cuando la clave no está, y la escritura va a la base e invalida la clave.
+
 Cada línea le habla a un componente distinto, y ahí está la sustancia: el `get` y el `set` van a memcache; el fetch del medio va a la base. Son los dos componentes que van a interactuar, y van a generar problemas muy pronto, porque se desincronizan apenas haya varios usuarios haciendo lo mismo al mismo tiempo.
 
 Falta la escritura. Un `write` de `k` y `v` tiene dos pasos, en este orden: primero escribe el valor en la base, y después hace un `delete(k)` en el caché. Esa segunda línea literalmente borra el valor, pero conceptualmente es una invalidación: no tiramos un dato, declaramos que lo guardado ya no vale.

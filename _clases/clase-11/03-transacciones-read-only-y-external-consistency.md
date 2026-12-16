@@ -32,6 +32,9 @@ BEGIN
 END
 ```
 
+{: .fs-2 .text-grey-dk-000 }
+Una transacción read-only: lee x e y del mismo snapshot.
+
 Ahora, ¿qué considera correcto Spanner, más que eso? Se autoimpusieron algo que llaman external consistency, que en lenguaje coloquial es: si la transacción T1 hace commit antes que T2, entonces T2 ve a T1.
 
 La clave es ese "antes": es antes en tiempo físico. No hay causalidad ni nada parecido. Si mandamos una transacción T1 que escribe X, y físicamente después mandamos T2 que lee X, esa lectura tiene que ver la escritura, simplemente porque ocurrió antes.

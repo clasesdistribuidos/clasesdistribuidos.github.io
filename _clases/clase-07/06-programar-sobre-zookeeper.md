@@ -197,6 +197,9 @@ Unlock
 1  delete(n)
 ```
 
+{: .fs-2 .text-grey-dk-000 }
+El lock sobre Zookeeper, como en el paper: cada cliente crea un znode secuencial y espera al que tiene justo antes.
+
 Lo que conviene retener es eso: se va formando una cola de espera para obtener el lock. El código concreto está en el paper, y conviene leerlo con esta idea presente.
 
 Queda pendiente otra de las cuestiones prometidas, la elección de líder distribuida usando Zookeeper. Y si lo analizamos, esto que acabamos de construir también constituye una elección de líder: no hay que denominarlo lock, hay que denominarlo *leader election*. Quien obtiene el lock es conceptualmente el líder y puede realizar las funciones de líder. Con un solo ejemplo resolvemos ambos problemas.

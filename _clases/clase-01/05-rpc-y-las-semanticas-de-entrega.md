@@ -88,6 +88,9 @@ Service program
 10          SEND_MESSAGE (NameForClient, response)
 ```
 
+{: .fs-2 .text-grey-dk-000 }
+La misma medición con stubs: el cliente llama a `GET_TIME` como a una función local, y los stubs se ocupan de los mensajes.
+
 Comparadas las dos versiones, lo que antes era una función que en el medio tenía que mandar, esperar y convertir ahora se ve como si fuera una llamada local. Las líneas 1 a 5 del programa cliente son una función común y corriente. Todo lo que antes estaba a la vista —el send, el receive, la conversión— quedó encapsulado en las líneas 7 a 10, que son el stub del cliente. Del otro lado ocurre lo simétrico: el programa del servicio es el stub del servicio.
 
 Alguien tiene que escribir esos stubs, y si hubiera que escribirlos a mano para cada función, buena parte de la ganancia se perdería. La clave, y lo que hace que RPC sea usable en la práctica, es que los stubs se generan automáticamente.

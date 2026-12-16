@@ -46,6 +46,9 @@ while True:
     print(socket.recv_string())
 ```
 
+{: .fs-2 .text-grey-dk-000 }
+El consumidor con ZeroMQ: espera mensajes en un socket PULL.
+
 Y del lado del productor:
 
 ```python
@@ -63,6 +66,9 @@ for i in range(10):
     socket.send_string(f"{nombre}: tarea {i}")
     time.sleep(0.3)
 ```
+
+{: .fs-2 .text-grey-dk-000 }
+El productor con ZeroMQ: se conecta al consumidor con un socket PUSH y le manda mensajes.
 
 Lo primero que salta a la vista es el nombre del objeto: se llama `socket`, pero no es un socket, sino que representa la cola, la caja del medio del dibujo. La diferencia con un socket de verdad está en las tres líneas de `connect`: ese único objeto está conectado a muchos lugares a la vez, un consumidor por línea. Después el productor simplemente le manda mensajes al objeto, y cada consumidor levanta su propio `socket`, que se queda escuchando.
 
@@ -115,6 +121,9 @@ sqs.delete_message(QueueUrl=url, ReceiptHandle=recibo)
 # recibo = ReceiptHandle devuelto por receive_message
 ```
 
+{: .fs-2 .text-grey-dk-000 }
+Las tres operaciones de SQS: mandar, recibir y borrar un mensaje.
+
 ## Visibility timeout
 
 Veamos cómo se espera que se use el modelo: parece obvio, pero de cerca surgen un par de preguntas.
@@ -160,6 +169,9 @@ while True:
     sqs.delete_message(QueueUrl=url,
                        ReceiptHandle=msg["ReceiptHandle"])
 ```
+
+{: .fs-2 .text-grey-dk-000 }
+El consumidor de SQS: un bucle que recibe un mensaje, lo procesa y recién después lo borra.
 
 Llama siempre a la operación de recibir. Cuando recibe, le llegan los mensajes disponibles —hasta un tope, que en SQS son diez por llamada—. Si no hay, el bucle sigue dando vueltas; en un programa real habría que poner un `sleep` para no consumir CPU de manera desmedida. Si hay, lo procesa —qué significa procesar depende del caso: leerlo, agregarlo a una base de datos, entre otras posibilidades— y después lo borra. Recibir y, al terminar, confirmar: esas son las dos cosas que el consumidor tiene que hacer.
 
