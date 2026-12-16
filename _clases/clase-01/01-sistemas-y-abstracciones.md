@@ -87,12 +87,12 @@ Lo primero que conviene despejar es la idea de que estemos hablando necesariamen
 Si todas esas piezas son una misma abstracción, tiene que haber una esencia compartida, y esa esencia es la interfaz. Se puede interpretar que la memoria está caracterizada por una interfaz de esta forma: una operación `write(nombre, valor)`, a la que se le pasa un nombre y un valor, y otra que escribimos `valor ← read(nombre)`. Esto es muy abstracto: ese nombre puede ser una dirección en binario de la memoria física, pero también puede ser el nombre de una variable. Lo importante, la esencia de la abstracción de memoria, es que lo que uno pone ahí el sistema lo recuerda, y cuando después hace `read` le devuelve el mismo valor que le puso.
 
 ```
-write(address, buffer)
-read(address, buffer)
+write(nombre, valor)
+valor ← read(nombre)
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Interfaz de la memoria: `write` y `read` sobre una dirección.
+Interfaz de la memoria: `write` y `read` sobre un nombre.
 
 | Dispositivos de memoria de hardware | Sistemas de memoria de más alto nivel |
 |:--|:--|
