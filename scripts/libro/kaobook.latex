@@ -113,6 +113,16 @@ ${ unicode() }
 \hypersetup{colorlinks=true,allcolors=black!70!blue,pdfauthor={},pdftitle={$title$}}
 \graphicspath{{$repo$/}{$svgdir$/}}
 \setcounter{tocdepth}{1}
+% El índice al margen de cada clase lista solo sus páginas (las secciones),
+% no los ## de adentro.
+\setcounter{margintocdepth}{\sectiontocdepth}
+% Y con lugar para el número de página: kao.sty le reserva 8pt, y un título
+% que llena el renglón quedaba pegado al número ("entrega24").
+% \margintoc está definido con \NewDocumentCommand, que guarda el cuerpo en
+% "\margintoc code": se parcha ahí.
+\expandafter\patchcmd\csname margintoc code\endcsname
+  {\def\margintocpagenumwidth{8pt}}{\def\margintocpagenumwidth{18pt}}
+  {}{\PackageWarning{libro}{no se pudo ensanchar el número de página del margintoc}}
 
 \titlehead{$if(subtitle)$$subtitle$$endif$}
 \title{$if(tapa)$$tapa$$else$$title$$endif$}

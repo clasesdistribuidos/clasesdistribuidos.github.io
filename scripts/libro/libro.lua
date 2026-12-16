@@ -43,7 +43,7 @@ end
 -- cambia y deja de coincidir, build.sh avisa.
 local AJUSTES = {
   ["El Titanic tenía quince mamparos estancos"] = -2,                   -- clase 1
-  ["El paper confirma esto y agrega dos precisiones"] = 0,            -- clase 2
+  ["El paper confirma esto y agrega dos precisiones"] = -10,          -- clase 2
   ["El propio Eric Brewer matizó después esa formulación"] = -2,        -- clase 8
   ["Es Philip A. Bernstein. El trabajo de referencia"] = -5,            -- clase 10
   ["Los tres desacoples y la figura vienen de Patrick"] = -35,          -- clase 13
@@ -184,6 +184,7 @@ local NFIG = 0
 -- moverse. Se reconocen por las primeras palabras del pie y build.sh avisa si
 -- alguna deja de coincidir, igual que con AJUSTES.
 local PIE_ABAJO = {
+  ["Jobs lógicos y nodos físicos"] = true,                    -- clase 2
   ["La validación del timestamp en el storage node"] = true,  -- clase 10
   ["Opción 2, una cola aparte de retry"] = true,             -- clase 13
   ["El master, que adentro son cinco réplicas"] = true,      -- clase 14
@@ -420,10 +421,12 @@ end
 
 -- Cada clase es un capítulo sin número, que no suma al contador del
 -- capítulo; se lo suma acá, para que las figuras se numeren clase.figura
--- (ver el template).
+-- (ver el template). Y arranca con su índice al margen, el \margintoc de
+-- kaobook: una entrada por página de la clase.
 local function capitulo(h)
   if CLASE == "kaobook" and h.level == 1 then
-    return { pandoc.RawBlock("latex", "\\stepcounter{chapter}"), h }
+    return { pandoc.RawBlock("latex",
+      "\\stepcounter{chapter}\n\\setchapterpreamble[u]{\\margintoc}"), h }
   end
 end
 

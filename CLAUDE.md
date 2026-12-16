@@ -292,6 +292,9 @@ la segunda figura de la clase 3. Los capítulos no llevan número (el título
 ya dice "Clase 3 — …"), así que el filtro suma el contador del capítulo antes
 de cada clase y el template arma el número.
 
+Cada clase arranca con su índice al margen, el `\margintoc` de kaobook, con
+su estilo: una entrada por página de la clase, sin los `##`.
+
 kaobook no está en TeX Live: `kaobook.cls` y `kao.sty` van en
 `scripts/libro/kaobook/`, sin modificar, con su origen en el README de esa
 carpeta. Lo que haya que corregir de la clase se corrige en el template. Hoy
