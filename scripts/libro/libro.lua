@@ -17,6 +17,7 @@ y el código va sin resaltado de sintaxis.
 
 local CLASE = os.getenv("LIBRO_CLASE") or "kaobook"
 local PAPEL = os.getenv("LIBRO_PAPEL") or "a4"  -- a4 o 8x10 (ver build.sh)
+local IDIOMA = os.getenv("LIBRO_IDIOMA") or "es"  -- es o en, la traducción
 
 -- Marcas de posición (solo kaobook): \marcapos, del template, anota en el
 -- .aux la página y la altura en que quedó cada nota y cada figura, y
@@ -42,7 +43,10 @@ end
 -- código y las figuras que haya en el medio; sirve cuando en su página no
 -- hay lugar y conviene que pase a la de al lado. Si el texto de una nota
 -- cambia y deja de coincidir, build.sh avisa.
-local AJUSTES = {
+--
+-- La traducción corre distinto y sus notas empiezan con otras palabras: tiene
+-- sus propias tablas, AJUSTES_EN y las que siguen, con la misma forma.
+local AJUSTES_ES = {
   ["El Titanic tenía quince mamparos estancos"] = -2,                   -- clase 1
   ["El paper confirma esto y agrega dos precisiones"] = -10,          -- clase 2
   ["El propio Eric Brewer matizó después esa formulación"] = -4,        -- clase 8
@@ -64,7 +68,7 @@ local AJUSTES = {
 -- En otro tamaño de página el texto corre distinto, y los ajustes de A4 no
 -- sirven todos: los de esta tabla reemplazan a los de AJUSTES para ese
 -- tamaño, y false saca el ajuste de A4.
-local AJUSTES_PAPEL = {
+local AJUSTES_PAPEL_ES = {
   ["8x10"] = {
     ["El propio Eric Brewer matizó después esa formulación"] = false,     -- clase 8
     ["Los tres desacoples y la figura vienen de Patrick"] = -3,           -- clase 13
@@ -72,6 +76,15 @@ local AJUSTES_PAPEL = {
     ["Esa figura tiene números, y conviene tenerlos"] = false,            -- clase 14
   },
 }
+local AJUSTES_EN = {
+  ["The Titanic had fifteen watertight bulkheads"] = -2,   -- lecture 1
+}
+local AJUSTES_PAPEL_EN = {
+  ["8x10"] = {
+  },
+}
+local AJUSTES = IDIOMA == "en" and AJUSTES_EN or AJUSTES_ES
+local AJUSTES_PAPEL = IDIOMA == "en" and AJUSTES_PAPEL_EN or AJUSTES_PAPEL_ES
 local AJUSTE_USADO = {}
 
 local function buscar(tabla, texto)
@@ -207,18 +220,26 @@ local NFIG = 0
 -- margen: cuando el pie se pisa con una nota larga y la nota no tiene adónde
 -- moverse. Se reconocen por las primeras palabras del pie y build.sh avisa si
 -- alguna deja de coincidir, igual que con AJUSTES.
-local PIE_ABAJO = {
+local PIE_ABAJO_ES = {
   ["Jobs lógicos y nodos físicos"] = true,                    -- clase 2
   ["La validación del timestamp en el storage node"] = true,  -- clase 10
   ["Opción 2, una cola aparte de retry"] = true,             -- clase 13
   ["El master, que adentro son cinco réplicas"] = true,      -- clase 14
 }
 -- Como AJUSTES_PAPEL: reemplazan a los de PIE_ABAJO en otro tamaño.
-local PIE_ABAJO_PAPEL = {
+local PIE_ABAJO_PAPEL_ES = {
   ["8x10"] = {
     ["La cola y los consultorios como dos subsistemas"] = true,  -- clase 12
   },
 }
+local PIE_ABAJO_EN = {
+}
+local PIE_ABAJO_PAPEL_EN = {
+  ["8x10"] = {
+  },
+}
+local PIE_ABAJO = IDIOMA == "en" and PIE_ABAJO_EN or PIE_ABAJO_ES
+local PIE_ABAJO_PAPEL = IDIOMA == "en" and PIE_ABAJO_PAPEL_EN or PIE_ABAJO_PAPEL_ES
 
 local function pie_abajo(fig)
   local texto = pandoc.utils.stringify(fig.caption.long)

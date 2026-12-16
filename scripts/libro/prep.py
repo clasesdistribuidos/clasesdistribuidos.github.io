@@ -5,6 +5,11 @@ markdown "pandoc-friendly", sin Liquid, sin HTML y sin IALs de kramdown.
 El libro es solo la teoría: las clases, sin las prácticas y sin partes.
 
     python3 prep.py RUTA_AL_REPO > libro.md
+    LIBRO_IDIOMA=en python3 prep.py RUTA_AL_REPO > libro.md   # la traducción
+
+En inglés lee _en/clases/ en vez de _clases/, el título y el subtítulo de
+_en/libro.yml, y cada figura SVG de _en/assets/ en vez de assets/ (las fotos y
+las capturas, que no tienen texto, son las mismas). Ver _en/LEEME.md.
 
 Mapeo:
   portada de clase (index.md, title)   -> "# Título"        (\\chapter)
@@ -18,12 +23,14 @@ Mapeo:
   TOC de just-the-docs, {: .no_toc }    -> se descartan
 """
 import html
+import os
 import re
 import sys
 from pathlib import Path
 
 import yaml
 
+IDIOMA = os.environ.get("LIBRO_IDIOMA", "es")
 SITE = "https://clasesdistribuidos.github.io"
 
 FRONT_MATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
@@ -36,6 +43,10 @@ FIGCAPTION = re.compile(r"<figcaption>(.*?)</figcaption>", re.S)
 SPAN = re.compile(r'<span class="figura-(label|ref)">.*?</span>', re.S)
 VIEWBOX = re.compile(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) [\d.]+"')
 ROOT = None  # la raíz del repo; la fija main()
+PENDIENTE = {
+    "es": {"figura": "Figura pendiente", "codigo": "Código pendiente"},
+    "en": {"figura": "Figure to come", "codigo": "Code to come"},
+}
 LIQUID_URL = re.compile(r"""\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}""")
 
 
@@ -66,6 +77,13 @@ def figure_to_md(m):
     if src:
         path = src.group(1).lstrip('/')
         attrs = ""
+        if path.endswith('.svg') and IDIOMA == "en":
+            # La figura con los rótulos traducidos. Si no está, queda la de
+            # castellano y se avisa: el libro sale igual, mezclado.
+            if (ROOT / "_en" / path).exists():
+                path = "_en/" + path
+            else:
+                print(f"prep.py: sin traducir, {path}", file=sys.stderr)
         if path.endswith('.svg'):
             # El ancho del dibujo TikZ en bp, el del viewBox: el width del SVG
             # viene agrandado 1,5x para el sitio. libro.lua elige con él entre
@@ -75,7 +93,7 @@ def figure_to_md(m):
                 attrs = f"{{ancho={vb.group(1)}}}"
             path = path[:-4] + '.pdf'  # build.sh lo convirtió a build/svg/
         return f"\n![{caption}]({path}){attrs}\n"
-    kind = "Código pendiente" if "figura-codigo" in m.group(1) else "Figura pendiente"
+    kind = PENDIENTE[IDIOMA]["codigo" if "figura-codigo" in m.group(1) else "figura"]
     return f"\n::: pendiente\n**{kind}:** {caption}\n:::\n"
 
 
@@ -136,9 +154,9 @@ def convert_page(body):
     return "\n".join(convert_blocks(body.splitlines())).strip() + "\n"
 
 
-def collection(root, name):
+def collection(carpeta):
     chapters = []
-    for d in sorted((root / name).iterdir()):
+    for d in sorted(carpeta.iterdir()):
         if not d.is_dir():
             continue
         meta, _ = split_front_matter((d / "index.md").read_text(encoding="utf-8"))
@@ -166,7 +184,12 @@ def tapa(title):
 def main():
     global ROOT
     root = ROOT = Path(sys.argv[1])
-    cfg = yaml.safe_load((root / "_config.yml").read_text(encoding="utf-8"))
+    if IDIOMA == "en":
+        cfg = yaml.safe_load((root / "_en" / "libro.yml").read_text(encoding="utf-8"))
+        clases = root / "_en" / "clases"
+    else:
+        cfg = yaml.safe_load((root / "_config.yml").read_text(encoding="utf-8"))
+        clases = root / "_clases"
     # El bloque YAML va en un solo string: el join de abajo mete líneas en
     # blanco, y pandoc no lo reconoce si al --- de apertura le sigue una.
     header = "\n".join([
@@ -176,10 +199,10 @@ def main():
         # sin !r: repr duplicaría las barras, y en YAML con comillas simples
         # no hay escapes
         f"tapa: '{tapa(cfg['title'])}'",
-        "lang: es",
+        f"lang: {IDIOMA}",
         "---",
     ])
-    doc = [header, *collection(root, "_clases")]
+    doc = [header, *collection(clases)]
     sys.stdout.write("\n\n".join(doc))
 
 

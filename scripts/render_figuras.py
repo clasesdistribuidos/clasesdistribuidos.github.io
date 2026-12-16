@@ -11,6 +11,12 @@ lado de los PNG de 1400 px que hay hoy en assets/.
     python3 scripts/render_figuras.py --clase 14 --salida assets/clase-14
     python3 scripts/render_figuras.py --clase 14 --revision  # PDF para corregir a mano
     python3 scripts/render_figuras.py --catalogo             # las formas de la biblioteca
+    python3 scripts/render_figuras.py --clase 1 --idioma en  # la traducción, de _en/figuras/
+    python3 scripts/render_figuras.py --clase 1 --figura rpc-stubs --png  # una sola
+
+Con --idioma en las fuentes son las de _en/figuras/clase-NN/, las figuras con
+los rótulos traducidos para el libro en inglés (ver _en/LEEME.md); usan el
+mismo estilo.tex y formas.tex, y por defecto van a _en/assets/clase-NN/.
 
 --revision arma un solo PDF con una página por figura, en el orden en que
 aparecen en el apunte: el recorte de la pizarra a la izquierda, el redibujo con
@@ -142,6 +148,10 @@ def main():
     ap.add_argument("--png", action="store_true", help="también un PNG por figura, para mirarla")
     ap.add_argument("--catalogo", action="store_true",
                     help="compila figuras/catalogo.tex, con todas las formas de la biblioteca")
+    ap.add_argument("--figura", action="append", metavar="NOMBRE",
+                    help="solo esta figura (el nombre del .tex, sin extensión); se puede repetir")
+    ap.add_argument("--idioma", choices=("es", "en"), default="es",
+                    help="en: las figuras traducidas de _en/figuras/, a _en/assets/")
     ap.add_argument("--revision", action="store_true",
                     help="solo el PDF de revisión: recorte y redibujo lado a lado, con grilla")
     args = ap.parse_args()
@@ -162,11 +172,24 @@ def main():
     if args.clase is None:
         ap.error("falta --clase (o --catalogo)")
 
-    fuentes = FIGURAS / f"clase-{args.clase:02d}"
+    clase = f"clase-{args.clase:02d}"
+    if args.idioma == "en":
+        if args.revision:
+            sys.exit("--revision compara con el recorte de la pizarra: solo en castellano")
+        fuentes = RAIZ / "_en" / "figuras" / clase
+        salida_por_defecto = RAIZ / "_en" / "assets" / clase
+    else:
+        fuentes = FIGURAS / clase
+        salida_por_defecto = FIGURAS / "salida" / clase
     texs = sorted(fuentes.glob("*.tex"))
+    if args.figura:
+        faltan = [n for n in args.figura if not (fuentes / f"{n}.tex").exists()]
+        if faltan:
+            sys.exit(f"no están en {fuentes}: {', '.join(faltan)}")
+        texs = [t for t in texs if t.stem in args.figura]
     if not texs:
         sys.exit(f"no hay .tex en {fuentes}")
-    salida = args.salida or FIGURAS / "salida" / f"clase-{args.clase:02d}"
+    salida = args.salida or salida_por_defecto
     salida.mkdir(parents=True, exist_ok=True)
 
     print(f"clase {args.clase} -> {salida}")

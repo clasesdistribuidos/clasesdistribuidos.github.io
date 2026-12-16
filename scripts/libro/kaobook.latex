@@ -18,7 +18,12 @@
 \usepackage{longtable,array}
 \newcounter{none} % las tablas sin caption no suman al contador
 \usepackage{xurl}
+$if(english)$
+% La traducción (LIBRO_IDIOMA=en en build.sh): cortes y nombres en inglés.
+\usepackage[english]{babel}
+$else$
 \usepackage[spanish,es-minimal,es-tabla]{babel}
+$endif$
 
 % Arreglo del bug de kaobook con LaTeX >= 2025-11 (github.com/fmarotta/kaobook
 % issue 316, abierto): al principio de cada figure y table, kao.sty guarda
@@ -103,10 +108,15 @@ ${ unicode() }
 \counterwithin*{table}{chapter}
 \renewcommand\thefigure{\arabic{chapter}.\arabic{figure}}
 \renewcommand\thetable{\arabic{chapter}.\arabic{table}}
-% Los bloques de código con pie también: "Código 13.2". listings define su
+% Los bloques de código con pie también: "Código 13.2" ("Listing 13.2" en la
+% traducción). listings define su
 % contador al empezar el documento, ya reiniciado con cada capítulo.
 \AtBeginDocument{%
+$if(english)$
+  \renewcommand\lstlistingname{Listing}%
+$else$
   \renewcommand\lstlistingname{Código}%
+$endif$
   \renewcommand\thelstlisting{\arabic{chapter}.\arabic{lstlisting}}}
 $if(papel8x10)$
 % La alternativa en 8 x 10 pulgadas (LIBRO_PAPEL=8x10 en build.sh), un tamaño
