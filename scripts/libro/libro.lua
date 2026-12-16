@@ -16,6 +16,7 @@ y el código va sin resaltado de sintaxis.
 ]]
 
 local CLASE = os.getenv("LIBRO_CLASE") or "kaobook"
+local PAPEL = os.getenv("LIBRO_PAPEL") or "a4"  -- a4 o 8x10 (ver build.sh)
 
 -- Marcas de posición (solo kaobook): \marcapos, del template, anota en el
 -- .aux la página y la altura en que quedó cada nota y cada figura, y
@@ -57,18 +58,35 @@ local AJUSTES = {
   -- a donde aparece Dataflow, en la página siguiente
   ["MillWheel descartó mandar el watermark junto"] = { parrafos = 3 },     -- clase 14
 }
+-- En otro tamaño de página el texto corre distinto, y los ajustes de A4 no
+-- sirven todos: los de esta tabla reemplazan a los de AJUSTES para ese
+-- tamaño, y false saca el ajuste de A4.
+local AJUSTES_PAPEL = {
+  ["8x10"] = {
+    ["El propio Eric Brewer matizó después esa formulación"] = false,     -- clase 8
+    ["Los tres desacoples y la figura vienen de Patrick"] = -5,           -- clase 13
+    ["La definición del paper es recursiva y coincide"] = 12,             -- clase 14
+  },
+}
 local AJUSTE_USADO = {}
+
+local function buscar(tabla, texto)
+  for inicio, valor in pairs(tabla) do
+    if texto:sub(1, #inicio) == inicio then
+      AJUSTE_USADO[inicio] = true
+      return inicio, valor
+    end
+  end
+end
 
 local function ajuste(div)
   if CLASE ~= "kaobook" then return {} end
   local texto = pandoc.utils.stringify(div)
-  for inicio, valor in pairs(AJUSTES) do
-    if texto:sub(1, #inicio) == inicio then
-      AJUSTE_USADO[inicio] = true
-      return type(valor) == "number" and { renglones = valor } or valor
-    end
-  end
-  return {}
+  local _, valor = buscar(AJUSTES, texto)
+  local propio, otro = buscar(AJUSTES_PAPEL[PAPEL] or {}, texto)
+  if propio then valor = otro end
+  if not valor then return {} end
+  return type(valor) == "number" and { renglones = valor } or valor
 end
 
 local NNOTA = 0
@@ -150,11 +168,13 @@ end
 -- todas mida lo mismo, y el ancho decide adónde van (prep.py lo pasa en bp
 -- como atributo "ancho"). Si no entran, se achican hasta el ancho disponible.
 -- build.sh pasa la clase en LIBRO_CLASE: kaobook (por defecto) o tufte-book.
-local MEDIDAS = {  -- margen, columna y ancho completo en bp, en A4
+local MEDIDAS = {  -- margen, columna y ancho completo en bp
   ["tufte-book"] = { 140.5, 304.4, 468.3 },
-  kaobook = { 135.7, 304.4, 457.7 },
+  kaobook = { 135.7, 304.4, 457.7 },              -- A4
+  ["kaobook-8x10"] = { 139.0, 311.8, 468.9 },     -- con la columna de Letter
 }
-local MARGEN, COLUMNA, COMPLETO = table.unpack(MEDIDAS[CLASE])
+local MARGEN, COLUMNA, COMPLETO = table.unpack(
+  MEDIDAS[CLASE .. (PAPEL ~= "a4" and ("-" .. PAPEL) or "")])
 local HASTA_MARGEN, HASTA_COLUMNA = 160, 340  -- achicar como mucho 0,9
 
 -- Varias fotos en un renglón, a la misma altura y al ancho de la columna
@@ -189,15 +209,19 @@ local PIE_ABAJO = {
   ["Opción 2, una cola aparte de retry"] = true,             -- clase 13
   ["El master, que adentro son cinco réplicas"] = true,      -- clase 14
 }
+-- Como AJUSTES_PAPEL: reemplazan a los de PIE_ABAJO en otro tamaño.
+local PIE_ABAJO_PAPEL = {
+  ["8x10"] = {
+    ["La cola y los consultorios como dos subsistemas"] = true,  -- clase 12
+  },
+}
 
 local function pie_abajo(fig)
   local texto = pandoc.utils.stringify(fig.caption.long)
-  for inicio in pairs(PIE_ABAJO) do
-    if texto:sub(1, #inicio) == inicio then
-      AJUSTE_USADO[inicio] = true
-      return true
-    end
-  end
+  local _, valor = buscar(PIE_ABAJO, texto)
+  local propio, otro = buscar(PIE_ABAJO_PAPEL[PAPEL] or {}, texto)
+  if propio then valor = otro end
+  return valor == true
 end
 
 -- El pie con las marcas del primer y el último renglón. La versión corta,
@@ -407,12 +431,18 @@ end
 
 local function avisar_ajustes()
   if CLASE ~= "kaobook" then return end
-  for inicio in pairs(AJUSTES) do
+  local todos = {}
+  for inicio in pairs(AJUSTES) do todos[inicio] = true end
+  for inicio in pairs(AJUSTES_PAPEL[PAPEL] or {}) do todos[inicio] = true end
+  for inicio in pairs(todos) do
     if not AJUSTE_USADO[inicio] then
       io.stderr:write("libro.lua: ningún ajuste coincide con la nota «" .. inicio .. "»\n")
     end
   end
-  for inicio in pairs(PIE_ABAJO) do
+  local pies = {}
+  for inicio in pairs(PIE_ABAJO) do pies[inicio] = true end
+  for inicio in pairs(PIE_ABAJO_PAPEL[PAPEL] or {}) do pies[inicio] = true end
+  for inicio in pairs(pies) do
     if not AJUSTE_USADO[inicio] then
       io.stderr:write("libro.lua: ninguna figura tiene el pie «" .. inicio .. "»\n")
     end

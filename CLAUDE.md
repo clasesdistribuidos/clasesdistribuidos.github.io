@@ -277,6 +277,13 @@ todas, y el ancho decide adónde van: hasta 160 bp al margen, hasta 340 bp en
 la columna y las más anchas a ancho completo. Si no entran, se achican. Las
 fotos y las capturas ocupan el ancho de la columna.
 
+El libro es A4, el tamaño por defecto de kaobook. Con `LIBRO_PAPEL=8x10`,
+`build.sh` arma la alternativa en 8 × 10 pulgadas, un tamaño que KDP imprime
+en tapa blanda, en `build/apuntes-kaobook-8x10.pdf`. kaobook arma la página en
+mm para A4 y la escala; en 8 × 10 la columna y el margen toman la escala
+horizontal de Letter (la columna queda en 110 mm), y lo vertical escala a 10
+pulgadas. Está en el template, dentro de `$if(papel8x10)$`.
+
 El código va en la columna como `lstlisting`, con el estilo `kaolst` de
 kao.sty: renglones numerados, una línea vertical a su izquierda y colores
 según el lenguaje del bloque. En la columna entran 66 caracteres: un
@@ -324,6 +331,11 @@ palabras:
   en su página no hay lugar y conviene que pase a la de al lado.
 - `PIE_ABAJO`: el pie de una figura de la columna va debajo, en la columna, y
   deja libre el margen.
+
+En 8 × 10 el texto corre distinto y no todos los arreglos de A4 sirven:
+`AJUSTES_PAPEL` y `PIE_ABAJO_PAPEL` tienen, por tamaño, los que reemplazan a
+los de A4 (`false` saca uno). Un cambio en los apuntes o en los arreglos se
+revisa en los dos tamaños.
 
 Hay que mirar las páginas después de cada cambio: un arreglo corre el texto
 y puede dejar sin sentido otro. Como cualquier cambio en los apuntes también

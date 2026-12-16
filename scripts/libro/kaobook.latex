@@ -108,6 +108,25 @@ ${ unicode() }
 \AtBeginDocument{%
   \renewcommand\lstlistingname{Código}%
   \renewcommand\thelstlisting{\arabic{chapter}.\arabic{lstlisting}}}
+$if(papel8x10)$
+% La alternativa en 8 x 10 pulgadas (LIBRO_PAPEL=8x10 en build.sh), un tamaño
+% de la lista de KDP y el de Crafting Interpreters. kaobook arma todo en mm
+% para A4 y lo escala con \hscale y \vscale: la columna y el margen toman la
+% escala horizontal de Letter (1,028; la columna queda en 110 mm), lo que
+% sobra a los costados va al margen interno y al externo, y lo vertical
+% escala a 10 pulgadas.
+\setlength{\hscale}{1.028mm}
+\setlength{\vscale}{0.8552mm}
+\geometry{paperwidth=8in,paperheight=10in}
+\renewcommand{\marginlayout}{%
+  \newgeometry{top=27.4\vscale,bottom=27.4\vscale,inner=19mm,
+    textwidth=107\hscale,marginparsep=6.2\hscale,marginparwidth=47.7\hscale}%
+  \recalchead\widelayoutfalse}
+\renewcommand{\widelayout}{%
+  \newgeometry{top=27.4\vscale,bottom=27.4\vscale,inner=19mm,outer=19mm,
+    marginparsep=0mm,marginparwidth=0mm}%
+  \recalchead\widelayouttrue}
+$endif$
 \setchapterstyle{kao}
 
 \hypersetup{colorlinks=true,allcolors=black!70!blue,pdfauthor={},pdftitle={$title$}}

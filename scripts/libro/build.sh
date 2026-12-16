@@ -5,7 +5,8 @@
 #
 # kaobook no está en TeX Live: va en scripts/libro/kaobook/ (ver su README).
 # Con LIBRO_CLASE=tufte-book arma la versión anterior, con tufte-book, en
-# build/apuntes-tufte.pdf.
+# build/apuntes-tufte.pdf. Con LIBRO_PAPEL=8x10 arma la alternativa en 8 x 10
+# pulgadas, en build/apuntes-kaobook-8x10.pdf (solo kaobook; ver el template).
 #
 # Sin argumento usa el repo en el que está. Conviene correrlo sobre un checkout
 # limpio de main (git worktree add --detach ... origin/main), no sobre una branch
@@ -18,11 +19,18 @@ REPO=$(cd "${1:-$HERE/../..}" && pwd)
 OUT="$HERE/build"
 mkdir -p "$OUT"
 export LIBRO_CLASE="${LIBRO_CLASE:-kaobook}"
+export LIBRO_PAPEL="${LIBRO_PAPEL:-a4}"
+PAPEL=()
 case "$LIBRO_CLASE" in
   kaobook)    NOMBRE=apuntes-kaobook
               export TEXINPUTS="$HERE/kaobook:${TEXINPUTS:-}" ;;
   tufte-book) NOMBRE=apuntes-tufte ;;
   *) echo "LIBRO_CLASE: kaobook o tufte-book" >&2; exit 2 ;;
+esac
+case "$LIBRO_CLASE/$LIBRO_PAPEL" in
+  */a4) ;;
+  kaobook/8x10) NOMBRE=apuntes-kaobook-8x10; PAPEL=(-V papel8x10=true) ;;
+  *) echo "LIBRO_PAPEL: a4, u 8x10 con kaobook" >&2; exit 2 ;;
 esac
 
 # pdflatex no lee SVG: cada assets/**/*.svg pasa a PDF en build/svg/, con la
@@ -44,6 +52,7 @@ pandoc "$OUT/libro.md" \
   --top-level-division=chapter \
   -V repo="$REPO" \
   -V svgdir="$OUT/svg" \
+  ${PAPEL[@]+"${PAPEL[@]}"} \
   -o "$OUT/$NOMBRE.tex"
 
 cd "$OUT"
