@@ -3,11 +3,11 @@
 % como zona, varios puertos, un cliente que pide y recibe, y otro sistema.
 \begin{document}
 \begin{figura}\begin{tikzpicture}
-  % el entorno: todo lo de afuera
-  \fill[suave!14] (-6.4,-3.1) rectangle (6.6,3.1);
+  % el entorno: todo lo de afuera, en blanco (el sistema va en gris)
+  \path (-6.4,-3.1) rectangle (6.6,3.1);
   \node[etiq, font=\small, anchor=north west] at (-6.3,3.0) {entorno};
   % el sistema
-  \draw[fill=white] (0,0) ellipse (3.0 and 2.3);
+  \draw[fill=suave!14] (0,0) ellipse (3.0 and 2.3);
   \node[etiq, text=suave] at (0,1.85) {lo que estudiamos};
   \node[componente] (n1) at (-1.2,0.9) {};
   \node[componente] (n2) at (0.6,1.0) {};
