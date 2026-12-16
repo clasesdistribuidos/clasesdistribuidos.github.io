@@ -1,0 +1,78 @@
+\documentclass[a4paper,justified,openany,nobib]{tufte-book}
+% La clase va intacta: las únicas decisiones de diseño propias son estas
+% cuatro opciones. a4paper en vez de carta; justified, porque Tufte usa por
+% defecto bandera a la izquierda; openany, para que un capítulo pueda empezar
+% en página par; y nobib, sin el sistema de bibliografía de Tufte.
+%
+% Template pandoc mínimo para tufte-book: pandoc no trae uno. No se probó si
+% alcanza con el template por defecto y -V documentclass=tufte-book; se
+% escribió este por si chocaba con hyperref, geometry o los captions.
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+% Las tablas markdown: pandoc las escribe como longtable, con anchos de
+% columna calculados con \real (calc) y >{...} (array).
+\usepackage{longtable,array,calc}
+\newcounter{none} % las tablas sin caption no suman al contador
+\usepackage{xurl}
+% Castellano: los cortes de palabras y los nombres (Índice, Figura, Parte…).
+% es-minimal deja todo lo demás como lo pone la clase: sangría, títulos,
+% listas, comillas y fórmulas.
+\usepackage[spanish,es-minimal,es-tabla]{babel}
+% microtype estira o encoge las letras hasta un 2 % y deja sobresalir apenas
+% guiones y puntos del borde: llena el renglón justificado sin cortar tantas
+% palabras. La clase ya usa su parte letterspace y lo sugiere en su ejemplo.
+\usepackage{microtype}
+\usepackage{amssymb}
+
+% Separa los párrafos de una nota al margen (ver libro.lua)
+\newcommand\notapar{\par}
+
+% Lo que pandoc asume que existe
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\makeatletter
+\providecommand{\pandocbounded}[1]{%
+  \settowidth{\@tempdima}{#1}%
+  \ifdim\@tempdima>\linewidth\resizebox{\linewidth}{!}{#1}\else#1\fi}
+\makeatother
+
+% figure* pone el pie al margen arriba o abajo del dibujo, con \smash: sin
+% altura. Las notas al margen que vienen después no lo ven y se le encima.
+% Acá es la misma definición de tufte-common.def sin el \smash, así el pie
+% cuenta en el alto de la figura (cuesta un blanco en la columna, a su lado).
+\makeatletter
+\renewcommand{\@tufte@float@fullwidth}[3][0pt]{%
+  \ifthenelse{\equal{\floatalignment}{b}}%
+    {\ifthenelse{\NOT\boolean{@tufte@symmetric}\OR\boolean{@tufte@float@recto}}%
+      {\hfill\raisebox{#1}{\usebox{#3}}\par\usebox{#2}}%
+      {\raisebox{#1}{\usebox{#3}}\hfill\par\usebox{#2}}}%
+    {\ifthenelse{\NOT\boolean{@tufte@symmetric}\OR\boolean{@tufte@float@recto}}%
+      {\usebox{#2}\par\hfill\raisebox{#1}{\usebox{#3}}}%
+      {\usebox{#2}\par\raisebox{#1}{\usebox{#3}}\hfill}}}
+\makeatother
+
+${ unicode() }
+
+
+\hypersetup{colorlinks=true,allcolors=black!70!blue,pdfauthor={},pdftitle={$title$}}
+\graphicspath{{$repo$/}{$svgdir$/}}
+\setcounter{tocdepth}{1}
+
+% El argumento opcional es el título en texto plano (encabezados y PDF).
+\title[$title$]{$if(tapa)$$tapa$$else$$title$$endif$}
+\author{$if(subtitle)$$subtitle$$else$$author$$endif$}
+\publisher{clasesdistribuidos.github.io}
+
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+\mainmatter
+
+$body$
+
+\end{document}

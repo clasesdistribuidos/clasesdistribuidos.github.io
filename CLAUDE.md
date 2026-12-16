@@ -314,3 +314,123 @@ bundle exec jekyll serve --livereload    # http://127.0.0.1:4000
 ```
 
 `.github/workflows/pages.yml` buildea y publica en cada push a `main`.
+
+## El libro en PDF
+
+`scripts/libro/build.sh` arma los apuntes como un libro de margen ancho con la
+clase [kaobook](https://github.com/fmarotta/kaobook): notas y pies de figura
+al margen, Palatino, el código con renglones numerados. Cada clase es un capítulo y
+cada página, una sección. El libro es solo la teoría: las prácticas no entran,
+y por eso no hay partes, las clases van directo como capítulos. El PDF queda
+en `scripts/libro/build/`, que no se versiona.
+
+Son cuatro piezas. `prep.py` junta todas las páginas en un solo markdown limpio:
+saca el Liquid, el TOC y las IAL de kramdown, y pasa las figuras y las notas a
+una sintaxis que pandoc entiende. Pandoc lo convierte a LaTeX con un template
+propio, `kaobook.latex`, y con un filtro Lua, `libro.lua`, que manda las notas
+al margen, arma las figuras y escribe el código. `build.sh`
+corre todo y compila con `latexmk`. Como `pdflatex` no lee SVG, antes
+convierte cada `assets/**/*.svg` a PDF con `rsvg-convert`.
+
+Las figuras TikZ van a su tamaño natural, el del `viewBox` del SVG (el
+`width` viene agrandado 1,5x para el sitio), así la letra mide lo mismo en
+todas, y el ancho decide adónde van: hasta 160 bp al margen, hasta 340 bp en
+la columna y las más anchas a ancho completo. Si no entran, se achican. Las
+fotos y las capturas ocupan el ancho de la columna.
+
+El libro es A4, el tamaño por defecto de kaobook. Con `LIBRO_PAPEL=8x10`,
+`build.sh` arma la alternativa en 8 × 10 pulgadas, un tamaño que KDP imprime
+en tapa blanda, en `build/apuntes-kaobook-8x10.pdf`. kaobook arma la página en
+mm para A4 y la escala; en 8 × 10 la columna y el margen toman la escala
+horizontal de Letter (la columna queda en 110 mm), y lo vertical escala a 10
+pulgadas. Está en el template, dentro de `$if(papel8x10)$`.
+
+El código va en la columna como `lstlisting`, con el estilo `kaolst` de
+kao.sty: renglones numerados, una línea vertical a su izquierda y colores
+según el lenguaje del bloque. En la columna entran 66 caracteres: un
+renglón más largo se parte en dos, salvo que termine en un comentario, que
+entonces sube a su propio renglón (solo en el libro; el sitio no cambia).
+El pseudocódigo que ya trae sus números, porque el texto los cita, sale sin
+la numeración de `listings`. El pie de cada bloque, el párrafo
+`{: .fs-2 }` que lo sigue en el apunte, pasa a ser el `caption` del
+`lstlisting`, y kaobook lo pone al margen a la altura del código.
+
+Las figuras, las tablas y los códigos se numeran por clase: "Figura 3.2" es
+la segunda figura de la clase 3. Los capítulos no llevan número (el título
+ya dice "Clase 3 — …"), así que el filtro suma el contador del capítulo antes
+de cada clase y el template arma el número.
+
+Cada clase arranca con su índice al margen, el `\margintoc` de kaobook, con
+su estilo: una entrada por página de la clase, sin los `##`.
+
+kaobook no está en TeX Live: `kaobook.cls` y `kao.sty` van en
+`scripts/libro/kaobook/`, sin modificar, con su origen en el README de esa
+carpeta. Lo que haya que corregir de la clase se corrige en el template. Hoy
+hay un arreglo: con LaTeX 2025-11 o más nuevo, cualquier figura con pie
+entraba en un bucle infinito (issue 316 de kaobook). Además el `\marginnote`
+de kaobook no acepta párrafos, así que el filtro los separa con `\notapar`. Y el
+template carga `marginfix`, que kao.sty deja comentado: sin él, una nota
+larga al pie de la página se corta en vez de pasar a la siguiente.
+
+`marginfix` no ve las figuras flotantes, que también usan el margen: el pie
+de una figura de la columna va ahí, y una figura ancha lo ocupa entero. Una
+nota puede quedar encima de una figura. Tampoco ve el pie de un código, que
+kaobook pone con un `\marginnote` aparte. Las figuras siguen siendo flotantes:
+fijarlas en su lugar dejaría un hueco al pie de la página cada vez que una no
+entra, y hoy ninguna se va más lejos que la página siguiente. Lo que se hace
+es corregir esos casos de a uno. Al final de cada build, `margen.py` lista
+las notas que se pisan con algo: cada nota y cada figura anota en el `.aux` en
+qué página y a qué altura quedó (`\marcapos`). Hay tres arreglos, en
+`libro.lua`, y cada uno reconoce la nota o la figura por sus primeras
+palabras:
+
+- `AJUSTES`, con un número: mueve la nota esa cantidad de renglones. La
+  cuenta es desde el párrafo del que cuelga, no desde donde la había dejado
+  `marginfix`. Una nota movida queda fuera de la cuenta de `marginfix`, y
+  `margen.py` avisa también si se sale de la caja de texto.
+- `AJUSTES`, con `{ parrafos = k }`: la cuelga de otro párrafo, para cuando
+  en su página no hay lugar y conviene que pase a la de al lado.
+- `PIE_ABAJO`: el pie de una figura de la columna va debajo, en la columna, y
+  deja libre el margen.
+
+En 8 × 10 el texto corre distinto y no todos los arreglos de A4 sirven:
+`AJUSTES_PAPEL` y `PIE_ABAJO_PAPEL` tienen, por tamaño, los que reemplazan a
+los de A4 (`false` saca uno). Un cambio en los apuntes o en los arreglos se
+revisa en los dos tamaños.
+
+Hay que mirar las páginas después de cada cambio: un arreglo corre el texto
+y puede dejar sin sentido otro. Como cualquier cambio en los apuntes también
+corre las páginas del capítulo, conviene hacerlo al final, con los apuntes ya
+estables.
+
+Necesita pandoc 3 o más nuevo, `rsvg-convert` y PyYAML. Con TeX Live basic,
+además, estos paquetes, con `sudo` y desde una terminal en la que se pueda
+escribir la contraseña:
+
+```sh
+sudo tlmgr update --self
+sudo tlmgr install latexmk xurl bera options xstring imakeidx hyphenat \
+  needspace marginnote sidenotes chngcntr footmisc footnotebackref \
+  tikzpagenodes ifoddpage floatrow floatrowbytocbasic multirow etoc newpx \
+  newtx fontaxes kastrup tex-gyre mathalpha rsfso rsfs boondox morewrites \
+  enumitem tcolorbox pdfcol tikzfill listingsutf8 environ trimspaces \
+  subfiles import todonotes algorithm2e relsize ccicons glossaries mfirstuc \
+  xfor datatool tracklang nomencl scrhack setspaceenhanced lscapeenhanced \
+  marginfix
+```
+
+Si `latexmk` repite un error que ya se arregló, hay que borrar
+`build/*.fdb_latexmk`: a veces reusa el log de la corrida anterior.
+
+La versión anterior, con `tufte-book`, sigue disponible con
+`LIBRO_CLASE=tufte-book` (template `tufte-book.latex`, PDF
+`build/apuntes-tufte.pdf`). Además de los paquetes de arriba, necesita
+`tufte-latex changepage paralist placeins titlesec xifthen ifmtarg soul
+sauerj hardwrap bidi catchfile palatino mathpazo helvetic`.
+
+Conviene correrlo sobre un checkout limpio de `main`, no sobre una branch con
+cambios a medias. Si la compilación se corta por un carácter Unicode que
+`pdflatex` no conoce (`✓`, `→`, `₁`…), se agrega con `\DeclareUnicodeCharacter`
+en `unicode.latex`, que comparten los dos templates. Adentro de un bloque de
+código no alcanza: `listings` no lee UTF-8, y cada carácter que no es ASCII
+va en el `literate` de `kaobook.latex`.
