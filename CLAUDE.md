@@ -135,6 +135,22 @@ Dos fotos en una misma figura van lado a lado y a la misma altura: los dos
 **Código pendiente.** La misma estructura, con `class="figura figura-codigo"` y
 la etiqueta `Código pendiente`.
 
+**Pie de un bloque de código.** Todo bloque de código lleva debajo un pie de
+una o dos oraciones que dice qué muestra, en un párrafo chico y gris:
+
+````markdown
+```python
+...
+```
+
+{: .fs-2 .text-grey-dk-000 }
+Consumidor de SQS: un bucle que recibe un mensaje, lo procesa y recién después lo borra.
+````
+
+Arranca con lo que se muestra, sin artículo ("Consumidor de SQS", no "El
+consumidor de SQS"), en mayúscula, y termina en punto. En el libro
+va al margen, numerado por clase ("Código 13.4").
+
 **Código.** Los renglones de un bloque de código tienen 66 caracteres o menos,
 que es lo que entra en la columna del libro en PDF (kaobook, en
 `\small\ttfamily`); uno más largo, listings lo parte por la mitad y la

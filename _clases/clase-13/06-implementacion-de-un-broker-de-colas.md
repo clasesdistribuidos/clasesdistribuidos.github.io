@@ -62,6 +62,9 @@ UPDATE cola
 RETURNING id, mensaje;
 ```
 
+{: .fs-2 .text-grey-dk-000 }
+Cola como tabla: encolar es un `INSERT`, y recibir es un `UPDATE` que toma un mensaje visible y lo esconde 60 segundos.
+
 El `send` es trivial: un `INSERT`, una fila nueva, con el mensaje, un ID seguramente autoincremental —no importa cómo se genere— y el visibility timeout en `now()`. Esa es la primera pieza del mecanismo: un timeout puesto en el presente significa que cualquier consumidor que llegue después lo va a encontrar ya en el pasado, y por eso lo va a poder leer.
 
 El `receive` es el interesante, y tiene una forma un poco inusual: un `UPDATE` que hace un `SELECT` al mismo tiempo. La clave está en el `WHERE` del select interno, una sola condición: las filas cuyo visibility timeout ya expiró. Si el timeout está en el pasado, el mensaje es visible; esa es toda la definición, y por eso el `send` lo inicializaba en `now()`.

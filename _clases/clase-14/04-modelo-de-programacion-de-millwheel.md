@@ -55,6 +55,9 @@ class Computation {
 };
 ```
 
+{: .fs-2 .text-grey-dk-000 }
+API de MillWheel, figura 7 del paper: los hooks que llama el sistema y los accesos a las demás abstracciones.
+
 Al principio importan las dos primeras, porque son las que implementamos nosotros. El parecido con map y reduce se agota en que son dos. `ProcessRecord` es la principal: se ejecuta una vez por cada récord —cada evento, que en este paper se llama récord— que recibimos. Al procesarlo podemos llamar a otro sistema, emitir otros récords y setear timers, que es lo que vamos a ver en el ejemplo: al procesar récords podemos decidir iniciar una ventana nueva donde acumular. `ProcessTimer` es la que el sistema llama para avisarnos que se disparó una ventana: ocurrió eso que dibujamos antes, el watermark cruzó el timer que habíamos programado, y tenemos que hacer algo.
 
 El paper trae el ejemplo en C++; aquí aparece traducido a Python. Lo vemos en dos pasos: primero una versión con variables globales, que no está en el paper y sirve para ver la forma, y después la del paper, que resuelve el problema que la primera deja abierto. Del ejemplo vemos la primera mitad, la que cuenta búsquedas y las asigna a ventanas.
@@ -73,6 +76,9 @@ class Windower:
         record = Record(key, count, timer.timestamp)
         produce_record(record, "windows")
 ```
+
+{: .fs-2 .text-grey-dk-000 }
+`Windower` con variables globales: cuenta las búsquedas de cada ventana y programa un timer para cerrarla.
 
 El argumento de la primera función es el récord, que tiene varias cosas adentro. Una clave, que en este ejemplo es la búsqueda. Data, que aquí no importa demasiado; podría ser cualquier otra cosa. Y un timestamp. La clave, la data y el timestamp siempre tienen que estar. El timestamp generalmente es el event time, y es lo que usamos para agrupar.
 
@@ -108,6 +114,9 @@ class Windower:
         record = Record(key(), count, timer.timestamp)
         produce_record(record, "windows")
 ```
+
+{: .fs-2 .text-grey-dk-000 }
+`Windower` del paper: la cuenta vive en el estado persistente de cada clave.
 
 {: .nota }
 > Quien vaya al paper a buscar las dos versiones va a encontrar solo una. En la figura 9 —que es de donde sale este ejemplo, y está en C++— el `Windower` ya viene escrito con `WindowState state(MutablePersistentState())`; la versión con el diccionario global no está ahí, es un paso intermedio para mostrar por qué el estado persistente hace falta. Sobre cómo se escribe y se vuelve a leer ese estado, el paper da la respuesta en otro lado: la serialización por clave la maneja el framework, el usuario solo provee las rutinas de serialización y deserialización —con Protocol Buffers, por ejemplo—, y todas las modificaciones por clave se envuelven en una única operación atómica que se materializa al cerrar el hook. Akidau et al., VLDB 2013, §4.4, §5.1, §6.2 y figura 9.

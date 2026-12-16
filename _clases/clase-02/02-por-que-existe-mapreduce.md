@@ -79,6 +79,9 @@ reduce(String key, Iterator values):
   Emit(AsString(result));
 ```
 
+{: .fs-2 .text-grey-dk-000 }
+Contar palabras con MapReduce, como en el paper: map emite un 1 por cada palabra y reduce los suma.
+
 Map recibe una clave y un valor —el nombre del documento y su contenido—, recorre las palabras y por cada una llama a `EmitIntermediate` con la palabra y el uno como texto. Reduce recibe una clave, que es una palabra, y un iterador sobre la lista de conteos; inicializa un acumulador en cero, convierte cada valor a entero, lo suma y emite el total. Ninguna de las dos habla de máquinas ni de redes.
 
 Y ahí está el concepto más importante: ese primer valor del par que emite el mapper. Eso es la **clave intermedia**, y es lo que MapReduce va a usar para agrupar los pares entre sí.
@@ -108,6 +111,9 @@ El paper además pone los tipos, donde cada letra representa un tipo:
 map    (k1, v1)        → list(k2, v2)
 reduce (k2, list(v2))  → list(v2)
 ```
+
+{: .fs-2 .text-grey-dk-000 }
+Tipos de map y reduce.
 
 Esas dos líneas dicen que map recibe una clave y un valor de tipos k1 y v1, y emite una lista de claves y valores de tipos k2 y v2. Y que esos k2 y v2 son los tipos que recibe el reducer: la misma clave y una lista ya agrupada de los valores. La salida de reduce es a su vez una lista de valores de ese mismo tipo v2.
 
