@@ -273,7 +273,7 @@ convierte cada `assets/**/*.svg` a PDF con `rsvg-convert`.
 
 Las figuras TikZ van a su tamaño natural, el del `viewBox` del SVG (el
 `width` viene agrandado 1,5x para el sitio), así la letra mide lo mismo en
-todas, y el ancho decide adónde van: hasta 160 bp al margen, hasta 338 bp en
+todas, y el ancho decide adónde van: hasta 160 bp al margen, hasta 340 bp en
 la columna y las más anchas a ancho completo. Si no entran, se achican. Las
 fotos y las capturas ocupan el ancho de la columna.
 
@@ -283,7 +283,14 @@ según el lenguaje del bloque. En la columna entran 66 caracteres: un
 renglón más largo se parte en dos, salvo que termine en un comentario, que
 entonces sube a su propio renglón (solo en el libro; el sitio no cambia).
 El pseudocódigo que ya trae sus números, porque el texto los cita, sale sin
-la numeración de `listings`.
+la numeración de `listings`. El pie de cada bloque, el párrafo
+`{: .fs-2 }` que lo sigue en el apunte, pasa a ser el `caption` del
+`lstlisting`, y kaobook lo pone al margen a la altura del código.
+
+Las figuras, las tablas y los códigos se numeran por clase: "Figura 3.2" es
+la segunda figura de la clase 3. Los capítulos no llevan número (el título
+ya dice "Clase 3 — …"), así que el filtro suma el contador del capítulo antes
+de cada clase y el template arma el número.
 
 kaobook no está en TeX Live: `kaobook.cls` y `kao.sty` van en
 `scripts/libro/kaobook/`, sin modificar, con su origen en el README de esa
@@ -296,7 +303,8 @@ larga al pie de la página se corta en vez de pasar a la siguiente.
 
 `marginfix` no ve las figuras flotantes, que también usan el margen: el pie
 de una figura de la columna va ahí, y una figura ancha lo ocupa entero. Una
-nota puede quedar encima de una figura. Las figuras siguen siendo flotantes:
+nota puede quedar encima de una figura. Tampoco ve el pie de un código, que
+kaobook pone con un `\marginnote` aparte. Las figuras siguen siendo flotantes:
 fijarlas en su lugar dejaría un hueco al pie de la página cada vez que una no
 entra, y hoy ninguna se va más lejos que la página siguiente. Lo que se hace
 es corregir esos casos de a uno. Al final de cada build, `margen.py` lista

@@ -94,12 +94,20 @@
 ${ unicode() }
 
 % Los títulos de clase y de sección ya traen su número ("Clase 3 — …",
-% "2. Sharding"): sin numeración de LaTeX. Por eso las figuras se numeran
-% corrido en todo el libro, como en tufte-book, y no por capítulo (saldrían
-% 0.1, 0.2… porque el capítulo no suma).
+% "2. Sharding"): sin numeración de LaTeX. Las figuras y las tablas igual se
+% numeran por capítulo, clase.figura. Un capítulo sin número no suma al
+% contador: lo suma el filtro antes de cada clase (ver libro.lua). Cada clase
+% es un capítulo, en orden: la figura 3.2 es la segunda de la clase 3.
 \setcounter{secnumdepth}{-1}
-\counterwithout{figure}{chapter}
-\counterwithout{table}{chapter}
+\counterwithin*{figure}{chapter}
+\counterwithin*{table}{chapter}
+\renewcommand\thefigure{\arabic{chapter}.\arabic{figure}}
+\renewcommand\thetable{\arabic{chapter}.\arabic{table}}
+% Los bloques de código con pie también: "Código 13.2". listings define su
+% contador al empezar el documento, ya reiniciado con cada capítulo.
+\AtBeginDocument{%
+  \renewcommand\lstlistingname{Código}%
+  \renewcommand\thelstlisting{\arabic{chapter}.\arabic{lstlisting}}}
 \setchapterstyle{kao}
 
 \hypersetup{colorlinks=true,allcolors=black!70!blue,pdfauthor={},pdftitle={$title$}}

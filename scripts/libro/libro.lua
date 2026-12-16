@@ -43,14 +43,17 @@ end
 -- cambia y deja de coincidir, build.sh avisa.
 local AJUSTES = {
   ["El Titanic tenía quince mamparos estancos"] = -2,                   -- clase 1
-  ["El paper confirma esto y agrega dos precisiones"] = -30,            -- clase 2
+  ["El paper confirma esto y agrega dos precisiones"] = 0,            -- clase 2
   ["El propio Eric Brewer matizó después esa formulación"] = -2,        -- clase 8
   ["Es Philip A. Bernstein. El trabajo de referencia"] = -5,            -- clase 10
   ["Los tres desacoples y la figura vienen de Patrick"] = -35,          -- clase 13
+  ["La documentación oficial de zmq"] = { parrafos = 3 },               -- clase 13
+  ["Lo anterior vale para las colas standard de SQS"] = { parrafos = 2 },  -- clase 13
   ["El encuadre como balanceo de carga es de Martin Kleppmann"] = -4,  -- clase 13
+  ["La figura es la 11-3 del capítulo 11"] = 3,                         -- clase 13
   ["La definición del paper es recursiva y coincide"] = -7,             -- clase 14
   -- habla del código que está justo antes: al párrafo que lo presenta
-  ["Quien vaya al paper a buscar las dos versiones"] = { parrafos = -1 },  -- clase 14
+  ["Quien vaya al paper a buscar las dos versiones"] = { parrafos = -3 },  -- clase 14
   -- a donde aparece Dataflow, en la página siguiente
   ["MillWheel descartó mandar el watermark junto"] = { parrafos = 3 },     -- clase 14
 }
@@ -152,7 +155,7 @@ local MEDIDAS = {  -- margen, columna y ancho completo en bp, en A4
   kaobook = { 135.7, 304.4, 457.7 },
 }
 local MARGEN, COLUMNA, COMPLETO = table.unpack(MEDIDAS[CLASE])
-local HASTA_MARGEN, HASTA_COLUMNA = 160, 338  -- achicar como mucho ~0,9
+local HASTA_MARGEN, HASTA_COLUMNA = 160, 340  -- achicar como mucho 0,9
 
 -- Varias fotos en un renglón, a la misma altura y al ancho de la columna
 -- (prep.py pasa las demás en "otras" y la proporción ancho/alto de cada una
@@ -335,6 +338,26 @@ local function separar_numeros(texto)
   return table.concat(salida, "\n"), numeros
 end
 
+-- El pie de un bloque de código es el párrafo {: .fs-2 } que lo sigue en el
+-- apunte (prep.py lo pasa como ::: caption). En el libro va como caption del
+-- lstlisting: kaobook lo pone al margen, numerado "Código clase.n".
+local LISTADOS = {}
+
+local function pies_de_codigo(blocks)
+  if CLASE ~= "kaobook" then return end
+  local out, i = pandoc.List(), 1
+  while i <= #blocks do
+    local b, s = blocks[i], blocks[i + 1]
+    if b.t == "CodeBlock" and s and s.t == "Div" and s.classes:includes("caption") then
+      b.attributes.pie = latex(s.content):gsub("%s+$", "")
+      i = i + 1
+    end
+    out:insert(b)
+    i = i + 1
+  end
+  return out
+end
+
 local function code(cb)
   if CLASE == "kaobook" then
     local numerado = ya_numerado(cb.text)
@@ -353,7 +376,17 @@ local function code(cb)
       antes, despues = "{" .. table.concat(defs, "\n") .. "\n", "}"
       table.insert(opciones, "numberstyle=\\numerolibro")
     end
+    if cb.attributes.pie then
+      local id = "l" .. (#LISTADOS + 1)
+      table.insert(LISTADOS, id)
+      table.insert(opciones, "caption={[{" .. cb.attributes.pie .. "}]{" .. marca(id .. ":c")
+        .. cb.attributes.pie .. marca(id .. ":e") .. "}}")
+    end
     local opt = #opciones > 0 and ("[" .. table.concat(opciones, ",") .. "]") or ""
+    -- Que no se corte en la página: uno corto va entero a la siguiente si no
+    -- entra, y uno largo arranca con al menos 15 renglones.
+    local _, renglones = cb.text:gsub("\n", "")
+    antes = "\\needspace{" .. math.min(renglones + 1, 15) + 1 .. "\\baselineskip}\n" .. antes
     return pandoc.RawBlock("latex", antes ..
       "\\begin{lstlisting}" .. opt .. "\n" .. cb.text .. "\n\\end{lstlisting}" .. despues)
   end
@@ -385,8 +418,18 @@ local function avisar_ajustes()
   end
 end
 
+-- Cada clase es un capítulo sin número, que no suma al contador del
+-- capítulo; se lo suma acá, para que las figuras se numeren clase.figura
+-- (ver el template).
+local function capitulo(h)
+  if CLASE == "kaobook" and h.level == 1 then
+    return { pandoc.RawBlock("latex", "\\stepcounter{chapter}"), h }
+  end
+end
+
 return {
-  { Figure = figure, CodeBlock = code, Code = code_inline },
+  { Blocks = pies_de_codigo },
+  { Figure = figure, CodeBlock = code, Code = code_inline, Header = capitulo },
   { Blocks = attach_notes },
   { Pandoc = function() avisar_ajustes() end },
 }

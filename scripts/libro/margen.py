@@ -55,7 +55,7 @@ def franja(nombre, m):
         return None                     # g: figura con el pie debajo
     hoja, pag = m["c"][0], m["c"][1]
     abajo = m["e"][2] - BAJA
-    if tipo == "f":                     # en la columna: solo el pie va al margen
+    if tipo in "fl":                    # en la columna: solo el pie va al margen
         arriba = m["c"][2] + SUBE
     else:                               # ancha o en el margen: toda la figura
         arriba = max(m["c"][2] + SUBE, m.get("t", m["c"])[2])
@@ -65,6 +65,8 @@ def franja(nombre, m):
 # Las notas y las figuras del margen las ubica marginfix: entre ellas no se
 # pisan, salvo una nota movida a mano (ver AJUSTES en libro.lua), que queda
 # fuera de su cuenta. Las figuras de la columna y las anchas son flotantes.
+# El pie de un bloque de código (l) también queda fuera: kaobook lo pone con
+# \marginnote a la altura del código, así que se cruza con todo.
 cosas = defaultdict(list)
 for nombre, m in marcas.items():
     f = franja(nombre, m)
@@ -75,12 +77,12 @@ choques = []
 for hoja, lista in sorted(cosas.items()):
     for i, (a, pag, a0, a1) in enumerate(lista):
         for b, _, b0, b1 in lista[i + 1:]:
-            if a[0] not in "na" and b[0] not in "na":
+            if a[0] not in "nal" and b[0] not in "nal":
                 continue                # dos figuras: no es cosa del margen
             if a[0] in "nm" and b[0] in "nm":
                 continue                # las acomoda marginfix
             if min(a1, b1) - max(a0, b0) > HOLGURA:
-                nota, otra = (a, b) if a[0] in "na" else (b, a)
+                nota, otra = (a, b) if a[0] in "nal" else (b, a)
                 choques.append((hoja, pag, nota, otra, min(a1, b1) - max(a0, b0)))
 
 # Una nota movida a mano no la acomoda marginfix: puede salirse de la caja
@@ -91,9 +93,11 @@ for hoja, lista in sorted(cosas.items()):
             choques.append((hoja, pag, nombre, None, max(n1 - ARRIBA - SUBE, ABAJO - n0)))
 
 QUE = {"f": "el pie de una figura", "w": "una figura ancha",
-       "m": "una figura del margen", "n": "otra nota", "a": "otra nota movida"}
+       "m": "una figura del margen", "n": "una nota", "a": "una nota movida",
+       "l": "el pie de un código"}
 for hoja, pag, nota, otra, mm in choques:
-    print(f"pág. {pag} (hoja {hoja} del PDF), {mm:.0f} pt: la nota «{texto(nota)}…»")
+    cual = "el pie del código" if nota[0] == "l" else "la nota"
+    print(f"pág. {pag} (hoja {hoja} del PDF), {mm:.0f} pt: {cual} «{texto(nota)}…»")
     if otra:
         print(f"    se pisa con {QUE[otra[0]]}: «{texto(otra)}…»")
     else:
