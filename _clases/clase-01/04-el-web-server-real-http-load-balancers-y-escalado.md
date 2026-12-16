@@ -34,7 +34,7 @@ Ese request y ese response no hay que imaginárselos: quien haya trabajado en ap
 
 Lo que aparece al abrir uno son, principalmente, unos headers que se mandan con el request y unos headers que se reciben con el response, y después el contenido de lo que el servidor nos mandó. La herramienta lo presenta de una manera de alto nivel y ordenada; pero lo que está pasando por debajo es una comunicación cliente-servidor de las que veníamos describiendo.
 
-El protocolo HTTP es una mezcla de texto con binario. Los headers son lo primero que se manda, y después va el texto; todo eso se le manda al servidor y el servidor responde. Por lo menos HTTP/1 funcionaba así —hoy hay una versión más moderna—: uno manda un request y le responden, manda otro y le responden de nuevo. Y ese es el ejemplo más típico de cliente y servidor.
+En HTTP/1 el request es texto: primero una línea con el pedido, después los headers y, separado por una línea en blanco, el cuerpo, que puede ser texto o binario —una imagen, por ejemplo—. Todo eso se le manda al servidor, y el servidor responde con la misma forma. Por lo menos HTTP/1 funcionaba así —las versiones más modernas mandan lo mismo codificado en binario—: uno manda un request y le responden, manda otro y le responden de nuevo. Y ese es el ejemplo más típico de cliente y servidor.
 
 Todo eso que la herramienta muestra desplegado, los headers, y los parámetros de un formulario si el cliente le hubiera mandado alguno, es el mensaje de request. No son piezas sueltas que viajan por separado: se manda todo junto por el socket. Y lo que el otro nos responde, con el contenido entero de la página y sus headers, es el mensaje de response.
 
