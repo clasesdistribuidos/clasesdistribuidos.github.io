@@ -289,3 +289,33 @@ la clase).
 | transaction coordinator, ledger, recovery manager | quedan, como en el paper de transacciones de DynamoDB |
 | borrado lógico / físico | logical / physical deletion |
 | lectura transaccional | transactional read |
+| grupo de Paxos | Paxos group |
+| transacción read-write / read-only | read-write / read-only transaction |
+| external consistency | queda |
+| incertidumbre (de TrueTime) | uncertainty (ε) |
+| commit wait, safe time, snapshot read, time master | quedan |
+| réplica atrasada / desactualizada | lagging replica / stale replica |
+| diente de sierra | sawtooth |
+| teoría de colas | queueing theory |
+| ley de Little | Little's law |
+| tasa de arribos / tiempo de servicio | arrival rate / service time |
+| consultorio | doctor's office |
+| caché | cache |
+| look-aside / look-through | quedan |
+| pool de conexiones | connection pool |
+| clave caliente | hot key |
+| estampida | stampede |
+| la base (de datos) | the database |
+| comunicación directa / indirecta | direct / indirect communication |
+| desacople en espacio / tiempo / sincronización | space / time / synchronization decoupling |
+| tópico | topic |
+| cola de trabajo | work queue |
+| dead-letter queue, poison pill, redrive policy | quedan |
+| volver a encolar | requeue |
+| cola de retry | retry queue |
+| cola como tabla | queue as a table |
+| flota consumidora | consumer fleet |
+| consumer group, offset, broker | quedan |
+| período de retención | retention period |
+| rebalanceo | rebalancing |
+| in-sync replicas | in-sync replicas (ISR) |

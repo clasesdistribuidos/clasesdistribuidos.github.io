@@ -79,10 +79,20 @@ local AJUSTES_PAPEL_ES = {
 local AJUSTES_EN = {
   ["The Titanic had fifteen watertight bulkheads"] = -2,   -- lecture 1
   ["Eric Brewer himself later qualified that formulation"] = -4, -- lecture 8
+  ["According to the paper (section 3), that millisecond"] = -2, -- lecture 11
+  ["The three decouplings and the figure come from Patrick"] = -37, -- lecture 13
+  ["The official zmq"] = { parrafos = 3 },                       -- lecture 13
+  ["The above holds for SQS standard queues"] = { parrafos = 2 }, -- lecture 13
+  ["The framing as load balancing is Martin Kleppmann"] = -5,    -- lecture 13
+  ["The figure is Figure 11-3 from Chapter 11"] = 3,             -- lecture 13
 }
 local AJUSTES_PAPEL_EN = {
   ["8x10"] = {
     ["Eric Brewer himself later qualified that formulation"] = false, -- lecture 8
+    ["The three decouplings and the figure come from Patrick"] = -3, -- lecture 13
+    ["According to the paper (section 3), that millisecond"] = false, -- lecture 11
+    ["The official zmq"] = -2,                                      -- lecture 13
+    ["The dates. Amazon SQS became generally"] = { parrafos = 1 }, -- lecture 13
   },
 }
 local AJUSTES = IDIOMA == "en" and AJUSTES_EN or AJUSTES_ES
@@ -239,9 +249,11 @@ local PIE_ABAJO_EN = {
   ["Logical jobs and physical nodes"] = true,                 -- lecture 2
   ["The serial order by timestamps"] = true,                  -- lecture 10
   ["Validating the timestamp at the storage node"] = true,    -- lecture 10
+  ["Option 2, a separate retry queue"] = true,                -- lecture 13
 }
 local PIE_ABAJO_PAPEL_EN = {
   ["8x10"] = {
+    ["The queue and the doctor"] = true,                          -- lecture 12
   },
 }
 local PIE_ABAJO = IDIOMA == "en" and PIE_ABAJO_EN or PIE_ABAJO_ES
