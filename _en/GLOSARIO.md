@@ -201,3 +201,32 @@ la clase).
 | capa de enlace (en el modelo de tres capas del curso) | link layer |
 | capa de acceso a la red | network access layer |
 | Figura pendiente / Código pendiente | Figure to come / Code to come |
+| acuse, acknowledge (sustantivo) | acknowledgment, ack (nunca "the acknowledge") |
+| dato (un ítem individual) | data item |
+| máquina de estados replicada | replicated state machine |
+| hash consistente | consistent hashing |
+| consistencia eventual / débil / fuerte | eventual / weak / strong consistency |
+| fallas bizantinas | Byzantine failures |
+| máquina caída | crashed machine |
+| fuente de verdad | source of truth |
+| el huevo y la gallina | chicken-and-egg problem |
+| árbol B / B+ | B-tree / B+ tree |
+| write-ahead log, redo log, append-only | quedan |
+| escritor / lector (clientes) | writer / reader |
+| nodo del medio (en una cadena) | middle node |
+| eslabón (de una cadena) | link |
+| servicio de configuración | configuration service |
+| servicio de nombres | naming service |
+| detección de fallas | failure detection |
+| anti-patrón | anti-pattern |
+| replica group, grupo de réplicas (GFS) | replica group |
+| primary, secondaries (GFS) | quedan |
+| clave intermedia / de entrada | intermediate key / input key |
+| conteo de palabras | word count |
+| ejecución especulativa | speculative execution |
+| renames atómicos | atomic renames |
+| el reparto (glosa de shuffle) | the redistribution |
+| envío y me olvido | fire and forget |
+| la clase anterior, la clase pasada | last lecture |
+| la primera clase | the first lecture |
+| Programación Concurrente, Bases de Datos (otras materias) | Concurrent Programming, the Databases course |
