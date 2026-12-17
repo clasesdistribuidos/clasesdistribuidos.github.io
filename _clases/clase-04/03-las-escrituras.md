@@ -44,7 +44,7 @@ Volvamos a las réplicas, e imaginemos para simplificar que dentro de cada una h
 
 ¿Quién lo decide? Ahí reaparece el coordinador: es él quien designa a uno como primary y a los otros dos como secondaries. Y a su vez hay un mecanismo permanente de monitoreo: cada chunkserver le envía heartbeats, latidos que señalan que sigue en funcionamiento. O quizás sea al revés, quizás sea el coordinador el que consulta; el sentido no es determinante.
 
-El coordinador está resolviendo dos problemas distintos con eso. Por un lado, elegir un líder: es una variación del problema de elección de líder. Por otro, la detección de fallas, porque monitorea a cada miembro de ese conjunto, al que vamos a llamar réplica group o grupo de réplicas: varias réplicas, una de ellas privilegiada, el primary. También hay que garantizar que haya una y no más de una, porque si hubiera dos volveríamos al split brain que vimos la clase pasada. Eso también lo va a resolver el coordinador.
+El coordinador está resolviendo dos problemas distintos con eso. Por un lado, elegir un líder: es una variación del problema de elección de líder. Por otro, la detección de fallas, porque monitorea a cada miembro de ese conjunto, al que vamos a llamar replica group o grupo de réplicas: varias réplicas, una de ellas privilegiada, el primary. También hay que garantizar que haya una y no más de una, porque si hubiera dos volveríamos al split brain que vimos la clase pasada. Eso también lo va a resolver el coordinador.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-04/coordinador-y-replica-group.svg' | relative_url }}" alt="El coordinador con su estructura de nombres y el replica group de un chunk">
@@ -55,13 +55,13 @@ El coordinador está resolviendo dos problemas distintos con eso. Por un lado, e
   </figcaption>
 </figure>
 
-Con esta estructura armada, las escrituras empiezan por el primary y desde ahí van a las secundarias.
+Con esta estructura armada, las escrituras empiezan por el primary y desde ahí van a los secondaries.
 
 El coordinador cumple tres funciones en todo esto, y las tres van a aparecer una y otra vez. La primera es ser un servicio de nombres, en el sentido amplio: internamente tiene una estructura con toda la configuración del sistema. Para un archivo cualquiera sabe todos los chunks que lo componen —chunk 1, chunk 2, chunk 3— y para cada chunk, en qué máquinas físicas está: el chunk 3, por ejemplo, en los chunkservers 1, 2 y 3. Averiguar dónde se encuentra algo consiste en consultar esa base de datos interna.
 
 La segunda función, que no es exactamente lo mismo, es elegir el líder: no alcanza con saber que el chunk 3 está en esas tres máquinas: además hay que señalar cuál de ellas cumple ese rol. La tercera es el monitoreo, la detección de fallas. Y las tres están enlazadas, porque cuando el monitoreo detecte una falla habrá que elegir un nuevo líder para cada chunk que se quedó sin primary.
 
-La granularidad es fácil de pasar por alto. Esta estructura de un primary y n secondaries es por réplica group, y cada réplica group está asociado a un chunk, no a un archivo: la estructura importante, la que aparece una y otra vez, es el chunk.
+La granularidad es fácil de pasar por alto. Esta estructura de un primary y n secondaries es por replica group, y cada replica group está asociado a un chunk, no a un archivo: la estructura importante, la que aparece una y otra vez, es el chunk.
 
 La consecuencia es que los chunks de un mismo archivo pueden estar distribuidos en réplicas distintas. Un archivo de 100 o 1000 chunks —6,4 GB en un caso, 64 GB en el otro— no va a estar entero en las mismas tres máquinas, y no sería deseable que lo estuviera: si falla una, se ve afectado el archivo completo y perdemos la propiedad de que las fallas sean parciales. Con mil máquinas, esos chunks van a estar dispersos por todo el sistema, siempre en grupos de tres, y de cada tres una está seleccionada como primary: la que va a coordinar todo el proceso de las escrituras.
 
