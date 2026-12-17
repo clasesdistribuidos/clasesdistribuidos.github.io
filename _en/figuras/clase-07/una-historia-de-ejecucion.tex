@@ -1,0 +1,16 @@
+\input{estilo}
+% Improved: the three operations in the text, Wx1, Rx1 and Rx0, with the one
+% that reads the old value in red; request and response mark the ends of
+% the first segment, and the time axis at the bottom, because it's the
+% first history.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \cliente{0}{1}
+  \transaccion[w]{0}{1.0}{3.4}{\opx{W}{1}}
+  \transaccion[r]{0}{4.0}{5.6}{\opx{R}{1}}
+  \transaccion[s]{0}{6.2}{7.8}{\textcolor{acento}{\opx{R}{0}}}
+  \draw[<-, draw=suave, line width=0.5pt] (1.0,-0.22) -- (1.0,-0.6) node[below, etiq, text=suave] {request};
+  \draw[<-, draw=suave, line width=0.5pt] (3.4,-0.22) -- (3.4,-0.6) node[below, etiq, text=suave] {response};
+  \tiempo[time]{1.0}{8.4}{-1.4}
+\end{tikzpicture}\end{figura}
+\end{document}

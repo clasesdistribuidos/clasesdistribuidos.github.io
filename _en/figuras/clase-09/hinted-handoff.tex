@@ -1,0 +1,24 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \foreach \n in {1,2,3,4} \node[nodo] (s\n) at ({1.9*(\n-1)},0) {\var{S}\textsubscript{\n}};
+  \begin{scope}[on background layer]
+    \node[grupo, fit=(s1)(s2)(s3)] (pl) {};
+    % S4 is the first of the extended part: the one that gets the data if one fails
+    \node[grupo, fit=(s4)] (ext) {};
+  \end{scope}
+  \node[etiq, text=segundo, anchor=south west] at (pl.north west) {preference list};
+  \node[etiq, text=segundo, anchor=west, align=left] at (ext.east) {extended\\preference list};
+  \draw[msg] (s2 |- 0,-1.7) -- (s2);
+  \draw[msg] (s2) -- (s1);
+  % the write to S3 doesn't arrive
+  \draw[msg] (s2) -- coordinate[pos=0.5] (perdido) (s3);
+  \pic at (perdido) {rechazo};
+  % 1: the data goes to S4, with the hint; 2: when S3 comes back, S4 hands it over
+  \draw[msg] (s2.north) to[out=70, in=110, looseness=0.9]
+    node[pos=0.5, above=7pt, font=\small] {(\var{k}, \var{v}), hint \var{S}\textsubscript{3}}
+    node[paso, pos=0.5, fill=white, solid] {1} (s4.north);
+  \draw[msg] (s4.south west) to[out=-140, in=-40]
+    node[paso, pos=0.5, fill=white, solid] {2} (s3.south east);
+\end{tikzpicture}\end{figura}
+\end{document}

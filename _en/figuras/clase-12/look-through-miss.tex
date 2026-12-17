@@ -1,0 +1,20 @@
+\input{estilo}
+% Added to the notes (requested in the review): the look-through miss, with
+% the same geometry as the look-aside one. The app only talks to the cache,
+% which builds the query, goes to the database, stores the value and returns it.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % \msj[style]{x from}{x to}{y}{label}: a message that slopes down a little
+  \newcommand\msj[5][msg]{\draw[#1] (#2,#4) -- node[cod, above, sloped] {#5} (#3,#4-0.25);}
+  % the long ones, from the app to the database, with the label between the middle piece and the database
+  \newcommand\msjlargo[6][msg]{\draw[#1] (#2,#4) -- node[cod, above, sloped, pos=#6] {#5} (#3,#4-0.25);}
+  \foreach \x/\t in {0/app, 2.4/cache, 4.8/database} {
+    \draw[vida] (\x,0) -- (\x,-2.8);
+    \node[etiq, above] at (\x,0) {\t};
+  }
+  \msj{0}{2.4}{-0.5}{get(k)}
+  \msj{2.4}{4.8}{-1.1}{query}
+  \msj[respuesta]{4.8}{2.4}{-1.7}{v}
+  \msj[respuesta]{2.4}{0}{-2.3}{v}
+\end{tikzpicture}\end{figura}
+\end{document}

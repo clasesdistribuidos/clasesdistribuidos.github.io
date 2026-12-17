@@ -1,0 +1,39 @@
+\input{estilo}
+% Proposal: before and after a consumer crashes, with the same positions.
+% Three partitions and a consumer group of two: the coordinator has the
+% assignment written down (in replicated storage: ZooKeeper before, KRaft
+% today). Before, C₁ reads 1 and 2 and C₂ reads 3. C₂ dies: the coordinator
+% reassigns 3 to C₁, which resumes from the last checkpoint. Each partition,
+% a single consumer. Added from the text: the assignment, the checkpoint and
+% the captions.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[
+    q/.style={caja, minimum width=11mm, minimum height=10mm},
+  ]
+  \colorlet{k1}{segundo} \colorlet{k2}{acento}
+  % a panel: \panel{x}{assignment of 3}{title}
+  \newcommand\panel[3]{\begin{scope}[xshift=#1cm]
+    \foreach \r/\y in {1/1.2, 2/0, 3/-1.2} {
+      \node[font=\small] at (-0.4,\y) {\r};
+      \tira[0.42]{p\r}{(0,\y-0.3)}{,,,,,,}
+    }
+    \draw[marco, dashed] (4.4,-1.85) rectangle (5.9,1.85);
+    \node[etiq, text=suave, anchor=north] at (5.15,-1.9) {consumer group};
+    \node[q] (c1) at (5.15,0.6) {\var{C}\textsubscript{1}};
+    \node[q] (c2) at (5.15,-1.0) {\var{C}\textsubscript{2}};
+    \draw[msg, draw=k1] (p1-7.east) -- (c1.west);
+    \draw[msg, draw=k1] (p2-7.east) -- (c1.west);
+    #2
+    \node[draw=tinta, fill=white, align=center, font=\footnotesize, anchor=south] (k) at (2.95,2.2)
+      {coordinator\\1 \flecha\ \var{C}\textsubscript{1}\quad 2 \flecha\ \var{C}\textsubscript{1}\quad 3 \flecha\ \var{C}\textsubscript{#3}};
+  \end{scope}}
+
+  \panel{0}{\draw[msg, draw=k2] (p3-7.east) -- (c2.west);}{2}
+  \node at (2.9,-2.75) {before};
+
+  \panel{9.0}{\tachar{c2}\draw[msg, draw=k1] (p3-7.east) to[out=0, in=-150] (c1.south west);
+    \node[etiq, text=k1, anchor=north west] at (p3-1.south west) {resumes from checkpoint};}{1}
+  \node at (11.9,-2.75) {\var{C}\textsubscript{2} dies: 3 is reassigned};
+  \node[etiq, text=suave, anchor=west] at (0,-3.35) {each partition is read by a single consumer in the group; the assignment lives in replicated storage (ZooKeeper before, KRaft today)};
+\end{tikzpicture}\end{figura}
+\end{document}

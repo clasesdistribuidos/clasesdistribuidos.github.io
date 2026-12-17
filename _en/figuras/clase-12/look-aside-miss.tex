@@ -1,0 +1,21 @@
+\input{estilo}
+% Improved (requested in the review): the look-aside miss as a timing
+% diagram, with the same lifelines as the hit: the app goes to the database
+% and stores the result with a set.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % \msj[style]{x from}{x to}{y}{label}: a message that slopes down a bit
+  \newcommand\msj[5][msg]{\draw[#1] (#2,#4) -- node[cod, above, sloped] {#5} (#3,#4-0.25);}
+  % the long ones, from the app to the database, with the label between the middle piece and the database
+  \newcommand\msjlargo[6][msg]{\draw[#1] (#2,#4) -- node[cod, above, sloped, pos=#6] {#5} (#3,#4-0.25);}
+  \foreach \x/\t in {0/app, 2.4/memcache, 4.8/database} {
+    \draw[vida] (\x,0) -- (\x,-3.4);
+    \node[etiq, above] at (\x,0) {\t};
+  }
+  \msj{0}{2.4}{-0.5}{get(k)}
+  \msj[respuesta]{2.4}{0}{-1.1}{miss}
+  \msjlargo{0}{4.8}{-1.7}{query}{0.75}
+  \msjlargo[respuesta]{4.8}{0}{-2.3}{v}{0.25}
+  \msj{0}{2.4}{-2.9}{set(k, v)}
+\end{tikzpicture}\end{figura}
+\end{document}

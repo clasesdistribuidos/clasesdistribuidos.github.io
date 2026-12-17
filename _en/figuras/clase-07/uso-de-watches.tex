@@ -1,0 +1,34 @@
+\input{estilo}
+% Improved: the log with the ZXIDs on the left, as in
+% servicio-de-configuracion; the reader is a timeline, and each of its operations
+% is joined with a dotted line to the log entry it reads from. The notify comes
+% from the delete of round 2 and arrives before the read(B), which is what is
+% avoided (in red): reading B from 103 after having read A from 98.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[etiq, text=suave] at (0,0.6) {ZXID};
+  \foreach \o/\z [count=\i from 0] in {{delete("/ready")}/97, {setData(A)}/98, {setData(B)}/99, {create("/ready")}/100,
+      {delete("/ready")}/101, {setData(A)}/102, {setData(B)}/103, {create("/ready")}/104} {
+    \node[etiq] at (0,-0.6*\i) {\z};
+    \node[cod, anchor=west] (z\z) at (0.5,-0.6*\i) {\o};
+  }
+  \draw[llave] (-0.55,-2.0) -- (-0.55,0.25) node[midway, left=8pt, etiq, text=suave] {round 1};
+  \draw[llave] (-0.55,-4.45) -- (-0.55,-2.2) node[midway, left=8pt, etiq, text=suave] {round 2};
+  % the reader
+  \draw[vida] (6.0,-1.2) -- (6.0,-4.6);
+  \node[etiq, above] at (6.0,-1.2) {reader};
+  \foreach \y in {-1.8,-2.5,-3.8} \node[evento] at (6.0,\y) {};
+  \node[cod, anchor=west] (ex) at (6.1,-1.8) {exists("/ready", watch=true)};
+  \node[cod, anchor=west] (ra) at (6.1,-2.5) {read(A)};
+  \node[cod, anchor=west, text=acento] (rb) at (6.1,-3.8) {read(B)};
+  \draw[densely dotted, draw=suave] (z100.east) -- (6.0,-1.8);
+  \draw[densely dotted, draw=suave] (z98.east) -- (6.0,-2.5);
+  \draw[densely dotted, draw=acento] (z103.east) -- (6.0,-3.8);
+  \pic at (4.9,-3.72) {rechazo};
+  % the notify and the way back
+  \draw[msg] (z101.east) -- node[above, sloped, etiq] {notify} (6.0,-3.1);
+  \node[evento] at (6.0,-3.1) {};
+  \node[etiq, anchor=west] (ab) at (6.1,-3.1) {abort and retry};
+  \draw[->, rounded corners=4pt] (ab.east) -- ($(ab.east -| ex.east)+(0.4,0)$) |- (ex.east);
+\end{tikzpicture}\end{figura}
+\end{document}

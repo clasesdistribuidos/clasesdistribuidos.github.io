@@ -1,0 +1,15 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % the client only sees the API; what DynamoDB takes care of goes outside,
+  % with a brace toward the box (like the implementations in servicio-de-configuracion)
+  \pic at (0,-0.55) {persona};
+  \node[etiq, below] at (0,-0.6) {client};
+  \node[caja, minimum width=24mm, minimum height=11mm, font=\small] (d) at (3.6,0) {DynamoDB};
+  \draw[msg] (0.6,0) -- node[etiq, above] {API} (d.west);
+  \draw[llave=5pt] (5.1,1.1) -- (5.1,-1.1);
+  \node[anchor=west, align=left, font=\small] at (5.35,0)
+    {provisioning\\[2pt] scaling\\[2pt] software updates\\[2pt]
+     fault tolerance\\[2pt] replication};
+\end{tikzpicture}\end{figura}
+\end{document}

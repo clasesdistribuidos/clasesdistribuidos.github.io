@@ -1,0 +1,18 @@
+\input{estilo}
+% The input stream (Kafka), the processing and its two outputs, symmetric:
+% events to another stream, or actions by RPC on another system (the text: a
+% fraud detector that triggers something). On the whiteboard the RPC target was
+% an unlabeled stroke.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \stream{in}{(2.8,0)}{2.8}{1}
+  \node[etiq, below=3pt] at (in-abajo) {Kafka};
+  \node[caja, minimum width=24mm, minimum height=14mm, align=center] (p) at (5.0,0) {stream\\processing};
+  \draw[msg] (in-boca) -- (p.west);
+  \stream{out}{(8.2,1.3)}{2.6}{-1}
+  \node[etiq, below=3pt] at (out-abajo) {another stream};
+  \node[caja, minimum width=26mm, minimum height=8mm] (s) at (9.5,-1.3) {another system};
+  \draw[msg] (p.east) to[out=0, in=180] node[etiq, pos=0.62, above left=0pt and 0pt] {events} (out-boca);
+  \draw[msg] (p.east) to[out=0, in=180] node[etiq, pos=0.62, below left=0pt and 0pt] {RPC} (s.west);
+\end{tikzpicture}\end{figura}
+\end{document}

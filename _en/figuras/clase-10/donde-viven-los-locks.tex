@@ -1,0 +1,21 @@
+\input{estilo}
+% The two participants drawn the same, labeled P1 and P2 with the system they
+% are. The lock lives in the row it locks, in red like the locks of Lecture
+% 11; the other rows, with no lock, show the per-record granularity without
+% a label.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % \participante{x}{n}{system}{column}{row 1}{row 2, the locked one}{row 3}
+  \newcommand\participante[7]{
+    \draw[marco] (#1,0) rectangle ++(4.0,-2.9);
+    \node[above] at (#1+2.0,0) {\var{P}\textsubscript{#2}: #3};
+    \matrix[tabla, column sep=8mm, ampersand replacement=\&] (t#2) at (#1+2.0,-1.45)
+      {#4 \& lock\\ #5 \& {}\\ |[text=acento]| #6 \& |[text=acento]| host 1\\ #7 \& {}\\};
+    \filete{t#2}{2}
+    \coordinate (s#2) at ($(t#2-1-1.north east)!0.5!(t#2-1-2.north west)$);
+    \draw (s#2) -- (s#2 |- t#2-4-1.south);
+  }
+  \participante{0}{1}{seats}{seat}{2A}{2B}{2C}
+  \participante{5.2}{2}{tickets}{ticket}{232}{233}{234}
+\end{tikzpicture}\end{figura}
+\end{document}

@@ -1,0 +1,24 @@
+\input{estilo}
+% Proposal: the three banks identical and symmetric with respect to the NASDAQ
+% and the MOM, each with its subscribe and its message, and the operations with
+% the names in the text, numbered in the order in which they happen. On the
+% whiteboard only bank 1 had a subscribe; the text says they all subscribe.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[caja, minimum width=22mm, minimum height=13mm] (n) at (0,0) {NASDAQ};
+  \node[caja, minimum width=22mm, minimum height=19mm] (m) at (5,0) {MOM};
+  \draw[msg] (n) -- node[paso, fill=white] {2} (m);
+  \foreach \i/\y in {1/1.9, 2/0, 3/-1.9} {
+    \node[caja, minimum width=20mm, minimum height=10mm] (b\i) at (10,\y) {bank\i};
+    \draw[respuesta, draw=suave] ($(b\i.west)+(0,0.22)$) -- ($(m.east)+(0,{0.3*\y+0.22})$)
+      node[pos=0.3, above=1pt, paso, solid, draw=suave, text=suave] {1};
+    \draw[msg] ($(m.east)+(0,{0.3*\y-0.22})$) -- ($(b\i.west)+(0,-0.22)$)
+      node[pos=0.7, below=1pt, paso] {3};
+  }
+  % the legend, aligned to the left
+  \node[anchor=north west, align=left, font=\small] at (-1.1,-2.85) {%
+    \tikz[baseline=(x.base)]\node[paso, draw=suave, text=suave] (x) {1};\ each bank: \texttt{\small subscribe("stocks.NASDAQ.*")}\\[3pt]
+    \tikz[baseline=(x.base)]\node[paso] (x) {2};\ the NASDAQ, when a price changes: \texttt{\small push("stocks.NASDAQ.GOOGL", 100)}\\[3pt]
+    \tikz[baseline=(x.base)]\node[paso] (x) {3};\ the MOM delivers it to each subscribed bank};
+\end{tikzpicture}\end{figura}
+\end{document}

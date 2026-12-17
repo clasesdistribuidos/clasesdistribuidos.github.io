@@ -1,0 +1,15 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \foreach \x/\n in {0/1, 3/2, 6/3}
+    \node[nodo] (s\n) at (\x,0) {\var{S}\textsubscript{\n}};
+  \matrix[tabla, below=4mm of s1, draw=suave, rounded corners=2pt, row sep=-2pt, column sep=2mm] {
+    |[text=segundo]| \var{v}\textsubscript{2} & |[text=segundo]| (1,1,0) \\
+    |[text=acento]| \var{v}\textsubscript{3} & |[text=acento]| (0,1,1) \\
+  };
+  \matrix[tabla, below=4mm of s3, draw=suave, rounded corners=2pt, row sep=-2pt, column sep=2mm] {
+    |[text=segundo]| \var{v}\textsubscript{2} & |[text=segundo]| (1,1,0) \\
+    |[text=acento]| \var{v}\textsubscript{3} & |[text=acento]| (0,1,1) \\
+  };
+\end{tikzpicture}\end{figura}
+\end{document}

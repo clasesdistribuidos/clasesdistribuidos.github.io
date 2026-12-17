@@ -1,0 +1,14 @@
+\input{estilo}
+% Improved: the log indices under the cells, and the zxid of the
+% response in green, like the new cell: it is its index, 100.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[caja] (c) at (-3.4,1.7) {\var{C}\textsubscript{1}};
+  \maquinazk{m}{(0,0)}{{},{},{},{\opx{W}{1}}}
+  \resaltar{m-4}
+  \foreach \k/\n in {1/97, 2/98, 3/99} \node[etiq, text=suave, below=4pt] at (m-\k.south |- 0,0) {\n};
+  \node[etiq, text=segundo, below=4pt] at (m-4.south |- 0,0) {100};
+  \draw[msg] (c.east |- 0,1.9) -- node[above] {\opx{W}{1}} (0,1.9);
+  \draw[respuesta] (0,1.5) -- node[below] {ok, \textcolor{segundo}{zxid = 100}} (c.east |- 0,1.5);
+\end{tikzpicture}\end{figura}
+\end{document}

@@ -428,6 +428,14 @@ La versión anterior, con `tufte-book`, sigue disponible con
 `tufte-latex changepage paralist placeins titlesec xifthen ifmtarg soul
 sauerj hardwrap bidi catchfile palatino mathpazo helvetic`.
 
+Con `LIBRO_IDIOMA=en`, `build.sh` arma la traducción al inglés,
+`build/apuntes-kaobook-en.pdf`, desde `_en/`: una copia traducida y
+versionada de las páginas y de las figuras TikZ, que Jekyll no publica. Cómo
+está organizada, cómo se compilan sus figuras y cómo se sabe qué página quedó
+atrás del castellano, en `_en/LEEME.md`; las reglas y los términos de la
+traducción, en `_en/GLOSARIO.md`. Un cambio en una página de `_clases/` deja
+desactualizada su traducción, si existe.
+
 Conviene correrlo sobre un checkout limpio de `main`, no sobre una branch con
 cambios a medias. Si la compilación se corta por un carácter Unicode que
 `pdflatex` no conoce (`✓`, `→`, `₁`…), se agrega con `\DeclareUnicodeCharacter`

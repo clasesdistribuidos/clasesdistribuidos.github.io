@@ -1,0 +1,12 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}[hoja/.style={caja, minimum width=22mm, minimum height=18mm}]
+  \foreach \x/\s/\a/\b/\c in {0/1/1/2/3, 3.2/2/4/5/6, 6.4/3/7/8/9} {
+    \node[hoja] at (\x,0) {};
+    \node at (\x-0.5,0.4) {\var{k}\textsubscript{\a}};
+    \node at (\x+0.4,0.15) {\var{k}\textsubscript{\b}};
+    \node at (\x-0.25,-0.45) {\var{k}\textsubscript{\c}};
+    \node[etiq, below=1.1cm] at (\x,0) {shard \s};
+  }
+\end{tikzpicture}\end{figura}
+\end{document}

@@ -1,0 +1,19 @@
+\input{estilo}
+% Improved: the two algorithms side by side, with their title on top and the
+% lines aligned; what the marker adds to each one, set(rk) and get(rk),
+% in green, as on the whiteboard. The read ends in the two branches the
+% paper gives: on a hit, to the master; on a miss, to the local replica.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[l/.style={anchor=west, font=\ttfamily\small, inner sep=1pt}]
+  \node[anchor=west] at (0,0.75) {frontend that writes};
+  \node[l, text=segundo] at (0.2,0) {set(rk)};
+  \node[l] at (0.2,-0.55) {update\_master(k, v)};
+  \node[l] at (0.2,-1.1) {delete(k)};
+  \node[anchor=west] at (5.6,0.75) {frontend that reads};
+  \node[l] at (5.8,0) {get(k) \flecha\ miss};
+  \node[l, text=segundo] at (5.8,-0.55) {get(rk)};
+  \draw (6.1,-0.8) -- (6.1,-1.65);
+  \draw[->] (6.1,-1.1) -- (6.5,-1.1) node[right, font=\small] {hit: read from the master};
+  \draw[->] (6.1,-1.65) -- (6.5,-1.65) node[right, font=\small] {miss: read from the local replica};
+\end{tikzpicture}\end{figura}
+\end{document}

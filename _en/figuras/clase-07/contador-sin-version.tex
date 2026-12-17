@@ -1,0 +1,14 @@
+\input{estilo}
+% Improved: the first half of the counter in the notes, without optimistic
+% locking: both clients read 1 and write 2, and an increment is lost
+% (C = 2, in red). Same geometry as contador-distribuido, the second half.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[o/.style={cod, anchor=west}]
+  \node at (0.6,0.6) {\var{C}\textsubscript{1}};  \node at (3.6,0.6) {\var{C}\textsubscript{2}};
+  \node[o] at (0,0) {read(C) \flecha\ 1};
+  \node[o] at (3.0,-0.6) {read(C) \flecha\ 1};
+  \node[o] at (0,-1.2) {write(C, 2)};
+  \node[o] at (3.0,-1.8) {write(C, 2)};
+  \node[text=acento] at (3.0,-3.0) {\var{C} = 2};
+\end{tikzpicture}\end{figura}
+\end{document}

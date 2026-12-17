@@ -1,0 +1,26 @@
+\input{estilo}
+% The participant's lifeline as in two-phase-commit, with its colors:
+% the prepare and the OK in green, the commit in red, and the thick stretch between the OK and the commit. The
+% write to disk before the OK is added, which the text asks for and the whiteboard
+% notes in words. The two braces carry the labels of the caption; the rest of
+% the notes (reboots, "maybe the others already committed") is left for the text.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node at (0,0.35) {\var{P}};
+  \draw[vida] (0,0) -- (0,-4.6);
+  \draw[msg, segundo] (-2.4,-0.9) -- node[etiq, above, text=segundo] {prepare} (0,-0.9);
+  % writes to disk before replying
+  \draw[msg] (0,-1.1) -- (0.95,-1.1);
+  \pic[scale=0.55] at (1.35,-1.55) {base};
+  \draw[respuesta, segundo] (0,-1.75) -- node[etiq, above, text=segundo] {ok} (-2.4,-1.75);
+  \draw[msg, acento] (-2.4,-4.0) -- node[etiq, above, text=acento] {commit} (0,-4.0);
+  % the bound stretch
+  \draw[line width=2.2pt] (0,-1.75) -- (0,-4.0);
+  \node[evento] at (0,-1.75) {};
+  % the two regimes
+  \draw[llave=5pt, draw=tinta] (2.2,-0.1) -- (2.2,-1.65);
+  \draw[llave=5pt, draw=tinta] (2.2,-1.85) -- (2.2,-4.0);
+  \node[anchor=west, align=left] at (2.55,-0.875) {can abort\\unilaterally};
+  \node[anchor=west, align=left] at (2.55,-2.925) {bound\\to commit};
+\end{tikzpicture}\end{figura}
+\end{document}

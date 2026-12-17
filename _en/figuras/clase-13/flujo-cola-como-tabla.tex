@@ -1,0 +1,45 @@
+\input{estilo}
+% Proposal: the problem and the pattern as two rows with the same columns
+% (frontend, database, worker, SQS, fleet). Top, without the pattern: the
+% frontend writes to the database and to SQS separately, and if one of the
+% two fails it's left half done. Bottom, the queue as a table: the frontend
+% writes the metadata and the job to the same database, in one transaction;
+% the worker reads the table and only then sends to SQS, once the transaction
+% has closed. Added from the text.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[
+    tab/.style={draw=tinta, fill=white, minimum width=17mm, minimum height=5.5mm, inner sep=1pt, font=\scriptsize},
+  ]
+  % a row: \fila{y}
+  \newcommand\extremos[2]{% y, suffix
+    \node[caja, minimum width=16mm, minimum height=12mm] (f#2) at (0,#1) {frontend};
+    \node[cola, minimum height=20mm] (q#2) at (9.6,#1) {SQS};
+    \foreach \d in {0.3, 0.15} \node[caja, fill=white, minimum width=13mm, minimum height=12mm] at (12.6+\d,#1-\d) {};
+    \node[caja, minimum width=13mm, minimum height=12mm] (k#2) at (12.6,#1) {fleet};
+    \draw[msg] (q#2.east) -- (k#2.west);
+    \draw[marco, fill=relleno] (2.4,#1-0.85) rectangle (4.6,#1+0.85);
+    \node[etiq, anchor=south] at (3.5,#1+0.85) {Postgres};}
+
+  % --- without the pattern
+  \extremos{0}{a}
+  \node[tab] at (3.5,0) {metadata};
+  \draw[msg] (fa.east) -- (2.4,0);
+  \draw[msg] (fa.north) |- (9.6,1.4) -- (qa.north);
+  \pic at (7.0,1.4) {rechazo};
+  \node[etiq, text=acento, anchor=west] at (2.4,-1.2) {two separate writes: if one fails, it's left half done};
+
+  % --- the queue as a table
+  \extremos{-3.6}{b}
+  \node[tab] (m) at (3.5,-3.3) {metadata};
+  \node[tab] (j) at (3.5,-3.9) {queue};
+  \draw[msg] (fb.east) -- node[paso, above] {1} (2.4,-3.6);
+  \node[caja, minimum width=15mm, minimum height=12mm] (w) at (6.9,-3.6) {worker};
+  \draw[msg] (w.west) -- node[cod, above] {receive} node[paso, below] {2} (4.6,-3.6);
+  \draw[msg] (w.east) -- node[paso, above] {3} (qb.west);
+  \draw[llave] (4.6,-4.65) -- (2.4,-4.65) node[midway, below=6pt, etiq, align=center] {a single transaction:\\both or neither};
+  \draw[llave] (9.0,-4.65) -- (7.6,-4.65) node[midway, below=6pt, etiq, align=center] {with the transaction\\already closed};
+
+  \node[anchor=east] at (-1.0,0) {without the pattern};
+  \node[anchor=east] at (-1.0,-3.6) {queue as a table};
+\end{tikzpicture}\end{figura}
+\end{document}

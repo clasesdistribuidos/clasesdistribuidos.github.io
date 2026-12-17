@@ -1,0 +1,39 @@
+\input{estilo}
+% Added: not on the whiteboard; Figure 7 of the paper, which the professor
+% drew live and did not make it into the export. Indices 1 to 12, the crashed
+% leader on top (gray and dashed, like the crashed node of Lecture 5) and A
+% to F below. Generated together with ejemplo-extenso-comiteadas: integer bp
+% sizes, see estilo.tex.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[x=1bp, y=1bp, celda/.append style={minimum height=18bp, font=\footnotesize}]
+  \foreach \i in {1,...,12} \node[etiq] at ({(\i-0.5)*21},28) {\i};
+  \node[font=\small, anchor=east] at (-6,9) {\textcolor{suave}{leader}};
+  \begin{scope}[draw=suave, dash pattern=on 3bp off 2bp, celda/.append style={fill=suave!25}]
+    \tiracontorno[21]{rL}{(0,0)}{1,1,1,4,4,5,5,6,6,6}
+  \end{scope}
+  \node[font=\small, anchor=east] at (-6,-23) {A};
+  \begin{scope}[celda/.append style={fill=white}]
+    \tiracontorno[21]{rA}{(0,-32)}{1,1,1,4,4,5,5,6,6}
+  \end{scope}
+  \node[font=\small, anchor=east] at (-6,-47) {B};
+  \begin{scope}[celda/.append style={fill=white}]
+    \tiracontorno[21]{rB}{(0,-56)}{1,1,1,4}
+  \end{scope}
+  \node[font=\small, anchor=east] at (-6,-71) {C};
+  \begin{scope}[celda/.append style={fill=white}]
+    \tiracontorno[21]{rC}{(0,-80)}{1,1,1,4,4,5,5,6,6,6,6}
+  \end{scope}
+  \node[font=\small, anchor=east] at (-6,-95) {D};
+  \begin{scope}[celda/.append style={fill=white}]
+    \tiracontorno[21]{rD}{(0,-104)}{1,1,1,4,4,5,5,6,6,6,7,7}
+  \end{scope}
+  \node[font=\small, anchor=east] at (-6,-119) {E};
+  \begin{scope}[celda/.append style={fill=white}]
+    \tiracontorno[21]{rE}{(0,-128)}{1,1,1,4,4,4,4}
+  \end{scope}
+  \node[font=\small, anchor=east] at (-6,-143) {F};
+  \begin{scope}[celda/.append style={fill=white}]
+    \tiracontorno[21]{rF}{(0,-152)}{1,1,1,2,2,2,3,3,3,3,3}
+  \end{scope}
+\end{tikzpicture}\end{figura}
+\end{document}

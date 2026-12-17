@@ -1,6 +1,6 @@
 ---
 title: "2. Linealizabilidad"
-parent: "Clase 7 — Linealizabilidad y Zookeeper"
+parent: "Clase 7 — Linealizabilidad y ZooKeeper"
 nav_order: 2
 ---
 
@@ -21,7 +21,7 @@ La consistencia eventual, tal como quedó planteada, admite casi cualquier compo
 
 Es concreta porque surgió de un paper: el de Herlihy y Wing, de 1990, *Linearizability: A Correctness Condition for Concurrent Objects*, donde se definió un criterio sobre cómo puede ser la consistencia fuerte en un sistema distribuido, pensado para diseñar sistemas.
 
-La consistencia fuerte no emerge por sí sola: uno diseña el sistema deliberadamente para que sea linealizable. Después vamos a ver cómo garantizar que Raft lo sea, en contraste con lo que acabamos de observar al leer de un follower; y vamos a ver también que Zookeeper deliberadamente no lo hace, para obtener más performance.
+La consistencia fuerte no emerge por sí sola: uno diseña el sistema deliberadamente para que sea linealizable. Después vamos a ver cómo garantizar que Raft lo sea, en contraste con lo que acabamos de observar al leer de un follower; y vamos a ver también que ZooKeeper deliberadamente no lo hace, para obtener más performance.
 
 La definición informal —muy informal, pero nos aproxima a la otra— es que el sistema se comporta como si hubiera una sola copia de los datos. El ejemplo es una base de datos convencional, MySQL, Postgres, cualquiera: es linealizable porque no se comporta *como si* tuviera una sola copia, efectivamente la tiene. Ese comportamiento es el que quisiéramos obtener en un sistema que diseñemos nosotros. Vamos a comprobar que no es sencillo y que resulta costoso —hay un tradeoff muy marcado con la performance, porque se requieren muchas más verificaciones—, pero es posible.
 
@@ -74,7 +74,7 @@ Con las dos condiciones planteadas, el ejemplo evidente de algo no linealizable 
 
 Y si la escritura sucede primero y le sigue la lectura, ¿no está obligada esa lectura a leer la información nueva? Sí, y por eso ese sistema no es consistente: si nos lo presentaron como consistente, tenemos fundamentos sólidos para objetarlo. Pero en un sistema como el de la sección anterior, donde la advertencia se plantea desde el comienzo, eso simplemente significa que no es linealizable: que su consistencia es eventual y no fuerte. Puede ocurrir y lo admitimos, porque estamos leyendo de un follower desactualizado. La premisa es esa: si nos encontramos con esta situación, no estamos frente a un sistema con consistencia fuerte.
 
-Vamos a usar la palabra linealizable, que es la formal, con un mapeo mental directo: linealizable equivale a consistencia fuerte, en el sentido de que todas las operaciones deben estar ordenadas. Y lo notable de los sistemas distribuidos es que muchas veces admitimos un sistema que no cumple esa condición porque igualmente resulta útil: vamos a ver que Zookeeper es útil sin esa propiedad.
+Vamos a usar la palabra linealizable, que es la formal, con un mapeo mental directo: linealizable equivale a consistencia fuerte, en el sentido de que todas las operaciones deben estar ordenadas. Y lo notable de los sistemas distribuidos es que muchas veces admitimos un sistema que no cumple esa condición porque igualmente resulta útil: vamos a ver que ZooKeeper es útil sin esa propiedad.
 
 ---
 
@@ -119,7 +119,7 @@ Vamos a complicarlo un poco. El tercer ejemplo es parecido: arriba las mismas do
   </figcaption>
 </figure>
 
-El cuarto y último ejemplo tiene dos partes. Arriba `Wx1` y después, algo desplazado, `Wx2`, solapadas entre sí; abajo `Rx2` y después `Rx1`. Es deliberadamente contraintuitivo. ¿Es linealizable? También lo es. La forma de advertirlo es reordenar mentalmente: ubicando las dos marcas de arriba en un lugar y las dos de abajo en otro, se escribe `x = 2`, se lee `x = 2`, se escribe `x = 1` y se lee `x = 1`. Perfectamente válido.
+El cuarto y último ejemplo tiene dos partes. En C₁, `Wx0` y después `Wx1`; en C₂, algo desplazada, `Wx2`, solapada con `Wx1`; y abajo C₃, que lee `Rx2` y después `Rx1`. Es deliberadamente contraintuitivo. ¿Es linealizable? También lo es. La forma de advertirlo es reordenar mentalmente: ubicando bien las marcas, se escribe `x = 0`, se escribe `x = 2`, se lee `x = 2`, se escribe `x = 1` y se lee `x = 1`. Perfectamente válido.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-07/ejemplo-4.svg' | relative_url }}" alt="Historia del ejemplo 4">
@@ -130,7 +130,7 @@ El cuarto y último ejemplo tiene dos partes. Arriba `Wx1` y después, algo desp
   </figcaption>
 </figure>
 
-Conviene admitir que el ejemplo es engañoso, y el equívoco está en los números elegidos: ¿por qué denominar `x = 2` a lo que en el resultado final aparece primero? Eso confunde, aunque la historia se transforme igualmente. Pero manteniendo la parte superior y modificando la inferior aparece la segunda parte del ejemplo: las mismas dos escrituras solapadas, y abajo las dos lecturas cruzadas, `Rx1` primero y `Rx2` después. El primer caso es linealizable y el segundo no. Cuesta un poco advertirlo, aunque la intuición debería ser suficiente: no hay forma de haber leído `Rx2`, después `Rx1`, y que además el cliente de arriba pueda volver a leer `Rx1`. Con las lecturas cruzadas, las marcas de los dos clientes inferiores se vuelven incompatibles, y eso invalida el esquema.
+Conviene admitir que el ejemplo es engañoso, y el equívoco está en los números elegidos: ¿por qué denominar `x = 2` a lo que en el resultado final aparece primero? Eso confunde, aunque la historia se transforme igualmente. Pero manteniendo la parte superior y modificando la inferior aparece la segunda parte del ejemplo: las mismas escrituras, y abajo un cliente más, C₄, con las lecturas cruzadas: `Rx1` primero y `Rx2` después. El primer caso es linealizable y el segundo no. Cuesta un poco advertirlo, aunque la intuición debería ser suficiente: no hay forma de que C₃ lea `Rx2` y después `Rx1` mientras C₄ lee `Rx1` y después `Rx2`. Con las lecturas cruzadas, las marcas de los dos clientes inferiores se vuelven incompatibles, y eso invalida el esquema.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-07/ejemplo-4-lecturas-cruzadas.svg' | relative_url }}" alt="Historia del ejemplo 4 con las lecturas cruzadas">

@@ -19,7 +19,7 @@ Queda un último tema, y conviene examinarlo con atención porque no es exclusiv
 
 ## Crecimiento del log y snapshots
 
-Si uno lee el paper con esa decisión presente, encuentra algo que a primera vista desconcierta: el log es lo único persistente, y del estado de la capa de aplicación el paper no dice una palabra. Puede resultar extraño, y en los sistemas reales la aplicación suele tener su propia persistencia, pero el paper asume el peor caso: que la aplicación —lo que teníamos dibujado en la parte superior del esquema de capas, con Raft abajo, la aplicación en el medio y una base de datos o lo que corresponda— podría perfectamente residir en memoria. Y para Raft eso es aceptable.
+Si uno lee el paper con esa decisión presente, encuentra algo que a primera vista desconcierta: el log es lo único persistente, y del estado de la capa de aplicación el paper no dice una palabra. Puede resultar extraño, y en los sistemas reales la aplicación suele tener su propia persistencia, pero el paper asume el peor caso: que la aplicación —lo que teníamos dibujado en el esquema de capas, con Raft abajo y arriba la aplicación, una base de datos o lo que corresponda— podría perfectamente residir en memoria. Y para Raft eso es aceptable.
 
 De ese supuesto se desprende una consecuencia inmediata: como el log es lo persistente y la capa superior no, cuando un servidor cae y se recupera tiene que reaplicar desde el origen, entrada por entrada desde el índice cero, para reconstruir el estado de la aplicación. Así lo veníamos pensando, y es exactamente lo que el compaction va a modificar. La estrategia cierra perfectamente: si guardamos el log de manera permanente, siempre podemos reconstruir la base de datos aplicando nuevamente todas las operaciones.
 
@@ -61,7 +61,7 @@ Es una técnica similar a la de las bases de datos, aunque allí resulta más di
 
 ## InstallSnapshot
 
-Queda un último detalle, y es el que mayor dificultad va a presentar a la hora de implementar el trabajo práctico: eliminar entradas del log introduce un problema considerable.
+Queda un último detalle, y es el que mayor dificultad va a presentar a la hora de implementar Raft: eliminar entradas del log introduce un problema considerable.
 
 Veamos un ejemplo sencillo. Dos servidores, S1 y S2, y en algún lugar estará el tercero. S1 tiene apenas dos entradas; S2 tiene varias, pero las primeras están dibujadas en línea de puntos, y eso significa algo preciso: ese tramo del log fue eliminado, ya no existe, no está en disco ni en ningún otro lugar.
 

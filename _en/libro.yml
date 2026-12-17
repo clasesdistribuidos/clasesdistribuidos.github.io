@@ -1,0 +1,4 @@
+# El título y el subtítulo del libro en inglés: los lee prep.py con
+# LIBRO_IDIOMA=en, en lugar de los de _config.yml.
+title: Distributed Systems I
+description: Lecture notes — TA050, FIUBA

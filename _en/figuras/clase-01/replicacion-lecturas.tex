@@ -1,0 +1,27 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}[srv/.style={caja, minimum width=8mm, minimum height=7mm},
+    lee/.style={msg, draw=segundo}]
+  % three rows: the primary (centered at y=2.75), the replicas (y=0.35) and the load balancer (y=-1.9),
+  % all centered on the middle replica
+  \pic at (2.5,2.2) {base};
+  \foreach \x in {1, 2.5, 4} {
+    \pic at (\x,-0.2) {base};
+    \draw[msg] (2.5,2.05) -- (\x,1.05);
+  }
+  \node[caja] (lb) at (2.5,-1.9) {};
+  \node[etiq, below=2pt] at (lb.south) {load balancer};
+  \foreach \x in {1, 2.5, 4} \draw[lee] (lb.north) -- (\x,-0.4);
+  % the HTTP servers: the first level with the primary, the last level with the balancer
+  \foreach \i/\y in {1/2.75, 2/1.2, 3/-0.35, 4/-1.9}
+    \node[srv] (s\i) at (-1.6,\y) {};
+  \node[etiq, align=center, below=2pt] at (s4.south) {HTTP\\servers};
+  \draw[msg] (s1.east) -- node[etiq, above] {writes} (2.0,2.75);
+  \draw[lee] (s4.east) -- node[etiq, above, text=segundo] {reads} (lb.west);
+  % the primary copies each write to its replicas
+  \node[etiq, anchor=west] at (3.35,1.7) {replication};
+  % the names, each one level with its row
+  \node[font=\small, anchor=west] at (5.2,2.75) {primary};
+  \node[font=\small, anchor=west] at (5.2,0.35) {replicas / readers};
+\end{tikzpicture}\end{figura}
+\end{document}

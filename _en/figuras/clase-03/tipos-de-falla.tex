@@ -1,0 +1,16 @@
+\input{estilo}
+% Improved: a taxonomy with braces, the way classifications are written.
+% Fail-stop opens into its two cases, which the text groups together because
+% from the outside they can't be told apart.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[tax/.style={llave=#1, draw=tinta}]
+  \node[font=\small, anchor=east] at (0,0) {failure type};
+  \draw[tax=7pt] (0.25,-1.0) -- (0.25,1.0);
+  \node[font=\small, anchor=west] (fs) at (0.55,0.75) {fail-stop};
+  \node[font=\small, anchor=west] at (0.55,-0.75) {Byzantine};
+  \coordinate (ll) at ($(fs.east)+(0.25,0)$);
+  \draw[tax=5pt] ($(ll)+(0,-0.5)$) -- ($(ll)+(0,0.5)$);
+  \node[etiq, anchor=west] at ($(ll)+(0.25,0.3)$) {crashed machine};
+  \node[etiq, anchor=west] at ($(ll)+(0.25,-0.3)$) {network partition};
+\end{tikzpicture}\end{figura}
+\end{document}

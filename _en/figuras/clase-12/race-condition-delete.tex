@@ -1,0 +1,14 @@
+\input{estilo}
+% Improved (requested in the review): the same trace as race-condition-set,
+% with the deletes in red in place of the sets, as the professor corrected
+% them on the whiteboard.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[l/.style={anchor=west, inner sep=1pt}, c/.style={l, font=\ttfamily\small}]
+  \node at (0.8,0.6) {\var{C}\textsubscript{1}}; \draw (0,0.3) -- (1.6,0.3);
+  \node at (5.6,0.6) {\var{C}\textsubscript{2}}; \draw (4.8,0.3) -- (6.4,0.3);
+  \node[l] at (0,-0.3) {\var{x} = 1 \flecha\ DB};
+  \node[l] at (4.8,-1.0) {\var{x} = 2 \flecha\ DB};
+  \node[c, text=acento] at (4.8,-1.6) {delete(x)};
+  \node[c, text=acento] at (0,-2.4) {delete(x)};
+\end{tikzpicture}\end{figura}
+\end{document}

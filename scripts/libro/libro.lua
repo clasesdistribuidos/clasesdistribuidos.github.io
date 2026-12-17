@@ -17,6 +17,7 @@ y el código va sin resaltado de sintaxis.
 
 local CLASE = os.getenv("LIBRO_CLASE") or "kaobook"
 local PAPEL = os.getenv("LIBRO_PAPEL") or "a4"  -- a4 o 8x10 (ver build.sh)
+local IDIOMA = os.getenv("LIBRO_IDIOMA") or "es"  -- es o en, la traducción
 
 -- Marcas de posición (solo kaobook): \marcapos, del template, anota en el
 -- .aux la página y la altura en que quedó cada nota y cada figura, y
@@ -42,7 +43,10 @@ end
 -- código y las figuras que haya en el medio; sirve cuando en su página no
 -- hay lugar y conviene que pase a la de al lado. Si el texto de una nota
 -- cambia y deja de coincidir, build.sh avisa.
-local AJUSTES = {
+--
+-- La traducción corre distinto y sus notas empiezan con otras palabras: tiene
+-- sus propias tablas, AJUSTES_EN y las que siguen, con la misma forma.
+local AJUSTES_ES = {
   ["El Titanic tenía quince mamparos estancos"] = -2,                   -- clase 1
   ["El paper confirma esto y agrega dos precisiones"] = -10,          -- clase 2
   ["El propio Eric Brewer matizó después esa formulación"] = -4,        -- clase 8
@@ -64,7 +68,7 @@ local AJUSTES = {
 -- En otro tamaño de página el texto corre distinto, y los ajustes de A4 no
 -- sirven todos: los de esta tabla reemplazan a los de AJUSTES para ese
 -- tamaño, y false saca el ajuste de A4.
-local AJUSTES_PAPEL = {
+local AJUSTES_PAPEL_ES = {
   ["8x10"] = {
     ["El propio Eric Brewer matizó después esa formulación"] = false,     -- clase 8
     ["Los tres desacoples y la figura vienen de Patrick"] = -3,           -- clase 13
@@ -72,6 +76,34 @@ local AJUSTES_PAPEL = {
     ["Esa figura tiene números, y conviene tenerlos"] = false,            -- clase 14
   },
 }
+local AJUSTES_EN = {
+  ["The Titanic had fifteen watertight bulkheads"] = -2,   -- lecture 1
+  ["Eric Brewer himself later qualified that formulation"] = -4, -- lecture 8
+  ["According to the paper (section 3), that millisecond"] = -2, -- lecture 11
+  ["The three decouplings and the figure come from Patrick"] = -37, -- lecture 13
+  ["The official zmq"] = { parrafos = 3 },                       -- lecture 13
+  ["The above holds for SQS standard queues"] = { parrafos = 2 }, -- lecture 13
+  ["The framing as load balancing is Martin Kleppmann"] = -5,    -- lecture 13
+  ["The figure is Figure 11-3 from Chapter 11"] = 3,             -- lecture 13
+  ["The paper’s definition is recursive and matches"] = -9,      -- lecture 14
+  ["That figure has numbers, and they’re worth"] = { parrafos = 2 }, -- lecture 14
+  ["Anyone who goes to the paper looking for the two"] = { parrafos = -3 }, -- lecture 14
+  ["MillWheel ruled out sending the watermark along"] = { parrafos = 3 }, -- lecture 14
+}
+local AJUSTES_PAPEL_EN = {
+  ["8x10"] = {
+    ["Eric Brewer himself later qualified that formulation"] = false, -- lecture 8
+    ["The three decouplings and the figure come from Patrick"] = -3, -- lecture 13
+    ["According to the paper (section 3), that millisecond"] = false, -- lecture 11
+    ["The official zmq"] = -2,                                      -- lecture 13
+    ["The dates. Amazon SQS became generally"] = { parrafos = 1 }, -- lecture 13
+    ["The paper’s definition is recursive and matches"] = 12,    -- lecture 14
+    ["That figure has numbers, and they’re worth"] = false,      -- lecture 14
+    ["The reference is Adya, Dunagan and Wolman"] = { parrafos = 2 },        -- lecture 14
+  },
+}
+local AJUSTES = IDIOMA == "en" and AJUSTES_EN or AJUSTES_ES
+local AJUSTES_PAPEL = IDIOMA == "en" and AJUSTES_PAPEL_EN or AJUSTES_PAPEL_ES
 local AJUSTE_USADO = {}
 
 local function buscar(tabla, texto)
@@ -207,18 +239,32 @@ local NFIG = 0
 -- margen: cuando el pie se pisa con una nota larga y la nota no tiene adónde
 -- moverse. Se reconocen por las primeras palabras del pie y build.sh avisa si
 -- alguna deja de coincidir, igual que con AJUSTES.
-local PIE_ABAJO = {
+local PIE_ABAJO_ES = {
   ["Jobs lógicos y nodos físicos"] = true,                    -- clase 2
   ["La validación del timestamp en el storage node"] = true,  -- clase 10
   ["Opción 2, una cola aparte de retry"] = true,             -- clase 13
   ["El master, que adentro son cinco réplicas"] = true,      -- clase 14
 }
 -- Como AJUSTES_PAPEL: reemplazan a los de PIE_ABAJO en otro tamaño.
-local PIE_ABAJO_PAPEL = {
+local PIE_ABAJO_PAPEL_ES = {
   ["8x10"] = {
+    ["Un quórum de escritura de cuatro y uno de lectura"] = true, -- clase 5
     ["La cola y los consultorios como dos subsistemas"] = true,  -- clase 12
   },
 }
+local PIE_ABAJO_EN = {
+  ["Logical jobs and physical nodes"] = true,                 -- lecture 2
+  ["The serial order by timestamps"] = true,                  -- lecture 10
+  ["Validating the timestamp at the storage node"] = true,    -- lecture 10
+  ["Option 2, a separate retry queue"] = true,                -- lecture 13
+}
+local PIE_ABAJO_PAPEL_EN = {
+  ["8x10"] = {
+    ["The queue and the doctor"] = true,                          -- lecture 12
+  },
+}
+local PIE_ABAJO = IDIOMA == "en" and PIE_ABAJO_EN or PIE_ABAJO_ES
+local PIE_ABAJO_PAPEL = IDIOMA == "en" and PIE_ABAJO_PAPEL_EN or PIE_ABAJO_PAPEL_ES
 
 local function pie_abajo(fig)
   local texto = pandoc.utils.stringify(fig.caption.long)
@@ -296,7 +342,7 @@ local LENGUAJES = {  -- marca del bloque en markdown -> lenguaje de listings
 }
 
 -- Un bloque que ya trae sus propios números de renglón (el pseudocódigo de
--- Saltzer en la clase 1, que el texto cita por número; el lock de Zookeeper
+-- Saltzer en la clase 1, que el texto cita por número; el lock de ZooKeeper
 -- en la clase 7). Cuenta como numerado si la mayoría de sus renglones con
 -- texto empieza con un número.
 local function ya_numerado(texto)

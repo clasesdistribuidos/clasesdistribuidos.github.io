@@ -1,0 +1,26 @@
+\input{estilo}
+% The whiteboard's sequence laid over time, with the number of locks held:
+% it grows one at a time in the growing phase, stays flat until the commit or
+% the abort, and only then drops in the shrinking phase. The lock graph is not
+% on the whiteboard; it's the usual drawing of 2PL.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % axes
+  \draw[->, draw=suave, line width=0.5pt] (0,0) -- (9.4,0) node[etiq, text=suave, below left, yshift=-3pt] {time};
+  \draw[->, draw=suave, line width=0.5pt] (0,0) -- (0,2.6) node[etiq, text=suave, midway, rotate=90, above=2pt] {locks held};
+  % the staircase
+  \draw[line width=1.2pt] (0.6,0) -- (1.2,0) -- (1.2,0.5) -- (2.1,0.5) -- (2.1,1.0) -- (3.0,1.0)
+    -- (3.0,1.5) -- (3.9,1.5) -- (3.9,2.0) -- (6.2,2.0) -- (6.2,1.4) -- (6.6,1.4) -- (6.6,0.8)
+    -- (7.0,0.8) -- (7.0,0) -- (8.6,0);
+  % the milestones
+  \foreach \x/\t in {0.6/begin, 6.0/{commit / abort}} {
+    \draw[suave, densely dashed, line width=0.5pt] (\x,0) -- (\x,2.35);
+    \node[etiq, above] at (\x,2.35) {\t};
+  }
+  \node[evento] at (0.6,0) {};
+  \node[evento] at (6.0,2.0) {};
+  % the two phases
+  \draw[llave=5pt, draw=tinta] (5.9,-0.2) -- (0.7,-0.2) node[midway, below=6pt] {growing};
+  \draw[llave=5pt, draw=tinta] (7.1,-0.2) -- (6.1,-0.2) node[midway, below=6pt] {shrinking};
+\end{tikzpicture}\end{figura}
+\end{document}

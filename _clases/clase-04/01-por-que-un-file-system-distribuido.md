@@ -18,7 +18,7 @@ Sí vamos a estudiar el GFS. No es el más fácil de los sistemas de storage, pe
 
 Ahora bien, ¿por qué no usar un file system común en lugar de construir uno distribuido? La respuesta está en los requisitos que tuvieron los ingenieros de Google.
 
-Uno de los más básicos era un file system global, en el sentido de global y en el de cómodo: poder compartir archivos sin tener que especificar la máquina, sin preocuparse por en qué máquina estaba tal cosa. Por dentro va a ser importante saber dónde está cada fragmento de dato, pero eso lo querían abstraer.
+Uno de los más básicos era un file system global, en el sentido de accesible desde cualquier máquina y en el de cómodo de usar: poder compartir archivos sin tener que especificar la máquina, sin preocuparse por en qué máquina estaba tal cosa. Por dentro va a ser importante saber dónde está cada fragmento de dato, pero eso lo querían abstraer.
 
 Una característica de esos archivos —los que iban a producir con MapReduce y alguna otra herramienta que tenían— es que iban a ser muy grandes. El paper habla de varios gigabytes. Hoy puede parecer poco, pero a principios de los 2000 archivos de ese orden eran enormes. Como tenía que soportar ese tamaño, el file system tenía por fuerza que ser escalable, y en lo posible de forma horizontal: agregar máquinas al problema y que el problema se resuelva.
 
