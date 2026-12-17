@@ -319,3 +319,18 @@ la clase).
 | período de retención | retention period |
 | rebalanceo | rebalancing |
 | in-sync replicas | in-sync replicas (ISR) |
+| cómputo (MillWheel) | computation |
+| récord, registro | record |
+| producciones (strong / weak) | (strong / weak) productions |
+| inyector | injector |
+| watermark perfecto / heurístico | perfect / heuristic watermark |
+| low watermark | queda |
+| punto de corte | cutoff point |
+| event time / processing time | quedan |
+| enriquecer un stream | enrich a stream (enrichment) |
+| join stream-tabla / stream-stream | stream-table / stream-stream join |
+| autoridad de watermarks | watermark authority |
+| ID de idempotencia | idempotency ID |
+| rango de claves | key range |
+| nodo zombie | zombie node |
+| epoch, sequencer, backing store | quedan |

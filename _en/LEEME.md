@@ -46,7 +46,9 @@ python3 scripts/render_figuras.py --clase 1 --idioma en              # todas
 python3 scripts/render_figuras.py --clase 1 --idioma en --figura rpc-stubs --png
 ```
 
-y el SVG va a `_en/assets/clase-NN/`. Las fotos y las capturas no tienen
+y el SVG va a `_en/assets/clase-NN/`. Ojo con los textos que pone
+`formas.tex` por defecto: `\tiempo` sin rótulo escribe «tiempo real», así que
+en la copia va con el rótulo explícito, `\tiempo[real time]{…}`. Las fotos y las capturas no tienen
 texto propio y se usan las de `assets/`, salvo una captura que trae texto en
 castellano: esa va recortada, con el mismo nombre, en `_en/assets/clase-NN/`
 (hoy, `tweet-jeff-dean.jpg`, sin la traducción que tenía al lado), y `prep.py`
@@ -60,3 +62,9 @@ LIBRO_IDIOMA=en scripts/libro/build.sh    # -> scripts/libro/build/apuntes-kaobo
 
 Las notas que se pisan en el margen se corrigen con `AJUSTES_EN` y
 `PIE_ABAJO_EN` en `libro.lua`, como en castellano (ver el `CLAUDE.md`).
+Dos detalles: la nota o el pie llegan a `libro.lua` con las comillas y los
+apóstrofos ya tipográficos, así que una clave con apóstrofo lo lleva curvo
+(`’`); y `PIE_ABAJO` solo sirve para las figuras de la columna, y una figura
+que en castellano va en la columna puede salir a ancho completo en inglés.
+`LIBRO_PAPEL=8x10` arma `build/apuntes-kaobook-8x10-en.pdf`, con sus propios
+arreglos en `AJUSTES_PAPEL_EN` y `PIE_ABAJO_PAPEL_EN`.

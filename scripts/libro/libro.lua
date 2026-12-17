@@ -85,6 +85,10 @@ local AJUSTES_EN = {
   ["The above holds for SQS standard queues"] = { parrafos = 2 }, -- lecture 13
   ["The framing as load balancing is Martin Kleppmann"] = -5,    -- lecture 13
   ["The figure is Figure 11-3 from Chapter 11"] = 3,             -- lecture 13
+  ["The paper’s definition is recursive and matches"] = -9,      -- lecture 14
+  ["That figure has numbers, and they’re worth"] = { parrafos = 2 }, -- lecture 14
+  ["Anyone who goes to the paper looking for the two"] = { parrafos = -3 }, -- lecture 14
+  ["MillWheel ruled out sending the watermark along"] = { parrafos = 3 }, -- lecture 14
 }
 local AJUSTES_PAPEL_EN = {
   ["8x10"] = {
@@ -93,6 +97,9 @@ local AJUSTES_PAPEL_EN = {
     ["According to the paper (section 3), that millisecond"] = false, -- lecture 11
     ["The official zmq"] = -2,                                      -- lecture 13
     ["The dates. Amazon SQS became generally"] = { parrafos = 1 }, -- lecture 13
+    ["The paper’s definition is recursive and matches"] = 12,    -- lecture 14
+    ["That figure has numbers, and they’re worth"] = false,      -- lecture 14
+    ["The reference is Adya, Dunagan and Wolman"] = { parrafos = 2 },        -- lecture 14
   },
 }
 local AJUSTES = IDIOMA == "en" and AJUSTES_EN or AJUSTES_ES
