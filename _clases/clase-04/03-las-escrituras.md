@@ -96,6 +96,6 @@ Conviene detenerse en un rol del primary que la figura no dibuja. Potencialmente
 
 El orden que elija no importa tanto; lo que importa es que sea un orden bien definido, decidido en un único lugar. A cada request le asigna un número de serie y se lo envía a los secondaries, que aplican todo en el mismo orden que el primary. Ahí queda resuelto el problema de consistencia del anti-patrón.
 
-El paso seis, el de las respuestas, tiene dos desenlaces: si todas las réplicas responden okay, se le responde okay al cliente; si alguna responde error, se le responde error. Con ese error empieza lo que sigue.
+Los pasos seis y siete son los de las respuestas: en el seis los secondaries le responden al primary, y en el siete el primary le responde al cliente. Ese último tiene dos desenlaces: si todas las réplicas respondieron okay, se le responde okay al cliente; si alguna respondió error, se le responde error. Con ese error empieza lo que sigue.
 
 ---
