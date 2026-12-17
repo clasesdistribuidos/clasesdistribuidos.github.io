@@ -46,7 +46,7 @@ Y hay experiencia de campo detrás, no es solo un argumento teórico. En Amazon 
 
 Vamos a ver también que en varios de estos sistemas —especialmente los que no son full relacionales— la recuperación de fallas es más rápida y fácil de implementar: muchos se restauran mucho más rápido que una máquina que se cae y hay que levantar una copia. Pero eso viene más adelante.
 
-El nombre, de todos modos, promete más de lo que da: las fallas parciales son un subproducto del sharding, no su objetivo. Ya obtenemos parte de la tolerancia a fallas simplemente al dividir el problema en fragmentos, pero la técnica por excelencia para la tolerancia a fallas es la replicación.
+Esta propiedad, de todos modos, promete más de lo que da: las fallas parciales son un subproducto del sharding, no su objetivo. Ya obtenemos parte de la tolerancia a fallas simplemente al dividir el problema en fragmentos, pero la técnica por excelencia para la tolerancia a fallas es la replicación.
 
 Queda un tercer beneficio, el paralelismo de acceso. Un sistema que consume muchos datos de muchos lugares puede acceder a distintos shards en simultáneo, y ahí obtiene más capacidad de respuesta: el throughput —la cantidad de datos por segundo que nos devuelve— es mayor, simplemente porque paralelizamos el acceso. Algo de esto es la estrategia que usa MapReduce con Google File System, que vamos a ver la semana que viene.
 
