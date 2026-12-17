@@ -87,6 +87,6 @@ After sending, you have to sit and wait for the response, and that's line 3: `RE
 
 That whole sequence has to be repeated, in full, for the second measurement. Lines 6, 7 and 8 are identical to 2, 3 and 4, and the only thing that changes is where the result is stored.
 
-That conversion function, which shows up four times in such a short program, has a name of its own: in the jargon it's usually called *marshalling*, and also serializing. It consists of taking a higher-level object—a struct, an object, practically any structure in the language— and turning it into a stream of bytes. The reason is the one we already know: through sockets you send bytes, as if it were a file. On the other side you go the opposite way and rebuild something the program can use, which is what the calls to `CONVERT2INTERNAL` do.
+That conversion function, which shows up four times in such a short program, has a name of its own: in the jargon it's usually called *marshalling*, and also serializing. It consists of taking a higher-level object—a struct, an object, practically any structure in the language—and turning it into a stream of bytes. The reason is the one we already know: through sockets you send bytes, as if it were a file. On the other side you go the opposite way and rebuild something the program can use, which is what the calls to `CONVERT2INTERNAL` do.
 
 ---

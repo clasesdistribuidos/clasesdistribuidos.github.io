@@ -32,6 +32,17 @@ manual.
   ("un sistema —algo que no vimos—, y solo" → "a system—something we haven't
   seen—and only"). Una raya con espacios a los dos lados, como en el título
   de una norma, queda.
+- **Las citas de un autor que escribió en inglés** (un paper, Kleppmann,
+  Lamport) van con sus palabras originales, no retraducidas de la versión
+  en castellano. Si no se encuentra el original, se traduce y se avisa.
+- **Los detalles locales se adaptan** para un lector de afuera: los montos
+  en pesos pasan a dólares, con la misma cifra ("doscientos mil pesos" →
+  "two hundred thousand dollars"). Lo que es propio de la materia (FIUBA, el
+  código TA050, los trabajos prácticos) queda.
+- **master-slave → primary-replica**: "the primary" y "the replicas" (o
+  "readers"). No vale para los sistemas cuyo paper llama *master* a un
+  componente (el master de GFS o de MapReduce, ver la tabla): ahí es el
+  nombre propio del componente.
 - Los términos que el castellano ya dice en inglés (*sharding*, *lease*,
   *watermark*, *split-brain*) quedan como están, sin itálica que no tuvieran.
 
@@ -126,6 +137,7 @@ la clase).
 | clave, valor | key, value |
 | lectura, escritura | read, write |
 | coordinador (MapReduce, GFS) | coordinator (los papers dicen *master*: si el texto lo menciona, se mantiene) |
+| master-slave, master, slaves (replicación de una base) | primary-replica, primary, replicas |
 | trabajador | worker |
 | líder, seguidor, candidato | leader, follower, candidate |
 | elección (de líder) | (leader) election |

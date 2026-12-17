@@ -2,7 +2,7 @@
 title: "5. RPC and delivery semantics"
 parent: "Lecture 1 — Introduction, TCP/IP and RPC"
 nav_order: 5
-traducido_de: 3a59d85
+traducido_de: e25319b
 ---
 
 # 5. RPC and delivery semantics
@@ -93,7 +93,7 @@ Client program with stubs: `MEASURE` calls `GET_TIME` as if it were a local func
 {: .fs-2 .text-grey-dk-000 }
 Service program with stubs: the service stub receives the request, validates it and replies with the time or with `"Bad request"`.
 
-Comparing the two versions, what used to be a function that had to send, wait and convert in the middle now looks as if it were a local call. Lines 1 to 5 of the client program are a plain ordinary function. Everything that used to be in plain sight—the send, the receive, the conversion— is now encapsulated in lines 7 to 10, which are the client stub. On the other side the symmetric thing happens: the service program is the service stub.
+Comparing the two versions, what used to be a function that had to send, wait and convert in the middle now looks as if it were a local call. Lines 1 to 5 of the client program are a plain ordinary function. Everything that used to be in plain sight—the send, the receive, the conversion—is now encapsulated in lines 7 to 10, which are the client stub. On the other side the symmetric thing happens: the service program is the service stub.
 
 Somebody has to write those stubs, and if they had to be written by hand for each function, a good part of the gain would be lost. The key, and what makes RPC usable in practice, is that the stubs are generated automatically.
 
@@ -121,7 +121,7 @@ On the client side, then, what you have to do is import that generated code, ope
 
 The server is a bit more complicated. There you have to implement those functions, the ones we declared in the `.proto`, and then hand them over somehow to the generated code. Since Go has no classes, the implementations are put in a **struct**, and that struct is passed to `RegisterTimeServiceServer`, which is also generated code. It's the operation symmetric to the client's: the things we implemented get plugged into the stub.
 
-What you have to write yourself are three pieces: the `time.proto`, which defines the interface; the main code of the client; and the main code of the server. All the tedious part—using the socket, serializing and deserializing— is handled automatically by gRPC, and that division of labor is the whole point.
+What you have to write yourself are three pieces: the `time.proto`, which defines the interface; the main code of the client; and the main code of the server. All the tedious part—using the socket, serializing and deserializing—is handled automatically by gRPC, and that division of labor is the whole point.
 
 ## Digression: REST
 
@@ -156,7 +156,7 @@ Normally one side makes the request and the other responds. But several things c
   </figcaption>
 </figure>
 
-It looks like a subtlety, but it isn't, because from our point of view—we're the client— there is no easy way to tell one from the other. In both cases we observe exactly the same thing: we sent a request and nothing came back. It may be that it never reached the server; or that it did arrive, that it was executed there (correctly or not, we don't know that either) and that what failed was the response.
+It looks like a subtlety, but it isn't, because from our point of view—we're the client—there is no easy way to tell one from the other. In both cases we observe exactly the same thing: we sent a request and nothing came back. It may be that it never reached the server; or that it did arrive, that it was executed there (correctly or not, we don't know that either) and that what failed was the response.
 
 Regardless of whether the operation worked or failed on the other side, these are problems of the link, of the communication layer. And choosing the transport layer well isn't enough. Even with TCP, which guarantees delivery, the connection can fail, the socket can break on us and disconnect. And then we don't know whether what we wanted to do arrived and ended up being executed, or whether it never arrived.
 
@@ -167,9 +167,9 @@ By now you're probably already thinking of ways to solve it. That's what comes n
 That impossibility of telling a lost request apart from a lost response is what gives rise to what we're going to call **delivery semantics**. There are three, basically, and what sets them apart is what we can claim when the call finishes.
 
 {: .nota }
-> The classification comes from the foundational RPC literature. The first systematic taxonomy is in Bruce Jay Nelson's doctoral thesis, *Remote Procedure Call* (Carnegie Mellon, 1981; also published as a Xerox PARC report, CSL-81-9), whose section 2.2.2 is titled precisely "Call Semantics" and lists quite a few more than three cases: *exactly-once*, *last-one*, *last-of-many*, *at-least-once*, *crash semantics*. A parallel work by Alfred Spector, *Performing remote operations efficiently on a local computer network* (CACM 25(4), 1982), arrived at similar distinctions on the message side. The reduction to the three names we use here is the one Saltzer and Kaashoek make in chapter 4 of the book we follow. It's worth noting that Nelson pursued *exactly-once* out of the same ambition of transparency that produced the Network File System, and that the actual implementation he later built with Andrew Birrell at Xerox—*Implementing Remote Procedure Calls*, ACM TOCS 2(1), 1984— ended up offering weaker guarantees.
+> The classification comes from the foundational RPC literature. The first systematic taxonomy is in Bruce Jay Nelson's doctoral thesis, *Remote Procedure Call* (Carnegie Mellon, 1981; also published as a Xerox PARC report, CSL-81-9), whose section 2.2.2 is titled precisely "Call Semantics" and lists quite a few more than three cases: *exactly-once*, *last-one*, *last-of-many*, *at-least-once*, *crash semantics*. A parallel work by Alfred Spector, *Performing remote operations efficiently on a local computer network* (CACM 25(4), 1982), arrived at similar distinctions on the message side. The reduction to the three names we use here is the one Saltzer and Kaashoek make in chapter 4 of the book we follow. It's worth noting that Nelson pursued *exactly-once* out of the same ambition of transparency that produced the Network File System, and that the actual implementation he later built with Andrew Birrell at Xerox—*Implementing Remote Procedure Calls*, ACM TOCS 2(1), 1984—ended up offering weaker guarantees.
 
-The first is called **at-least-once**. The scenario is the same as in the previous diagram: on the client side, the application on top and the stub below; on the server side, the stub below and the application on top. One way to recover from that kind of problem—always from the perspective of the client, which sent something and isn't getting a response— is to **retry**. And the stub does it automatically: the gRPC layer sends a request, gets no response, sends it again, and keeps insisting like that until the other side responds.
+The first is called **at-least-once**. The scenario is the same as in the previous diagram: on the client side, the application on top and the stub below; on the server side, the stub below and the application on top. One way to recover from that kind of problem—always from the perspective of the client, which sent something and isn't getting a response—is to **retry**. And the stub does it automatically: the gRPC layer sends a request, gets no response, sends it again, and keeps insisting like that until the other side responds.
 
 To follow what happens it's worth switching drawings and moving to a timing diagram. Each box is a machine, the client on the left and the server on the right, and inside each one are the same two levels as before, the application and the stub, now as dotted vertical lines. Time runs downward, so a slanted arrow is a message that takes time to arrive: solid if it's a request, dashed if it's a response, and the cross marks the message that got lost on the way. The dot on the server's application is the moment the operation is actually executed. In this diagram and in the two that follow, the client's application makes the same request, `add(200)`, which adds 200 to an account; what changes from one semantics to the next is how many times it ends up being executed.
 
@@ -192,7 +192,7 @@ That means the operation has to be **idempotent**. An idempotent operation is, b
 
 The typical example is deleting a file, although looked at carefully it needs some refining. If you delete a file that doesn't exist and that returns an error, technically it isn't idempotent: the first time it works and the second time it returns an error. It doesn't break anything, but it isn't exactly the same. Now, if the delete doesn't fail when it can't find the file, and bearing in mind that its goal is ultimately for that file to no longer exist, then we do have a truly idempotent operation: a client can send delete fourteen times and nothing happens.
 
-The counterexample is a bank transaction. Suppose someone transfers us two hundred thousand pesos and the system malfunctions and retries the operation. Then, instead of crediting us two hundred thousand pesos, it creates money out of thin air and ends up crediting us a million. That million, moreover, tells us exactly how many times the operation was executed: five. The stub retried four times on a request that had already arrived, and each retry added two hundred thousand pesos that nobody transferred. Adding to an account is obviously not an idempotent operation. The important thing is that we're looking at a property of the gRPC layer, and you have to know which one it is in order to correctly design what goes on top.
+The counterexample is a bank transaction. Suppose someone transfers us two hundred thousand dollars and the system malfunctions and retries the operation. Then, instead of crediting us two hundred thousand dollars, it creates money out of thin air and ends up crediting us a million. That million, moreover, tells us exactly how many times the operation was executed: five. The stub retried four times on a request that had already arrived, and each retry added two hundred thousand dollars that nobody transferred. Adding to an account is obviously not an idempotent operation. The important thing is that we're looking at a property of the gRPC layer, and you have to know which one it is in order to correctly design what goes on top.
 
 The second way of solving the problem is called **at-most-once**, and it's much simpler than its name. The scheme is the same: the request is sent, it fails for whatever reason, no response comes back, and there is no retry. It's simply saying "no retry."
 
@@ -216,7 +216,7 @@ As for the gRPC we're going to use in the assignment, everything indicates that 
 {: .nota }
 > Indeed, in gRPC retries come disabled and are enabled by declaring a `retryPolicy` in the service configuration, which sets the maximum number of attempts, the wait times between one attempt and the next, and the status codes that warrant a retry.
 
-That leaves the third, **exactly-once**, which is the simplest to state and doesn't even need a drawing. If the stub responds OK, it was sent once and no more than once. If the stub responds with an error, we can be sure it wasn't sent at all.
+That leaves the third, **exactly-once**, which is the simplest to state and doesn't even need a drawing. If the stub responds OK, it was executed once and no more than once. If the stub responds with an error, we can be sure it wasn't executed at all.
 
 Exactly-once: it's the ideal case, and therefore it's impossible. Impossible in the strict sense. We can get quite close, and in fact that's what is generally done, using the two previous semantics and a few tricks. But we'll never be able to guarantee it in a strict sense. The reason is the physical separation of the machines: you send a request to the other machine and, at that very instant, the data center suffers a catastrophic failure. The operation was executed, but we're never going to get the response, so we can't guarantee anything. If the other side doesn't respond, no exactly-once is possible.
 

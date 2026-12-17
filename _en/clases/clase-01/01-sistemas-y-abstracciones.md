@@ -2,7 +2,7 @@
 title: "1. Systems and abstractions"
 parent: "Lecture 1 — Introduction, TCP/IP and RPC"
 nav_order: 1
-traducido_de: 3a59d85
+traducido_de: e25319b
 ---
 
 # 1. Systems and abstractions
@@ -33,7 +33,7 @@ The version we are going to use is this one: a system is a set of interconnected
   </figcaption>
 </figure>
 
-What we are drawing is a generic diagram about diagrams, and we have been seeing it since we started university. The box that represents the kernel contains the file system component and that of many other things: a system that contains other subsystems. It's something we are already used to. The key is to ask ourselves what we make these diagrams for, and the answer is that they serve to define the granularity at which we are going to study things—which will turn out to be important— and the level of abstraction at which we decide to stand.
+What we are drawing is a generic diagram about diagrams, and we have been seeing it since we started university. The box that represents the kernel contains the file system component and that of many other things: a system that contains other subsystems. It's something we are already used to. The key is to ask ourselves what we make these diagrams for, and the answer is that they serve to define the granularity at which we are going to study things—which will turn out to be important—and the level of abstraction at which we decide to stand.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-01/subsistema-ampliado.svg' | relative_url }}" alt="A component of a system, enlarged, that turns out to be another system">
@@ -57,7 +57,7 @@ Each of those components can be, in turn, another subsystem. We will see that in
   </figcaption>
 </figure>
 
-## How the course studies systems
+## The course's study methodology
 
 With that definition in hand we can pin down which systems interest us. We are going to study distributed systems: systems in the sense we just gave the word, but *large*. There's no need to stress so much that they are connected by a network—typically they will be—because the characteristic that truly defines them is their size. And that is a good part of why the course is so exciting: being large, they touch on problems we have already seen all over the degree: network communications, the algorithms each of them has inside and, above all, concurrency, a huge amount of concurrency, precisely because the parts are separate and communicate through the network. It's worth noting a warning right now: of everything we learned about concurrency, some things will be useful and others won't. There are tools we already know that simply can't be applied here, and that difference is going to be an important part of what lies ahead of us.
 
@@ -88,12 +88,12 @@ The first thing worth clearing up is the idea that we are necessarily talking ab
 If all those pieces are the same abstraction, there has to be a shared essence, and that essence is the interface. Memory can be seen as characterized by an interface of this form: an operation `write(name, value)`, which is passed a name and a value, and another one that we write as `value ← read(name)`. This is very abstract: that name can be a binary address in physical memory, but it can also be the name of a variable. What matters, the essence of the memory abstraction, is that what you put there the system remembers, and when you later do `read` it gives you back the same value you put in.
 
 ```
-write(address, buffer)
-read(address, buffer)
+write(name, value)
+value ← read(name)
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Memory interface: `write` and `read` on an address.
+Memory interface: `write` and `read` on a name.
 
 | Hardware memory devices | Higher-level memory systems |
 |:--|:--|
@@ -130,7 +130,7 @@ receive(channel, buffer)
 {: .fs-2 .text-grey-dk-000 }
 Communication link interface: `send` and `receive` on a channel.
 
-At first it would seem to be exactly the same as a memory. But here we already have to go beyond the interface—which is indeed similar— and get to reality, because what links usually have underneath has very different semantics. To begin with, they are sequential. In memory each "name" was a variable or an address; in a link that name is usually the name of the channel, and through that same name things are sent one after the other, and they arrive sometimes in order and sometimes out of order.
+At first it would seem to be exactly the same as a memory. But here we already have to go beyond the interface—which is indeed similar—and get to reality, because what links usually have underneath has very different semantics. To begin with, they are sequential. In memory each "name" was a variable or an address; in a link that name is usually the name of the channel, and through that same name things are sent one after the other, and they arrive sometimes in order and sometimes out of order.
 
 Communication links serve, among other things, to connect two computers through a cable (or abstractions of that cable). And when you connect two components through a physical link, problems appear that don't appear with memory. Those links are usually unreliable: they can break, packets can be lost, they can be slow, and the order in which things are sent is not guaranteed. With memory you don't have the problem of writing one value and then another and having them arrive out of order. With links we are going to see that there are ways to solve it, but from the start nobody guarantees us anything. The extreme case is even worse: what was sent can be lost completely. You can do a `send` and whoever does `receive` on the other side gets nothing, and here too you have to resort to certain mechanisms so that this doesn't happen.
 
