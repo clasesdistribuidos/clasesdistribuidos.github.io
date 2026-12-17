@@ -1,0 +1,60 @@
+\input{estilo}
+% Proposal: on top, producer, queue and consumer, symmetric, with an RPC on
+% each side; the receive is a call from the consumer to the queue (the arrow
+% goes the opposite way from how the whiteboard drew it, which the lecture
+% clarifies). Below, the ways of receiving as four identical panels: blocking,
+% polling, push and notify. The whiteboard listed them; the diagrams come from
+% what the lecture says.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % --- the scheme
+  \node[caja, minimum width=24mm, minimum height=13mm] (p) at (0,0) {producer};
+  \node[cola, minimum height=30mm] (q) at (5.0,0) {};
+  \node[caja, minimum width=24mm, minimum height=13mm] (c) at (10.0,0) {consumer};
+  \draw[msg] (p.east) -- node[cod, above] {push(\var{m})} (q.west);
+  \draw[msg] ($(c.west)+(0,0.2)$) -- node[cod, above] {receive()} ($(q.east)+(0,0.2)$);
+  \draw[respuesta] ($(q.east)+(0,-0.2)$) -- node[etiq, below] {\var{m}} ($(c.west)+(0,-0.2)$);
+  \foreach \a/\b in {1.2/3.5, 6.5/8.8}
+    \draw[llave] (\a,0.75) -- (\b,0.75) node[midway, above=6pt, etiq, text=suave] {RPC};
+  \draw[llave] (6.5,-0.75) -- (3.5,-0.75) node[midway, below=6pt, etiq, text=suave] {message queue};
+
+  % --- the ways of receiving: four identical panels
+  \def\yt{-2.3} \def\yb{-6.0}
+  \newcommand\panel[2]{% center, title
+    \node[etiq] at (#1-0.8,\yt) {queue}; \draw[vida] (#1-0.8,\yt-0.25) -- (#1-0.8,\yb);
+    \node[etiq] at (#1+0.8,\yt) {consumer}; \draw[vida] (#1+0.8,\yt-0.25) -- (#1+0.8,\yb);
+    \node at (#1,\yb-0.45) {#2};}
+  \newcommand\pide[2]{\draw[msg] (#1+0.8,#2) -- (#1-0.8,#2-0.2);}
+  \newcommand\da[3]{\draw[respuesta] (#1-0.8,#2) -- node[etiq, above, sloped] {#3} (#1+0.8,#2-0.2);}
+  \newcommand\llega[2]{\node[evento=acento] at (#1-0.8,#2) {};
+    \node[etiq, text=acento, anchor=east] at (#1-0.9,#2) {\var{m} arrives};}
+
+  % blocking: the consumer is left waiting
+  \panel{0.05}{blocking}
+  \pide{0.05}{-2.9}
+  \fill[suave!40] (0.77,-3.1) rectangle (0.93,-4.55);
+  \node[etiq, text=suave, anchor=west] at (0.97,-3.8) {waits};
+  \llega{0.05}{-4.35}
+  \da{0.05}{-4.45}{\var{m}}
+
+  % polling: it asks, there's nothing, it asks again
+  \panel{3.35}{polling}
+  \foreach \y/\r in {-2.8/empty, -3.85/empty, -4.9/\var{m}} {
+    \pide{3.35}{\y}
+    \da{3.35}{\y-0.3}{\r}
+  }
+  \llega{3.35}{-4.75}
+
+  % push: the queue sends it
+  \panel{6.65}{push}
+  \llega{6.65}{-3.3}
+  \da{6.65}{-3.4}{\var{m}}
+
+  % notify: the queue notifies and the consumer goes to get it
+  \panel{9.95}{notify}
+  \llega{9.95}{-2.7}
+  \draw[msg] (9.15,-3.0) -- node[etiq, above, sloped] {new one} (10.75,-3.2);
+  \pide{9.95}{-3.75}
+  \da{9.95}{-4.05}{\var{m}}
+\end{tikzpicture}\end{figura}
+\end{document}

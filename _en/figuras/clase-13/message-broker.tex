@@ -1,0 +1,37 @@
+\input{estilo}
+% Proposal: the same comparison as mensajeria-directa, with the same two
+% producers and three consumers in the same place in both panels. Without a
+% broker, each producer connects with each consumer; with a broker, nobody
+% connects with anyone but it, and the broker is a separate system, itself
+% distributed (the three servers inside). The servers and the captions are
+% additions; they come from the text ("the nodes don't connect to each other;
+% instead there is a separate system"; "both versions are distributed").
+\begin{document}
+\begin{figura}\begin{tikzpicture}[
+    q/.style={caja, minimum width=11mm, minimum height=10mm},
+  ]
+  \newcommand\extremos{%
+    \foreach \i/\y in {1/0.9, 2/-0.9} \node[q] (p\i) at (0,\y) {\var{P}};
+    \foreach \i/\y in {1/1.7, 2/0, 3/-1.7} \node[q] (c\i) at (5.2,\y) {\var{C}};}
+  \newcommand\pie[2]{\node[etiq, text=suave] at (#1,-2.75) {#2};}
+  \newcommand\titulo[2]{\node at (#1,-3.3) {#2};}
+
+  % --- direct messaging
+  \extremos
+  \foreach \p in {p1, p2} \foreach \c in {c1, c2, c3} \draw[msg] (\p.east) -- (\c.west);
+  \pie{2.6}{every producer knows every consumer}
+  \titulo{2.6}{direct messaging}
+
+  % --- message broker
+  \begin{scope}[xshift=8.4cm]
+    \extremos
+    \draw[marco, fill=relleno] (1.8,-1.0) rectangle (3.4,1.0);
+    \foreach \y in {0.5, 0, -0.5} \node[componente] at (2.6,\y) {};
+    \node[anchor=south] (b) at (2.6,1.0) {broker};
+    \foreach \i/\y in {1/0.9, 2/-0.9} \draw[msg] (p\i.east) -- (1.8,{0.45*\y});
+    \foreach \c in {c1, c2, c3} \draw[msg] (3.4,0) -- (\c.west);
+    \pie{2.6}{each one knows only the broker}
+    \titulo{2.6}{message broker}
+  \end{scope}
+\end{tikzpicture}\end{figura}
+\end{document}

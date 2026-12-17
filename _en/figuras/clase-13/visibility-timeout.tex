@@ -1,0 +1,52 @@
+\input{estilo}
+% Simplified proposal: the visibility timeout in three moments, with the
+% queue and the two consumers in the same positions. 1: a takes m₁, which is
+% still in the queue but invisible, and the 60 s timer starts. 2: a fails (in
+% gray); b asks and gets empty, because the timer is still running. 3: the
+% timer expires, m₁ becomes visible again and b receives it. Same format as
+% solo-el-primary-responde: the crashed one in dashed gray and short captions.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[
+    cons/.style={caja, minimum width=10mm, minimum height=9mm},
+    caido/.style={cons, draw=suave, fill=white, text=suave, dashed},
+  ]
+  % m₁ in the queue: visible (green) or invisible (dashed gray)
+  \newcommand\visible{\node[draw=segundo, fill=segundo!14, text=segundo, minimum size=5mm,
+    inner sep=0pt, font=\scriptsize] at (2,0) {\var{m}\textsubscript{1}};}
+  \newcommand\invisible{\node[draw=suave, dashed, fill=white, text=suave, minimum size=5mm,
+    inner sep=0pt, font=\scriptsize] at (2,0) {\var{m}\textsubscript{1}};}
+  \newcommand\reloj{\begin{scope}[shift={(4.0,-0.75)}]
+    \draw[draw=acento] (0,0) circle (1.8mm); \draw[draw=acento] (0,0) -- (0,0.12) (0,0) -- (0.08,-0.03);
+    \node[etiq, text=acento, anchor=west] at (0.25,0) {60 \unid{s}};
+  \end{scope}}
+  % the queue and the two consumers; \escena[style of a]
+  \newcommand\escena[1][cons]{%
+    \node[cola, minimum height=36mm, minimum width=9mm] (q) at (2,0) {};
+    \node[#1] (a) at (1.0,2.3) {\var{a}};
+    \node[cons] (b) at (3.0,2.3) {\var{b}};}
+  % solid request and dashed response between a consumer and the queue: \llamada{x}{response}
+  \newcommand\llamada[2]{%
+    \draw[msg] (#1-0.12,1.85) -- node[cod, left] {receive} (#1-0.12,0.5);
+    \draw[respuesta] (#1+0.12,0.5) -- node[etiq, right, pos=0.6] {#2} (#1+0.12,1.85);}
+  \newcommand\pie[1]{\node at (2,-1.6) {#1};}
+
+  % 1: a takes it
+  \escena \invisible \reloj
+  \llamada{1.0}{\var{m}\textsubscript{1}}
+  \pie{\var{a} takes \var{m}\textsubscript{1}}
+
+  % 2: a fails, b doesn't see it
+  \begin{scope}[xshift=6.2cm]
+    \escena[caido] \invisible \reloj
+    \llamada{3.0}{empty}
+    \pie{\var{a} fails; \var{b} doesn't see it}
+  \end{scope}
+
+  % 3: the timer expires
+  \begin{scope}[xshift=12.4cm]
+    \escena[caido] \visible
+    \llamada{3.0}{\var{m}\textsubscript{1}}
+    \pie{the timer expires; \var{b} receives it}
+  \end{scope}
+\end{tikzpicture}\end{figura}
+\end{document}

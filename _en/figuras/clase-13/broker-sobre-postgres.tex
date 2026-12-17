@@ -1,0 +1,21 @@
+\input{estilo}
+% Proposal: option 1 with what the text says matters about it. Producers and
+% consumers talk to the broker over RPC; the broker keeps nothing
+% (stateless) and all the state is in Postgres. The weak point is not the
+% broker but the database. Added from the text: the clients, the operations
+% and the two annotations.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[caja, minimum width=14mm, minimum height=11mm] (p) at (-2.6,2.2) {\var{P}};
+  \node[caja, minimum width=14mm, minimum height=11mm] (c) at (2.6,2.2) {\var{C}};
+  \node[caja, minimum width=24mm, minimum height=12mm] (b) at (0,0) {broker};
+  \draw[msg] (p) -- node[cod, pos=0.4, below left=1pt] {send} (b);
+  \draw[msg] (c) -- node[cod, pos=0.4, below right=1pt, align=left] {receive\\delete} (b);
+  \pic[scale=1.6] at (0,-3.6) {base};
+  \node[anchor=north] at (0,-3.85) {Postgres};
+  \draw[msg] (b.south) -- (0,-1.75);
+  % the two annotations, aligned on the right
+  \node[anchor=west, align=left, font=\small] at (1.7,0) {stateless: if it dies,\\another one is started};
+  \node[anchor=west, align=left, font=\small, text=acento] at (1.7,-2.6) {if it dies, all the\\messages are lost};
+\end{tikzpicture}\end{figura}
+\end{document}

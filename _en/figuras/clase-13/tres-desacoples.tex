@@ -1,0 +1,59 @@
+\input{estilo}
+% Proposal: the three decouplings as three identical panels, with vertical
+% timelines instead of the paper's figure. Each panel shows what the text
+% says: in space, P doesn't know the S's; in time, S wasn't there when P
+% published and P is no longer there when S receives; in synchronization, P
+% keeps going without waiting for a reply. All of that comes from the text;
+% the drawing is new.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[
+    cab/.style={caja, minimum width=8mm, minimum height=6mm, inner sep=1pt},
+  ]
+  \def\abajo{-4.0}
+  % a lifeline with its header: \linea{x}{label}{down to}
+  \newcommand\linea[3]{\node[cab] at (#1,0) {#2}; \draw[vida] (#1,-0.3) -- (#1,#3);}
+  \newcommand\pie[2]{\node[etiq, text=suave] at (#1,\abajo-0.45) {#2};}
+  \newcommand\titulo[2]{\node at (#1,\abajo-1.1) {#2};}
+
+  % --- in space
+  \linea{0}{\var{P}}{\abajo}
+  \linea{2.4}{\var{E}}{\abajo}
+  \foreach \i/\x in {1/3.9, 2/4.8, 3/5.7} {\linea{\x}{\var{S}\textsubscript{\i}}{\abajo}}
+  \draw[msg] (0,-1.0) -- node[etiq, above, sloped] {publish} (2.4,-1.3);
+  \foreach \i/\x in {1/3.9, 2/4.8, 3/5.7} \draw[msg] (2.4,-1.8) -- (\x,{-1.6-0.6*\i});
+  \pie{2.85}{\var{P} only knows \var{E}}
+  \titulo{2.85}{in space}
+
+  % --- in time
+  \begin{scope}[xshift=7.6cm]
+    \node[cab] at (0,0) {\var{P}}; \draw[vida] (0,-0.3) -- (0,-1.7);
+    \draw[marca] (-0.15,-1.7) -- (0.15,-1.7);
+    \linea{2.85}{\var{E}}{\abajo}
+    \node[cab] at (5.7,0) {\var{S}};
+    \draw[vida] (5.7,-0.3) -- (5.7,-0.6); \draw[marca] (5.55,-0.6) -- (5.85,-0.6);
+    \node[etiq, text=acento] at (5.7,-1.5) {down};
+    \draw[marca] (5.55,-2.5) -- (5.85,-2.5); \draw[vida] (5.7,-2.5) -- (5.7,\abajo);
+    \draw[msg] (0,-1.0) -- node[etiq, above, sloped] {publish} (2.85,-1.3);
+    \node[evento=acento] at (2.85,-1.3) {};
+    \node[etiq, text=acento, anchor=west] at (2.95,-1.3) {stored};
+    \draw[msg] (2.85,-2.9) -- node[etiq, above, sloped] {notify} (5.7,-3.2);
+    \pie{2.85}{nobody has to be up at once}
+    \titulo{2.85}{in time}
+  \end{scope}
+
+  % --- in synchronization
+  \begin{scope}[xshift=15.2cm]
+    \linea{0}{\var{P}}{\abajo}
+    \linea{2.85}{\var{E}}{\abajo}
+    \linea{5.7}{\var{S}}{\abajo}
+    \draw[msg] (0,-1.0) -- node[etiq, above, sloped] {publish} (2.85,-1.3);
+    \foreach \y in {-1.6, -2.2, -2.8, -3.4} \node[evento] at (0,\y) {};
+    \node[etiq, anchor=west] at (0.15,-2.5) {keeps going};
+    \draw[msg] (2.85,-2.4) -- node[etiq, above, sloped] {notify} (5.7,-2.7);
+    \pie{2.85}{\var{P} doesn't wait for a reply}
+    \titulo{2.85}{in synchronization}
+  \end{scope}
+
+  \node[etiq, text=suave] at (10.45,\abajo-1.85) {\var{P} publisher \quad \var{E} event service \quad \var{S} subscriber};
+\end{tikzpicture}\end{figura}
+\end{document}

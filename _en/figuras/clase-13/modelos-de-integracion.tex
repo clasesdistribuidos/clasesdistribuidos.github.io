@@ -1,0 +1,70 @@
+\input{estilo}
+% Proposal: the three models as a table of three rows with the same input
+% —the producer sends m₁, m₂, m₃, each in a color— so that the difference
+% reads in what each consumer receives and in what stays in the
+% intermediary: in the queue each message goes to only one and is deleted; in
+% the topic it is multiplied and doesn't stay; in the log it stays and each
+% consumer reads it in order, at its own pace, with its offset (the marks below
+% the log). Everything comes from the text; the messages, the offsets and the
+% rules are additions.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[
+    cons/.style={nodo, minimum size=5.5mm, inner sep=0pt},
+    sep/.style={draw=suave!50, line width=0.4pt},
+    cab/.style={etiq, text=suave},
+  ]
+  \colorlet{c1}{acento} \colorlet{c2}{segundo} \colorlet{c3}{tinta}
+  % a message: \m{i}{(x,y)}
+  \newcommand\m[2]{\node[draw=c#1, fill=c#1!14, text=c#1, minimum size=5.2mm, inner sep=0pt,
+    font=\scriptsize] at #2 {\var{m}\textsubscript{#1}};}
+  % a row: y, number, name, product, rule
+  \newcommand\fila[5]{%
+    \node[anchor=east] at (-0.7,#1+0.2) {\tikz[baseline=(x.base)]\node[paso] (x) {#2};\ #3};
+    \node[cab, anchor=east] at (-0.7,#1-0.3) {#4};
+    \node[nodo] (p) at (0,#1) {\var{P}};
+    \draw[msg] (p) -- (3.05,#1);
+    \foreach \i/\x in {3/1.15, 2/1.7, 1/2.25} {\m{\i}{(\x,#1)}}
+    \foreach \k/\dy/\l in {1/0.65/a, 2/0/b, 3/-0.65/c} {
+      \node[cons, font=\footnotesize] (c\k) at (6.9,#1+\dy) {\var{\l}};
+      \draw[msg] (5.25,#1) -- (c\k);
+    }
+    \node[anchor=west, align=left, font=\small] at (10.0,#1) {#5};}
+
+  \node[cab, anchor=south] at (0,1.25) {producer};
+  \node[cab, anchor=south] at (4.15,1.25) {intermediary};
+  \node[cab, anchor=south west, align=left] at (6.65,1.25) {what each\\consumer received};
+  \node[cab, anchor=south west] at (10.0,1.25) {each message};
+
+  % 1: the queue
+  \fila{0}{1}{producer-consumer}{SQS}{reaches only one\\and is deleted}
+  \node[cola, minimum height=21mm] at (4.15,0) {};
+  \node[cab] at (4.15,-0.75) {ends up empty};
+  \foreach \k in {1,2,3} {\m{\k}{(7.5,{0.65*(2-\k)})}}
+
+  \draw[sep] (-4.9,-1.35) -- (14.9,-1.35);
+
+  % 2: the topic
+  \fila{-2.7}{2}{publisher-subscriber}{SNS}{is copied to everyone,\\right away,\\and doesn't stay}
+  \node[caja, minimum width=21mm, minimum height=8mm] at (4.15,-2.7) {topic};
+  \node[cab] at (4.15,-3.45) {stores nothing};
+  \foreach \k in {1,2,3} {\foreach \i in {1,2,3} {\m{\i}{({7.5+0.58*(\i-1)},{-2.7+0.65*(2-\k)})}}}
+
+  \draw[sep] (-4.9,-4.05) -- (14.9,-4.05);
+
+  % 3: the log
+  \fila{-5.4}{3}{event streaming}{Kafka}{isn't copied: it stays in the log,\\and each reads it at its own pace,\\even if it arrives later}
+  \foreach \i in {1,2,3} {
+    \node[draw=c\i, fill=c\i!14, text=c\i, minimum width=7mm, minimum height=8mm, inner sep=0pt,
+      outer sep=0pt, font=\scriptsize] at ({3.45+0.7*(\i-1)},-5.4) {\var{m}\textsubscript{\i}};
+  }
+  % each consumer's offset: how far it has read
+  \foreach \x/\l in {5.2/a, 4.5/b, 3.8/c} {
+    \fill (\x,-5.84) -- ++(-0.09,-0.16) -- ++(0.18,0) -- cycle;
+    \node[etiq, below] at (\x,-5.98) {\var{\l}};
+  }
+  \node[cab] at (4.15,-6.75) {a single copy; each one, its offset};
+  \foreach \k/\n in {1/3, 2/2, 3/1} {
+    \foreach \i in {1,...,\n} {\m{\i}{({7.5+0.58*(\i-1)},{-5.4+0.65*(2-\k)})}}
+  }
+\end{tikzpicture}\end{figura}
+\end{document}
