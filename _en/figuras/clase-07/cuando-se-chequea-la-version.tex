@@ -1,0 +1,41 @@
+\input{estilo}
+% Improved: the path of a conditional write, in the right order and
+% without the failure case. 1, the request reaches the leader; 2, it goes to the
+% log; 3, it is replicated and committed (the entry in green); 4, only when it is
+% applied to the tree is the version checked; 5, the answer is ok or, if the
+% version doesn't match, error (in red), even though the entry is already in
+% everyone's log. The same composition as
+% lectura-escrita-al-log, with the znode tree in place of the database.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[caja] (c) at (-3.4,1.6) {\var{C}\textsubscript{1}};
+  \draw[marco] (0,-2.1) rectangle (4.6,2.2);
+  \node[font=\small, above=2pt] at (2.3,2.2) {leader};
+  \draw (0,0) -- (4.6,0);
+  \pic[scale=1.3] at (3.35,1.75) {directorio};
+  \begin{scope}[celda/.append style={fill=none}]
+    \tiracontorno[0.7]{log}{(0.4,-1.5)}{{},{},{},{},\opx{W}{1}}
+  \end{scope}
+  \resaltar{log-5}
+  % 1 and 2: the request reaches the leader and goes to the log
+  \draw[msg, rounded corners=4pt] (c.east |- 0,1.4) -- (0.3,1.4)
+    -- (0.3,-0.3) -| ($(log-5.north)+(-0.15,0)$);
+  \node[below, cod] at (-1.15,1.4) {W(x, 1, V1)};
+  \node[paso] at (-1.15,0.6) {1};
+  \node[paso] at (0.75,0.6) {2};
+  % 3: it is replicated and committed
+  \node[nodo] (f1) at (7.0,0.1) {\var{F}\textsubscript{1}};
+  \node[nodo] (f2) at (7.0,-2.2) {\var{F}\textsubscript{2}};
+  \foreach \f in {f1, f2} {
+    \draw[msg] (log-5.east) to[bend left=12] (\f);
+    \draw[respuesta] (\f) to[bend left=12] (log-5.east);
+  }
+  \node[paso] at (7.0,-1.05) {3};
+  % 4: when the entry is applied to the tree, the version is checked
+  \draw[msg, draw=segundo] ($(log-5.north)+(0.15,0)$) -- ++(0,1.2);
+  \node[paso] at (4.2,-0.45) {4};
+  % 5: the answer
+  \draw[respuesta] (2.55,1.75) -- node[above, etiq, pos=0.72] {ok / \textcolor{acento}{error}} (c.east |- 0,1.75);
+  \node[paso] at (-1.15,2.45) {5};
+\end{tikzpicture}\end{figura}
+\end{document}

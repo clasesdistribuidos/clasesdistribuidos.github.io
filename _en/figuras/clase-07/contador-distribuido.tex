@@ -1,0 +1,17 @@
+\input{estilo}
+% Improved: the second half of the counter in the notes, with optimistic
+% locking: the read also returns the version and the write sends it; C2's
+% arrives with the old version and fails (in red), rereads and retries, and
+% the counter ends up at 3 (in green). Same geometry as contador-sin-version.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[o/.style={cod, anchor=west}]
+  \node at (0.6,0.6) {\var{C}\textsubscript{1}};  \node at (3.6,0.6) {\var{C}\textsubscript{2}};
+  \node[o] at (0,0) {read(C) \flecha\ (1, V1)};
+  \node[o] at (3.0,-0.6) {read(C) \flecha\ (1, V1)};
+  \node[o] at (0,-1.2) {write(C, 2, V1)};
+  \node[o] at (3.0,-1.8) {write(C, 2, V1) \textcolor{acento}{\flecha\ error}};
+  \node[o] at (3.0,-2.4) {read(C) \flecha\ (2, V2)};
+  \node[o] at (3.0,-3.0) {write(C, 3, V2)};
+  \node[text=segundo] at (3.0,-4.2) {\var{C} = 3};
+\end{tikzpicture}\end{figura}
+\end{document}
