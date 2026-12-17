@@ -2,7 +2,7 @@
 title: "7. Chain replication"
 parent: "Lecture 3 — Replication and sharding"
 nav_order: 7
-traducido_de: 10b4ea9
+traducido_de: 9ee61c5
 ---
 
 # 7. Chain replication
@@ -26,7 +26,7 @@ There's a way of thinking about it that connects it with what came before: the h
 
 The important peculiarity is how writes and reads happen. To write, the client always sends the write to the head. The head replicates it to the middle one, and the middle one to the next. There can be more intermediate nodes; that doesn't change the scheme. And the one that finally replies to the client isn't the head: it's the tail.
 
-There's something striking here: the request is sent to one node and the response comes back from another. That's an unusual situation in distributed systems: if we wanted to implement this with RPCs, in the sense in which we've been using them in the assignment, an ordinary remote procedure call isn't going to work.
+There's something striking here: the request is sent to one node and the response comes back from another. That's an unusual situation in distributed systems: if we wanted to implement this with RPCs, in the sense in which we've been using them, an ordinary remote procedure call isn't going to work.
 
 How is it solved? We'll leave the fine details out of scope, because each implementation will decide how to do it. But typically the client keeps two connections open, one with the head and another with the tail, and let's assume neither fails. With that double connection, the library we use sends the writes to the head and receives the **acknowledgment** from the tail. Only when it receives that ack is the write confirmed.
 

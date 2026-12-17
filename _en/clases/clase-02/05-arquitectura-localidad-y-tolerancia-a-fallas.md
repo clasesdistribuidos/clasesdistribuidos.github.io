@@ -41,7 +41,7 @@ With that plan in front of us we can answer something still pending: why you can
 
 It does have an advantage, though, because it simplifies the coordinator: it has to do two phases and nothing more. In the first, hand out the work of M1, M2 and M3; in the second, once those have finished, that of R1 and R2.
 
-The mechanics of the assignment are straightforward. A worker asks if there's work, and the coordinator answers "yes, you're going to be number one," and it has to remember that worker 1 is doing that work. Then it needs some mechanism to see that the worker is making progress: that every so often it sends a signal that everything is fine. Those signals are called **heartbeats**, and what the worker communicates with each one is that it's still making progress on its task and shouldn't be considered crashed.
+The mechanics of task assignment are straightforward. A worker asks if there's work, and the coordinator answers "yes, you're going to be number one," and it has to remember that worker 1 is doing that work. Then it needs some mechanism to see that the worker is making progress: that every so often it sends a signal that everything is fine. Those signals are called **heartbeats**, and what the worker communicates with each one is that it's still making progress on its task and shouldn't be considered crashed.
 
 That's where the first piece of fault tolerance comes from. If the worker we assigned M1 to stops sending heartbeats—it failed, it ran out of memory—the coordinator can assign that M1 to another one, and the work keeps moving forward.
 

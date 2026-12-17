@@ -2,7 +2,7 @@
 title: "5. RPC and delivery semantics"
 parent: "Lecture 1 — Introduction, TCP/IP and RPC"
 nav_order: 5
-traducido_de: e25319b
+traducido_de: 9ee61c5
 ---
 
 # 5. RPC and delivery semantics
@@ -99,7 +99,7 @@ Somebody has to write those stubs, and if they had to be written by hand for eac
 
 ## Case study: gRPC
 
-The concrete example is going to be the way Google implements it in the Go language, and it is also what we're going to use in the first assignment. The tool is called **gRPC**. You tend to read the G as the initial of Google, which is indeed who invented it, but the project itself takes care to deny it: the acronym reads as *gRPC Remote Procedure Calls*, in a recursive definition, and the G changes meaning with every version they release.
+The concrete example is going to be the way Google implements it in the Go language. The tool is called **gRPC**. You tend to read the G as the initial of Google, which is indeed who invented it, but the project itself takes care to deny it: the acronym reads as *gRPC Remote Procedure Calls*, in a recursive definition, and the G changes meaning with every version they release.
 
 {: .nota }
 > The project's repository keeps the file `doc/g_stands_for.md` with the complete list: in version 1.0 the G stood for *gRPC*, in 1.1 for *good*, in 1.2 for *green*, in 1.3 for *gentle*, and so on.
@@ -211,7 +211,7 @@ So what do you do when a communication error arrives? You can retry, but at the 
 
 All of this is generally not that hard, but it isn't as automatic as it seems either, and there is a subtlety here. If the communication underneath were UDP, the network itself could duplicate messages, and the same message could arrive several times and be executed several times, without anyone on the client side having retried anything. That's why at-most-once can't be implemented with UDP: here you have to use TCP. It's exactly the decision we were making at the beginning, when we set up the socket in C and chose `SOCK_STREAM` and not `SOCK_DGRAM`. There it looked like just another flag; here we see what it was for. It's the example we had promised of why the designer of a distributed system has to know the transport layer, and decide on it.
 
-As for the gRPC we're going to use in the assignment, everything indicates that this is the semantics it comes with by default: it tries to send the request once and, unless you configure it, it doesn't retry automatically. Retries have to be done in a controlled way. At-least-once, on the other hand, is something you turn on.
+As for gRPC, everything indicates that this is the semantics it comes with by default: it tries to send the request once and, unless you configure it, it doesn't retry automatically. Retries have to be done in a controlled way. At-least-once, on the other hand, is something you turn on.
 
 {: .nota }
 > Indeed, in gRPC retries come disabled and are enabled by declaring a `retryPolicy` in the service configuration, which sets the maximum number of attempts, the wait times between one attempt and the next, and the status codes that warrant a retry.

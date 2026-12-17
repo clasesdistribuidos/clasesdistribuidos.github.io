@@ -2,7 +2,7 @@
 title: "5. The log"
 parent: "Lecture 3 — Replication and sharding"
 nav_order: 5
-traducido_de: 10b4ea9
+traducido_de: 9ee61c5
 ---
 
 # 5. The log
@@ -87,7 +87,7 @@ All of that together makes up one physical machine. Next to it there's another o
 
 And what we're going to see, in great detail, is the following: when a client writes to our application, Raft appends the operation to the log, synchronizes it with the other nodes and then notifies the application so it updates. So Raft solves the matter of replicating a log, and we're going to see that it's not simple: the algorithm is complex in order to tolerate failures and be able to replicate those entries. But it's going to make the entry end up appearing on the other machine, and when it has appeared on enough of them it's handed to the application, which applies it.
 
-Raft is generally a library someone has already implemented—in the assignment we're going to implement it ourselves—and the application is usually a database or any other program. But here we have a log that's physically materialized: in the paper, and maybe as an exercise, we're going to see different logs on different machines that got out of sync and how you go about bringing them up to date.
+Raft is generally a library someone has already implemented, and the application is usually a database or any other program. But here we have a log that's physically materialized: in the paper, and maybe as an exercise, we're going to see different logs on different machines that got out of sync and how you go about bringing them up to date.
 
 Let's not forget what that log exists for: it's what implements the replicated state machine, the essence of the replication we're using here.
 

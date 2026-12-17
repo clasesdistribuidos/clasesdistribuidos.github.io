@@ -2,7 +2,7 @@
 title: "3. Replication and failure types"
 parent: "Lecture 3 — Replication and sharding"
 nav_order: 3
-traducido_de: 10b4ea9
+traducido_de: 9ee61c5
 ---
 
 # 3. Replication and failure types
@@ -47,7 +47,7 @@ The problem we're left with, then, is how we maintain replicas if we don't know 
 
 All this is in contrast to the other kind of problem. If there are bugs in the implementations—if a machine, when replicating, stores x = 2 instead of x = 1—there's not much we can do. These are machines that don't follow the protocol, or even a malicious machine trying to deceive us, because they don't all have to be ours. Those are called Byzantine failures, and there are other techniques for them, covered in a separate lecture.
 
-Raft, when we get to it, is going to rely heavily on all machines implementing the algorithm correctly: if one strays from the protocol, or if it's implemented wrong, all its guarantees stop holding. And we're going to experience that with the assignment, because a bug of our own falls into this category, and there Raft won't protect us.
+Raft, when we get to it, is going to rely heavily on all machines implementing the algorithm correctly: if one strays from the protocol, or if it's implemented wrong, all its guarantees stop holding. And we're going to experience that when implementing it, because a bug of our own falls into this category, and there Raft won't protect us.
 
 The simple definition is the one we're going to use from here on: fail-stop is when we can't communicate with a machine. We don't know why, but the messages don't arrive. What remains to be seen is what mechanisms achieve replication.
 

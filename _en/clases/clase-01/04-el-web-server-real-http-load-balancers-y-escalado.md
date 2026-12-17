@@ -2,7 +2,7 @@
 title: "4. Web servers: HTTP, load balancers and scaling"
 parent: "Lecture 1 — Introduction, TCP/IP and RPC"
 nav_order: 4
-traducido_de: e25319b
+traducido_de: 9ee61c5
 ---
 
 # 4. Web servers: HTTP, load balancers and scaling
@@ -79,7 +79,7 @@ One of the possible ways to scale the database is with a primary-replica structu
 
 That's not the only way to balance the load when you have several replicated nodes. Another is for some machine to inject into each client the complete list of the replicas that exist, so that each one chooses which one it wants to go to without going through any balancer. These are just examples: there are many ways to do all this.
 
-A natural question comes up here, one that points to how almost all of today's applications are put together. If instead of a page with a single service we had several microservices—one for forms, another for the assignments—is a single load balancer that distributes the traffic among all of them enough, or does each microservice need its own? Before answering, a clarification about the name: the database in the drawing isn't *micro* in any sense, because a database is a big piece, and the prefix doesn't tell us much. What matters is that they're separate services, which we can scale independently of one another.
+A natural question comes up here, one that points to how almost all of today's applications are put together. If instead of a page with a single service we had several microservices—one for forms, another for payments—is a single load balancer that distributes the traffic among all of them enough, or does each microservice need its own? Before answering, a clarification about the name: the database in the drawing isn't *micro* in any sense, because a database is a big piece, and the prefix doesn't tell us much. What matters is that they're separate services, which we can scale independently of one another.
 
 With that said, the strategy is similar to the one we've been describing. Each service typically exposes a way to access it, and that way is usually a load balancer; and from the load balancer inward it's a black box, which internally can have many components connected in all sorts of different ways. It's a tree that keeps growing. But there's a clarification that matters more than the answer itself: when we say a service "has to have a load balancer", the load balancer is just one example of how to implement the interface. What we saw at the very beginning is that a system has to have an interface through which it's accessed, and that you don't access the nodes directly but through it; that interface could be APIs.
 

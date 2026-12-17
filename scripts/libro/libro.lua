@@ -229,6 +229,7 @@ local PIE_ABAJO_ES = {
 -- Como AJUSTES_PAPEL: reemplazan a los de PIE_ABAJO en otro tamaño.
 local PIE_ABAJO_PAPEL_ES = {
   ["8x10"] = {
+    ["Un quórum de escritura de cuatro y uno de lectura"] = true, -- clase 5
     ["La cola y los consultorios como dos subsistemas"] = true,  -- clase 12
   },
 }
@@ -318,7 +319,7 @@ local LENGUAJES = {  -- marca del bloque en markdown -> lenguaje de listings
 }
 
 -- Un bloque que ya trae sus propios números de renglón (el pseudocódigo de
--- Saltzer en la clase 1, que el texto cita por número; el lock de Zookeeper
+-- Saltzer en la clase 1, que el texto cita por número; el lock de ZooKeeper
 -- en la clase 7). Cuenta como numerado si la mayoría de sus renglones con
 -- texto empieza con un número.
 local function ya_numerado(texto)

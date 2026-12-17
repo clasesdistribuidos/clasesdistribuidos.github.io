@@ -1,11 +1,11 @@
 ---
-title: "8. Reconfiguration: split-brain and the configuration service"
+title: "8. Reconfiguration: split brain and the configuration service"
 parent: "Lecture 3 — Replication and sharding"
 nav_order: 8
 traducido_de: 0e7ae44
 ---
 
-# 8. Reconfiguration: split-brain and the configuration service
+# 8. Reconfiguration: split brain and the configuration service
 {: .no_toc }
 
 <details open markdown="block">
@@ -18,7 +18,7 @@ traducido_de: 0e7ae44
 
 The whole previous section rested on a provisional assumption: that there's someone, outside the chain, who detects the failure and reconfigures the system. It's time to pay off that debt, and for that we need to pin down what we mean by configuration. It's not so much about configuration files as about the basic structure of the system and when it changes: when a node is added, when one is removed, or when we say that this node is the head and that other one the tail. That's called reconfiguration, and it tends to be a problem in itself. The open question can be stated in one line: who reconfigures and who detects the failures. And this is where everything gets complicated, because the conclusion is going to be that it's not trivial for these nodes to detect on their own that another one stopped working.
 
-## Split-brain
+## Split brain
 
 If the only problem we had were a single node failing, it wouldn't be so complicated: a node can't communicate with the one after it, it communicates with the one after that and that's enough. The problem is network partitions.
 
@@ -34,14 +34,14 @@ What ends up happening is that this, which conceptually was a single system with
   <img src="{{ '/assets/clase-03/split-brain.svg' | relative_url }}" alt="The chain cut in half by a network partition">
   <figcaption>
     <span class="figura-label">Figure</span>
-    split-brain: a network partition cuts the chain between DC1 and DC2, and each half assigns itself the role it's missing and serves its own client; we're left with two independent systems
+    split brain: a network partition cuts the chain between DC1 and DC2, and each half assigns itself the role it's missing and serves its own client; we're left with two independent systems
     <span class="figura-ref">whiteboard p. 9 / notes p. 6</span>
   </figcaption>
 </figure>
 
-It's called split-brain, and the metaphor is eloquent: what used to be a single stateful distributed system, by having made wrong decisions, configures itself and splits in two. We're going to come back to it in several lectures, because it's one of the hardest problems to solve, if not impossible. Automatically it can almost never be done: the strategy is to avoid it, and when it happened anyway, the repair is manual. If what was being stored were purchase orders and transfers, that means calling in the lawyers and figuring out whom to give the money back to, because someone may have ended up with a negative balance: they bought in both places at the same time and seemed to have more than they had.
+It's called split brain, and the metaphor is eloquent: what used to be a single stateful distributed system, by having made wrong decisions, configures itself and splits in two. We're going to come back to it in several lectures, because it's one of the hardest problems to solve, if not impossible. Automatically it can almost never be done: the strategy is to avoid it, and when it happened anyway, the repair is manual. If what was being stored were purchase orders and transfers, that means calling in the lawyers and figuring out whom to give the money back to, because someone may have ended up with a negative balance: they bought in both places at the same time and seemed to have more than they had.
 
-However rudimentary our original version was, the primary with its backups, this can't happen there, and the reason is in the metaphor itself: there's only one brain. If that brain stops working, at worst we'll lose data, but two states evolving in parallel don't appear. And if we had the log outside the system, Kafka doesn't have that problem either, nor do the nodes that consume from it. In other words, split-brain appears when we build something that's in principle very simple, but without defining who reconfigures the system.
+However rudimentary our original version was, the primary with its backups, this can't happen there, and the reason is in the metaphor itself: there's only one brain. If that brain stops working, at worst we'll lose data, but two states evolving in parallel don't appear. And if we had the log outside the system, Kafka doesn't have that problem either, nor do the nodes that consume from it. In other words, split brain appears when we build something that's in principle very simple, but without defining who reconfigures the system.
 
 ## Configuration service
 
@@ -70,7 +70,7 @@ Let's go back to the simplified version, the one with the service as a single ma
 
 What happens to the half that was left isolated? It isn't reconfigured. The client on that side sends writes, they reach the end of its half, but nobody sends it the acknowledgment, because the tail doesn't exist on that side and that half can't decide on its own to reconfigure. The result is inelegant: the client keeps doing retries and that half stays inconsistent and non-operational for a while, until the connection is restored and the service tells them how to recover.
 
-But that's the point: split-brain didn't happen. We eliminated a whole half of the system and kept operating with the other one. It seems drastic, and it is, but it tends to be the standard way of avoiding it: when the network splits, one half moves forward and the other becomes unavailable.
+But that's the point: split brain didn't happen. We eliminated a whole half of the system and kept operating with the other one. It seems drastic, and it is, but it tends to be the standard way of avoiding it: when the network splits, one half moves forward and the other becomes unavailable.
 
 The other interesting way is for the configuration service itself to be partition tolerant: instead of a single node with an internal database, it can be implemented with Raft. If we look at that component in detail we'll typically find three or five nodes. Let's take five: if a partition leaves three nodes on one side and two on the other, Raft decides that the half left with the majority continues. That way the service configures itself and tolerates failures—if any of those nodes fails it keeps working—and on top of that those three are enough to later update the state of the other two.
 
@@ -85,6 +85,6 @@ And along the way it becomes clear why those numbers are odd. With five the majo
   </figcaption>
 </figure>
 
-One last point remains: sharding and replication almost always go together. Next lecture we're going to see a system that uses both at once, a distributed file system where files are split into chunks—that's the sharding—and each chunk is replicated in three, four or five places, without that number needing to be odd. It's Google File System, and it avoids split-brain with a centralized coordinator, the simplest form we were talking about.
+One last point remains: sharding and replication almost always go together. Next lecture we're going to see a system that uses both at once, a distributed file system where files are split into chunks—that's the sharding—and each chunk is replicated in three, four or five places, without that number needing to be odd. It's Google File System, and it avoids split brain with a centralized coordinator, the simplest form we were talking about.
 
-If we look back, there's a single question underneath all the answers: who decides the order. The external log solves it by letting Kafka decide; primary-backup, by letting the primary decide, unilaterally; the chain, by letting the head decide and the tail confirm. Split-brain is what happens when nobody defined who decides and two halves believe they have that right at the same time. And the configuration service doesn't escape the question: it raises it again one level up, because now someone has to decide who decides. That regress could go on indefinitely, and the interesting thing is that at some point it stops: when a group of nodes manages to agree among themselves without anyone outside arbitrating. That agreement is what we had already named when distilling replication—deciding which is the next operation—and it's the big problem we're going to devote the following lectures to.
+If we look back, there's a single question underneath all the answers: who decides the order. The external log solves it by letting Kafka decide; primary-backup, by letting the primary decide, unilaterally; the chain, by letting the head decide and the tail confirm. Split brain is what happens when nobody defined who decides and two halves believe they have that right at the same time. And the configuration service doesn't escape the question: it raises it again one level up, because now someone has to decide who decides. That regress could go on indefinitely, and the interesting thing is that at some point it stops: when a group of nodes manages to agree among themselves without anyone outside arbitrating. That agreement is what we had already named when distilling replication—deciding which is the next operation—and it's the big problem we're going to devote the following lectures to.

@@ -2,7 +2,7 @@
 title: "4. State transfer, state machine and the order of operations"
 parent: "Lecture 3 — Replication and sharding"
 nav_order: 4
-traducido_de: 0e7ae44
+traducido_de: 9ee61c5
 ---
 
 # 4. State transfer, state machine and the order of operations
@@ -60,7 +60,7 @@ Let's add the second one, which comes in with operation two. Each client sends i
   </figcaption>
 </figure>
 
-So if we don't take precautions, by default the order is never respected, and replication doesn't work. In fact, all the effort of this lecture is going to be directed at getting those operations to arrive in order: basically everything Raft does—the one from the assignment—is achieve that. The only exception would be if all we ever did was add; as soon as we add non-commutative operations, the problem shows up.
+So if we don't take precautions, by default the order is never respected, and replication doesn't work. In fact, all the effort of this lecture is going to be directed at getting those operations to arrive in order: basically everything Raft does is achieve that. The only exception would be if all we ever did was add; as soon as we add non-commutative operations, the problem shows up.
 
 The problem has a name. Guaranteeing order is a variation of what we're going to see as the consensus problem; in fact it's *the* big consensus problem: deciding which is the next operation, the hard part of all replication. If we replicate by state machine and not by snapshot—which is what most do—how do we decide the order? That's what makes replication hard, as opposed to sharding, where this problem doesn't exist: there, the difficulties appear when we want to do transactions that touch several shards at once.
 

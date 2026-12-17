@@ -2,7 +2,7 @@
 title: "1. Historical introduction: five eras of distributed systems"
 parent: "Lecture 2 — MapReduce"
 nav_order: 1
-traducido_de: 712e2ce
+traducido_de: 9ee61c5
 ---
 
 # 1. Historical introduction: five eras of distributed systems
@@ -108,7 +108,7 @@ There is, even so, a curious point. Today there are systems that resemble a dist
 Another well-known one from the period is Plan 9, which really did want to be a distributed operating system and some of whose ideas stuck around. The full name was Plan 9 from Bell Labs, a nod to *Plan 9 from Outer Space*, the Ed Wood movie. It can still be installed and explored, although today it has very little activity; even so, it hasn't been forgotten.
 
 {: .nota }
-> It's worth saying what those ideas are, because we use one every day and we're going to use another in this assignment. **UTF-8** came from there: Ken Thompson and Rob Pike designed it in 1992 while converting Plan 9 to support Unicode, implemented it in a weekend, and brought it to the meeting at which X/Open chose it as Unicode's byte format; today it's the dominant encoding on the web. **9P**, Plan 9's protocol for accessing hierarchical file systems, is implemented in Linux and in WSL. The `rfork` call, the basis of lightweight threads, was adopted in the BSD derivatives and reappeared in Linux as `clone`. And **Go**, the language of this course, was designed by Griesemer, Pike and Thompson: the three came from Plan 9, and a good part of the language's simplicity comes from that experience.
+> It's worth saying what those ideas are, because we use one every day and we're going to use another in this course. **UTF-8** came from there: Ken Thompson and Rob Pike designed it in 1992 while converting Plan 9 to support Unicode, implemented it in a weekend, and brought it to the meeting at which X/Open chose it as Unicode's byte format; today it's the dominant encoding on the web. **9P**, Plan 9's protocol for accessing hierarchical file systems, is implemented in Linux and in WSL. The `rfork` call, the basis of lightweight threads, was adopted in the BSD derivatives and reappeared in Linux as `clone`. And **Go**, the language of this course, was designed by Griesemer, Pike and Thompson: the three came from Plan 9, and a good part of the language's simplicity comes from that experience.
 
 And this whole series of attempts to hide the network was refuted by a foundational paper we talked about last lecture: *A Note on Distributed Computing*, by Waldo et al., 1994. The argument is direct: it's not a good idea to ignore that there's a network underneath, because then all the problems show up.
 

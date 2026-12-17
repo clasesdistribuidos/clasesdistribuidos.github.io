@@ -44,7 +44,7 @@ manual.
   componente (el master de GFS o de MapReduce, ver la tabla): ahí es el
   nombre propio del componente.
 - Los términos que el castellano ya dice en inglés (*sharding*, *lease*,
-  *watermark*, *split-brain*) quedan como están, sin itálica que no tuvieran.
+  *watermark*, *split brain*) quedan como están, sin itálica que no tuvieran.
 
 ## La estructura
 
@@ -196,7 +196,7 @@ la clase).
 | la clase que viene | next lecture |
 | materia de cierre | capstone course |
 | programa (de la materia) | syllabus |
-| trabajo práctico | assignment |
+| trabajo práctico, TP | no aparecen: los apuntes no mencionan los TP de la materia |
 | capa física / de enlace / de red / de transporte / de aplicación (OSI) | physical / data link / network / transport / application layer |
 | capa de enlace (en el modelo de tres capas del curso) | link layer |
 | capa de acceso a la red | network access layer |
@@ -230,3 +230,25 @@ la clase).
 | la clase anterior, la clase pasada | last lecture |
 | la primera clase | the first lecture |
 | Programación Concurrente, Bases de Datos (otras materias) | Concurrent Programming, the Databases course |
+| split brain | split brain, sin guion |
+| ZooKeeper | ZooKeeper, con K mayúscula |
+| znode, zxid, watch, Zab | quedan |
+| historia de ejecución | execution history |
+| lecturas cruzadas | crossed reads |
+| quórum, quórums | quorum, quorums |
+| intersección de quórums | quorum intersection |
+| modo degradado | degraded mode |
+| partición de mayoría / de minoría | majority / minority partition |
+| restricción de elección | election restriction |
+| rebobinar (un log) | rewind |
+| abdicar (el líder) | step down |
+| postularse | run (for leader) |
+| propiedad de coincidencia de logs | log matching property |
+| ejemplo extenso | extended example |
+| persistencia, estado persistente | persistence, persistent state |
+| punto de snapshot | snapshot point |
+| escritura condicional | conditional write |
+| optimistic locking | queda |
+| nodo efímero / secuencial | ephemeral / sequential node |
+| membresía de grupo | group membership |
+| dominado por lecturas | read-dominated |
