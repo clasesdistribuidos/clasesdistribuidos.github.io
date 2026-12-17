@@ -68,7 +68,7 @@ for i in range(10):
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Productor con ZeroMQ: se conecta al consumidor con un socket PUSH y le manda mensajes.
+Productor con ZeroMQ: se conecta a los consumidores con un socket PUSH y les reparte mensajes.
 
 Lo primero que salta a la vista es el nombre del objeto: se llama `socket`, pero no es un socket, sino que representa la cola, la caja del medio del dibujo. La diferencia con un socket de verdad está en las tres líneas de `connect`: ese único objeto está conectado a muchos lugares a la vez, un consumidor por línea. Después el productor simplemente le manda mensajes al objeto, y cada consumidor levanta su propio `socket`, que se queda escuchando.
 

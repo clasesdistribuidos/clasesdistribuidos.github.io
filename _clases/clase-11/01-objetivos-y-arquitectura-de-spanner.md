@@ -28,7 +28,7 @@ Visto así no parece algo extraordinario, porque es lo que hacemos todos los dí
 Para apreciar cuán ambicioso es, alcanza con compararlo con lo que vimos antes. Los otros sistemas ni siquiera lo intentaban, y surge la pregunta de por qué nadie más lo encaró de frente. En el caso de DynamoDB, la respuesta es que nunca intentó ofrecer algo tan genérico: agrupaba writes y los escribía todos juntos, y con eso resolvía una parte del problema. La posibilidad de leer, escribir, calcular con lo leído y encerrarlo todo entre un `begin` y un `commit` no existía. La primera versión de Spanner tampoco tenía SQL; se lo agregaron después, y hoy es básicamente un motor de SQL distribuido, casi completamente compatible con el SQL que se aprende en las materias de bases de datos.
 
 {: .nota }
-> El paper original de Spanner (Corbett et al., OSDI 2012) describe un modelo de datos semirelacional con un lenguaje de consulta propio, no SQL. La migración al dialecto SQL común de Google está documentada en un segundo paper, "Spanner: Becoming a SQL System" (Bacon et al., SIGMOD 2017).
+> El paper original de Spanner (Corbett et al., OSDI 2012) describe un modelo de datos semirrelacional con un lenguaje de consulta propio, parecido a SQL pero con extensiones. La migración al dialecto SQL común de Google está documentada en un segundo paper, "Spanner: Becoming a SQL System" (Bacon et al., SIGMOD 2017).
 
 El storage es lo básico y no es lo que más nos interesa, porque a esta altura lo vimos muchas veces. Spanner tiene tablas adentro, y son las que ya conocemos: tablas de SQL. Hay un detalle del estándar SQL poco conocido, que uno descubre solo cuando lo empieza a usar en serio: no es obligatorio ponerle primary key a las tablas. En Spanner sí lo es, y esa primary key obligatoria va a ser importante más adelante.
 
@@ -38,7 +38,7 @@ Lo que hace Spanner con esas tablas es lo mismo que venimos viendo en todo el cu
   <img src="{{ '/assets/clase-11/tabla-por-rangos-de-pk.svg' | relative_url }}" alt="Tabla ordenada por primary key, partida en tres rangos, cada uno a su shard">
   <figcaption>
     <span class="figura-label">Figura</span>
-    La tabla ordenada por primary key y partida en rangos contiguos, no por hash: cada rango de claves va entero a un shard
+    la tabla ordenada por primary key y partida en rangos contiguos, no por hash: cada rango de claves va entero a un shard
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
@@ -49,7 +49,7 @@ Lo interesante es qué hacen con esos shards: los replican en distintos data cen
   <img src="{{ '/assets/clase-11/grupo-de-replicacion.svg' | relative_url }}" alt="Tres data centers con sus hosts y un grupo de replicación">
   <figcaption>
     <span class="figura-label">Figura</span>
-    Un grupo de replicación toma un host de cada data center, y los tres guardan una copia del mismo rango
+    un grupo de replicación toma un host de cada data center, y los tres guardan una copia del mismo rango
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
