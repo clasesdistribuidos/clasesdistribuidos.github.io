@@ -37,7 +37,7 @@ Y se cuela una segunda pregunta, que de entrada suena sospechosa: ¿leer cosas a
   <img src="{{ '/assets/clase-11/timestamp-ordering.svg' | relative_url }}" alt="Escrituras de x e y sobre una línea de timestamps y dos lecturas read-only, en 13 y en 11">
   <figcaption>
     <span class="figura-label">Figura</span>
-    Timestamp ordering: cada clave guarda solo su último valor, y una lectura solo puede leer lo que le queda a la izquierda en la línea de timestamps; la lectura en el 13 lee todo, y la del 11 encuentra a y en el futuro, falla entera y se reintenta en el 18
+    timestamp ordering: cada clave guarda solo su último valor, y una lectura solo puede leer lo que le queda a la izquierda en la línea de timestamps; la lectura en el 13 lee todo, y la del 11 encuentra a y en el futuro, falla entera y se reintenta en el 18
     <span class="figura-ref">notas pág. 3 / pizarra pág. 4</span>
   </figcaption>
 </figure>
@@ -52,7 +52,7 @@ Tomemos el mismo ejemplo de antes: x, en el time 10, con V<sub>x</sub>, e y, en 
   <img src="{{ '/assets/clase-11/tabla-del-mvcc.svg' | relative_url }}" alt="Tabla del MVCC indexada por clave y timestamp, con dos versiones de y">
   <figcaption>
     <span class="figura-label">Figura</span>
-    La tabla del MVCC: la clave y el timestamp juntos forman el índice, así que y puede tener dos versiones, la del 9 y la del 12
+    la tabla del MVCC: la clave y el timestamp juntos forman el índice, así que y puede tener dos versiones, la del 9 y la del 12
     <span class="figura-ref">notas pág. 4 / pizarra pág. 4</span>
   </figcaption>
 </figure>
@@ -63,7 +63,7 @@ Nos llega una read-only en el tiempo 11, que lee x y lee y. Lo interesante es y,
   <img src="{{ '/assets/clase-11/lectura-en-el-mvcc.svg' | relative_url }}" alt="Lectura en 11 sobre las versiones de x e y en una línea de timestamps">
   <figcaption>
     <span class="figura-label">Figura</span>
-    Con MVCC la lectura en el 11 ya no falla: en cada clave toma la última versión anterior a su timestamp —V<sub>x</sub> y V<sub>y</sub>— e ignora V<sub>y</sub>′, que está en el futuro
+    con MVCC la lectura en el 11 ya no falla: en cada clave toma la última versión anterior a su timestamp —V<sub>x</sub> y V<sub>y</sub>— e ignora V<sub>y</sub>′, que está en el futuro
     <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>
@@ -92,7 +92,7 @@ Hagamos el ejemplo con una read-only en el timestamp 12. Si leemos de la réplic
   <img src="{{ '/assets/clase-11/replica-desactualizada.svg' | relative_url }}" alt="Tres réplicas con el último timestamp que les llegó y una lectura en 12 que va a la atrasada">
   <figcaption>
     <span class="figura-label">Figura</span>
-    Una réplica atrasada: el (x, 11) todavía no le llegó por Paxos, así que una lectura en el 12 que va a esa réplica lee el valor viejo, (x, 10), aunque haya MVCC
+    una réplica atrasada: el (x, 11) todavía no le llegó por Paxos, así que una lectura en el 12 que va a esa réplica lee el valor viejo, (x, 10), aunque haya MVCC
     <span class="figura-ref">notas pág. 4 / pizarra pág. 4</span>
   </figcaption>
 </figure>

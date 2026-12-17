@@ -29,7 +29,7 @@ Pongámosle números. La escritura tiene timestamp 10, definido en el commit; la
   <img src="{{ '/assets/clase-11/caso-con-tiempo-absoluto.svg' | relative_url }}" alt="Escritura con timestamp 10 y lectura con timestamp 11, con tiempo absoluto">
   <figcaption>
     <span class="figura-label">Figura</span>
-    El caso ideal, con un reloj exacto: la escritura toma su timestamp al hacer commit, el 10, y la lectura al empezar, el 11, así que la ve
+    el caso ideal, con un reloj exacto: la escritura toma su timestamp al hacer commit, el 10, y la lectura al empezar, el 11, así que la ve
     <span class="figura-ref">notas pág. 6 / pizarra pág. 7</span>
   </figcaption>
 </figure>
@@ -54,7 +54,7 @@ La solución es la que uno adivina siguiendo el razonamiento: elegir el latest, 
   <img src="{{ '/assets/clase-11/lectura-en-el-latest.svg' | relative_url }}" alt="La lectura toma el latest de su intervalo de TrueTime">
   <figcaption>
     <span class="figura-label">Figura</span>
-    Con TrueTime la lectura no recibe el 11 real sino un intervalo, [9, 12]: con el 9 no vería la escritura del 10, así que toma siempre el latest, el 12
+    con TrueTime la lectura no recibe el 11 real sino un intervalo, [9, 12]: con el 9 no vería la escritura del 10, así que toma siempre el latest, el 12
     <span class="figura-ref">notas pág. 6 / pizarra pág. 7</span>
   </figcaption>
 </figure>
@@ -75,7 +75,7 @@ Hagamos el mismo dibujo: T1 escribe X y una posterior T2 lee X. Supongamos que a
   <img src="{{ '/assets/clase-11/escritura-en-el-latest.svg' | relative_url }}" alt="La escritura toma el latest 12 y la lectura en 11 no la ve">
   <figcaption>
     <span class="figura-label">Figura</span>
-    Si la escritura también tomara el latest, quedaría en el 12, en el futuro, y la lectura posterior, en el 11, no la vería
+    si la escritura también tomara el latest, quedaría en el 12, en el futuro, y la lectura posterior, en el 11, no la vería
     <span class="figura-ref">notas pág. 7 / pizarra pág. 8</span>
   </figcaption>
 </figure>
@@ -107,7 +107,7 @@ Cuando pasa eso, tenemos la garantía que buscábamos. El valor de la transacci�
   <img src="{{ '/assets/clase-11/two-phase-commit-con-commit-wait.svg' | relative_url }}" alt="Two-phase commit con la start rule y el commit wait en el coordinador">
   <figcaption>
     <span class="figura-label">Figura</span>
-    Las dos reglas dentro del two-phase commit: al llegar el commit, la start rule fija que s sea al menos 12; con todos preparados, el coordinador elige s = 12 y espera, mientras registra el commit en Paxos, hasta que el 12 queda en el pasado; recién ahí avisa a todos y responde al cliente
+    las dos reglas dentro del two-phase commit: al llegar el commit, la start rule fija que s sea al menos 12; con todos preparados, el coordinador elige s = 12 y espera, mientras registra el commit en Paxos, hasta que el 12 queda en el pasado; recién ahí avisa a todos y responde al cliente
     <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>
@@ -116,13 +116,13 @@ Si el cliente mandaba un read antes de eso, puede pasar cualquier cosa: puede ve
 
 Lo interesante es el read posterior. Supongamos que el cliente manda la lectura después de recibir la respuesta. Obtiene un intervalo algo más pequeño —lo hacemos así a propósito, para enfatizar que el 18 de antes no servía para nada—: 14 y 17.
 
-La regla de las lecturas era la fácil: tomar el latest. La lectura ocurre en el 17, que es mayor que el 12, así que ve la escritura. Y el commit no quedó respondido ni en el futuro ni en el pasado.
+La regla de las lecturas era la fácil: tomar el latest. La lectura ocurre en el 17, que es mayor que el 12, así que ve la escritura. Y nada quedó fuera de orden: el commit se respondió cuando el 12 ya era pasado para todos, y la lectura vino después.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-11/commit-wait.svg' | relative_url }}" alt="Commit wait: la escritura espera hasta que su timestamp quede en el pasado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    El commit wait en tiempo real: en el 10 la start rule fija que el timestamp sea al menos 12; con todos OK se elige el 12 y se espera hasta el 15, cuando TrueTime da [13, 18] y el 12 ya pasó; recién ahí se hace el commit y se responde, y una lectura posterior, en el 17, ve la escritura
+    el commit wait en tiempo real: en el 10 la start rule fija que el timestamp sea al menos 12; con todos OK se elige el 12 y se espera hasta el 15, cuando TrueTime da [13, 18] y el 12 ya pasó; recién ahí se hace el commit y se responde, y una lectura posterior, en el 17, ve la escritura
     <span class="figura-ref">notas pág. 7 / pizarra pág. 8</span>
   </figcaption>
 </figure>
@@ -133,12 +133,12 @@ Toda esta parte es confusa, porque no se conoce el tiempo real ni los tiempos qu
 
 ¿Qué logramos? Lecturas muy rápidas, porque no tienen locks. Y fuertemente consistentes: snapshot isolation y linealizables. Muchísima más garantía que la de DynamoDB.
 
-Del paper hay cosas que no vimos y que ponen números sobre esto. Las tablas tres y cuatro comparan la velocidad de las escrituras con la de las lecturas. La read-only transaction y el snapshot read están en el orden de 1 milisegundo, contra 14 de la escritura. Y el throughput es mucho más alto, de una forma que dice algo sobre el diseño: agregar réplicas empuja las dos cifras en direcciones opuestas. Con una réplica el sistema hace 11.400 lecturas por segundo y 4.200 escrituras; con cinco, 46.800 lecturas y apenas 1.200 escrituras. Las réplicas que le cuestan throughput a la escritura le multiplican por cuatro el de la lectura, porque una lectura se resuelve contra cualquiera de ellas y una escritura tiene que pasar por todas. La tabla seis dice lo mismo: rapidísimo para las lecturas, y bastante bien pero lento para las escrituras.
+Del paper hay cosas que no vimos y que ponen números sobre esto. La tabla tres compara la velocidad de las escrituras con la de las lecturas. La read-only transaction y el snapshot read están en el orden de 1 milisegundo, contra 14 de la escritura. Y el throughput es mucho más alto, de una forma que dice algo sobre el diseño: agregar réplicas empuja las dos cifras en direcciones opuestas. Con una réplica el sistema hace unas 4.100 escrituras por segundo y 13.500 lecturas (snapshot reads); con cinco, 2.800 escrituras y 50.000 lecturas. Las réplicas que le cuestan throughput a la escritura le multiplican casi por cuatro el de la lectura, porque una lectura se resuelve contra cualquiera de ellas y una escritura tiene que pasar por todas. La tabla seis dice lo mismo: rapidísimo para las lecturas, y bastante bien pero lento para las escrituras.
 
 Esto viene con dos costos, y los dos son esperas: a veces hay que esperar el safe time, del lado de las read-only, y a veces el commit wait, del lado de las escrituras. Es el costo de usar relojes para sincronizar: esas esperas no se pueden evitar, pero TrueTime las minimiza.
 
 {: .nota }
-> El paper permite ponerle número a este costo. La espera esperada del commit wait es de al menos dos veces la incertidumbre del intervalo, y como esa incertidumbre ronda los 4 milisegundos, la espera medida da unos 5 milisegundos —el paper aclara que se solapa casi siempre con la comunicación de Paxos, así que buena parte se paga de todos modos—. La tabla tres lo muestra en una sola línea: con una réplica y el commit wait deshabilitado, una escritura tarda 9,4 milisegundos; con el commit wait puesto, 14,4. Los 5 milisegundos de diferencia son exactamente lo que cuesta la regla.
+> El paper permite ponerle número a este costo. La espera esperada del commit wait es de al menos dos veces la incertidumbre promedio del intervalo, que en producción ronda los 4 milisegundos —el paper aclara que se solapa casi siempre con la comunicación de Paxos, así que buena parte se paga de todos modos—. En las mediciones del paper, el commit wait da unos 5 milisegundos. La tabla tres lo muestra en una sola línea: con una réplica y el commit wait deshabilitado, una escritura tarda 9,4 milisegundos; con el commit wait puesto, 14,4. Los 5 milisegundos de diferencia son exactamente lo que cuesta la regla.
 
 Solo ahora se puede cerrar el argumento de los relojes atómicos, porque solo ahora se ve por qué hacían falta. Usando relojes de pared comunes se podría lograr lo mismo. Habría que usar intervalos, sí, pero más grandes, con una incertidumbre más grande, y eso retrasaría mucho más la espera. Cuanto más grande el intervalo —en el dibujo del commit wait se ve muy bien—, más hay que esperar, y más latencia tiene toda la escritura. Por eso se usaron relojes de varianza muy pequeña que además se actualizan cada 30 segundos.
 
