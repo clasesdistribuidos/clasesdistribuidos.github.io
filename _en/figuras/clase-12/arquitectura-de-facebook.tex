@@ -1,0 +1,26 @@
+\input{estilo}
+% Improved: the two regions with the same three rows (frontends, memcaches,
+% databases), aligned with the braces on the left; the secondary has its
+% memcache row, which is missing in the notes. The databases are cylinders
+% numbered by partition. The cross-region write goes from the secondary's
+% frontend to database 2 of the primary, and replication carries that partition to
+% database 2 of the secondary: the complete path of the write. Labels in English; primary and secondary stay.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[mq/.style={caja, minimum width=8mm, minimum height=7mm, font=\scriptsize}]
+  \foreach \t/\y in {{stateless frontends}/1.6, {sharded memcache}/0.4, {partitioned database}/-0.9} {
+    \node[anchor=east] at (-0.35,\y) {\t};
+    \draw[llave=4pt, draw=tinta] (-0.2,\y-0.45) -- (-0.2,\y+0.45);
+  }
+  \foreach \r/\x/\n in {p/0.2/primary, s/5.6/secondary} {
+    \draw[marco] (\x,-1.75) rectangle (\x+3.6,2.25);
+    \node[anchor=south] at (\x+1.8,2.25) {\n};
+    \foreach \i in {1,2,3} {
+      \node[mq] (\r f\i) at (\x+0.8*\i+0.2,1.6) {FE};
+      \node[mq] (\r m\i) at (\x+0.8*\i+0.2,0.4) {MC};
+    }
+    \foreach \i/\dx in {1/1.2, 2/2.4} \node[bd, minimum width=7mm, minimum height=9mm, font=\scriptsize] (\r d\i) at (\x+\dx,-0.9) {\i};
+  }
+  \draw[msg] (sf1.west) -- (4.7,1.6) -- node[etiq, above, sloped] {write} (4.7,-0.9) -- (pd2.east);
+  \draw[msg] (pd2.south) to[bend right=25] node[etiq, below] {replication} (sd2.south);
+\end{tikzpicture}\end{figura}
+\end{document}

@@ -1,0 +1,32 @@
+\input{estilo}
+% Redrawn (requested in the review): the two regions with the same rows
+% (frontend, memcache, database), aligned, and the steps numbered in the order
+% of the text: (1) the write to the primary database, (2) the local delete, (3)
+% replication, (4) mcsqueal sees the update in the secondary database and (5) sends the
+% delete to the remote memcache, which still holds V1. Without the WAL, which stays
+% implicit in the arrow from the database to mcsqueal, or the primary's mcsqueal,
+% which the text introduces later.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[pz/.style={caja, minimum width=18mm, minimum height=9mm},
+    op/.style={font=\ttfamily\footnotesize, inner sep=2pt}]
+  \newcommand\pasito[1]{\tikz[baseline=-0.6ex]\node[paso]{#1};}
+  \draw[marco] (0,-1.9) rectangle (3.4,3.2); \node[anchor=south] at (1.7,3.2) {primary};
+  \draw[marco] (5.2,-1.9) rectangle (11.4,3.2); \node[anchor=south] at (8.3,3.2) {secondary};
+  % rows: frontend, memcache, database
+  \foreach \r/\x in {p/2.0, s/6.8} {
+    \node[pz] (\r f) at (\x,2.4) {frontend};
+    \node[bd] (\r b) at (\x,-0.9) {\var{V}\textsubscript{2}};
+  }
+  \node[pz] (pm) at (2.0,0.75) {memcache};
+  \node[pz, align=center, minimum height=11mm] (sm) at (6.8,0.75) {memcache\\[-1pt]{\footnotesize\var{k} = \var{V}\textsubscript{1}}};
+  \node[pz] (sq) at (10.0,-0.9) {mcsqueal};
+  % primary
+  \draw[msg] (pf.west) -- (0.5,2.4) -- node[op, above, sloped] {\pasito{1} write(k, V\textsubscript{2})} (0.5,-0.9) -- (pb.west);
+  \draw[msg] (pf) -- node[op, right] {\pasito{2} delete(k)} (pm);
+  % replication and remote invalidation
+  \draw[msg] (pb.east) -- node[etiq, above] {\pasito{3} replication} (sb.west);
+  \draw[msg] (sb.east) -- node[etiq, above=2pt] {\pasito{4} update} (sq.west);
+  \draw[msg] (sq.north) |- node[op, pos=0.25, right] {\pasito{5} delete(k)} (sm.east);
+  \draw[msg] (sf) -- (sm);
+\end{tikzpicture}\end{figura}
+\end{document}
