@@ -1,0 +1,32 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % figure 2 of the DynamoDB paper, with the same structure: the storage node
+  % has a storage replica, with the B-tree and the write-ahead log, which lives
+  % on the SSD; the log is archived to S3
+  % the B-tree
+  \draw[fill=relleno] (-0.25,-0.15) -- (1.65,-0.15) -- (0.7,1.55) -- cycle;
+  \node[etiq] at (0.7,0.2) {B-tree};
+  % the write-ahead log, with its entries
+  \draw[marco, fill=relleno] (2.15,-0.25) rectangle (6.85,1.4);
+  \begin{scope}[celda/.append style={font=\ttfamily\footnotesize, minimum height=7mm}]
+    \tiracontorno[1.05]{w}{(2.4,0)}{put, put, delete, put}
+  \end{scope}
+  \node[etiq, anchor=north west] at (2.2,1.35) {write-ahead log};
+  % the storage replica, with the pointer toward the SSD where it lives
+  \draw[marco] (-0.45,-0.55) rectangle (7.15,2.15);
+  \node[etiq, anchor=north west] at (-0.4,2.1) {storage replica};
+  \fill[white] (1.5,-0.58) rectangle (2.3,-0.52);
+  \draw (1.5,-0.55) -- (2.95,-1.45) -- (2.3,-0.55);
+  \pic at (3.35,-2.6) {base};
+  \node[etiq] at (3.35,-2.05) {SSD};
+  % the storage node
+  \draw[marco] (-0.8,-2.95) rectangle (7.5,2.95);
+  \node[font=\small, anchor=north] at (3.35,2.9) {storage node};
+  % S3, the bucket
+  \draw[fill=relleno] (9.0,1.2) -- (9.2,0) -- (9.8,0) -- (10.0,1.2);
+  \draw[fill=relleno!50!white] (9.5,1.2) ellipse[x radius=0.5, y radius=0.12];
+  \node[etiq] at (9.5,-0.3) {S3};
+  \draw[msg] (6.85,0.6) -- (9.05,0.6);
+\end{tikzpicture}\end{figura}
+\end{document}
