@@ -25,7 +25,7 @@ Hay una forma de pensarlo que lo conecta con lo anterior: el head junto con el n
 
 La particularidad importante es cómo se producen las escrituras y las lecturas. Para escribir, el cliente siempre le envía la escritura al head. El head se la replica al del medio, y el del medio al siguiente. Puede haber más nodos intermedios, eso no modifica el esquema. Y el que finalmente le responde al cliente no es el head: es el tail.
 
-Hay algo aquí que resulta llamativo: el request se le envía a un nodo y el response lo devuelve otro. Es una situación poco habitual en sistemas distribuidos: si quisiéramos implementar esto con RPCs, en el sentido en que los venimos usando en el trabajo práctico, un remote procedure call común no va a funcionar.
+Hay algo aquí que resulta llamativo: el request se le envía a un nodo y el response lo devuelve otro. Es una situación poco habitual en sistemas distribuidos: si quisiéramos implementar esto con RPCs, en el sentido en que los venimos usando, un remote procedure call común no va a funcionar.
 
 ¿Cómo se resuelve? Los detalles finos los dejamos fuera del alcance, porque cada implementación determinará cómo hacerlo. Pero típicamente el cliente mantiene dos conexiones abiertas, una con el head y otra con el tail, y asumamos que ninguno falla. Con esa doble conexión la biblioteca que usamos envía las escrituras al head y recibe los **acknowledge** del tail. Solo cuando recibe ese ack la escritura está confirmada.
 
