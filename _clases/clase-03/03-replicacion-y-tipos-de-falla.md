@@ -46,7 +46,7 @@ El problema que queda planteado, entonces, es cómo mantenemos réplicas si no s
 
 Todo esto es en oposición al otro tipo de problemas. Si hay bugs en las implementaciones —si una máquina, al replicar, en vez de x = 1 guarda x = 2—, ahí no podemos hacer mucho. Son máquinas que no respetan el protocolo, o incluso una máquina maliciosa que busca engañarnos, porque no todas tienen que ser nuestras. A eso se le llama fallas bizantinas, y hay otras técnicas para eso que se ven en una clase aparte.
 
-Raft, cuando lleguemos a él, va a apoyarse fuertemente en que todas las máquinas implementen correctamente el algoritmo: si alguna se aparta del protocolo, o si está mal implementado, todas sus garantías dejan de funcionar. Y eso se va a experimentar con el trabajo práctico, porque un bug propio cae en esta categoría y ahí Raft no nos va a proteger.
+Raft, cuando lleguemos a él, va a apoyarse fuertemente en que todas las máquinas implementen correctamente el algoritmo: si alguna se aparta del protocolo, o si está mal implementado, todas sus garantías dejan de funcionar. Y eso se va a experimentar al implementarlo, porque un bug propio cae en esta categoría y ahí Raft no nos va a proteger.
 
 La definición sencilla es la que vamos a usar de aquí en adelante: fail-stop es cuando no podemos comunicarnos con una máquina. No sabemos por qué, pero los mensajes no llegan. Lo que queda por ver es con qué mecanismos se consigue la replicación.
 

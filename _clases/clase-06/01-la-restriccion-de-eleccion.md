@@ -15,13 +15,13 @@ nav_order: 1
 </details>
 
 
-La pregunta que quedó abierta en la clase anterior reaparece en la segunda parte del trabajo práctico: cuando un candidato solicita el voto, ¿en qué casos se lo otorgan y en qué casos no? La regla se enuncia en dos líneas, pero enunciada así no permite entender por qué debe ser esa y no otra. Vamos a recorrer el camino inverso: construir un sistema que funcione y después someterlo a fallas. Los ejemplos con los que lo quebramos funcionan como un catálogo de lo que puede ocurrir cuando se eligen líderes nuevos.
+Retomamos la pregunta que quedó abierta en la clase anterior: cuando un candidato solicita el voto, ¿en qué casos se lo otorgan y en qué casos no? La regla se enuncia en dos líneas, pero enunciada así no permite entender por qué debe ser esa y no otra. Vamos a recorrer el camino inverso: construir un sistema que funcione y después someterlo a fallas. Los ejemplos con los que lo quebramos funcionan como un catálogo de lo que puede ocurrir cuando se eligen líderes nuevos.
 
 ## Partición de red y split brain aparente
 
 Hay dos restricciones al voto, una evidente y una sutil. La evidente ya apareció la clase anterior: si el nodo que recibe el pedido ya votó por alguien en ese término, no vota dos veces.
 
-La sutil es la que nos ocupa. Para responderle a un candidato que lo acepta como nuevo líder, el candidato tiene que demostrarle al votante que su log está más actualizado que el del votante: no se puede votar a alguien desactualizado. Qué significa exactamente "más actualizado" lo vamos a definir con precisión más adelante; por ahora alcanza con la noción intuitiva, porque lo primero que hay que construir es la intuición de por qué la restricción debe existir.
+La sutil es la que nos ocupa. Para responderle a un candidato que lo acepta como nuevo líder, el candidato tiene que demostrarle al votante que su log está al menos tan actualizado como el del votante: no se puede votar a alguien desactualizado. Qué significa exactamente "más actualizado" lo vamos a definir con precisión más adelante; por ahora alcanza con la noción intuitiva, porque lo primero que hay que construir es la intuición de por qué la restricción debe existir.
 
 Empecemos con el ejemplo habitual de cinco nodos, con el que se visualiza casi todo con claridad. Afuera hay un cliente que le envía un request al líder, un `put`, por ejemplo. Ese request lo representamos con una marca verde dibujada dentro del nodo, y significa algo preciso: que el nodo pudo guardar el request en su log, de manera fija y persistente.
 
