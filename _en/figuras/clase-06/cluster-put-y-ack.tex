@@ -1,0 +1,16 @@
+\input{estilo}
+% Improved: the five nodes in a pentagon, in the same position in every
+% figure of the section, with their label. Each request and its reply are two
+% parallel arrows: the request solid, the reply dotted.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \foreach \i/\a/\f/\r in {1/162/lider/above, 2/234/nodo/below, 3/306/nodo/below,
+      4/18/nodo/right, 5/90/nodo/above}
+    \node[\f, label={[etiq]\r:S\textsubscript{\i}}] (s\i) at (\a:2) {};
+  \foreach \i in {1,2,5} {\entrada{s\i}}
+  \node[caja, minimum width=9mm, minimum height=8mm] (c) at ($(s1)+(-2.6,0)$) {\var{C}\textsubscript{1}};
+  \idayvuelta{c}{s1}{put}{ok}
+  \idayvuelta{s1}{s5}{AE}{ok}
+  \idayvuelta{s1}{s2}{AE}{ok}
+\end{tikzpicture}\end{figura}
+\end{document}
