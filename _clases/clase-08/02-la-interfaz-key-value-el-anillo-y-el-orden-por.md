@@ -50,7 +50,7 @@ El hashing común es exactamente lo que se hace en el trabajo práctico de MapRe
 
 El problema venía al agregar un servidor nuevo. Supongamos que aparece S3: ese tres de la fórmula ahora tiene que ser un cuatro. La consecuencia es que a todas las claves guardadas les cambia el destino, y hay que hacer el proceso que se suele llamar rehashing: recalcular a dónde va cada una y moverla. Aquí está el punto que la intuición pasa por alto, porque uno tiende a imaginar que el servidor nuevo se lleva una porción y los demás se quedan quietos. No es así: todos se tienen que mandar claves entre sí, porque el módulo cambió para todas y no solamente para las que van a parar al recién llegado.
 
-Con tres servidores el costo es tolerable. En las escalas de Amazon, que tenía miles, sí lo es. Agregar uno solo hace que mil servidores empiecen a mandarse información de un lugar a otro y que se mueva casi todo lo guardado: al pasar de mil servidores a mil uno, una clave conserva su destino solamente si su hash da el mismo resto con los dos módulos, y eso ocurre en aproximadamente una de cada mil. El otro 99,9 % cambia de dueño.
+Con tres servidores el costo es tolerable. En las escalas de Amazon, que tenía miles, no lo es. Agregar uno solo hace que mil servidores empiecen a mandarse información de un lugar a otro y que se mueva casi todo lo guardado: al pasar de mil servidores a mil uno, una clave conserva su destino solamente si su hash da el mismo resto con los dos módulos, y eso ocurre en aproximadamente una de cada mil. El otro 99,9 % cambia de dueño.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-08/rehashing.svg' | relative_url }}" alt="Rehashing al agregar un cuarto servidor">
