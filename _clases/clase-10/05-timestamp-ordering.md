@@ -116,7 +116,7 @@ La solución que armaron es exclusiva de este paper: guardar el max delete por p
   </figcaption>
 </figure>
 
-¿Qué pasa al escribir? Después de borrar todo llega un prepare de k₁ con un valor nuevo y timestamp 16. Comparamos 16 contra el 15 del max delete y lo aceptamos, porque viene después. No importa que hayamos borrado esa clave: todo lo que se borró en la partición se borró con timestamp a lo sumo 15, así que lo nuevo se escribe después. Tampoco importa con qué timestamp se borró k₁ en particular: 16 es más grande que 15 y, por lo tanto, que el 11 de su borrado. De ahí viene la ley de todo esto.
+¿Qué pasa al escribir? Después de borrar todo llega un prepare de k₁ con un valor nuevo y timestamp 16. Comparamos 16 contra el 15 del max delete y lo aceptamos, porque viene después. No importa que hayamos borrado esa clave: todo lo que se borró en la partición se borró con timestamp a lo sumo 15, así que lo nuevo se escribe después. Tampoco importa con qué timestamp se borró k₁ en particular: 16 es más grande que 15 y, por lo tanto, que el 11 de su borrado. Esa es la clave de todo esto.
 
 Lo mismo con k₂: llega un prepare con timestamp 14, lo comparamos contra el 15 del max delete y lo rechazamos. Y está bien rechazarlo, porque esa transacción es anterior al borrado de k₂: si la aceptáramos, una escritura que en el orden serial va antes del delete reviviría la clave después de él.
 

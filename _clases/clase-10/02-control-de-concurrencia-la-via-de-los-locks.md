@@ -44,7 +44,7 @@ El two-phase locking tiene, lógicamente, dos fases: la expansiva o *growing* y 
 
 El algoritmo es simple. Antes de acceder a un dato, para leerlo o escribirlo, hay que obtener el lock. Hay variantes: se puede obtener la primera vez que se va a leer o escribir el valor, o, si uno puede preescanear todo lo que va a necesitar, pedirlos todos juntos al principio. Eso no cambia el algoritmo. Lo importante es otra cosa: cuando se libera uno, ya no se puede pedir ningún lock nuevo. El primero que se libera hace entrar en la fase de liberación, y a partir de ahí no se puede pedir otro.
 
-Hay varias versiones de en qué momento exactamente hacer esto. En todos los ejemplos vamos a usar una que tiene dos nombres: two-phase locking riguroso, o *strict strong two-phase locking*. La secuencia es begin de la transacción, growing, commit o abort, y solo entonces shrinking.
+Hay varias versiones de en qué momento exactamente hacer esto. En todos los ejemplos vamos a usar una que tiene dos nombres: two-phase locking riguroso, o *strong strict two-phase locking*. La secuencia es begin de la transacción, growing, commit o abort, y solo entonces shrinking.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-10/fases-del-2pl-riguroso.svg' | relative_url }}" alt="Las fases del 2PL riguroso">
@@ -55,7 +55,7 @@ Hay varias versiones de en qué momento exactamente hacer esto. En todos los eje
   </figcaption>
 </figure>
 
-Eso es lo que define esta variante y lo que garantiza serializabilidad fuerte: liberar los locks siempre después de los commits. Si se liberan antes del commit, alguien puede leer valores antes de tiempo. Está probado matemáticamente que así se garantiza serializabilidad. Y conviene ser precisos sobre el aporte de Gray, porque inventar el algoritmo no tiene tanto misterio: pedimos primero todos los locks y después los liberamos todos juntos. El aporte es haber demostrado que así se garantiza la serializabilidad que definimos. En el paper arman un grafo de precedencia, muestran que no tiene ciclos, y eso garantiza ejecuciones serializables.
+Eso es lo que define esta variante y lo que garantiza serializabilidad estricta: liberar los locks siempre después de los commits. Si se liberan antes del commit, alguien puede leer valores antes de tiempo. Está probado matemáticamente que así se garantiza serializabilidad. Y conviene ser precisos sobre el aporte de Gray, porque inventar el algoritmo no tiene tanto misterio: pedimos primero todos los locks y después los liberamos todos juntos. El aporte es haber demostrado que así se garantiza la serializabilidad que definimos. En el paper arman un grafo de precedencia, muestran que no tiene ciclos, y eso garantiza ejecuciones serializables.
 
 Obtener los locks así, obviamente, puede producir deadlocks: si dos transacciones piden locks cruzados, se bloquea todo. Las formas de romperlos también se ven en Programación Concurrente, y seguramente ahí se explicó mejor, con las consecuencias de cada variante y qué pasa si se libera antes de los commits. No vamos a profundizar porque excede el tema de la clase.
 
