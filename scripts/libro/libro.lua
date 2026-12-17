@@ -233,6 +233,7 @@ local PIE_ABAJO_PAPEL_ES = {
   },
 }
 local PIE_ABAJO_EN = {
+  ["Logical jobs and physical nodes"] = true,                 -- lecture 2
 }
 local PIE_ABAJO_PAPEL_EN = {
   ["8x10"] = {

@@ -2,7 +2,7 @@
 title: "1. Motivation for a distributed file system"
 parent: "Lecture 4 — Google File System"
 nav_order: 1
-traducido_de: cbf74fb
+traducido_de: 10b4ea9
 ---
 
 # 1. Motivation for a distributed file system
@@ -19,7 +19,7 @@ We are going to study GFS. It's not the easiest of the storage systems, but it's
 
 Now, why not use an ordinary file system instead of building a distributed one? The answer lies in the requirements Google's engineers had.
 
-One of the most basic was a global file system, in the sense of global and in the sense of convenient: being able to share files without having to specify the machine, without worrying about which machine something was on. Inside, it's going to matter where each fragment of data is, but they wanted to abstract that away.
+One of the most basic was a global file system, in the sense of reachable from any machine and in the sense of convenient to use: being able to share files without having to specify the machine, without worrying about which machine something was on. Inside, it's going to matter where each fragment of data is, but they wanted to abstract that away.
 
 One characteristic of those files—the ones they were going to produce with MapReduce and some other tool they had—is that they were going to be very large. The paper talks about several gigabytes. Today that may seem like little, but in the early 2000s files of that order were enormous. Since it had to support that size, the file system necessarily had to be scalable, and if possible horizontally: throw more machines at the problem and have the problem solved.
 

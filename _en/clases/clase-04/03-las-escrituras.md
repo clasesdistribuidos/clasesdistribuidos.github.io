@@ -2,7 +2,7 @@
 title: "3. Writes"
 parent: "Lecture 4 — Google File System"
 nav_order: 3
-traducido_de: 712e2ce
+traducido_de: 10b4ea9
 ---
 
 # 3. Writes
@@ -97,6 +97,6 @@ It's worth pausing on a role of the primary that the figure doesn't draw. Potent
 
 The order it chooses doesn't matter so much; what matters is that it be a well-defined order, decided in a single place. It assigns each request a serial number and sends it to the secondaries, which apply everything in the same order as the primary. That settles the consistency problem of the anti-pattern.
 
-Step six, the replies, has two outcomes: if all the replicas reply okay, the client gets an okay; if any replies with an error, the client gets an error. With that error begins what comes next.
+Steps six and seven are the replies: in six the secondaries reply to the primary, and in seven the primary replies to the client. That last one has two outcomes: if all the replicas replied okay, the client gets an okay; if any replied with an error, the client gets an error. With that error begins what comes next.
 
 ---

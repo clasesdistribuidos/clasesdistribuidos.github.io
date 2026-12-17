@@ -8,8 +8,9 @@ El libro es solo la teoría: las clases, sin las prácticas y sin partes.
     LIBRO_IDIOMA=en python3 prep.py RUTA_AL_REPO > libro.md   # la traducción
 
 En inglés lee _en/clases/ en vez de _clases/, el título y el subtítulo de
-_en/libro.yml, y cada figura SVG de _en/assets/ en vez de assets/ (las fotos y
-las capturas, que no tienen texto, son las mismas). Ver _en/LEEME.md.
+_en/libro.yml, y cada figura de _en/assets/ en vez de assets/ si está ahí: los
+SVG traducidos y alguna captura recortada; las fotos son las mismas. Ver
+_en/LEEME.md.
 
 Mapeo:
   portada de clase (index.md, title)   -> "# Título"        (\\chapter)
@@ -77,12 +78,14 @@ def figure_to_md(m):
     if src:
         path = src.group(1).lstrip('/')
         attrs = ""
-        if path.endswith('.svg') and IDIOMA == "en":
-            # La figura con los rótulos traducidos. Si no está, queda la de
-            # castellano y se avisa: el libro sale igual, mezclado.
+        if IDIOMA == "en":
+            # La figura con los rótulos traducidos, o la captura recortada sin
+            # el texto en castellano. Si un SVG no está, queda el de castellano
+            # y se avisa: el libro sale igual, mezclado. Las fotos y las demás
+            # capturas no tienen texto en castellano y son las de assets/.
             if (ROOT / "_en" / path).exists():
                 path = "_en/" + path
-            else:
+            elif path.endswith('.svg'):
                 print(f"prep.py: sin traducir, {path}", file=sys.stderr)
         if path.endswith('.svg'):
             # El ancho del dibujo TikZ en bp, el del viewBox: el width del SVG

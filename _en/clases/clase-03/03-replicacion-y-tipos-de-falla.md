@@ -2,7 +2,7 @@
 title: "3. Replication and failure types"
 parent: "Lecture 3 — Replication and sharding"
 nav_order: 3
-traducido_de: 0e7ae44
+traducido_de: 10b4ea9
 ---
 
 # 3. Replication and failure types
@@ -43,7 +43,7 @@ There's something that resembles it and isn't the same. If the system responds w
 
 The machine stopping working is easy to picture: the disk burned out or the power went out, and in the drawing it gets a cross over it. The network partition is the truly problematic one. Suppose the connection to a data center breaks: a cable, a switch. From a client on this side there's no way of knowing whether what failed is the network or the machine. That's why we group both cases together: the other side didn't respond, and we have to do something.
 
-The problem we're left with, then, is how we maintain replicas if we don't know whether the other side is up. It's the interesting problem, and we're going to give it a lot of attention when we get to Raft, which exists precisely for that. There's an even more awkward case, even with a heartbeat: one part of the network gets out of sync and the other doesn't.
+The problem we're left with, then, is how we maintain replicas if we don't know whether the other side is up. It's the interesting problem, and we're going to give it a lot of attention when we get to Raft, which exists precisely for that. There's an even more awkward case, even with a heartbeat: the network gets only partly partitioned, and a machine keeps seeing some of the others and stops seeing the rest.
 
 All this is in contrast to the other kind of problem. If there are bugs in the implementations—if a machine, when replicating, stores x = 2 instead of x = 1—there's not much we can do. These are machines that don't follow the protocol, or even a malicious machine trying to deceive us, because they don't all have to be ours. Those are called Byzantine failures, and there are other techniques for them, covered in a separate lecture.
 

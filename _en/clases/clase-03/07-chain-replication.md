@@ -2,7 +2,7 @@
 title: "7. Chain replication"
 parent: "Lecture 3 — Replication and sharding"
 nav_order: 7
-traducido_de: 712e2ce
+traducido_de: 10b4ea9
 ---
 
 # 7. Chain replication
@@ -45,7 +45,7 @@ The other benefit isn't surprising, but it's of great importance: this system is
 
 The reason lies in the acknowledgment: the write is confirmed and secured only when that ack arrives. If the system, seen as a box, replies with an acknowledgment to a client and is strongly consistent, any later read has to see what that client wrote. Hence the rule: if another client shows up that only wants to read, it has to read from the tail, at least in the basic version of this scheme.
 
-And what if it reads from a node in the middle? It might read something that isn't confirmed yet, that will eventually finish propagating or that maybe never arrives at all. The case that illustrates it: the client sends the read to the head, the head replies with a value, but fails immediately afterward and never gets to send it to the next link. That piece of data was seen only by that client and nobody else is ever going to see it. In fact, the one who had sent the original write is going to get an error, because it's never going to receive the acknowledgment, and will probably do a retry; and yet the second client read a piece of data that has no backing anywhere.
+And what if it reads from a node that isn't the tail? It might read something that isn't confirmed yet, that will eventually finish propagating or that maybe never arrives at all. The case that illustrates it: the client sends the read to the head, the head replies with a value, but fails immediately afterward and never gets to send it to the next link. That piece of data was seen only by that client and nobody else is ever going to see it. In fact, the one who had sent the original write is going to get an error, because it's never going to receive the acknowledgment, and will probably do a retry; and yet the second client read a piece of data that has no backing anywhere.
 
 That can't happen reading from the tail: if the data has already gone through the head and through all the intermediate ones, it's replicated on all the nodes, confirmed, committed. Reading from the tail, the client always gets the most up-to-date version. And that didn't happen in the earlier systems: in primary-backup there was no coordination between the primary and the backups, and if the primary failed the whole scheme was compromised. In that sense, this is considerably more fault tolerant.
 

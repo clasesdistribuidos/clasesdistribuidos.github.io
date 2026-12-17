@@ -47,7 +47,10 @@ python3 scripts/render_figuras.py --clase 1 --idioma en --figura rpc-stubs --png
 ```
 
 y el SVG va a `_en/assets/clase-NN/`. Las fotos y las capturas no tienen
-texto propio y se usan las de `assets/`.
+texto propio y se usan las de `assets/`, salvo una captura que trae texto en
+castellano: esa va recortada, con el mismo nombre, en `_en/assets/clase-NN/`
+(hoy, `tweet-jeff-dean.jpg`, sin la traducción que tenía al lado), y `prep.py`
+la prefiere a la de `assets/`.
 
 ## El libro
 

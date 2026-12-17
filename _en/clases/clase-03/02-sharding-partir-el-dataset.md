@@ -2,7 +2,7 @@
 title: "2. Sharding"
 parent: "Lecture 3 — Replication and sharding"
 nav_order: 2
-traducido_de: 0e7ae44
+traducido_de: 10b4ea9
 ---
 
 # 2. Sharding
@@ -47,7 +47,7 @@ And there's field experience behind this; it isn't just a theoretical argument. 
 
 We're also going to see that in several of these systems—especially the ones that aren't fully relational—failure recovery is faster and easier to implement: many restore themselves much faster than a machine that goes down and needs a copy brought up. But that comes later.
 
-The name, in any case, promises more than it delivers: partial failures are a byproduct of sharding, not its goal. We already get part of the fault tolerance just by dividing the problem into fragments, but the technique par excellence for fault tolerance is replication.
+This property, in any case, promises more than it delivers: partial failures are a byproduct of sharding, not its goal. We already get part of the fault tolerance just by dividing the problem into fragments, but the technique par excellence for fault tolerance is replication.
 
 There's a third benefit left, access parallelism. A system that consumes lots of data from lots of places can access different shards simultaneously, and that gives it more responsiveness: the throughput—the amount of data per second it returns to us—is higher, simply because we parallelize access. Something like this is the strategy MapReduce uses with Google File System, which we're going to see next week.
 

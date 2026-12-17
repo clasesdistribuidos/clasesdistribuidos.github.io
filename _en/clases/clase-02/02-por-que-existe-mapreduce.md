@@ -2,7 +2,7 @@
 title: "2. Origin and programming model of MapReduce"
 parent: "Lecture 2 — MapReduce"
 nav_order: 2
-traducido_de: 44dce1f
+traducido_de: 10b4ea9
 ---
 
 # 2. Origin and programming model of MapReduce
@@ -28,7 +28,7 @@ Dean recently published, in February, a post in which he told the origin of MapR
   <img src="{{ '/assets/clase-02/tweet-jeff-dean.jpg' | relative_url }}" alt="Jeff Dean's tweet about the origin of MapReduce">
   <figcaption>
     <span class="figura-label">Figure</span>
-    Jeff Dean's post about the origin of MapReduce, with its Spanish translation alongside
+    Jeff Dean's post about the origin of MapReduce
     <span class="figura-ref">whiteboard p. 3</span>
   </figcaption>
 </figure>
@@ -36,7 +36,7 @@ Dean recently published, in February, a post in which he told the origin of MapR
 And here comes the brilliant part, the one we take for granted today: the separation between transforming and aggregating seems natural to us because we learned it ready-made, but someone had to come up with it. They realized that many of those algorithms had the same shape: mathematically, always a transformation and an aggregation. And the more complicated ones could often be composed as a chain of those same operations: one MapReduce could be the input of another, and with that chain numerous algorithms were built. They called the transformations mappers, and the aggregations, reducers.
 
 {: .nota }
-> The paper is explicit about this origin and provides the numbers that confirm that chaining. Its §7.1 tells how the indexing system for Google's production web search was completely rewritten to use MapReduce, and that it consists of a sequence of **between 5 and 10 MapReduce operations** chained together, in some **3,800 lines of C++**. The case that motivated the design isn't just an example from a talk: it's the system's first user.
+> The paper is explicit about this origin and provides the numbers that confirm that chaining. Its §6.1 tells how the indexing system for Google's production web search was completely rewritten to use MapReduce, and that it consists of a sequence of **between 5 and 10 MapReduce operations** chained together. And that the code got much simpler: one phase that took some **3,800 lines of C++** dropped to some **700** when written with MapReduce. The case that motivated the design isn't just an example from a talk: it's the system's first user.
 
 The hard part was something else: how it got distributed. Recognizing that an algorithm has the shape of a transformation followed by an aggregation says nothing about how to divide that work among many machines. And here is the central idea: if programmers did the easy part—in quotes—identifying that structure within their problems, the hard part could be done by a system that distributed it automatically. Because that part needed distributed systems experts, and they didn't have that many. MapReduce was a way of connecting the two groups: some write the mapper and the reducer, and the system, which the experts built just once, takes care of the rest.
 
@@ -91,7 +91,7 @@ In this example the input is already files, and each one feeds a mapper: input 1
 
 Let's do it with letters, which is shorter. The first input emits (a,1) and (b,1); in a real case there would be thousands of pairs. In the second there was only the b, so it emits (b,1) once. And in the third the a appears again, the b doesn't, and the c appears: it emits (a,1) and (c,1).
 
-What the reducer has to do—and this is the most interesting part—is gather all the a's from all the mappers and send them to one reduce function; group all the b's and send them to another; and the c's to a third, even though the c appears only once. Results: a is 2, b is 2 and c is 1.
+What the system has to do—and this is the most interesting part—is gather all the a's from all the mappers and send them to one reduce function; group all the b's and send them to another; and the c's to a third, even though the c appears only once. Results: a is 2, b is 2 and c is 1.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-02/flujo-map-reduce.svg' | relative_url }}" alt="Three inputs, three maps, the grouping by key and the reduces">

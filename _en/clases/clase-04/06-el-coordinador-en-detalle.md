@@ -2,7 +2,7 @@
 title: "6. How the coordinator works"
 parent: "Lecture 4 — Google File System"
 nav_order: 6
-traducido_de: fd0070d
+traducido_de: 10b4ea9
 ---
 
 # 6. How the coordinator works
@@ -30,7 +30,7 @@ What necessarily has to be persistent is the mapping between file names and chun
 
 What isn't so obvious, and is also a design decision, is the other mapping: the one that says which machines each chunk is on. That one isn't kept on disk, and the interesting part is what that decision implies: that the authority on what each machine contains is the chunkservers themselves. When the coordinator restarts, it asks all of them which chunk handles they host and rebuilds the list on the spot. It doesn't persist it: it puts it back together every time.
 
-The last piece is a version number per chunk. It's incremented every time the coordinator picks a new primary within that group, and it serves to detect one specific situation: the chunkserver that failed and came back up two days later. When it reappears it carries a much older number, and that's enough to know it's out of date. The other replicas, the coordinator, and the clients all use it.
+The last piece is a version number per chunk. It's incremented every time the coordinator designates a primary for that chunk, not when it renews its permission, and it serves to detect one specific situation: the chunkserver that failed and came back up two days later. When it reappears it carries a much older number, and that's enough to know it's out of date. The other replicas, the coordinator, and the clients all use it.
 
 ## Leases and split brain
 
@@ -70,7 +70,7 @@ The way to avoid it is simple and basic. If the coordinator, instead of hurrying
 
 That part of the network may still be cut off, but on the favorable side of the cut a subnetwork forms with two machines and a primary, while the rest is left unable to make progress. When the connection comes back we'll have to see how things are reconciled, but in the meantime the data doesn't diverge. The client that was left on the cut-off side is going to get an error of another kind, one that tells it that server is disconnected and not to retry. That's the main function of leases.
 
-On top of that come the version numbers. Every time a primary is chosen or renewed the number is incremented, and the clients can use it to know whether they're talking to an out-of-date machine: they receive from the coordinator the list of machines and the current number, and if one later answers with an older number, they ignore it. The same number coordinates the machines among themselves: if one connects with an older number, the coordinator tells it that it's out of date and has to sync up with the rest before it can rejoin the replication group.
+On top of that come the version numbers. Every time the coordinator grants a new lease the number is incremented—renewing it doesn't change it—and the clients can use it to know whether they're talking to an out-of-date machine: they receive from the coordinator the list of machines and the current number, and if one later answers with an older number, they ignore it. The same number coordinates the machines among themselves: if one connects with an older number, the coordinator tells it that it's out of date and has to sync up with the rest before it can rejoin the replication group.
 
 This is the most confusing part of the paper: exactly how the version numbers and the errors work isn't fully clarified. But the essence can be summed up in one sentence: the lease is a mechanism against split brain, and all the coordinator has to do, if it can no longer communicate with the current primary, is wait a minute and then give the role to another machine with complete safety.
 

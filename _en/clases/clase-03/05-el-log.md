@@ -2,7 +2,7 @@
 title: "5. The log"
 parent: "Lecture 3 — Replication and sharding"
 nav_order: 5
-traducido_de: 0e7ae44
+traducido_de: 10b4ea9
 ---
 
 # 5. The log
@@ -43,19 +43,19 @@ What we're doing is distilling the essential problem of replication, and so far 
 
 It shows up, to begin with, in the database. Let's take a relational database: there we have a log in a non-distributed version, but very similar in essence to what we're going to end up seeing.
 
-Suppose we're talking about Postgres. It has many internal structures, but two are the main ones. The first are the pages, where the tables themselves are stored: all the rows end up in pages, and those pages are usually organized in some structure like a B-tree. The ones that are leaves are usually connected to each other, so what ends up forming is a B+ tree.
+Let's think of a classic database, like Oracle or SQL Server. It has many internal structures, but two are the main ones. The first are the pages, where the tables themselves are stored: all the rows end up in pages, and those pages are usually organized in some structure like a B-tree. The ones that are leaves are usually connected to each other, so what ends up forming is a B+ tree.
 
 This should feel familiar, because in the Databases course we saw that indexes were trees. And not only indexes: tables are also implemented with B+ trees. There are other ways, but B+ trees predominate because of those linked leaves: they let you walk an entire range in one go, without climbing back up the tree at every jump.
 
 Besides the pages there was another structure, a very important one: the one that took care of transactions, those all-or-nothing operations. It allowed, on the one hand, a transaction that didn't finish to be rolled back, and on the other, the state to be restored if the database was interrupted halfway. That structure was the log.
 
-A database's log has several names, and they change over time. The modern version is write-ahead log, WAL. Before, in the days of Oracle, it was also called the redo log, a name that's hardly used anymore.
+A database's log has several names, depending on the engine. The most common is write-ahead log, WAL; Oracle calls it the redo log.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-03/wal-de-postgres.svg' | relative_url }}" alt="The inside of Postgres: the pages and the WAL">
+  <img src="{{ '/assets/clase-03/wal-de-postgres.svg' | relative_url }}" alt="The inside of a database: the pages and the WAL">
   <figcaption>
     <span class="figura-label">Figure</span>
-    the Postgres WAL: on top the pages, a B+ tree, and below the WAL with an entire transaction, from begin to commit; each entry stores the initial and the final state of the page it modifies
+    the WAL of a classic database: on top the pages, a B+ tree, and below the WAL with an entire transaction, from begin to commit; each entry stores the initial and the final state of the page it modifies
     <span class="figura-ref">whiteboard p. 4 / notes p. 3</span>
   </figcaption>
 </figure>
