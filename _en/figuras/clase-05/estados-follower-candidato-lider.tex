@@ -1,0 +1,20 @@
+\input{estilo}
+% Improved: figure 4 of the Raft paper (Ongaro and Ousterhout). A node starts
+% as a follower; if its timeout expires it becomes a candidate; with the votes
+% of the majority it becomes leader. The candidate whose timeout expires again
+% starts another election, and the one that discovers a leader or a new term
+% goes back to follower, as does the leader that sees a higher term.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[estado/.style={caja, minimum width=24mm, minimum height=10mm, text height=2.2ex, text depth=0.5ex},
+    r/.style={etiq, align=center}]
+  \node[estado] (f) at (0,0) {follower};
+  \node[estado] (c) at (6.0,0) {candidate};
+  \node[estado] (l) at (12.0,0) {leader};
+  \draw[msg] (-2.6,0) -- node[r, above] {start} (f);
+  \draw[msg] ($(f.east)+(0,0.2)$) -- node[r, above] {times out,\\starts election} ($(c.west)+(0,0.2)$);
+  \draw[msg] ($(c.west)+(0,-0.2)$) -- node[r, below] {discovers the leader\\or a new term} ($(f.east)+(0,-0.2)$);
+  \draw[msg] ($(c.north)+(0.45,0)$) .. controls +(0.35,1.0) and +(-0.35,1.0) .. node[r, above] {times out,\\new election} ($(c.north)+(-0.45,0)$);
+  \draw[msg] (c) -- node[r, above] {votes from\\the majority} (l);
+  \draw[msg] ($(l.south)+(-0.3,0)$) to[bend left=22] node[r, below] {discovers a higher term} ($(f.south)+(0.3,0)$);
+\end{tikzpicture}\end{figura}
+\end{document}

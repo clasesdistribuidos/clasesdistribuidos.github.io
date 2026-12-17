@@ -1,0 +1,32 @@
+\input{estilo}
+% Improved: S1, S2 and S3 in the order of the tables, with the leader in the
+% middle. It replicates the first entry to both and the second only to S3, and
+% dies before sending it to S1: its lifeline goes on a little and ends in a
+% cross. At the bottom, the log each one ends up with; S1 is missing the
+% second entry, which goes as a ghost.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[e/.style={celda, anchor=center, minimum width=6mm, minimum height=6mm, font=\footnotesize}]
+  \foreach \x/\s in {0/1, 3/2, 6/3} {
+    \node at (\x,0.35) {\var{S}\textsubscript{\s}};
+  }
+  \node[etiq, above=9pt] at (3,0.35) {leader};
+  \draw[vida] (0,0) -- (0,-3.6); \draw[vida] (6,0) -- (6,-3.6);
+  \draw[vida] (3,0) -- (3,-2.75);
+  \node[e] (a) at (3,-0.6) {3};
+  \node[e] (b) at (0,-1.2) {3};
+  \node[e] (c) at (6,-1.2) {3};
+  \draw[msg] (a) -- (b); \draw[msg] (a) -- (c);
+  \node[e] (d) at (3,-1.9) {3};
+  \node[e] (f) at (6,-2.5) {3};
+  \draw[msg] (d) -- (f);
+  % the leader crashes: the cross at the end of its lifeline
+  \pic at (3,-2.9) {rechazo};
+  \begin{scope}[celda/.append style={minimum width=6mm, minimum height=6mm, font=\footnotesize}]
+    \node[celda] at (-0.6,-4.4) {3};
+    % the entry that didn't reach S1, as a ghost
+    \draw[dashed, draw=suave] (0,-4.4) rectangle (0.6,-3.8);
+    \tiracontorno[0.6]{l2}{(2.4,-4.4)}{3,3}
+    \tiracontorno[0.6]{l3}{(5.4,-4.4)}{3,3}
+  \end{scope}
+\end{tikzpicture}\end{figura}
+\end{document}
