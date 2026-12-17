@@ -10,7 +10,7 @@ El punto sensible es el coordinador, el mismo que ya nos había aparecido en Map
 
 Emplea dos técnicas para evitar ese desenlace. La primera ya la vimos: escribir en disco el log y los snapshots, para poder restaurar a partir de ellos.
 
-La segunda es que también implementa un esquema de primary-backup, igual que los réplica groups de los chunks, pero con una diferencia importante: es fijo, no dinámico. No hay roles que se reconfiguren sobre la marcha según qué máquinas sigan en funcionamiento. Hay un coordinador y un coordinador backup, y son siempre esos dos. El backup tiene todas las estructuras que acabamos de recorrer y también el log; y lo que hace el principal es enviarle ese log por la red, para que del otro lado se aplique lo mismo.
+La segunda es que también implementa un esquema de primary-backup, igual que los replica groups de los chunks, pero con una diferencia importante: es fijo, no dinámico. No hay roles que se reconfiguren sobre la marcha según qué máquinas sigan en funcionamiento. Hay un coordinador y un coordinador backup, y son siempre esos dos. El backup tiene todas las estructuras que acabamos de recorrer y también el log; y lo que hace el principal es enviarle ese log por la red, para que del otro lado se aplique lo mismo.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-04/coordinador-y-backup.svg' | relative_url }}" alt="El coordinador y su backup en standby">
