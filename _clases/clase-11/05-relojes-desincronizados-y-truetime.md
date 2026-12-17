@@ -45,12 +45,12 @@ Pero esta máquina está atrasada y tiene timestamp 5. Aunque la lectura se ejec
   <img src="{{ '/assets/clase-11/lector-atrasado.svg' | relative_url }}" alt="Lector atrasado: T3 en el timestamp 5 lee el valor de T1">
   <figcaption>
     <span class="figura-label">Figura</span>
-    Un lector con el reloj atrasado: T3 lee en el 5, así que ve la escritura de T1, del 0, y no la de T2, del 10, aunque en tiempo real llegó después de las dos
+    un lector con el reloj atrasado: T3 lee en el 5, así que ve la escritura de T1, del 0, y no la de T2, del 10, aunque en tiempo real llegó después de las dos
     <span class="figura-ref">notas pág. 5 / pizarra pág. 5</span>
   </figcaption>
 </figure>
 
-¿Cómo se soluciona? Hay que sincronizar relojes. Y el problema es que es imposible, como hablamos en la clase de Lamport: no es físicamente posible sincronizar exactamente los relojes, siempre queda una diferencia que no podemos obtener. Vale la pena repensar esa clase con esto en la cabeza, porque todo lo anterior se basa en relojes perfectamente sincronizados, y no lo están.
+¿Cómo se soluciona? Hay que sincronizar relojes. Y el problema es que es imposible, como hablamos en la clase de Lamport: no es físicamente posible sincronizar exactamente los relojes, siempre queda una diferencia que no podemos eliminar. Vale la pena repensar esa clase con esto en la cabeza, porque todo lo anterior se basa en relojes perfectamente sincronizados, y no lo están.
 
 ## TrueTime
 
@@ -68,7 +68,7 @@ Hay dos primitivas más en el paper. Una es `after`, que recibe otro tiempo y de
   <img src="{{ '/assets/clase-11/tt-after.svg' | relative_url }}" alt="Dos intervalos de TrueTime que no se solapan">
   <figcaption>
     <span class="figura-label">Figura</span>
-    Si los intervalos de TT.now() de dos eventos no se solapan, el evento 2 ocurrió seguro después del 1: es lo que pregunta TT.after(latest₁)
+    si los intervalos de TT.now() de dos eventos no se solapan, el evento 2 ocurrió seguro después del 1: es lo que pregunta TT.after(latest₁)
     <span class="figura-ref">notas pág. 5 / pizarra pág. 6</span>
   </figcaption>
 </figure>
@@ -79,7 +79,7 @@ Si se solapan, en cambio, no hay seguridad. El tiempo real de cada evento está 
   <img src="{{ '/assets/clase-11/tt-after-solapado.svg' | relative_url }}" alt="Dos intervalos de TrueTime que se solapan">
   <figcaption>
     <span class="figura-label">Figura</span>
-    Si los intervalos se solapan, cualquiera de los dos eventos pudo ser el primero, y TT.after(latest₁) da falso
+    si los intervalos se solapan, cualquiera de los dos eventos pudo ser el primero, y TT.after(latest₁) da falso
     <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>
@@ -92,7 +92,7 @@ Con eso ya podemos ver por qué hacen falta relojes atómicos. Sin entrar en dem
   <img src="{{ '/assets/clase-11/arquitectura-de-truetime.svg' | relative_url }}" alt="Servidor, time master y reloj atómico o GPS">
   <figcaption>
     <span class="figura-label">Figura</span>
-    Cada servidor le pide la hora al time master cada 30 segundos y recibe un intervalo [earliest, latest]; el time master la saca de un GPS o un reloj atómico, de drift mínimo
+    cada servidor le pide la hora al time master cada 30 segundos y recibe un intervalo [earliest, latest]; el time master la saca de un GPS o un reloj atómico, de drift mínimo
     <span class="figura-ref">notas pág. 6 / pizarra pág. 6</span>
   </figcaption>
 </figure>
@@ -105,7 +105,7 @@ El mecanismo es este. Cuando hacemos un `get time`, nos devuelve un intervalo co
   <img src="{{ '/assets/clase-11/drift-local.svg' | relative_url }}" alt="El intervalo de TrueTime abriéndose entre dos get time">
   <figcaption>
     <span class="figura-label">Figura</span>
-    Entre dos get time, el servidor avanza el intervalo con su reloj de cuarzo, que puede adelantar o atrasar: el intervalo se abre hacia los dos lados, de ε ≈ 1 ms a 7 ms en 30 segundos, hasta que el próximo get time lo vuelve a cerrar
+    entre dos get time, el servidor avanza el intervalo con su reloj de cuarzo, que puede adelantar o atrasar: el intervalo se abre hacia los dos lados, de ε ≈ 1 ms a 7 ms en 30 segundos, hasta que el próximo get time lo vuelve a cerrar
     <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>
@@ -121,7 +121,7 @@ Esos 4 milisegundos son la moneda con la que vamos a pagar todo lo que viene des
   <img src="{{ '/assets/clase-11/diente-de-sierra.svg' | relative_url }}" alt="La incertidumbre de TrueTime como diente de sierra de 1 a 7 milisegundos">
   <figcaption>
     <span class="figura-label">Figura</span>
-    La incertidumbre ε en el tiempo: crece de 1 a 7 ms entre dos get time y vuelve a caer con cada uno, así que casi siempre ronda los 4 ms
+    la incertidumbre ε en el tiempo: crece de 1 a 7 ms entre dos get time y vuelve a caer con cada uno, así que casi siempre ronda los 4 ms
     <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>
