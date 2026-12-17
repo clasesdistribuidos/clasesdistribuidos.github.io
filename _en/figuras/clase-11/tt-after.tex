@@ -1,0 +1,25 @@
+\input{estilo}
+% The idea of the paragraph: if the TrueTime intervals of two events don't
+% overlap, the second one definitely happened after. TT.after is how the API
+% asks it. The whiteboard labeled earliest, TT.latest and t.earliest; here each
+% interval is the TT.now() of an event. The overlapping case goes separately,
+% in tt-after-solapado.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \newcommand\intervalo[6][0.5]{% [pos], y, x0, x1, label, name
+    \draw[intervalo, draw=segundo] (#3,#2) -- (#4,#2) node[pos=#1, above=3pt, etiq, text=segundo] (#6) {#5};
+    \node[cod, text=segundo, below=4pt] at (#3,#2) {earliest};
+    \node[cod, text=segundo, below=4pt] at (#4,#2) {latest};}
+  % they don't overlap
+  \intervalo{1.2}{0}{3.4}{\texttt{TT.now()} of event 1}{e1}
+  \intervalo{0}{4.6}{8.0}{\texttt{TT.now()} of event 2}{e2}
+  \draw[densely dotted, draw=suave, line width=0.5pt] (3.4,0.75) -- (3.4,-0.75);
+  \draw[densely dotted, draw=suave, line width=0.5pt] (4.6,-0.45) -- (4.6,-0.75);
+  \draw[llave=4pt, draw=segundo] (4.6,-0.8) -- (3.4,-0.8);
+  \pic[scale=0.75] at (2.0,-1.6) {ok};
+  \node[text=segundo, anchor=west, align=left] at (2.5,-1.55)
+    {they don't overlap: event 2 definitely happened after\\[1pt]
+     {\footnotesize in the API: \texttt{TT.after(latest\textsubscript{1})} is true}};
+  \tiempo[real time]{-0.6}{9.0}{-2.5}
+\end{tikzpicture}\end{figura}
+\end{document}

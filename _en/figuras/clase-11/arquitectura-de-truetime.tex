@@ -1,0 +1,16 @@
+\input{estilo}
+% The architecture from the text: server, time master and GPS or atomic clock,
+% with the query every 30 s and the interval that comes back. The whiteboard had
+% two intervals without numbers underneath; the widening is left for
+% diente-de-sierra.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[caja, minimum width=16mm, minimum height=13mm, align=center] (s) at (0,0) {server\\\var{S}\textsubscript{1}};
+  \node[caja, minimum width=22mm, minimum height=13mm, align=center] (tm) at (5.0,0) {time\\master};
+  \node[caja, minimum width=26mm, minimum height=13mm, align=center] (gps) at (9.4,0) {GPS or\\atomic clock};
+  \node[etiq, text=suave, anchor=north] at (gps.south) {minimal drift};
+  \draw[msg] ($(s.east)+(0,0.3)$) -- node[etiq, above] {get time, every 30 \unid{s}} ($(tm.west)+(0,0.3)$);
+  \draw[respuesta] ($(tm.west)+(0,-0.3)$) -- node[etiq, below] {[\var{earliest}, \var{latest}]} ($(s.east)+(0,-0.3)$);
+  \draw (tm.east) -- (gps.west);
+\end{tikzpicture}\end{figura}
+\end{document}

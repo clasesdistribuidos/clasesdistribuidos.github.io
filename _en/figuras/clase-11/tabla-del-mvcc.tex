@@ -1,0 +1,27 @@
+\input{estilo}
+% Only what the system stores: the (key, timestamp) pair as the index and the
+% value apart, with the two versions of y. The read at 11, which on the
+% whiteboard goes on the side, is drawn separately in lectura-en-el-mvcc. These
+% are the same values as timestamp-ordering, where the Vy from 9 disappeared
+% when the Vy' from 12 arrived; here both stay. The whiteboard calls them v1,
+% v2 and v3.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \newcommand\val[2][]{\var{V}\textsubscript{\var{#2}}\ensuremath{#1}}
+  \matrix[tabla, column sep=8mm] (t) at (0,0) {(K, TS) & V\\ (\var{x}, 10) & \val{x}\\ (\var{y}, 9) & \val{y}\\ (\var{y}, 12) & \val[']{y}\\};
+  \filete{t}{2}
+  % the vertical rule, in the middle of the column sep: the cells of V have
+  % different widths, so it takes the x of the widest, V_y'
+  \coordinate (s) at ($(t-4-2.west)+(-0.4,0)$);
+  \draw (s |- t-1-2.north) -- (s |- t-4-2.south);
+  % what each column is
+  \node[etiq, text=suave, anchor=south] at ($(t-1-1.north)+(0,0.05)$) {index};
+  \node[etiq, text=suave, anchor=south] at ($(t-1-2.north)+(0,0.05)$) {value};
+  % the versions of y
+  % same as the rule: (y, 12) is wider than (y, 9), so the brace takes
+  % a single x, that of the widest
+  \coordinate (b) at ($(t-4-1.west)+(-0.1,0)$);
+  \draw[llave=5pt, draw=tinta] ($(b |- t-4-1.south)+(0,0.05)$) -- ($(b |- t-3-1.north)+(0,-0.05)$);
+  \node[etiq, anchor=east, align=right] at ($(b |- t-3-1.south)+(-0.35,0)$) {we keep\\several versions\\of the row};
+\end{tikzpicture}\end{figura}
+\end{document}
