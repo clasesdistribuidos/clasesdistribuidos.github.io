@@ -78,9 +78,11 @@ local AJUSTES_PAPEL_ES = {
 }
 local AJUSTES_EN = {
   ["The Titanic had fifteen watertight bulkheads"] = -2,   -- lecture 1
+  ["Eric Brewer himself later qualified that formulation"] = -4, -- lecture 8
 }
 local AJUSTES_PAPEL_EN = {
   ["8x10"] = {
+    ["Eric Brewer himself later qualified that formulation"] = false, -- lecture 8
   },
 }
 local AJUSTES = IDIOMA == "en" and AJUSTES_EN or AJUSTES_ES
@@ -235,6 +237,8 @@ local PIE_ABAJO_PAPEL_ES = {
 }
 local PIE_ABAJO_EN = {
   ["Logical jobs and physical nodes"] = true,                 -- lecture 2
+  ["The serial order by timestamps"] = true,                  -- lecture 10
+  ["Validating the timestamp at the storage node"] = true,    -- lecture 10
 }
 local PIE_ABAJO_PAPEL_EN = {
   ["8x10"] = {

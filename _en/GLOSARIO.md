@@ -252,3 +252,40 @@ la clase).
 | nodo efímero / secuencial | ephemeral / sequential node |
 | membresía de grupo | group membership |
 | dominado por lecturas | read-dominated |
+| reloj vectorial | vector clock |
+| reconciliación sintáctica / semántica | syntactic / semantic reconciliation |
+| contexto (de Dynamo) | context |
+| carrito de compras | shopping cart |
+| *always writable* | queda, en itálica |
+| replicación sin líder | leaderless replication |
+| orden parcial por clave | per-key partial order |
+| nodos virtuales | virtual nodes |
+| happens-before | happens-before, con guion; la relación es *the happens-before relation* |
+| condición del reloj | Clock Condition, con mayúsculas como Lamport |
+| tiempo físico | physical time |
+| secuenciador centralizado | centralized sequencer |
+| preference list (extendida) | (extended) preference list |
+| sloppy quorum, hinted handoff, anti-entropy | quedan |
+| árbol de Merkle / de hashes | Merkle tree / hash tree |
+| hash raíz | root hash |
+| servicio cloud / proveedor de cloud | cloud service / cloud provider |
+| aprovisionamiento / escalado | provisioning / scaling |
+| request router, storage node, partition metadata system | quedan, como en el paper de DynamoDB |
+| grupo de replicación | replication group |
+| Multi-Paxos | Multi-Paxos, con M mayúscula como el paper |
+| plano de control / de datos | control plane / data plane |
+| particiones / claves calientes | hot partitions / hot keys |
+| implementación naïve | naïve implementation |
+| camino feliz, caso feliz | happy path |
+| 2PL riguroso | rigorous 2PL; el otro nombre es *strong strict two-phase locking* |
+| fase growing / shrinking | growing / shrinking phase |
+| locks tomados | locks held |
+| orden serial | serial order |
+| serializabilidad estricta | strict serializability |
+| participante (2PC) | participant |
+| punto de no retorno | point of no return |
+| comprometido a hacer commit | bound to commit |
+| transacción trabada | stuck transaction |
+| transaction coordinator, ledger, recovery manager | quedan, como en el paper de transacciones de DynamoDB |
+| borrado lógico / físico | logical / physical deletion |
+| lectura transaccional | transactional read |
