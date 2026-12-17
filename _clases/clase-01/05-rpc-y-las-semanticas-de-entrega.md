@@ -98,7 +98,7 @@ Alguien tiene que escribir esos stubs, y si hubiera que escribirlos a mano para 
 
 ## Caso de estudio: gRPC
 
-El ejemplo concreto va a ser la forma en que lo implementa Google en el lenguaje Go, y es además lo que vamos a usar en el primer trabajo práctico. La herramienta se llama **gRPC**. Uno tiende a leer la G como la inicial de Google, que efectivamente es quien lo inventó, pero el propio proyecto se encarga de desmentirlo: la sigla se lee como *gRPC Remote Procedure Calls*, en una definición recursiva, y la G cambia de significado en cada versión que publican.
+El ejemplo concreto va a ser la forma en que lo implementa Google en el lenguaje Go. La herramienta se llama **gRPC**. Uno tiende a leer la G como la inicial de Google, que efectivamente es quien lo inventó, pero el propio proyecto se encarga de desmentirlo: la sigla se lee como *gRPC Remote Procedure Calls*, en una definición recursiva, y la G cambia de significado en cada versión que publican.
 
 {: .nota }
 > El repositorio del proyecto mantiene el archivo `doc/g_stands_for.md` con la lista completa: en la versión 1.0 la G era por *gRPC*, en la 1.1 por *good*, en la 1.2 por *green*, en la 1.3 por *gentle*, y así sucesivamente.
@@ -210,7 +210,7 @@ Por qué se llama así merece un poco de cuidado, porque el nombre describe lo q
 
 Todo esto en general no es tan difícil, pero tampoco es tan automático como parece, y hay aquí una sutileza. Si la comunicación de abajo fuera UDP, la red misma podría duplicar mensajes, y podría llegar varias veces el mismo mensaje y ejecutarse varias veces, sin que nadie del lado del cliente haya reintentado nada. Por eso con UDP no se puede implementar at-most-once: aquí hay que usar TCP. Es exactamente la decisión que tomábamos al principio, cuando armábamos el socket en C y elegíamos `SOCK_STREAM` y no `SOCK_DGRAM`. Ahí parecía una flag más; aquí se ve para qué servía. Es el ejemplo que habíamos prometido de por qué el diseñador de un sistema distribuido tiene que conocer la capa de transporte, y decidirla.
 
-Sobre el gRPC que vamos a usar en el trabajo práctico, todo indica que esta es la semántica que trae por defecto: intenta mandar el pedido una vez y, a menos que uno lo configure, no hace retry automáticamente. Los retries hay que hacerlos de forma controlada. At-least-once, del otro lado, es algo que se activa.
+Sobre gRPC, todo indica que esta es la semántica que trae por defecto: intenta mandar el pedido una vez y, a menos que uno lo configure, no hace retry automáticamente. Los retries hay que hacerlos de forma controlada. At-least-once, del otro lado, es algo que se activa.
 
 {: .nota }
 > Efectivamente, en gRPC los reintentos vienen deshabilitados y se habilitan declarando una `retryPolicy` en la configuración del servicio, donde se fijan la cantidad máxima de intentos, los tiempos de espera entre uno y otro y los códigos de estado que ameritan reintentar.
