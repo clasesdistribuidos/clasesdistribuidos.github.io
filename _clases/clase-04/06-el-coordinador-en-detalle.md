@@ -29,7 +29,7 @@ Lo necesariamente persistente es el mapeo entre los file names y los chunks. Si 
 
 Lo que no es tan obvio, y también es una decisión de diseño, es el otro mapeo: el que dice en qué máquinas está cada chunk. Ese no se guarda en disco, y lo interesante está en lo que supone esa decisión: que la autoridad sobre qué contiene cada máquina son los propios chunkservers. Cuando el coordinador se reinicia, les consulta a todos qué chunk handles alojan y reconstruye la lista en el momento. No la persiste: la vuelve a armar cada vez.
 
-La última pieza es un número de versión por chunk. Se incrementa cada vez que el coordinador elige un nuevo primary dentro de ese grupo, y sirve para detectar una situación concreta: la del chunkserver que falló y volvió a levantarse dos días después. Cuando reaparece trae un número muy anterior, y con eso alcanza para saber que quedó desactualizado. Lo usan las otras réplicas, el coordinador y los clientes.
+La última pieza es un número de versión por chunk. Se incrementa cada vez que el coordinador designa un primary para ese chunk, no cuando le renueva el permiso, y sirve para detectar una situación concreta: la del chunkserver que falló y volvió a levantarse dos días después. Cuando reaparece trae un número muy anterior, y con eso alcanza para saber que quedó desactualizado. Lo usan las otras réplicas, el coordinador y los clientes.
 
 ## Leases y split brain
 
@@ -69,7 +69,7 @@ La forma de evitarlo es simple y básica. Si el coordinador, en vez de apurarse,
 
 Quizá esa parte de la red siga interrumpida, pero del lado favorable del corte se conforma una subred con dos máquinas y un primary, mientras el resto queda sin avanzar. Cuando la conexión se restablezca habrá que ver cómo se reconcilian las cosas, pero mientras tanto los datos no divergen. El cliente que quedó del lado cortado va a recibir un error de otro tipo, que le dice que ese servidor está desconectado y que no reintente. Esa es la función principal de los leases.
 
-A eso se le suman los números de versión. Cada vez que se elige o se renueva un primary el número se incrementa, y los clientes lo pueden usar para saber si están comunicándose con una máquina desactualizada: reciben del coordinador la lista de máquinas y el número actual, y si después una responde con un número anterior, la ignoran. El mismo número coordina a las máquinas entre sí: si una se conecta con un número anterior, el coordinador le indica que quedó desactualizada y que debe sincronizarse con el resto antes de poder reincorporarse al grupo de replicación.
+A eso se le suman los números de versión. Cada vez que el coordinador otorga un lease nuevo el número se incrementa —renovarlo no lo cambia—, y los clientes lo pueden usar para saber si están comunicándose con una máquina desactualizada: reciben del coordinador la lista de máquinas y el número actual, y si después una responde con un número anterior, la ignoran. El mismo número coordina a las máquinas entre sí: si una se conecta con un número anterior, el coordinador le indica que quedó desactualizada y que debe sincronizarse con el resto antes de poder reincorporarse al grupo de replicación.
 
 Esta es la parte más confusa del paper: cómo funcionan exactamente los números de versión y los errores no está del todo aclarado. Pero la esencia se resume en una frase: el lease es un mecanismo contra el split brain, y todo lo que tiene que hacer el coordinador, si deja de poder comunicarse con el primary actual, es esperar un minuto y después asignarle el rol a otra máquina con total seguridad.
 
