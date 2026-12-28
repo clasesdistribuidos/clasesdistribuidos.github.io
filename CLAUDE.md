@@ -22,13 +22,15 @@ renombra una clase, hay que actualizar el `parent` de todas sus secciones.
 
 **No agregar links de anterior/siguiente a mano.** `_includes/footer_custom.html`
 los genera solo, ordenando por URL. Funciona porque clases y secciones están
-numeradas con cero a la izquierda.
+numeradas con cero a la izquierda. La excepción es el prefacio, que lleva
+`apertura: true` en el front matter para ir primero.
 
 **Los borradores no se versionan.** Ver "Agregar una clase".
 
 ## Anatomía
 
 ```
+_clases/prefacio.md   el prefacio: una página suelta, antes de la clase 1
 _clases/clase-NN/
   index.md            portada de la clase   (has_children: true)
   NN-slug.md          una página por sección (parent: <título de la clase>)
