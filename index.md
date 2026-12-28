@@ -17,6 +17,7 @@ el índice lateral, o buscar cualquier término con el buscador de arriba.
 ## Clases
 
 {% assign clases = site.clases | where: "has_children", true | sort: "nav_order" %}
+- [**Prefacio**]({{ "/prefacio/" | relative_url }})
 {% for clase in clases -%}
 {%- assign secciones = site.clases | where: "parent", clase.title | sort: "nav_order" -%}
 - [**{{ clase.title }}**]({{ clase.url | relative_url }}) — {{ secciones | size }} secciones
