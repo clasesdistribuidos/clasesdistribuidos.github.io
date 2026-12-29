@@ -2,7 +2,7 @@
 title: "2. Read-write transactions: two-phase commit and locking on top of Paxos"
 parent: "Lecture 11 — Spanner"
 nav_order: 2
-traducido_de: cf4fa9e
+traducido_de: e820b11
 ---
 
 # 2. Read-write transactions: two-phase commit and locking on top of Paxos
@@ -36,10 +36,7 @@ Eventually the TC receives everyone's confirmation: it records the commit—also
 
 Up to here it's a fairly typical two-phase commit with pessimistic locking, with two oddities. One we already saw: the one that sets it in motion is the client, not the coordinator. The other is that it doesn't use an external coordinator but one of the participants, surely to save machines: there could be an external coordinator that replicates its own state with Paxos, and the system would work just the same.
 
-There's something interesting in this exchange, which serves as a review. Two-phase locking guarantees serializability. It's not linearizability, although in this case it guarantees both things—we'll get to that. Serializability was the property of transactions: even though the machines run many transactions at once and the individual operations interleave, the result has to be as if they had run one after the other. In particular, we have to be left with consistent snapshots between one transaction and the next. Why does it guarantee it? Because it's been mathematically proven; it's one of the things proven by Jim Gray, whom we were talking about last lecture.
-
-{: .nota }
-> The result was published in "The Notions of Consistency and Predicate Locks in a Database System" (Eswaran, Gray, Lorie and Traiger, 1976); Gray is one of the four authors.
+There's something interesting in this exchange, which serves as a review. Two-phase locking guarantees serializability. It's not linearizability, although in this case it guarantees both things—we'll get to that. Serializability was the property of transactions: even though the machines run many transactions at once and the individual operations interleave, the result has to be as if they had run one after the other. In particular, we have to be left with consistent snapshots between one transaction and the next. Why does it guarantee it? Because it's been mathematically proven; it was proven by Jim Gray, whom we were talking about last lecture, and his colleagues at IBM (Eswaran, Gray, Lorie and Traiger, "The Notions of Consistency and Predicate Locks in a Database System", 1976).
 
 Spanner is famous for TrueTime and the atomic clocks, but this part has none of that. It's still a fairly standard database system, just distributed. And having every state change persisted with Paxos on the replicas is what keeps two-phase commit from being unstable. Traditionally people avoided doing two-phase commit in a distributed system, because if the coordinator broke halfway through all the participants were left blocked waiting for the commit. Since here the state is replicated, if the coordinator breaks a new leader is elected, which keeps sending the messages: the algorithm doesn't block forever.
 
