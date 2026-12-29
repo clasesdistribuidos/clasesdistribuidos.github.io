@@ -17,7 +17,7 @@ nav_order: 6
 
 ## Restricción de elección
 
-La segunda de esas condiciones —votar solamente candidatos actualizados— parece una precaución menor mientras no se vea qué pasa si no está. Hacen falta, entonces, un par de ejemplos de cómo puede quedar un log después de unas cuantas fallas. El primero es el mismo que usa el curso del MIT, cuyas clases están en YouTube.
+La segunda de esas condiciones —votar solamente candidatos actualizados— parece una precaución menor mientras no se vea qué pasa si no está. Hacen falta, entonces, un par de ejemplos de cómo puede quedar un log después de unas cuantas fallas.
 
 Empecemos por el estado al que queremos llegar. Tenemos tres servidores, S1, S2 y S3, con el log de cada uno como una fila de casilleros. Recordemos la convención: el número de cada casillero no es el dato, es el término en que se escribió. S1 tiene una sola entrada, del término 3; S2 tiene dos, las dos del término 3; y S3 también tiene dos del término 3. Algo que vamos a poder demostrar más adelante y que por ahora tomamos como dado: si dos servidores tienen dos entradas del término 3, está garantizado que su contenido es el mismo. No son dos entradas cualesquiera en cada uno; son las mismas.
 
