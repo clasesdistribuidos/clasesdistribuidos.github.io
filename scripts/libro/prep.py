@@ -67,6 +67,10 @@ def figure_to_md(m):
     body = m.group(2)
     cap = FIGCAPTION.search(body)
     caption = SPAN.sub("", cap.group(1)) if cap else ""
+    # El pie es HTML: en el markdown, pandoc descartaría estas etiquetas al
+    # escribir LaTeX y se perderían la itálica y los subíndices.
+    caption = re.sub(r"</?em>", "*", caption)
+    caption = re.sub(r"</?sub>", "~", caption)
     caption = " ".join(html.unescape(caption).split())
     caption = caption[:1].upper() + caption[1:]
     tags = IMG_TAG.findall(body)

@@ -74,7 +74,6 @@ local AJUSTES_PAPEL_ES = {
     ["Los números de este pasaje —la tasa aplicada"] = { parrafos = -5, renglones = -1.5 },  -- clase 11
     ["Los tres desacoples y la figura vienen de Patrick"] = -3,           -- clase 13
     ["Las fechas. Amazon SQS estuvo disponible"] = { parrafos = 1 },      -- clase 13
-    ["La figura es la 11-3 del capítulo 11"] = { parrafos = 2 },          -- clase 13
     ["La definición del paper es recursiva y coincide"] = 12,             -- clase 14
     ["Esa figura tiene números, y conviene tenerlos"] = false,            -- clase 14
   },
@@ -85,7 +84,6 @@ local AJUSTES_EN = {
   ["The official zmq"] = -5,                                     -- lecture 13
   ["The above holds for SQS standard queues"] = { parrafos = 2 }, -- lecture 13
   ["The framing as load balancing is Martin Kleppmann"] = -5,    -- lecture 13
-  ["The figure is Figure 11-3 from Chapter 11"] = 3,             -- lecture 13
   ["The paper’s definition is recursive and matches"] = -9,      -- lecture 14
   ["That figure has numbers, and they’re worth"] = { parrafos = 2 }, -- lecture 14
   ["Anyone who goes to the paper looking for the two"] = { parrafos = -3 }, -- lecture 14
@@ -96,9 +94,7 @@ local AJUSTES_PAPEL_EN = {
     ["Eric Brewer himself later qualified that formulation"] = -4, -- lecture 8
     ["The three decouplings and the figure come from Patrick"] = -3, -- lecture 13
     ["According to the paper (section 3), that millisecond"] = false, -- lecture 11
-    ["The figure is Figure 11-3 from Chapter 11"] = { parrafos = 2 }, -- lecture 13
     ["The dates. Amazon SQS became generally"] = { parrafos = 1 }, -- lecture 13
-    ["The paper’s definition is recursive and matches"] = 12,    -- lecture 14
     ["That figure has numbers, and they’re worth"] = false,      -- lecture 14
     ["The reference is Adya, Dunagan and Wolman"] = { parrafos = 2 },        -- lecture 14
   },
@@ -262,6 +258,10 @@ local PIE_ABAJO_EN = {
   ["Option 2, a separate retry queue"] = true,                -- lecture 13
 }
 local PIE_ABAJO_PAPEL_EN = {
+  ["8x10"] = {
+    -- en su página hay tres notas, y con el pie no entran
+    ["The propagation delay of the watermark"] = true,        -- lecture 14
+  },
 }
 local PIE_ABAJO = IDIOMA == "en" and PIE_ABAJO_EN or PIE_ABAJO_ES
 local PIE_ABAJO_PAPEL = IDIOMA == "en" and PIE_ABAJO_PAPEL_EN or PIE_ABAJO_PAPEL_ES
