@@ -68,7 +68,7 @@ for i in range(10):
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Productor con ZeroMQ: se conecta al consumidor con un socket PUSH y le manda mensajes.
+Productor con ZeroMQ: se conecta a los consumidores con un socket PUSH y les reparte mensajes.
 
 Lo primero que salta a la vista es el nombre del objeto: se llama `socket`, pero no es un socket, sino que representa la cola, la caja del medio del dibujo. La diferencia con un socket de verdad está en las tres líneas de `connect`: ese único objeto está conectado a muchos lugares a la vez, un consumidor por línea. Después el productor simplemente le manda mensajes al objeto, y cada consumidor levanta su propio `socket`, que se queda escuchando.
 
@@ -131,7 +131,7 @@ Veamos cómo se espera que se use el modelo: parece obvio, pero de cerca surgen 
 Del lado derecho de la cola hay muchos consumidores haciendo `receive` constantemente, cada treinta segundos o bloqueados, según la configuración. Todos compiten por los mensajes. Cuando un productor manda un mensaje, el servicio se lo entrega al consumidor que hace su `receive` y no a los demás. Eso sirve para que los consumidores no procesen varias veces el mismo mensaje, y es exactamente lo que diferencia a este modelo de los otros dos. Lo que se consigue con esa exclusividad es un efecto de balanceo de carga: los mensajes se reparten entre los consumidores disponibles sin que nadie decida cuál va a cuál.
 
 {: .nota }
-> El encuadre como balanceo de carga es de Martin Kleppmann, *Designing Data-Intensive Applications*, O'Reilly, 2017 —el libro que en clase se identifica por el jabalí de la tapa—, en la subsección «Multiple consumers» (pp. 444-445). Ahí nombra los dos patrones y los contrasta en su figura 11-1: *load balancing*, donde «each message is delivered to *one* of the consumers», y *fan-out*, donde «each message is delivered to *all* of the consumers». Es exactamente la distinción entre el modelo de esta sección y el de publisher-subscriber.
+> El encuadre como balanceo de carga es de Martin Kleppmann, que nombra los dos patrones y los contrasta: *load balancing*, donde «each message is delivered to *one* of the consumers», y *fan-out*, donde «each message is delivered to *all* of the consumers». Es exactamente la distinción entre el modelo de esta sección y el de publisher-subscriber. Kleppmann, *Designing Data-Intensive Applications*, O'Reilly, 2017, pp. 444-445.
 
 Ahora la pregunta que aparece de inmediato, el gran tema de todo el curso: ¿qué pasa si un consumidor toma un mensaje, lo empieza a procesar y falla? No queremos que el mensaje, por haber sido consumido, haya desaparecido de la cola sin que nadie lo procese. Los sistemas lo resuelven con variaciones de la misma idea, y la de SQS se llama *visibility timeout*.
 

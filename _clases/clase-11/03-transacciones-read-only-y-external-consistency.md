@@ -18,12 +18,12 @@ Lo que se logra es snapshot isolation. Recordemos que las escrituras garantizan 
   <img src="{{ '/assets/clase-11/cinta-del-log.svg' | relative_url }}" alt="Cinta del log de transacciones con una lectura que mezcla dos transacciones">
   <figcaption>
     <span class="figura-label">Figura</span>
-    El log de transacciones como una cinta: si el read de x cae antes de TX5 y el de y después, la lectura mezcla dos estados distintos de la base
+    el log de transacciones como una cinta: si el read de x cae antes de TX5 y el de y después, la lectura mezcla dos estados distintos de la base
     <span class="figura-ref">notas pág. 2 / pizarra pág. 2</span>
   </figcaption>
 </figure>
 
-Si hacemos un `begin`, un `read` de X, un `read` de Y y un `end`, lo que no podemos hacer es leer X de un lugar del log y Y de otro. Tenemos que leer los dos del mismo snapshot. Puede ser este, el de al lado o cualquier otro, pero no una mezcla. Eso es snapshot isolation, y eso es, básicamente, una transacción read-only.
+Si hacemos un `begin`, un `read` de X, un `read` de Y y un `end`, lo que no podemos hacer es leer X de un lugar del log e Y de otro. Tenemos que leer los dos del mismo snapshot. Puede ser este, el de al lado o cualquier otro, pero no una mezcla. Eso es snapshot isolation, y eso es, básicamente, una transacción read-only.
 
 ```sql
 BEGIN
@@ -43,7 +43,7 @@ La clave es ese "antes": es antes en tiempo físico. No hay causalidad ni nada p
   <img src="{{ '/assets/clase-11/external-consistency.svg' | relative_url }}" alt="T1 escribe X y T2, que empieza después, lee X">
   <figcaption>
     <span class="figura-label">Figura</span>
-    External consistency: T1 hace commit antes de que T2 empiece, en tiempo físico, así que la lectura de T2 tiene que ver la escritura de T1
+    external consistency: T1 hace commit antes de que T2 empiece, en tiempo físico, así que la lectura de T2 tiene que ver la escritura de T1
     <span class="figura-ref">notas pág. 3 / pizarra pág. 3</span>
   </figcaption>
 </figure>
@@ -62,7 +62,7 @@ Lo que vamos a decir nosotros es que sí, que es serializable, pero que estamos 
   <img src="{{ '/assets/clase-11/serializable-no-linealizable.svg' | relative_url }}" alt="Lectura que devuelve el snapshot de T1: serializable pero no linealizable">
   <figcaption>
     <span class="figura-label">Figura</span>
-    Una lectura posterior a T1 y T2 tiene dos resultados posibles: leer lo de T1 es serializable pero no linealizable, porque lee el pasado; leer lo de T2 es las dos cosas
+    una lectura posterior a T1 y T2 tiene dos resultados posibles: leer lo de T1 es serializable pero no linealizable, porque lee el pasado; leer lo de T2 es las dos cosas
     <span class="figura-ref">notas pág. 3 / pizarra pág. 3</span>
   </figcaption>
 </figure>

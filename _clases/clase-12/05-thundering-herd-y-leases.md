@@ -114,7 +114,7 @@ Esta race condition se ve poco, y el TTL explica por qué. Es una variación de 
 
 Queda un punto, y ahí se termina de entender el mecanismo. Si el set contra una clave ausente da error, ¿no debería dar error también el caso feliz? Al fin y al cabo, el cliente que hizo el get tampoco encontró la clave. La respuesta es que, al no estar, el get la inicializa: deja puestos la clave y el lease. Imaginemos que la escritura concurrente no existe. El caso feliz es: el cliente va a la base, lee el valor y manda clave, valor y lease; y ese lease coincide con el que memcache le devolvió. La verificación es doble: ¿está la clave? Sí, quedó inicializada con el miss. ¿Está el lease y es el mismo? Sí. Coinciden las dos cosas, y solo entonces pone el valor. El problema aparecía cuando la entrada no estaba porque antes se había hecho un delete.
 
-También el lease expira. Al agregar la clave se le pone un TTL de unos milisegundos, para que la clave no quede bloqueada indefinidamente. Si el cliente obtiene el lease y falla, al cabo de un segundo o algo así se reinicia y memcache acepta a otro cliente.
+También el lease expira. Al agregar la clave se le pone un TTL corto, de unos segundos, para que la clave no quede bloqueada indefinidamente. Si el cliente obtiene el lease y falla, al cabo de esos segundos se vence y memcache acepta a otro cliente.
 
 Y hay otro caso que se resuelve del mismo modo. Si un cliente obtiene un lease, queda bloqueado, otro obtiene mientras tanto un lease nuevo, y después el primero intenta actualizar con el lease viejo, memcache ve que no coincide y lo rechaza. Optimistic locking de nuevo, la misma verificación haciendo el mismo trabajo.
 

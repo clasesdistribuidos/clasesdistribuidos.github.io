@@ -63,7 +63,7 @@ El ejemplo se parece bastante a un sistema real: TIBCO, un middleware nacido a f
 
 Esta materia estuvo mucho tiempo orientada a este tipo de sistemas: hubo una época en que cursarla era básicamente estudiar MOMs, y el programa oficial todavía tiene muchas referencias a ellos. La terminología hoy se usa poquísimo; el concepto se sigue usando, solo que con otro nombre.
 
-A la estructura que acabamos de dibujar —un servicio que le manda todo a una entidad central que lo distribuye a muchos interesados— se la llama *publisher-subscriber*, y lo que la caracteriza es justamente repartir a muchos. Más adelante la vamos a clasificar mejor y vamos a ver que no siempre es lo que queremos. Pero aquí es justo lo que buscábamos: que el NASDAQ distribuyera su información a cualquiera interesado en ella.
+A la estructura que acabamos de dibujar —un servicio que le manda todo a una entidad central que lo distribuye a muchos interesados— se la llama *publisher-subscriber*, y lo que la caracteriza es justamente repartir a muchos. Más adelante la vamos a clasificar mejor y vamos a ver que no siempre es lo que queremos. Pero aquí es justo lo que buscábamos: que el NASDAQ distribuyera su información a cualquier interesado en ella.
 
 El ejemplo es típico de los noventa, cuando los MOMs se usaban mucho para integrar sistemas distintos, y la información financiera es el caso clásico. Recapitulemos la historia. En los ochenta los sistemas distribuidos estaban dominados por los RPCs. En los noventa aparecieron los MOMs, y con ellos se puso de moda la palabra *middleware* —inventada en 1968, pero que en los noventa se convirtió en un término comercial: todo se vendía como middleware de algo.
 

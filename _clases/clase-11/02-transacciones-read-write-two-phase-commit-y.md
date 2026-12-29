@@ -12,7 +12,7 @@ Vamos primero con las read-write, y esto es en buena medida un repaso de two-pha
   <img src="{{ '/assets/clase-11/two-phase-commit.svg' | relative_url }}" alt="Diagrama de secuencia del two-phase commit entre el cliente, P1 y P2">
   <figcaption>
     <span class="figura-label">Figura</span>
-    El two-phase commit de Spanner entre el cliente y dos participantes, cada uno un grupo de Paxos: primero las lecturas, con read locks; después el cliente manda el commit con los writes, P2 se prepara, el coordinador P1 registra el commit y avisa a todos, y recién al aplicar se liberan los locks
+    el two-phase commit de Spanner entre el cliente y dos participantes, cada uno un grupo de Paxos: primero las lecturas, con read locks; después el cliente manda el commit con los writes, P2 se prepara, el coordinador P1 registra el commit y avisa a todos, y recién al aplicar se liberan los locks
     <span class="figura-ref">notas pág. 2 / pizarra pág. 2; el orden, corregido según el paper (§4.2.1)</span>
   </figcaption>
 </figure>
