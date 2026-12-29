@@ -164,8 +164,7 @@ def lecturas(root):
         principal, resto = c.get("principal"), c.get("complementarias", [])
         partes = []
         if principal:
-            partes += ["[Lectura principal]{.rotulo}", referencia(principal),
-                       principal["motivo"]]
+            partes += ["[Lectura principal]{.rotulo}", referencia(principal)]
         if resto:
             rotulo = "Lecturas complementarias" if principal else "Lecturas"
             partes += [f"[{rotulo}]{{.rotulo}}", *map(referencia, resto)]
