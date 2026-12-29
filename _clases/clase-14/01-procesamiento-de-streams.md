@@ -75,7 +75,7 @@ Hay algo que sí podríamos hacer, y es lo que hizo Spark Streaming: tomar el lo
   </figcaption>
 </figure>
 
-El principal problema es que estamos partiendo por tiempo real. Supongamos que son las ocho y hacemos lotes de un minuto. ¿Qué hacemos si nos llega un evento de las 8:05 que tendríamos que haber contado en un lote que ya iniciamos, cerramos y emitimos? Las cosas fuera de orden, y especialmente las atrasadas, son un gran problema en el micro-batching. Por ahora las salidas son pobres: si ya emitimos un valor para esa ventana, a lo sumo podemos emitir una corrección, o directamente ignorar ese data point. Spark Streaming es básicamente un sistema por lotes que hace lotes muy pequeños y ejecuta muchos seguidos, pero no es exactamente lo que queremos. Buscamos formas mejores de tratar los eventos atrasados, y en eso consiste la gran innovación de Google con este paper.
+El principal problema es que estamos partiendo por tiempo real. Supongamos que son las ocho y hacemos lotes de un minuto. ¿Qué hacemos si nos llega un evento de las 8:00:05 que tendríamos que haber contado en un lote que ya iniciamos, cerramos y emitimos? Las cosas fuera de orden, y especialmente las atrasadas, son un gran problema en el micro-batching. Por ahora las salidas son pobres: si ya emitimos un valor para esa ventana, a lo sumo podemos emitir una corrección, o directamente ignorar ese data point. Spark Streaming es básicamente un sistema por lotes que hace lotes muy pequeños y ejecuta muchos seguidos, pero no es exactamente lo que queremos. Buscamos formas mejores de tratar los eventos atrasados, y en eso consiste la gran innovación de Google con este paper.
 
 ## Esquema general de un sistema de streaming
 
