@@ -95,13 +95,10 @@ De ahí la regla práctica de dimensionamiento: conviene que haya más particion
   <img src="{{ '/assets/clase-13/figura-11-3-kleppmann.svg' | relative_url }}" alt="El productor elige la partición por la key">
   <figcaption>
     <span class="figura-label">Figura</span>
-    lo que importa de la figura 11-3 de Kleppmann, del lado del productor: hash(key) % 3 elige una de tres particiones, los eventos de un mismo usuario quedan juntos y en orden, y entre particiones no hay orden
-    <span class="figura-ref">pizarra pág. 17</span>
+    el particionado del lado del productor, adaptado de Kleppmann: hash(key) % 3 elige una de tres particiones, los eventos de un mismo usuario quedan juntos y en orden, y entre particiones no hay orden
+    <span class="figura-ref">pizarra pág. 17; adaptada de Kleppmann, DDIA fig. 11-3</span>
   </figcaption>
 </figure>
-
-{: .nota }
-> La figura es la 11-3 del capítulo 11, «Stream Processing», en la página 448 de la primera edición de Martin Kleppmann, *Designing Data-Intensive Applications*, O'Reilly, 2017 —el libro que en clase se identifica por el jabalí de la tapa, un *Indian wild boar*—. Su epígrafe es «Producers send messages by appending them to a topic-partition file, and consumers read these files sequentially».
 
 Aquí aparece la terminología que faltaba: al grupo de consumidores que se reparte las particiones de un topic se lo llama consumer group. Conceptualmente, un consumer group es una aplicación: un servicio que quiere enterarse de todas las actualizaciones de usuarios corre muchos consumidores —muchos procesos, muchas máquinas—, y todos forman un consumer group. La biblioteca de Kafka les da la sincronización para repartirse el trabajo sin pisarse.
 
