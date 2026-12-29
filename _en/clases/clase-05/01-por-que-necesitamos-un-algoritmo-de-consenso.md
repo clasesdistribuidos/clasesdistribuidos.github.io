@@ -2,7 +2,7 @@
 title: "1. Motivation for consensus algorithms"
 parent: "Lecture 5 — Raft I"
 nav_order: 1
-traducido_de: 9ee61c5
+traducido_de: 98e1cdd
 ---
 
 # 1. Motivation for consensus algorithms
@@ -60,7 +60,7 @@ There's a relaxed version that Raft doesn't provide initially, weak or eventual 
 
 ## Single point of failure and split brain
 
-There's a second problem these algorithms come to solve, and it was present in the two previous examples alike: the famous single point of failure. The MapReduce and Google File System papers call that node the master; coordinator is the name the MIT labs gave it, and that's why the two terms are used interchangeably. They name the same thing. The structure was the same in both systems: a privileged node and many subordinate nodes—chunkservers in one, workers in the other—that turned to it to query the state of the system.
+There's a second problem these algorithms come to solve, and it was present in the two previous examples alike: the famous single point of failure. The MapReduce and Google File System papers call that node the master; we've also called it the coordinator, and the two terms are used interchangeably. They name the same thing. The structure was the same in both systems: a privileged node and many subordinate nodes—chunkservers in one, workers in the other—that turned to it to query the state of the system.
 
 The problem is straightforward: that node was one machine, and if it died, the whole system died. How do you avoid it? By having several instead of one. It's solved with replication.
 

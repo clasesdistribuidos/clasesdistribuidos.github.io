@@ -2,7 +2,7 @@
 title: "5. Leader election in Raft"
 parent: "Lecture 5 — Raft I"
 nav_order: 5
-traducido_de: 9ee61c5
+traducido_de: 98e1cdd
 ---
 
 # 5. Leader election in Raft
@@ -110,10 +110,10 @@ The result is the one we were after: each server falls at a different moment, on
   </figcaption>
 </figure>
 
-That minimum has a design constraint: it has to be set so that the heartbeat comes well before it. With the values the MIT Raft lab asks for, the leader sends ten heartbeats per second, one every hundred milliseconds, and the minimum election timeout is three hundred: a follower has to miss three heartbeats in a row before it ventures to run, and with a minimum of six hundred, six. That margin of three to six heartbeats is the slack, and you can see what happens if it's reduced: if the most delayed heartbeat lands on the timeout, the system is going to spend all its time assuming something failed and trying to elect a new leader. It'll work, but it won't be able to make progress, permanently busy electing. You can see it clearly in the animation: the messages were clearly more frequent than the timeout, and you had to block several in a row for the shortest one to expire.
+That minimum has a design constraint: it has to be set so that the heartbeat comes well before it. Suppose the leader sends ten heartbeats per second, one every hundred milliseconds, and the minimum election timeout is three hundred: a follower has to miss three heartbeats in a row before it ventures to run, and with a minimum of six hundred, six. That margin of three to six heartbeats is the slack, and you can see what happens if it's reduced: if the most delayed heartbeat lands on the timeout, the system is going to spend all its time assuming something failed and trying to elect a new leader. It'll work, but it won't be able to make progress, permanently busy electing. You can see it clearly in the animation: the messages were clearly more frequent than the timeout, and you had to block several in a row for the shortest one to expire.
 
 {: .nota }
-> The paper recommends election timeouts of 150 to 300 ms. The MIT Raft lab explicitly asks for values larger than those, because its tester limits heartbeats to ten per second, and that's where the three hundred to six hundred milliseconds come from.
+> The paper recommends election timeouts of 150 to 300 ms. The three hundred to six hundred milliseconds in the example are larger because the interval between heartbeats is too: with one every hundred milliseconds, a timeout of 150 would expire after missing just one.
 
 With this, figure 5 of the paper, the one with the terms, which until now was just a drawing of rectangles, makes a lot more sense. It shows the succession of terms, and within each one two stretches of different color: one for election and one for normal operation. If the system works well forever, it stays in normal operation indefinitely: there's no term of office that expires. But if the leader dies or gets partitioned, a new election takes place and the system keeps moving forward in the next term. And there's a term there in which no leader emerged, so it's skipped and the election is redone in the next one.
 
@@ -121,7 +121,7 @@ A natural question comes up about the cost: if the timeout has to be short, isn'
 
 The framing is what's misleading, because this isn't an internet network. Those nodes are inside Amazon's own network, in data centers connected by Amazon's own optical fiber: a private network—albeit a distant one—of several gigabits per second. And besides, AppendEntries, especially heartbeats, are messages of a couple of bytes. The network is very fast, and that's what lets the system restore itself quickly.
 
-The trade-off of the parameter is direct: the longer the election timeout, the longer the system takes to restore itself. If the timeout were ten seconds, the system would be down for ten seconds; against that, the three hundred to six hundred milliseconds used in practice are between seventeen and thirty-three times less. Under a very high load of requests you might see a small spike in the graphs, but it restores itself right away. And there's an additional reason for everything to be short: the more the logs diverge, the harder it is to reconcile them afterward.
+The trade-off of the parameter is direct: the longer the election timeout, the longer the system takes to restore itself. If the timeout were ten seconds, the system would be down for ten seconds; against that, the three hundred to six hundred milliseconds in the example are between seventeen and thirty-three times less. Under a very high load of requests you might see a small spike in the graphs, but it restores itself right away. And there's an additional reason for everything to be short: the more the logs diverge, the harder it is to reconcile them afterward.
 
 ## The follower's voting rules
 
