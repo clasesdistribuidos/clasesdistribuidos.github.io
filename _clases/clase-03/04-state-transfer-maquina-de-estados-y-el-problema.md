@@ -59,7 +59,7 @@ Agreguemos el segundo, que interviene con la operación dos. Cada cliente le env
   </figcaption>
 </figure>
 
-De modo que si no tomamos precauciones, por default el orden no se respeta nunca, y la replicación no funciona. De hecho, todo el esfuerzo de esta clase va a estar dirigido a que esas operaciones lleguen en orden: básicamente todo lo que hace Raft —el del trabajo práctico— es lograr eso. La única excepción sería que lo único que hiciéramos fuese sumar; en cuanto agregamos operaciones no conmutativas, el problema se manifiesta.
+De modo que si no tomamos precauciones, por default el orden no se respeta nunca, y la replicación no funciona. De hecho, todo el esfuerzo de esta clase va a estar dirigido a que esas operaciones lleguen en orden: básicamente todo lo que hace Raft es lograr eso. La única excepción sería que lo único que hiciéramos fuese sumar; en cuanto agregamos operaciones no conmutativas, el problema se manifiesta.
 
 El problema tiene nombre. Garantizar el orden es una variación de lo que vamos a ver como problema de consenso; de hecho es *el* gran problema de consenso: decidir cuál es la siguiente operación, la parte difícil de toda replicación. Si replicamos por máquina de estados y no por snapshot —que es lo que hace la mayoría—, ¿cómo decidimos el orden? Eso es lo que hace difícil a la replicación, en contraposición con el sharding, donde este problema no existe: allí las dificultades aparecen cuando queremos hacer transacciones que tocan varios shards a la vez.
 

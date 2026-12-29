@@ -106,7 +106,7 @@ La consecuencia es directa. El `set` del cliente 1 da error, porque manda `V1` c
   </figcaption>
 </figure>
 
-Verificar ese lease es prácticamente lo mismo que vimos con Zookeeper en la clase 7. Tratamos de setear un valor y verificamos, de paso, que nada haya cambiado mientras tanto; el lease hace las veces de la versión del optimistic locking. Al no encontrarla, la operación tira un error de concurrencia, que es exactamente lo que queríamos: los threads se combinaron mal, y el sistema se da cuenta.
+Verificar ese lease es prácticamente lo mismo que vimos con ZooKeeper en la clase 7. Tratamos de setear un valor y verificamos, de paso, que nada haya cambiado mientras tanto; el lease hace las veces de la versión del optimistic locking. Al no encontrarla, la operación tira un error de concurrencia, que es exactamente lo que queríamos: los threads se combinaron mal, y el sistema se da cuenta.
 
 memcached ofrece operaciones de este tipo, llamadas CAS, por *check-and-set*: `gets` devuelve el valor junto con un identificador de versión, y `cas` solo escribe si ese identificador no cambió; si cambió, da error. El lease de Facebook cumple el mismo papel que ese identificador.
 

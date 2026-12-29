@@ -1,16 +1,16 @@
 ---
 title: "1. Lecturas desde los followers"
-parent: "Clase 7 — Linealizabilidad y Zookeeper"
+parent: "Clase 7 — Linealizabilidad y ZooKeeper"
 nav_order: 1
 ---
 
 # 1. Lecturas desde los followers
 
-Hoy vamos a hablar de consistencia y, en particular, de la conocida consistencia eventual, un término que ganó difusión a partir de la aparición de las bases NoSQL. La razón de traerlo ahora es que no constituye un tema separado de lo que venimos viendo: se manifiesta de manera muy concreta si uno lee de cierta forma en un cluster de Raft, y también en Zookeeper, el tema principal de esta clase.
+Hoy vamos a hablar de consistencia y, en particular, de la conocida consistencia eventual, un término que ganó difusión a partir de la aparición de las bases NoSQL. La razón de traerlo ahora es que no constituye un tema separado de lo que venimos viendo: se manifiesta de manera muy concreta si uno lee de cierta forma en un cluster de Raft, y también en ZooKeeper, el tema principal de esta clase.
 
 El punto de partida ya está asentado: después de unas tres horas dedicadas a la importancia de escribir siempre en el líder, sabemos que una escritura no tiene sentido en un nodo que no lo es. Lo que no discutimos tanto, aunque el paper lo menciona, es qué ocurre si de todos modos le enviamos un request de escritura a un follower. El paper es preciso: el nodo lo rechaza y le devuelve al cliente la información del líder más reciente del que tenga noticias, y el cliente reintenta contra ese. No reenvía el pedido; indica a quién había que dirigirse. Eso explica por qué consultar a cualquier follower es una buena forma de averiguar quién es el líder: la dirección del líder viaja en cada `AppendEntries`. Y si hay una partición y estamos del lado de la minoría, la operación no va a funcionar: el escritor siempre tiene que alcanzar al líder, de modo que obtendremos un error y lo intentaremos nuevamente cuando la red se restablezca.
 
-Con las lecturas la situación es distinta. O, más precisamente: en principio no era distinta, porque también deberían pasar por el líder, pero existe la tentación de leer de los followers. ¿Por qué? Porque hay varios sistemas —y Zookeeper es uno de ellos— donde las lecturas y las escrituras no están balanceadas: casi siempre hay muchas más lecturas. Y si tenemos un cluster de cinco máquinas, o de siete, sería deseable aprovechar la capacidad de todas; no solamente obtener más disponibilidad, sino más throughput de lecturas. Con todo el tráfico pasando por el líder no ganamos nada al agregar máquinas, porque siempre persiste el mismo cuello de botella. Pero podríamos leer de los followers: veamos qué ocurriría.
+Con las lecturas la situación es distinta. O, más precisamente: en principio no era distinta, porque también deberían pasar por el líder, pero existe la tentación de leer de los followers. ¿Por qué? Porque hay varios sistemas —y ZooKeeper es uno de ellos— donde las lecturas y las escrituras no están balanceadas: casi siempre hay muchas más lecturas. Y si tenemos un cluster de cinco máquinas, o de siete, sería deseable aprovechar la capacidad de todas; no solamente obtener más disponibilidad, sino más throughput de lecturas. Con todo el tráfico pasando por el líder no ganamos nada al agregar máquinas, porque siempre persiste el mismo cuello de botella. Pero podríamos leer de los followers: veamos qué ocurriría.
 
 Hagamos algunos diagramas. Supongamos un cliente, un líder y dos followers, los tres servidores comenzando con `x = 0`. El cliente envía una escritura, que necesariamente llega al líder: la anotamos como siempre, `Wx1`. El líder realiza —y sirve de repaso— un `AppendEntries` con ese comando a un follower y también al otro. Supongamos que el primero ya respondió, y que luego el líder le envía el otro `AppendEntries` al segundo, que eventualmente también responde.
 

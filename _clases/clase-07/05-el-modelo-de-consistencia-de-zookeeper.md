@@ -1,10 +1,10 @@
 ---
-title: "5. Modelo de consistencia de Zookeeper"
-parent: "Clase 7 — Linealizabilidad y Zookeeper"
+title: "5. Modelo de consistencia de ZooKeeper"
+parent: "Clase 7 — Linealizabilidad y ZooKeeper"
 nav_order: 5
 ---
 
-# 5. Modelo de consistencia de Zookeeper
+# 5. Modelo de consistencia de ZooKeeper
 {: .no_toc }
 
 <details open markdown="block">
@@ -17,7 +17,7 @@ nav_order: 5
 
 ## Garantías de consistencia
 
-Descartar la linealizabilidad no puede significar quedarse sin ninguna restricción: alguna debe existir. El modelo de Zookeeper es una combinación de consistencia fuerte con consistencia no fuerte, lo cual dificulta el razonamiento y la implementación, pero es exactamente eso lo que proporciona más performance. Resulta mucho más sencillo saber que un sistema es simplemente de consistencia eventual —que a veces leeremos datos desactualizados y a veces no, como DynamoDB—, y muchísimo más sencillo saber que es linealizable. Aquí debemos razonar con más cuidado si lo que construimos va a funcionar.
+Descartar la linealizabilidad no puede significar quedarse sin ninguna restricción: alguna debe existir. El modelo de ZooKeeper es una combinación de consistencia fuerte con consistencia no fuerte, lo cual dificulta el razonamiento y la implementación, pero es exactamente eso lo que proporciona más performance. Resulta mucho más sencillo saber que un sistema es simplemente de consistencia eventual —que a veces leeremos datos desactualizados y a veces no, como DynamoDB—, y muchísimo más sencillo saber que es linealizable. Aquí debemos razonar con más cuidado si lo que construimos va a funcionar.
 
 El paper plantea dos requerimientos de consistencia. El primero son las escrituras linealizables, con una precisión que conviene registrar sin detenerse demasiado: la linealizabilidad que emplean no es exactamente la de Herlihy y Wing, y por eso la denominan *A-linearizability*, linealizabilidad asincrónica. La diferencia es una sola: en la definición original un cliente puede tener una única operación pendiente a la vez, porque es un thread, y aquí se le permite tener varias. La misma idea de siempre, con los clientes autorizados a pipelinear sus escrituras.
 
@@ -25,15 +25,15 @@ Que las escrituras sean linealizables significa dos cosas. La primera, la eviden
 
 Ambos términos, tanto este como el siguiente, tienen denominaciones confusas. "Escritura linealizable" resulta difícil de conceptualizar, porque es difícil apreciar la linealizabilidad de un sistema si uno solo escribe y nunca lee: todos los ejemplos que vimos se basaban en escribir y leer y evaluar si el orden tenía sentido.
 
-La segunda condición que ofrecen es que permiten *optimistic locking*. La intuición del nombre apunta a lo siguiente: bloquear, tomar un valor, desbloquear y validar solamente sobre ese valor. Lo vamos a ver en detalle más adelante, pero concretamente se trata de una escritura condicional: uno escribe algo con una condición, y si se cumple se acepta. Eso habilita una forma de locking que se emplea principalmente en DynamoDB al trabajar con transacciones; y aquí también, con esos números de versión que aparecieron en la API.
+La segunda condición que ofrecen es que permiten *optimistic locking*. La intuición del nombre apunta a lo siguiente: no bloquear, leer un valor y, al escribir, validar que siga siendo el mismo. Lo vamos a ver en detalle más adelante, pero concretamente se trata de una escritura condicional: uno escribe algo con una condición, y si se cumple se acepta. Eso habilita una forma de locking que se emplea principalmente en DynamoDB al trabajar con transacciones; y aquí también, con esos números de versión que aparecieron en la API.
 
 Lo importante es que acepta la escritura si el valor era igual a determinado valor, y entonces equivale a una lectura y una escritura al mismo tiempo. Por eso allí tiene más sentido conceptualizarlo, porque el orden ya resulta relevante: es linealizable porque equivale a leer y escribir de manera contigua.
 
 Pasemos al segundo requerimiento, más sencillo y quizás más interesante: *FIFO client order*, otra denominación poco transparente del paper. Conviene pensarlo como dos propiedades, planteadas desde la perspectiva del cliente. Si no queda claro ahora, al ver la implementación probablemente se aclare.
 
-Se denominan *read your writes* y *monotonic reads*. En el paper de Zookeeper esto no se menciona, pero conviene saber que esos dos términos, y dos más, provienen de un paper anterior, de una base de datos denominada Bayou: un paper de 1994, de Terry y varios coautores.
+Se denominan *read your writes* y *monotonic reads*. En el paper de ZooKeeper esto no se menciona, pero conviene saber que esos dos términos, y dos más, provienen de un paper anterior, de una base de datos denominada Bayou: un paper de 1994, de Terry y varios coautores.
 
-*Read your writes* establece que si escribimos algo y después leemos, necesariamente debemos leer lo que escribimos. A menos que otro cliente haya escrito ese mismo valor en el intervalo, y en ese caso vamos a leer algo diferente, pero con la garantía de que se escribió después del nuestro. Dicho a la inversa: si escribimos `x = 1` y después leemos, nunca puede ocurrir que obtengamos un valor anterior. En un sistema simplemente de consistencia eventual eso era posible: de hecho, la clase comenzó con ese ejemplo. Zookeeper plantea: no es linealizable, pero tampoco carece por completo de garantías. Siempre vamos a poder leer lo que escribimos.
+*Read your writes* establece que si escribimos algo y después leemos, necesariamente debemos leer lo que escribimos. A menos que otro cliente haya escrito ese mismo valor en el intervalo, y en ese caso vamos a leer algo diferente, pero con la garantía de que se escribió después del nuestro. Dicho a la inversa: si escribimos `x = 1` y después leemos, nunca puede ocurrir que obtengamos un valor anterior. En un sistema simplemente de consistencia eventual eso era posible: de hecho, la clase comenzó con ese ejemplo. ZooKeeper plantea: no es linealizable, pero tampoco carece por completo de garantías. Siempre vamos a poder leer lo que escribimos.
 
 Y aquí aparece la excepción, con todas las letras. Si otro cliente en otro lugar lee el mismo valor, ese sí puede obtener el valor anterior. Eso es legal: el *read your writes* se define enteramente desde la perspectiva del cliente, con lo cual esa lectura del otro es inconsistente y está permitida.
 
@@ -43,7 +43,7 @@ La otra propiedad, *monotonic reads*, consiste esencialmente en que no puede lee
   <img src="{{ '/assets/clase-07/garantias-de-zookeeper.svg' | relative_url }}" alt="Historia con read your writes, una lectura no linealizable y monotonic reads">
   <figcaption>
     <span class="figura-label">Figura</span>
-    las garantías de Zookeeper en una historia: C₁ lee lo que escribió (read your writes); C₂ lee Rx0, un valor viejo, que no es linealizable, pero después nunca vuelve atrás (monotonic reads)
+    las garantías de ZooKeeper en una historia: C₁ lee lo que escribió (read your writes); C₂ lee Rx0, un valor viejo, que no es linealizable, pero después nunca vuelve atrás (monotonic reads)
     <span class="figura-ref">notas pág. 5, fig. 1</span>
   </figcaption>
 </figure>
@@ -61,7 +61,7 @@ La escritura llega, se transmite a la capa inferior, se agrega al log, y desde a
 Ese ZXID es la posición del log en la que quedó comiteada esa operación. Nada más que eso.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-07/escritura-y-su-zxid.svg' | relative_url }}" alt="Una escritura llegando a Zookeeper y el ZXID que devuelve">
+  <img src="{{ '/assets/clase-07/escritura-y-su-zxid.svg' | relative_url }}" alt="Una escritura llegando a ZooKeeper y el ZXID que devuelve">
   <figcaption>
     <span class="figura-label">Figura</span>
     la escritura y su ZXID: Wx1 entra al log en la posición 100, y esa posición vuelve en la respuesta como el ZXID

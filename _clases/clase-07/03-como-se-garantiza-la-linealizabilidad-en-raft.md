@@ -1,6 +1,6 @@
 ---
 title: "3. Lecturas linealizables en Raft"
-parent: "Clase 7 — Linealizabilidad y Zookeeper"
+parent: "Clase 7 — Linealizabilidad y ZooKeeper"
 nav_order: 3
 ---
 
@@ -32,7 +32,7 @@ Veámoslo dibujando solamente al líder. Le llega una lectura de `x`, y supongam
   </figcaption>
 </figure>
 
-Esa entrada que colocamos en el log es el equivalente de un no-op: si bien la operación es una lectura, no modifica la máquina de estado distribuida. Normalmente en el log registramos solamente las mutaciones, por una razón conocida: se aplican en el mismo orden en todos los nodos, y así se sincronizan las máquinas de estado de cada réplica. Pero el mismo mecanismo puede emplearse para las lecturas, y si ya nos convencimos de que las escrituras funcionan correctamente de este modo, debería resultar evidente por qué funciona.
+Esa entrada que colocamos en el log es el equivalente de un no-op: si bien la operación es una lectura, no modifica la máquina de estados distribuida. Normalmente en el log registramos solamente las mutaciones, por una razón conocida: se aplican en el mismo orden en todos los nodos, y así se sincronizan las máquinas de estado de cada réplica. Pero el mismo mecanismo puede emplearse para las lecturas, y si ya nos convencimos de que las escrituras funcionan correctamente de este modo, debería resultar evidente por qué funciona.
 
 Y si no, lo contrastamos con el caso que nos trajo hasta aquí. ¿Qué ocurre durante una partición? El líder le envía la entrada de la lectura a su único vecino de ese lado, y ese le confirma. Intenta enviársela a otro y no alcanza destino alguno. Va a quedar intentando reunir confirmaciones, no va a recibir ninguna, y eventualmente le va a responder un error al cliente: en la mitad minoritaria no se reúne quórum, y sin quórum la lectura no puede responderse.
 

@@ -86,7 +86,7 @@ Todo eso junto constituye una máquina física. Al lado hay otra, con otra insta
 
 Y lo que vamos a ver, con mucho detalle, es lo siguiente: cuando un cliente escribe a nuestra aplicación, Raft agrega la operación al log, lo sincroniza con los demás nodos y después le avisa a la aplicación para que actualice. De modo que Raft resuelve el tema de replicar un log, y vamos a ver que no es sencillo: el algoritmo es complejo para tolerar fallas y poder replicar esas entradas. Pero va a hacer que la entrada termine apareciendo en la otra máquina, y cuando apareció en una cantidad suficiente se la pasa a la aplicación, que la aplica.
 
-Generalmente Raft suele ser una biblioteca ya implementada por alguien —en el trabajo práctico la vamos a implementar nosotros—, y la aplicación suele ser una base de datos o cualquier otro programa. Pero aquí tenemos un log materializado físicamente: en el paper, y quizás como ejercicio, vamos a ver distintos logs en distintas máquinas que se desincronizaron y cómo se hace para actualizarlos.
+Generalmente Raft suele ser una biblioteca ya implementada por alguien, y la aplicación suele ser una base de datos o cualquier otro programa. Pero aquí tenemos un log materializado físicamente: en el paper, y quizás como ejercicio, vamos a ver distintos logs en distintas máquinas que se desincronizaron y cómo se hace para actualizarlos.
 
 No olvidemos para qué existe ese log: es lo que implementa la máquina de estados replicada, la esencia de la replicación que estamos usando aquí.
 

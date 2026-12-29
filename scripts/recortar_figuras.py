@@ -292,7 +292,7 @@ FIGURAS_POR_CLASE = {
     #
     # Las otras siete figuras de la clase no salen de acá. Seis las dibujó en
     # vivo y solo existen en el video (ver el comentario del final); la séptima
-    # es la figura 1 del paper de Zookeeper, que también está abajo.
+    # es la figura 1 del paper de ZooKeeper, que también está abajo.
     7: [
         ("leer-de-un-follower",          ("notas", 1), (310, 532, 1560, 1362),  False),
         ("una-historia-de-ejecucion",    ("notas", 1), (20, 1470, 640, 1755),   False,
@@ -598,7 +598,7 @@ FIGURAS_POR_CLASE = {
 # `dean-y-ghemawat.jpg` de la clase 2 es la foto que publicó ACM al darles el
 # premio ACM-Infosys (https://x.com/TheOfficialACM/status/714464706195378176).
 #
-# `arbol-de-znodes.png` de la clase 7 es la figura 1 del paper de Zookeeper
+# `arbol-de-znodes.png` de la clase 7 es la figura 1 del paper de ZooKeeper
 # (https://www.usenix.org/legacy/event/atc10/tech/full_papers/Hunt.pdf), a la
 # que el profesor apunta en las notas con un recuadro que dice "FIGURA 1 /
 # SECCIÓN 2.2" en vez de volver a dibujarla. Sale de la página 3 del PDF

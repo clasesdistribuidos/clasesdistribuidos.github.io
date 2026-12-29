@@ -139,7 +139,7 @@ Eso tiene una consecuencia visible desde afuera. Si alguien manda un solo mensaj
 
 La opción tres es sharding más replicación. Imaginemos cinco shards en fila, sin la parte de arriba, que no cambia.
 
-Lo primero que uno piensa es en Raft, el de las clases 5 y 6 y del trabajo práctico. Se podría, pero es complicarnos la vida, porque el problema es mucho más simple: no necesitamos un log replicado, ni orden total, ni una máquina de estados determinista, sino solamente que un mensaje no se pierda si se muere una máquina. Y eso sale más barato.
+Lo primero que uno piensa es en Raft, el de las clases 5 y 6. Se podría, pero es complicarnos la vida, porque el problema es mucho más simple: no necesitamos un log replicado, ni orden total, ni una máquina de estados determinista, sino solamente que un mensaje no se pierda si se muere una máquina. Y eso sale más barato.
 
 Al escribir, el frontend elige un shard al azar —por ejemplo, el del medio— y le manda el mensaje. Ese shard lo escribe localmente y elige dos shards al azar para las réplicas. En el dibujo elige a sus vecinos, pero podrían ser dos cualesquiera: lo importante es que el mensaje quede copiado en dos lugares más.
 

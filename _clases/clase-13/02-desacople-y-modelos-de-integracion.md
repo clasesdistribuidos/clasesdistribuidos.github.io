@@ -71,7 +71,7 @@ Empecemos por el que quizás sea el más práctico. En la bibliografía también
   </figcaption>
 </figure>
 
-No debería resultarnos extraño: el TP de sistemas operativos con pipes tiene exactamente esta forma, solo que las tres piezas viven en la misma máquina. Lo interesante aparece cuando hay muchos productores y muchos consumidores, y a eso vamos a llegar.
+No debería resultarnos extraño: un programa con pipes, como los que se ven en Sistemas Operativos, tiene exactamente esta forma, solo que las tres piezas viven en la misma máquina. Lo interesante aparece cuando hay muchos productores y muchos consumidores, y a eso vamos a llegar.
 
 La característica principal es que el mensaje se borra al ser consumido. Parece obvio, pero no siempre es así: en Kafka cada consumidor consume un mensaje y el mensaje sigue ahí. En una cola, cuando un consumidor se lleva el mensaje, otro ya no lo encuentra.
 

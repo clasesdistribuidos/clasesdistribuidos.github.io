@@ -19,7 +19,7 @@ nav_order: 4
 
 La cronología del problema dice bastante sobre lo difícil que es, así que lo que sigue es un desvío histórico.
 
-Hace falta una distinción previa. Un algoritmo de consenso a secas es muy fácil, y es probable que ya lo hayamos visto en programación concurrente: ponerse de acuerdo entre varios participantes sobre un valor no presenta mayor dificultad. Lo que buscamos es otra cosa: un algoritmo de consenso que tolere particiones de red y una cantidad dada de fallos. Ese problema no se resolvió al principio de la computación.
+Hace falta una distinción previa. Un algoritmo de consenso a secas es muy fácil, y es probable que ya lo hayamos visto en programación concurrente: ponerse de acuerdo entre varios participantes sobre un valor no presenta mayor dificultad. Lo que buscamos es otra cosa: un algoritmo de consenso que tolere particiones de red y una cantidad dada de fallas. Ese problema no se resolvió al principio de la computación.
 
 Hubo dos intentos originales, independientes y casi simultáneos. Uno probablemente ya lo hayamos escuchado nombrar: Paxos, resuelto en 1989. Puede parecer una eternidad, pero hay que ponerlo en perspectiva: las computadoras existen desde los años cincuenta, y los primeros algoritmos capaces de resolver el consenso no aparecieron hasta fines de los ochenta. Es muy reciente. Y a Paxos lo resolvió Lamport, que ya apareció en la materia y sigue en actividad, otro indicio de lo joven que es el área.
 
@@ -47,9 +47,9 @@ La estructura básica de Raft es la que ya anticipamos hace varias clases, y con
 
 Raft está pensado para ser una biblioteca que uno pone como capa inferior. Hay dos capas: abajo Raft, arriba la aplicación. Esa aplicación puede ser de cualquier naturaleza; típicamente, variaciones de una base de datos. Para fijar ideas, una tabla pequeña de dos columnas: una base key-value.
 
-Zookeeper sirve de contraste: si bien no usa Raft sino otro protocolo muy parecido pero distinto, su estructura es la de un file system, completamente diferente de un key-value. Y sin embargo también es un sistema de storage.
+ZooKeeper sirve de contraste: si bien no usa Raft sino otro protocolo muy parecido pero distinto, su estructura es la de un file system, completamente diferente de un key-value. Y sin embargo también es un sistema de storage.
 
-La condición sobre ese sistema de storage es que cumpla las de la replicated state machine: tiene que ser determinista. No hay datos random; el orden de las operaciones define el estado final. Si dos de esas tablas parten del mismo estado y reciben las mismas operaciones en el mismo orden, terminan idénticas. Es lo mismo que vimos en la clase 4 con el log.
+La condición sobre ese sistema de storage es que cumpla las de la replicated state machine: tiene que ser determinista. No hay datos random; el orden de las operaciones define el estado final. Si dos de esas tablas parten del mismo estado y reciben las mismas operaciones en el mismo orden, terminan idénticas. Es lo mismo que vimos en la clase 3 con el log.
 
 Lo que Raft implementa internamente es una sola estructura: un log. Y sobre ese log vamos a hablar mucho tiempo, porque es precisamente lo que Raft resuelve: hacer que esté consistente en todas las máquinas, que van a ser por lo menos tres.
 

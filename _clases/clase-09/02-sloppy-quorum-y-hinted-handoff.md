@@ -21,7 +21,7 @@ La idea de los quórums ya nos es familiar desde la clase de Raft. Lo que quizá
 
 Por qué funciona es un argumento de conteo, el principio del palomar: si se cumple la desigualdad, una lectura y alguna escritura reciente siempre se solapan en al menos un nodo. Tenemos N casilleros; la escritura marca W y la lectura visita R, y si R + W supera N esos dos conjuntos no pueden ser disjuntos. Hay por lo menos un nodo que estuvo en las dos operaciones, y ese nodo le cuenta al que lee lo que hizo el que escribió.
 
-En Raft ese quórum era bastante estricto, y quien hizo el trabajo práctico lo vio en detalle. Si una escritura no conseguía quórum, se le devolvía un error a quien escribía, y eventualmente Raft descartaba esas entradas, justamente porque nunca habían llegado al quórum. O podía ocurrir lo contrario: que eventualmente llegaran y el quórum se armara a posteriori. Dynamo es mucho más relajado.
+En Raft ese quórum era bastante estricto. Si una escritura no conseguía quórum, se le devolvía un error a quien escribía, y eventualmente Raft descartaba esas entradas, justamente porque nunca habían llegado al quórum. O podía ocurrir lo contrario: que eventualmente llegaran y el quórum se armara a posteriori. Dynamo es mucho más relajado.
 
 ## Coordinador de escritura y quórum de escritura
 

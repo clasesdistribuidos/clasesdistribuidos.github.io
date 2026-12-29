@@ -1,8 +1,8 @@
 ---
-title: "Clase 7 — Linealizabilidad y Zookeeper"
+title: "Clase 7 — Linealizabilidad y ZooKeeper"
 nav_order: 7
 has_children: true
 permalink: /clase-07/
 ---
 
-# Clase 7 — Linealizabilidad y Zookeeper
+# Clase 7 — Linealizabilidad y ZooKeeper
