@@ -95,8 +95,8 @@ De ahí la regla práctica de dimensionamiento: conviene que haya más particion
   <img src="{{ '/assets/clase-13/figura-11-3-kleppmann.svg' | relative_url }}" alt="El productor elige la partición por la key">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el particionado del lado del productor, adaptado de Kleppmann: hash(key) % 3 elige una de tres particiones, los eventos de un mismo usuario quedan juntos y en orden, y entre particiones no hay orden
-    <span class="figura-ref">pizarra pág. 17; adaptada de Kleppmann, DDIA fig. 11-3</span>
+    el particionado del lado del productor: hash(key) % 3 elige una de tres particiones, los eventos de un mismo usuario quedan juntos y en orden, y entre particiones no hay orden. Adaptada de Kleppmann, <em>Designing Data-Intensive Applications</em>, fig. 11-3
+    <span class="figura-ref">pizarra pág. 17</span>
   </figcaption>
 </figure>
 
