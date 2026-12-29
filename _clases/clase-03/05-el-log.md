@@ -42,19 +42,19 @@ Lo que estamos haciendo es destilar el problema esencial de la replicación, y p
 
 Aparece, para empezar, en la base de datos. Tomemos una base relacional: tenemos ahí un log en versión no distribuida, pero muy parecido en esencia a lo que vamos a terminar viendo.
 
-Supongamos que hablamos de Postgres. Tiene muchas estructuras internas, pero dos son las principales. La primera son las páginas, donde se guardan las tablas en sí: todos los rows terminan en páginas, y esas páginas suelen organizarse en alguna estructura como un árbol B. Las que son hojas suelen estar conectadas entre sí, con lo cual termina formándose un árbol B+.
+Pensemos en una base clásica, como Oracle o SQL Server. Tiene muchas estructuras internas, pero dos son las principales. La primera son las páginas, donde se guardan las tablas en sí: todos los rows terminan en páginas, y esas páginas suelen organizarse en alguna estructura como un árbol B. Las que son hojas suelen estar conectadas entre sí, con lo cual termina formándose un árbol B+.
 
 Esto debería resultarnos familiar, porque en Bases de Datos vimos que los índices eran árboles. Y no solo los índices: las tablas también se implementan con árboles B+. Hay otras formas, pero predominan los B+ por esas hojas enlazadas: permiten recorrer un rango entero de corrido, sin volver a subir por el árbol en cada salto.
 
 Además de las páginas había otra estructura, muy importante: la que resolvía el tema de las transacciones, esas operaciones de todo o nada. Permitía, por un lado, que si una transacción no terminó se la pudiera revertir, y por el otro, que si la base se interrumpía a mitad de camino se pudiera restaurar el estado. Esa estructura era el log.
 
-El log de una base de datos tiene varios nombres, y van cambiando con el tiempo. La versión moderna es write-ahead log, WAL. Antes, en la época de Oracle, también se lo llamaba redo log, un nombre que ya casi no se utiliza.
+El log de una base de datos tiene varios nombres, según el motor. El más común es write-ahead log, WAL; en Oracle se lo llama redo log.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-03/wal-de-postgres.svg' | relative_url }}" alt="El interior de Postgres: las páginas y el WAL">
+  <img src="{{ '/assets/clase-03/wal-de-postgres.svg' | relative_url }}" alt="El interior de una base de datos: las páginas y el WAL">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el WAL de Postgres: arriba las páginas, un árbol B+, y abajo el WAL con una transacción entera, del inicio al commit; cada entrada guarda el estado inicial y el final de la página que modifica
+    el WAL de una base de datos clásica: arriba las páginas, un árbol B+, y abajo el WAL con una transacción entera, del inicio al commit; cada entrada guarda el estado inicial y el final de la página que modifica
     <span class="figura-ref">pizarra pág. 4 / notas pág. 3</span>
   </figcaption>
 </figure>

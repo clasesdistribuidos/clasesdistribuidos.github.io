@@ -40,7 +40,7 @@ Una forma de resolverlo es delegarle el problema a otro sistema. No se usa tanto
 
 Aparece una objeción natural: ¿no es esto un sistema de streaming de datos, donde el ordenamiento surge de cuál llega primero? Es cierto que el orden surge de quién llega primero, pero lo importante es que hay un único lugar que decide. Si dejamos de lado las transacciones y pensamos en operaciones individuales, el problema que queremos resolver es definir un orden y que todas las réplicas se pongan de acuerdo en cuál es la siguiente operación. Visto así, no importa en qué orden llegan: importa que todas vean el mismo orden. Kafka nos resuelve eso de manera casi transparente, precisamente porque centraliza la decisión.
 
-A este esquema se lo suele llamar active-active, un término que aparece en el artículo de Kreps: todas máquinas iguales, consumiendo de un log común que define el orden.
+A este esquema se lo suele llamar active-active, un término que aparece en el artículo de Kreps: todas las máquinas iguales, consumiendo de un log común que define el orden.
 
 Pero conviene decirlo con claridad, porque si no queda la sensación de haber ganado más de lo que ganamos: esto es el problema del huevo y la gallina. No lo resolvimos, lo delegamos en una caja negra que se llama Kafka. Así que conviene empezar a pensar concretamente en cómo resolver el problema del log.
 

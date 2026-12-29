@@ -35,7 +35,7 @@ Dean publicó hace poco, en febrero, un mensaje en el que contaba el origen de M
 Y ahí viene la parte brillante, la que hoy damos por hecho: la separación entre transformar y agregar nos resulta natural porque la aprendimos ya hecha, pero a alguien se le tuvo que ocurrir. Se dieron cuenta de que muchos de esos algoritmos tenían la misma forma: matemáticamente, siempre una transformación y una agregación. Y los más complicados muchas veces se podían componer como una cadena de esas mismas operaciones: un MapReduce podía ser el input de otro, y con esa cadena se construían numerosos algoritmos. A las transformaciones las llamaron mappers, y a las agregaciones, reducers.
 
 {: .nota }
-> El paper es explícito sobre este origen y aporta los números que confirman ese encadenamiento. Su §7.1 cuenta que el sistema de indexación de la búsqueda web de producción de Google fue reescrito por completo para usar MapReduce, y que consiste en una secuencia de **entre 5 y 10 operaciones de MapReduce** encadenadas, en unas **3.800 líneas de C++**. El caso que motivó el diseño no es solo el ejemplo de una charla: es el primer usuario del sistema.
+> El paper es explícito sobre este origen y aporta los números que confirman ese encadenamiento. Su §6.1 cuenta que el sistema de indexación de la búsqueda web de producción de Google fue reescrito por completo para usar MapReduce, y que consiste en una secuencia de **entre 5 y 10 operaciones de MapReduce** encadenadas. Y que el código quedó mucho más simple: una fase que ocupaba unas **3.800 líneas de C++** bajó a unas **700** escrita con MapReduce. El caso que motivó el diseño no es solo el ejemplo de una charla: es el primer usuario del sistema.
 
 La parte difícil era otra: cómo se distribuía. Reconocer que un algoritmo tiene la forma de una transformación seguida de una agregación no dice nada sobre cómo repartir ese trabajo entre muchas máquinas. Y aquí está la idea central: si los programadores hacían la parte fácil —entre comillas—, identificar esa estructura dentro de sus problemas, la difícil la podía hacer un sistema que la distribuyera automáticamente. Porque esa parte necesitaba expertos en sistemas distribuidos, y no tenían tantos. MapReduce era una forma de conectar a los dos grupos: unos escriben el mapper y el reducer, y el sistema, que hicieron los expertos una sola vez, se ocupa del resto.
 
@@ -90,7 +90,7 @@ En este ejemplo la entrada ya son archivos, y cada uno alimenta a un mapper: inp
 
 Hagámoslo con letras, que es más corto. El primer input emite (a,1) y (b,1); en un caso real serían miles de pares. En el segundo estaba únicamente la b, así que emite (b,1) una vez. Y en el tercero vuelve a aparecer la a, la b no, y aparece la c: emite (a,1) y (c,1).
 
-Lo que tiene que hacer el reducer —y esta es la parte más interesante— es reunir todas las a de todos los mappers y enviárselas a una función reduce; agrupar todas las b y enviarlas a otra; y las c a una tercera, aunque la c aparezca una sola vez. Resultados: a vale 2, b vale 2 y c vale 1.
+Lo que tiene que hacer el sistema —y esta es la parte más interesante— es reunir todas las a de todos los mappers y enviárselas a una función reduce; agrupar todas las b y enviarlas a otra; y las c a una tercera, aunque la c aparezca una sola vez. Resultados: a vale 2, b vale 2 y c vale 1.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-02/flujo-map-reduce.svg' | relative_url }}" alt="Tres inputs, tres maps, el agrupamiento por clave y los reduces">
