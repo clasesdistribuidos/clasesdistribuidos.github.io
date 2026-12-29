@@ -453,11 +453,38 @@ local function avisar_ajustes()
   end
 end
 
+-- El prefacio (::: prefacio, de prep.py) sale del cuerpo y pasa a la variable
+-- $prefacio$ del template, que lo pone en las páginas preliminares, con
+-- números romanos. No es una clase: no suma al contador ni lleva índice.
+local function sacar_prefacio(doc)
+  local cuerpo = pandoc.List()
+  for _, b in ipairs(doc.blocks) do
+    if b.t == "Div" and b.classes:includes("prefacio") then
+      doc.meta.prefacio = pandoc.MetaBlocks(b.content)
+    else
+      cuerpo:insert(b)
+    end
+  end
+  doc.blocks = cuerpo
+  return doc
+end
+
+-- La firma del prefacio (::: firma), a la derecha, como en el ejemplo de
+-- kaobook, y sin quedar sola en la página siguiente.
+local function firma(div)
+  if div.classes:includes("firma") then
+    return { pandoc.RawBlock("latex", "\\nopagebreak\\begin{flushright}"),
+      pandoc.Plain(pandoc.utils.blocks_to_inlines(div.content)),
+      pandoc.RawBlock("latex", "\\end{flushright}") }
+  end
+end
+
 -- Cada clase es un capítulo sin número, que no suma al contador del
 -- capítulo; se lo suma acá, para que las figuras se numeren clase.figura
 -- (ver el template). Y arranca con su índice al margen, el \margintoc de
 -- kaobook: una entrada por página de la clase.
 local function capitulo(h)
+  if h.classes:includes("prefacio") then return nil end
   if CLASE == "kaobook" and h.level == 1 then
     return { pandoc.RawBlock("latex",
       "\\stepcounter{chapter}\n\\setchapterpreamble[u]{\\margintoc}"), h }
@@ -466,7 +493,9 @@ end
 
 return {
   { Blocks = pies_de_codigo },
-  { Figure = figure, CodeBlock = code, Code = code_inline, Header = capitulo },
+  { Figure = figure, CodeBlock = code, Code = code_inline, Header = capitulo,
+    Div = firma },
   { Blocks = attach_notes },
+  { Pandoc = sacar_prefacio },
   { Pandoc = function() avisar_ajustes() end },
 }

@@ -70,6 +70,9 @@ ${ unicode() }
 \begin{document}
 \frontmatter
 \maketitle
+$if(prefacio)$
+$prefacio$
+$endif$
 \tableofcontents
 \mainmatter
 

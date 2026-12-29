@@ -7,6 +7,9 @@ El libro es solo la teoría: las clases, sin las prácticas y sin partes.
     python3 prep.py RUTA_AL_REPO > libro.md
 
 Mapeo:
+  prefacio.md (title)                   -> "# Título {.prefacio}", en un div
+                                           .prefacio (libro.lua lo saca del
+                                           cuerpo; va antes de la clase 1)
   portada de clase (index.md, title)   -> "# Título"        (\\chapter)
   "# N. Sección" de cada página         -> "## N. Sección"   (\\section)
   "## Subsección"                       -> "### Subsección"  (\\subsection)
@@ -150,6 +153,21 @@ def collection(root, name):
     return chapters
 
 
+def prefacio(carpeta):
+    """El prefacio, si hay: un capítulo aparte, que libro.lua manda a las
+    páginas preliminares. El título sale del front matter y no del # de la
+    página, que convert_page bajaría un nivel."""
+    archivo = carpeta / "prefacio.md"
+    if not archivo.exists():
+        return []
+    meta, body = split_front_matter(archivo.read_text(encoding="utf-8"))
+    body = re.sub(r"\A\s*# .*\n", "", body)
+    # La firma: el último párrafo, el nombre y abajo el lugar y la fecha.
+    body = re.sub(r"\n([^\n]+)<br>\n([^\n]+)\s*\Z",
+                  r"\n::: firma\n*\1*\\\n\2\n:::\n", body)
+    return [f"::: prefacio\n# {meta['title']} {{.prefacio}}\n\n{convert_page(body)}\n:::"]
+
+
 def tapa(title):
     """El título para la tapa, en LaTeX crudo. La tapa de tufte-book lo pone en
     versalitas espaciadas y enormes, y "Sistemas Distribuidos I" no entra en
@@ -179,7 +197,7 @@ def main():
         "lang: es",
         "---",
     ])
-    doc = [header, *collection(root, "_clases")]
+    doc = [header, *prefacio(root / "_clases"), *collection(root, "_clases")]
     sys.stdout.write("\n\n".join(doc))
 
 
