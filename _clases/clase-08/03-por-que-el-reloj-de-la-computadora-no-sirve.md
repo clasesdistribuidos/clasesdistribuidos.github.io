@@ -81,7 +81,7 @@ Obviamente la latencia del `get_time` no es por la velocidad de la luz —es por
 
 Hay una forma de sincronizar cosas que ya vimos antes, aunque no con este nombre, y que llega antes que Lamport: tener un lugar centralizado que nos dé números de secuencia. Olvidarse de los timestamps que vengan de nuestro propio reloj y usar una especie de timestamp entre comillas, números de secuencia que nos da un servidor. A ese servidor le podemos decir servidor de timestamps o, como se lo encuentra a veces en la literatura, secuenciador centralizado.
 
-Lo que hace en el fondo es el recurso que utilizamos de vez en cuando, la misma que veíamos en MapReduce y en Google File System: esto es difícil de resolver de forma distribuida, entonces no lo resuelvo distribuido. Se toma una máquina y se declara que esa es la máquina de los timestamps; todas las demás, cuando quieran marcar un mensaje con un valor, tienen que pedírselo a ella.
+Lo que hace en el fondo es el recurso que utilizamos de vez en cuando, el mismo que veíamos en MapReduce y en Google File System: esto es difícil de resolver de forma distribuida, entonces no lo resuelvo distribuido. Se toma una máquina y se declara que esa es la máquina de los timestamps; todas las demás, cuando quieran marcar un mensaje con un valor, tienen que pedírselo a ella.
 
 El ejemplo mínimo son tres líneas de tiempo: en el medio el servidor de timestamps, y a los costados el proceso uno y el proceso dos. El proceso uno le pregunta el tiempo, el servidor le responde con T1, y con eso crea su evento y le asocia ese timestamp. El proceso dos hace lo mismo, recibe T2, y crea su evento con ese otro timestamp.
 
@@ -98,7 +98,7 @@ En este esquema tan sencillo ya se vislumbra lo que va a plantear Lamport, que e
 
 El caso concreto ya lo vimos en Google File System. De las tres réplicas, una era el primary, la que tenía los leases; y esa, cuando le mandaba las mutaciones a sus compañeras, les ponía el número de secuencia, y las demás tenían que aplicar las cosas en el orden en que venían numeradas. Ahí aparecía ya el problema del orden, resuelto de forma centralizada.
 
-Los problemas del esquema son dos. Es un único single point of failure: si falla ese servidor, falla todo lo que dependa de él. Y no es distribuido, con lo cual es poco performante.
+Los problemas del esquema son dos. Es un single point of failure: si falla ese servidor, falla todo lo que dependa de él. Y no es distribuido, con lo cual es poco performante.
 
 Nada de eso alcanza para descartarlo. En Google mismo lo usaban, y hay otros sistemas que usan un secuenciador central, o un subsistema dedicado a generar estos timestamps incrementales.
 
