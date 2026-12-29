@@ -41,6 +41,7 @@ figuras/              fuentes TikZ de las figuras redibujadas; excluidas del bui
 _includes/            navegación secuencial al pie
 _sass/custom/         estilos propios (figuras, nav secuencial)
 _data/papers.yml      la bibliografía que lista papers.md
+_data/lecturas.yml    qué se lee en cada clase; solo lo usa el libro
 scripts/              andamios; excluidos del build
 ```
 
@@ -369,6 +370,12 @@ derecha, como en el ejemplo de kaobook: `prep.py` lo pasa en un div
 `\tableofcontents`. No suma al contador de capítulos, así que las figuras de
 la clase 1 siguen siendo 1.x. Tanto el prefacio como el índice van en la
 columna del texto y no a lo ancho (`\pagelayout{margin}`, en el template).
+
+Cada clase abre con un recuadro de lecturas: la principal, con una o dos
+oraciones sobre por qué la leemos, y las complementarias. Sale de
+`_data/lecturas.yml`, que sigue el calendario de la cátedra; el autor, el
+link y dónde se publicó salen de `_data/papers.yml`, buscados por título, y
+`prep.py` corta si uno no coincide. El sitio no lo muestra.
 
 Cada clase arranca con su índice al margen, el `\margintoc` de kaobook, con
 su estilo: una entrada por página de la clase, sin los `##`.

@@ -11,6 +11,8 @@ Mapeo:
                                            .prefacio (libro.lua lo saca del
                                            cuerpo; va antes de la clase 1)
   portada de clase (index.md, title)   -> "# Título"        (\\chapter)
+  lecturas.yml y papers.yml (_data)     -> ::: lecturas      (el recuadro con que
+                                           abre cada clase)
   "# N. Sección" de cada página         -> "## N. Sección"   (\\section)
   "## Subsección"                       -> "### Subsección"  (\\subsection)
   <figure> con <img>                    -> ![caption](assets/...)  (figura, caption al margen)
@@ -139,13 +141,49 @@ def convert_page(body):
     return "\n".join(convert_blocks(body.splitlines())).strip() + "\n"
 
 
+def lecturas(root):
+    """El recuadro de lecturas de cada clase, por número de clase: qué se lee
+    sale de _data/lecturas.yml, y el autor, el link y la fecha, de papers.yml."""
+    leer = lambda f: yaml.safe_load((root / "_data" / f).read_text(encoding="utf-8"))
+    papers = {p["titulo"]: p for eje in leer("papers.yml") for p in eje["items"]}
+
+    def referencia(lectura):
+        p = papers.get(lectura["titulo"])
+        if not p or "publicado" not in p:
+            sys.exit(f"lecturas.yml: en papers.yml falta «{lectura['titulo']}», "
+                     "o su campo publicado")
+        titulo = f"*{p['titulo']}*"
+        if p.get("url"):
+            titulo = f"[{titulo}]({p['url']})"
+        parte = f", {lectura['parte']}" if lectura.get("parte") else ""
+        parte = re.sub(r"(\d) a (\d)", "\\1\u00a0a\u00a0\\2", parte)  # sin cortar "14.1 a 14.4"
+        return f"{titulo}, de {p['autor']} ({p['publicado']}){parte}."
+
+    recuadros = {}
+    for c in leer("lecturas.yml"):
+        principal, resto = c.get("principal"), c.get("complementarias", [])
+        partes = []
+        if principal:
+            partes += ["[Lectura principal]{.rotulo}", referencia(principal),
+                       principal["motivo"]]
+        if resto:
+            rotulo = "Lecturas complementarias" if principal else "Lecturas"
+            partes += [f"[{rotulo}]{{.rotulo}}", *map(referencia, resto)]
+        recuadros[c["clase"]] = "\n\n".join(["::: lecturas", *partes, ":::\n"])
+    return recuadros
+
+
 def collection(root, name):
     chapters = []
+    recuadros = lecturas(root)
     for d in sorted((root / name).iterdir()):
         if not d.is_dir():
             continue
         meta, _ = split_front_matter((d / "index.md").read_text(encoding="utf-8"))
         parts = [f"# {meta['title']}\n"]
+        numero = int(d.name.split("-")[-1])
+        if numero in recuadros:
+            parts.append(recuadros[numero])
         for page in sorted(p for p in d.glob("*.md") if p.name != "index.md"):
             _, body = split_front_matter(page.read_text(encoding="utf-8"))
             parts.append(convert_page(body))

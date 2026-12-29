@@ -45,13 +45,10 @@ end
 local AJUSTES = {
   ["El Titanic tenía quince mamparos estancos"] = -2,                   -- clase 1
   ["El paper confirma esto y agrega dos precisiones"] = -10,          -- clase 2
-  ["El propio Eric Brewer matizó después esa formulación"] = -4,        -- clase 8
   ["Es Philip A. Bernstein. El trabajo de referencia"] = -5,            -- clase 10
-  ["Los tres desacoples y la figura vienen de Patrick"] = -35,          -- clase 13
   ["La documentación oficial de zmq"] = { parrafos = 3 },               -- clase 13
   ["Lo anterior vale para las colas standard de SQS"] = { parrafos = 2 },  -- clase 13
   ["El encuadre como balanceo de carga es de Martin Kleppmann"] = -4,  -- clase 13
-  ["La figura es la 11-3 del capítulo 11"] = 3,                         -- clase 13
   ["La definición del paper es recursiva y coincide"] = -9,             -- clase 14
   -- las dos notas de la figura 19 no entran juntas en el margen: esta pasa
   -- a la página siguiente
@@ -66,8 +63,13 @@ local AJUSTES = {
 -- tamaño, y false saca el ajuste de A4.
 local AJUSTES_PAPEL = {
   ["8x10"] = {
-    ["El propio Eric Brewer matizó después esa formulación"] = false,     -- clase 8
+    ["El propio Eric Brewer matizó después esa formulación"] = -4,        -- clase 8
+    ["Es Philip A. Bernstein. El trabajo de referencia"] = false,         -- clase 10
+    -- al pie no entra junto con la nota anterior: va arriba, al párrafo que
+    -- presenta esos números
+    ["Los números de este pasaje —la tasa aplicada"] = { parrafos = -5, renglones = -1.5 },  -- clase 11
     ["Los tres desacoples y la figura vienen de Patrick"] = -3,           -- clase 13
+    ["La figura es la 11-3 del capítulo 11"] = { parrafos = 2 },          -- clase 13
     ["La definición del paper es recursiva y coincide"] = 12,             -- clase 14
     ["Esa figura tiene números, y conviene tenerlos"] = false,            -- clase 14
   },
@@ -210,14 +212,12 @@ local NFIG = 0
 local PIE_ABAJO = {
   ["Jobs lógicos y nodos físicos"] = true,                    -- clase 2
   ["La validación del timestamp en el storage node"] = true,  -- clase 10
+  ["La cola y los consultorios como dos subsistemas"] = true,  -- clase 12
   ["Opción 2, una cola aparte de retry"] = true,             -- clase 13
   ["El master, que adentro son cinco réplicas"] = true,      -- clase 14
 }
 -- Como AJUSTES_PAPEL: reemplazan a los de PIE_ABAJO en otro tamaño.
 local PIE_ABAJO_PAPEL = {
-  ["8x10"] = {
-    ["La cola y los consultorios como dos subsistemas"] = true,  -- clase 12
-  },
 }
 
 local function pie_abajo(fig)
@@ -479,6 +479,23 @@ local function firma(div)
   end
 end
 
+-- El recuadro de lecturas con que abre cada clase (::: lecturas, de prep.py).
+-- El entorno lecturas y \rotulo están en los templates. Queda adentro de su
+-- Div, así attach_notes no le cuelga las notas del primer párrafo.
+local function recuadro(div)
+  if div.classes:includes("lecturas") then
+    div.content:insert(1, pandoc.RawBlock("latex", "\\begin{lecturas}"))
+    div.content:insert(pandoc.RawBlock("latex", "\\end{lecturas}"))
+    return div
+  end
+end
+
+local function rotulo(span)
+  if span.classes:includes("rotulo") then
+    return pandoc.RawInline("latex", "\\rotulo{" .. pandoc.utils.stringify(span) .. "}")
+  end
+end
+
 -- Cada clase es un capítulo sin número, que no suma al contador del
 -- capítulo; se lo suma acá, para que las figuras se numeren clase.figura
 -- (ver el template). Y arranca con su índice al margen, el \margintoc de
@@ -494,7 +511,7 @@ end
 return {
   { Blocks = pies_de_codigo },
   { Figure = figure, CodeBlock = code, Code = code_inline, Header = capitulo,
-    Div = firma },
+    Div = function(div) return firma(div) or recuadro(div) end, Span = rotulo },
   { Blocks = attach_notes },
   { Pandoc = sacar_prefacio },
   { Pandoc = function() avisar_ajustes() end },

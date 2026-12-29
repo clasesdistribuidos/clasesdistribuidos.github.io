@@ -1,0 +1,101 @@
+# Las lecturas de cada clase, para el recuadro con que abre su capítulo en el
+# libro en PDF (scripts/libro/prep.py). El sitio no las muestra.
+#
+# Siguen el calendario de la cátedra (https://fiubata050.github.io/calendario/):
+# `principal` es lo que ahí figura como "Paper" y `complementarias`, lo que
+# figura como "Lecturas". Una clase sin principal lleva solo la lista.
+#
+# `titulo` tiene que coincidir con el de papers.yml, de donde salen el autor,
+# el link y `publicado`. `motivo` dice en una o dos oraciones por qué lo
+# leemos, y `parte`, qué capítulos o páginas.
+
+- clase: 1
+  complementarias:
+    - titulo: "Principles of Computer System Design: An Introduction"
+      parte: "secciones 2.1, 4.1 y 4.2"
+    - titulo: "How to Read a Paper"
+
+- clase: 2
+  principal:
+    titulo: "MapReduce: Simplified Data Processing on Large Clusters"
+    motivo: "Esconde detrás de dos funciones, map y reduce, la complejidad de repartir un cómputo entre miles de máquinas que pueden fallar."
+
+- clase: 3
+  complementarias:
+    - titulo: "The Log: What every software engineer should know about real-time data's unifying abstraction"
+    - titulo: "Designing Data-Intensive Applications"
+      parte: "capítulo 5, págs. 152 a 161"
+    - titulo: "Chain Replication for Supporting High Throughput and Availability"
+
+- clase: 4
+  principal:
+    titulo: "The Google File System"
+    motivo: "Es el file system sobre el que corría MapReduce. Los temas de la clase anterior, sharding y replicación, aparecen aquí en un sistema concreto."
+
+- clase: 5
+  principal:
+    titulo: "In Search of an Understandable Consensus Algorithm (Raft)"
+    motivo: "Resuelve los problemas de consistencia que GFS dejaba abiertos, con un algoritmo de consenso diseñado para que se entienda. En esta clase vemos la elección de líder."
+
+- clase: 6
+  principal:
+    titulo: "In Search of an Understandable Consensus Algorithm (Raft)"
+    motivo: "Es el mismo paper de la clase anterior. Ahora vemos la sincronización de los logs, la persistencia y los snapshots."
+
+- clase: 7
+  principal:
+    titulo: "ZooKeeper: Wait-free coordination for Internet-scale systems"
+    motivo: "Ofrece el consenso como un servicio que otros sistemas pueden usar, y relaja la consistencia de las lecturas para poder escalarlas."
+  complementarias:
+    - titulo: "Linearizability: A Correctness Condition for Concurrent Objects"
+
+- clase: 8
+  principal:
+    titulo: "Dynamo: Amazon's Highly Available Key-value Store"
+    motivo: "Renuncia a la consistencia que Raft nos había dado para poder seguir siempre disponible."
+  complementarias:
+    - titulo: "Time, Clocks, and the Ordering of Events in a Distributed System"
+    - titulo: "Distributed Systems: Concepts and Design (5.ª ed.)"
+      parte: "secciones 14.1 a 14.4"
+
+# El paper de Dynamo no figura en el calendario para esta clase, pero la
+# primera mitad lo termina de ver.
+- clase: 9
+  principal:
+    titulo: "Amazon DynamoDB: A Scalable, Predictably Performant, and Fully Managed NoSQL Database Service"
+    motivo: "Muestra cómo se diseña y se opera una base de datos que se ofrece como servicio. De Dynamo conserva el nombre y la idea general, pero la arquitectura es otra."
+  complementarias:
+    - titulo: "Dynamo: Amazon's Highly Available Key-value Store"
+
+- clase: 10
+  principal:
+    titulo: "Distributed Transactions at Scale in Amazon DynamoDB"
+    motivo: "Le suma transacciones a DynamoDB combinando dos ideas conocidas, two-phase commit y timestamp ordering, sin tomar locks."
+
+- clase: 11
+  principal:
+    titulo: "Spanner: Google's Globally-Distributed Database"
+    motivo: "Ofrece transacciones con consistencia fuerte en una base de datos distribuida por todo el mundo. La pieza nueva es TrueTime, un reloj que sabe cuánto puede estar equivocado."
+
+- clase: 12
+  principal:
+    titulo: "Scaling Memcache at Facebook"
+    motivo: "Cuenta cómo se escala una base de datos agregándole cachés, y cuánto cuesta mantenerlos consistentes."
+
+- clase: 13
+  principal:
+    titulo: "Kafka: a Distributed Messaging System for Log Processing"
+    motivo: "Presenta un sistema de mensajería persistente, que es también una instancia más de un sistema de storage."
+  complementarias:
+    - titulo: "Designing Data-Intensive Applications"
+      parte: "capítulo 11, págs. 439 a 451"
+    - titulo: "Distributed Systems: Concepts and Design (5.ª ed.)"
+      parte: "secciones 6.1, 6.3 y 6.4"
+
+- clase: 14
+  principal:
+    titulo: "MillWheel: Fault-Tolerant Stream Processing at Internet Scale"
+    motivo: "Lleva la idea de MapReduce a datos que llegan de manera continua, y recurre a técnicas que ya vimos en las clases anteriores."
+  complementarias:
+    - titulo: "Designing Data-Intensive Applications"
+      parte: "capítulo 11, págs. 464 a 479"
