@@ -88,6 +88,13 @@ $endif$
 % Separa los párrafos de una nota al margen (ver libro.lua)
 \newcommand\notapar{\par}
 
+% El recuadro de lecturas con que abre cada clase (ver libro.lua).
+\newtcolorbox{lecturas}{enhanced,sharp corners,boxrule=0pt,leftrule=2pt,
+  colframe=black!60,colback=black!4,left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before upper={\setlength{\parskip}{3pt}}}
+\newcommand\rotulo[1]{\ifvmode\else\par\fi
+  {\usekomafont{section}\footnotesize\color{black!55}\MakeUppercase{#1}}}
+
 % Lo que pandoc asume que existe
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \makeatletter
@@ -163,6 +170,12 @@ $endif$
 \hypersetup{pdftitle={$title$}}
 \frontmatter
 \maketitle
+% El prefacio y el índice, en la misma columna que el texto: \frontmatter los
+% pone a lo ancho.
+\pagelayout{margin}
+$if(prefacio)$
+$prefacio$
+$endif$
 \tableofcontents
 \mainmatter
 

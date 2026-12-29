@@ -13,12 +13,17 @@
   la última sección de una clase se cae naturalmente en la portada de la
   siguiente.
 
+  Una página con `apertura: true` en el front matter va primera, sin importar
+  su URL: es el caso del prefacio, que si no caería después de la última clase.
+
   Clases y prácticas son dos secuencias separadas: la última clase no lleva a
   la primera práctica, ni al revés.
 {%- endcomment -%}
 
 {%- if page.collection == "clases" or page.collection == "practicas" -%}
-  {%- assign secuencia = site[page.collection] | sort: "url" -%}
+  {%- assign apertura = site[page.collection] | where: "apertura", true -%}
+  {%- assign secuencia = site[page.collection] | where_exp: "p", "p.apertura != true" | sort: "url" -%}
+  {%- assign secuencia = apertura | concat: secuencia -%}
   {%- assign pos = nil -%}
   {%- for p in secuencia -%}
     {%- if p.url == page.url -%}{%- assign pos = forloop.index0 -%}{%- endif -%}

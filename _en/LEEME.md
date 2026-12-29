@@ -7,8 +7,9 @@ traducida, versionada y editable a mano, que hay que mantener al día.
 
 ```
 _en/
-  libro.yml              título y subtítulo del libro en inglés
+  libro.yml              título y subtítulo del libro, y los textos del recuadro de lecturas
   GLOSARIO.md            los términos y las reglas de la traducción
+  clases/prefacio.md     el prefacio
   clases/clase-NN/       una página por página de _clases/clase-NN/, con el mismo nombre de archivo
   figuras/clase-NN/      las figuras TikZ con los rótulos traducidos, con el mismo nombre
   assets/clase-NN/       los SVG compilados de esas figuras
@@ -33,6 +34,19 @@ El `parent` de cada página tiene que coincidir con el `title` de la portada
 en inglés de su clase, igual que en castellano. Las figuras se dejan con el
 `src` de siempre (`/assets/clase-NN/…`): `prep.py` toma la versión de
 `_en/assets/` si existe, y si no, deja la de castellano y avisa.
+
+El prefacio va igual, con su `traducido_de`. Los versos de Borges del final
+quedaron en castellano: en inglés tienen que ir en una traducción publicada,
+con su crédito, y todavía no hay una elegida.
+
+## El recuadro de lecturas
+
+Cada clase abre con el recuadro que `prep.py` arma con `_data/lecturas.yml` y
+`_data/papers.yml`, que están en castellano y son los mismos para los dos
+idiomas. La traducción de los rótulos, de cada `parte` ("secciones 14.1 a
+14.4") y del título que trae algo en castellano ("5.ª ed.") está en la clave
+`lecturas` de `libro.yml`. Si falta un rótulo o una `parte`, el build se
+corta.
 
 ## Las figuras
 

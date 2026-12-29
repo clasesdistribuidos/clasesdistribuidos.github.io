@@ -13,7 +13,12 @@ SVG traducidos y alguna captura recortada; las fotos son las mismas. Ver
 _en/LEEME.md.
 
 Mapeo:
+  prefacio.md (title)                   -> "# Título {.prefacio}", en un div
+                                           .prefacio (libro.lua lo saca del
+                                           cuerpo; va antes de la clase 1)
   portada de clase (index.md, title)   -> "# Título"        (\\chapter)
+  lecturas.yml y papers.yml (_data)     -> ::: lecturas      (el recuadro con que
+                                           abre cada clase)
   "# N. Sección" de cada página         -> "## N. Sección"   (\\section)
   "## Subsección"                       -> "### Subsección"  (\\subsection)
   <figure> con <img>                    -> ![caption](assets/...)  (figura, caption al margen)
@@ -157,18 +162,80 @@ def convert_page(body):
     return "\n".join(convert_blocks(body.splitlines())).strip() + "\n"
 
 
-def collection(carpeta):
+def lecturas(root, textos):
+    """El recuadro de lecturas de cada clase, por número de clase: qué se lee
+    sale de _data/lecturas.yml, y el autor, el link y la fecha, de papers.yml.
+    Esos datos están en castellano: `textos` es la clave `lecturas` de
+    _en/libro.yml, con la traducción, y es None en castellano."""
+    leer = lambda f: yaml.safe_load((root / "_data" / f).read_text(encoding="utf-8"))
+    papers = {p["titulo"]: p for eje in leer("papers.yml") for p in eje["items"]}
+
+    def traducir(texto):
+        if textos is None:
+            return texto
+        if texto not in textos:
+            sys.exit(f"_en/libro.yml: en lecturas falta traducir «{texto}»")
+        return textos[texto]
+
+    def referencia(lectura):
+        p = papers.get(lectura["titulo"])
+        if not p or "publicado" not in p:
+            sys.exit(f"lecturas.yml: en papers.yml falta «{lectura['titulo']}», "
+                     "o su campo publicado")
+        titulo, autor = p["titulo"], p["autor"]
+        if textos is not None:
+            titulo = textos.get(titulo, titulo)
+            autor = re.sub(r" [ye] (?=[A-ZÁÉÍÓÚÑ])", " and ", autor)
+        titulo = f"*{titulo}*"
+        if p.get("url"):
+            titulo = f"[{titulo}]({p['url']})"
+        parte = f", {traducir(lectura['parte'])}" if lectura.get("parte") else ""
+        parte = re.sub(r"(\d) a (\d)", "\\1\u00a0a\u00a0\\2", parte)  # sin cortar "14.1 a 14.4"
+        return f"{titulo}, {traducir('de')} {autor} ({p['publicado']}){parte}."
+
+    recuadros = {}
+    for c in leer("lecturas.yml"):
+        principal, resto = c.get("principal"), c.get("complementarias", [])
+        partes = []
+        if principal:
+            partes += [f"[{traducir('Lectura principal')}]{{.rotulo}}", referencia(principal)]
+        if resto:
+            rotulo = "Lecturas complementarias" if principal else "Lecturas"
+            partes += [f"[{traducir(rotulo)}]{{.rotulo}}", *map(referencia, resto)]
+        recuadros[c["clase"]] = "\n\n".join(["::: lecturas", *partes, ":::\n"])
+    return recuadros
+
+
+def collection(carpeta, recuadros):
     chapters = []
     for d in sorted(carpeta.iterdir()):
         if not d.is_dir():
             continue
         meta, _ = split_front_matter((d / "index.md").read_text(encoding="utf-8"))
         parts = [f"# {meta['title']}\n"]
+        numero = int(d.name.split("-")[-1])
+        if numero in recuadros:
+            parts.append(recuadros[numero])
         for page in sorted(p for p in d.glob("*.md") if p.name != "index.md"):
             _, body = split_front_matter(page.read_text(encoding="utf-8"))
             parts.append(convert_page(body))
         chapters.append("\n".join(parts))
     return chapters
+
+
+def prefacio(carpeta):
+    """El prefacio, si hay: un capítulo aparte, que libro.lua manda a las
+    páginas preliminares. El título sale del front matter y no del # de la
+    página, que convert_page bajaría un nivel."""
+    archivo = carpeta / "prefacio.md"
+    if not archivo.exists():
+        return []
+    meta, body = split_front_matter(archivo.read_text(encoding="utf-8"))
+    body = re.sub(r"\A\s*# .*\n", "", body)
+    # La firma: el último párrafo, el nombre y abajo el lugar y la fecha.
+    body = re.sub(r"\n([^\n]+)<br>\n([^\n]+)\s*\Z",
+                  r"\n::: firma\n*\1*\\\n\2\n:::\n", body)
+    return [f"::: prefacio\n# {meta['title']} {{.prefacio}}\n\n{convert_page(body)}\n:::"]
 
 
 def tapa(title):
@@ -205,7 +272,8 @@ def main():
         f"lang: {IDIOMA}",
         "---",
     ])
-    doc = [header, *collection(clases)]
+    recuadros = lecturas(root, cfg.get("lecturas"))
+    doc = [header, *prefacio(clases), *collection(clases, recuadros)]
     sys.stdout.write("\n\n".join(doc))
 
 

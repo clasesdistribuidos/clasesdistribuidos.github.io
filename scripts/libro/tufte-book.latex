@@ -32,6 +32,13 @@
 % Separa los párrafos de una nota al margen (ver libro.lua)
 \newcommand\notapar{\par}
 
+% El recuadro de lecturas con que abre cada clase (ver libro.lua): acá, sin
+% fondo, con un filete abajo.
+\newenvironment{lecturas}%
+  {\par\small\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}}%
+  {\par\smallskip\rule{\linewidth}{0.4pt}\par\bigskip}
+\newcommand\rotulo[1]{\par{\footnotesize\color{black!55}\MakeUppercase{#1}}}
+
 % Lo que pandoc asume que existe
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \makeatletter
@@ -70,6 +77,9 @@ ${ unicode() }
 \begin{document}
 \frontmatter
 \maketitle
+$if(prefacio)$
+$prefacio$
+$endif$
 \tableofcontents
 \mainmatter
 

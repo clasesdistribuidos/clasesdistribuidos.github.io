@@ -22,13 +22,15 @@ renombra una clase, hay que actualizar el `parent` de todas sus secciones.
 
 **No agregar links de anterior/siguiente a mano.** `_includes/footer_custom.html`
 los genera solo, ordenando por URL. Funciona porque clases y secciones están
-numeradas con cero a la izquierda.
+numeradas con cero a la izquierda. La excepción es el prefacio, que lleva
+`apertura: true` en el front matter para ir primero.
 
 **Los borradores no se versionan.** Ver "Agregar una clase".
 
 ## Anatomía
 
 ```
+_clases/prefacio.md   el prefacio: una página suelta, antes de la clase 1
 _clases/clase-NN/
   index.md            portada de la clase   (has_children: true)
   NN-slug.md          una página por sección (parent: <título de la clase>)
@@ -39,6 +41,7 @@ figuras/              fuentes TikZ de las figuras redibujadas; excluidas del bui
 _includes/            navegación secuencial al pie
 _sass/custom/         estilos propios (figuras, nav secuencial)
 _data/papers.yml      la bibliografía que lista papers.md
+_data/lecturas.yml    qué se lee en cada clase; solo lo usa el libro
 scripts/              andamios; excluidos del build
 ```
 
@@ -359,6 +362,20 @@ Las figuras, las tablas y los códigos se numeran por clase: "Figura 3.2" es
 la segunda figura de la clase 3. Los capítulos no llevan número (el título
 ya dice "Clase 3 — …"), así que el filtro suma el contador del capítulo antes
 de cada clase y el template arma el número.
+
+El prefacio es `_clases/prefacio.md`, el mismo del sitio. En el libro va
+en las páginas preliminares, antes del índice general, y con la firma a la
+derecha, como en el ejemplo de kaobook: `prep.py` lo pasa en un div
+`prefacio`, `libro.lua` lo saca del cuerpo y el template lo pone antes de
+`\tableofcontents`. No suma al contador de capítulos, así que las figuras de
+la clase 1 siguen siendo 1.x. Tanto el prefacio como el índice van en la
+columna del texto y no a lo ancho (`\pagelayout{margin}`, en el template).
+
+Cada clase abre con un recuadro de lecturas: la principal y las
+complementarias. Sale de `_data/lecturas.yml`, que sigue el calendario de la
+cátedra; el autor, el link y dónde se publicó salen de `_data/papers.yml`,
+buscados por título, y `prep.py` corta si uno no coincide. El sitio no lo
+muestra.
 
 Cada clase arranca con su índice al margen, el `\margintoc` de kaobook, con
 su estilo: una entrada por página de la clase, sin los `##`.
