@@ -17,7 +17,7 @@ nav_order: 6
 
 ## Servicio de configuración: nodo `ready`
 
-El primer ejemplo del paper de ZooKeeper, y también el primero de la clase del MIT, es un servicio de configuración. Vamos a presentarlo de manera algo distinta a como lo hacen ellos, porque así se comprende mejor de dónde surge el problema.
+El primer ejemplo del paper de ZooKeeper es un servicio de configuración. Vamos a presentarlo de manera algo distinta a como lo hace el paper, porque así se comprende mejor de dónde surge el problema.
 
 La situación, hipotética, es la siguiente. Hay una máquina que actúa como líder, pero no en el sentido en que veníamos usando la palabra: no es el líder de un cluster de Raft, sino una máquina que mantiene la configuración del sistema y la almacena en ZooKeeper para que todos puedan acceder a ella.
 
