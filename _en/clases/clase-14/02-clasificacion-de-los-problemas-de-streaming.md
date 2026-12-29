@@ -2,7 +2,7 @@
 title: "2. Classifying streaming problems"
 parent: "Lecture 14 — Stream processing"
 nav_order: 2
-traducido_de: 3033ca7
+traducido_de: cef1b49
 ---
 
 # 2. Classifying streaming problems
@@ -87,8 +87,8 @@ The classic example is Kleppmann's: computing a search engine's click-through ra
   <img src="{{ '/assets/clase-14/join-busquedas-clics.svg' | relative_url }}" alt="Join between the stream of searches and the stream of clicks, by session">
   <figcaption>
     <span class="figura-label">Figure</span>
-    the stream-stream join: the stream of searches and the stream of clicks entering the same stage, which joins them by session within a one-hour window and emits the correlated record to another stream, or "not clicked" if the hour passes with no click
-    <span class="figura-ref">added to the notes; the example is from Kleppmann, DDIA ch. 11</span>
+    the stream-stream join: the stream of searches and the stream of clicks entering the same stage, which joins them by session within a one-hour window and emits the correlated record to another stream, or "not clicked" if the hour passes with no click. Example from Kleppmann, <em>Designing Data-Intensive Applications</em>, ch. 11
+    <span class="figura-ref">added to the notes; not on the whiteboard</span>
   </figcaption>
 </figure>
 

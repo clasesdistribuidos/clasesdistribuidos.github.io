@@ -2,7 +2,7 @@
 title: "6. Exactly-once semantics"
 parent: "Lecture 14 — Stream processing"
 nav_order: 6
-traducido_de: 800f571
+traducido_de: cef1b49
 ---
 
 # 6. Exactly-once semantics
@@ -80,7 +80,7 @@ Only when we have the guarantee that the mutable state was saved, and that we ar
 Kleppmann calls this *effectively-once*, and the name is a definition: effectively-once is at-least-once plus idempotency. The idempotency is provided by the check against the store: if the ID is already there, it isn't executed again. So everything ends up being idempotent, even though `process_record` isn't at all. If we executed it and the output were saved every time, the result would be wrong. But the complete procedure, the check at the top with the update at the bottom, is idempotent as a whole.
 
 {: .nota }
-> Kleppmann proposes it as a more descriptive name than exactly-once, and to introduce it he starts from batch processing, because MapReduce's transparent retry is the cleanest case of the idea: records may be processed several times, but the visible effect in the output is as if they had been processed only once. He also lists what has to be assumed in order to rely on idempotency: that on restart the same messages are replayed in the same order, that the processing is deterministic, that no other node concurrently updates the same value, and that *fencing* may be needed so that a node that is thought to be dead but is actually alive doesn't interfere. Those last two conditions are exactly the problem of zombies and the epoch from the previous section.
+> Kleppmann proposes it as a more descriptive name than exactly-once, and to introduce it he starts from batch processing, because MapReduce's transparent retry is the cleanest case of the idea: records may be processed several times, but the visible effect in the output is as if they had been processed only once. He also lists what has to be assumed in order to rely on idempotency: that on restart the same messages are replayed in the same order, that the processing is deterministic, that no other node concurrently updates the same value, and that *fencing* may be needed so that a node that is thought to be dead but is actually alive doesn't interfere. Those last two conditions are exactly the problem of zombies and the epoch from the previous section. Kleppmann, *Designing Data-Intensive Applications*, O'Reilly, 2017, ch. 11.
 
 The other half, the at-least-once, closes the mechanism on the sender's side. We already know that sending the same record twice doesn't modify the state twice; what happens if the send fails? It's the sender's responsibility to wait for the ACK and try again. If a machine does a `send` and never receives the ACK, every so often it resends the record, and sending it several times has no consequences. Sending many times, and a mechanism to guarantee the idempotency of the send. It isn't exactly-once in the strict sense, because that's impossible, and hence what's good about the other name: the net effect is that things are counted and processed only once.
 
