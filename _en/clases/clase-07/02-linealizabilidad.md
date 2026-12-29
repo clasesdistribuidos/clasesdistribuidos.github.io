@@ -2,7 +2,7 @@
 title: "2. Linearizability"
 parent: "Lecture 7 — Linearizability and ZooKeeper"
 nav_order: 2
-traducido_de: 9ee61c5
+traducido_de: 4785865
 ---
 
 # 2. Linearizability
@@ -81,7 +81,7 @@ We're going to use the word linearizable, which is the formal one, with a direct
 
 ## Examples: linearizable and non-linearizable histories
 
-In the four examples that follow we're going to place those red marks in different places to determine whether it's possible for the system to be strongly consistent. They aren't original: they appear in the MIT videos. Redoing them is useful anyway, because after going through them the red-mark criterion stops being a definition and becomes a procedure.
+In the four examples that follow we're going to place those red marks in different places to determine whether it's possible for the system to be strongly consistent. After going through them, the red-mark criterion stops being a definition and becomes a procedure.
 
 In the diagrams, each line represents a client. And there's something easy to forget: what we observe is a global, hypothetical view, hard to get from a real system. If we could see the whole system and what all the clients receive at the same time—or if each of them had a log and these were then merged into a single one—then a graph like these could be put together and we could check whether the execution was consistent. The diagrams are the analysis tool, not something observable from the inside.
 
@@ -142,6 +142,6 @@ It's worth admitting that the example is misleading, and the confusion lies in t
   </figcaption>
 </figure>
 
-In the MIT course they present a more mathematical proof: if you find an order that forms a graph and that graph has a cycle, then it isn't linearizable. It's a compact criterion and it serves to prove it rigorously, but we're not going to go deeper into it, because it goes beyond the scope of the course.
+There's also a more mathematical proof: if you find an order that forms a graph and that graph has a cycle, then it isn't linearizable. It's a compact criterion and it serves to prove it rigorously, but we're not going to go deeper into it, because it goes beyond the scope of the course.
 
 ---

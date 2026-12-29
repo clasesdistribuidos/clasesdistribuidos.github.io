@@ -2,7 +2,7 @@
 title: "6. Log divergence"
 parent: "Lecture 5 — Raft I"
 nav_order: 6
-traducido_de: 8da776b
+traducido_de: 4785865
 ---
 
 # 6. Log divergence
@@ -18,7 +18,7 @@ traducido_de: 8da776b
 
 ## Election restriction
 
-The second of those conditions—vote only for up-to-date candidates—looks like a minor precaution as long as you don't see what happens without it. So we need a couple of examples of what a log can look like after a few failures. The first is the same one used by the MIT course, whose lectures are on YouTube.
+The second of those conditions—vote only for up-to-date candidates—looks like a minor precaution as long as you don't see what happens without it. So we need a couple of examples of what a log can look like after a few failures.
 
 Let's start with the state we want to reach. We have three servers, S1, S2 and S3, with each one's log as a row of slots. Let's recall the convention: the number in each slot isn't the data, it's the term in which it was written. S1 has a single entry, from term 3; S2 has two, both from term 3; and S3 also has two from term 3. Something we'll be able to prove later on and that for now we take as given: if two servers have two entries from term 3, their content is guaranteed to be the same. They aren't just any two entries on each one; they're the same ones.
 

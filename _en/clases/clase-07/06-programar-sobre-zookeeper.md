@@ -2,7 +2,7 @@
 title: "6. Programming on top of ZooKeeper"
 parent: "Lecture 7 — Linearizability and ZooKeeper"
 nav_order: 6
-traducido_de: 9ee61c5
+traducido_de: 4785865
 ---
 
 # 6. Programming on top of ZooKeeper
@@ -18,7 +18,7 @@ traducido_de: 9ee61c5
 
 ## Configuration service: the `ready` node
 
-The first example in the ZooKeeper paper, and also the first one in the MIT lecture, is a configuration service. We're going to present it somewhat differently from the way they do, because that way it's easier to understand where the problem comes from.
+The first example in the ZooKeeper paper is a configuration service. We're going to present it somewhat differently from the way the paper does, because that way it's easier to understand where the problem comes from.
 
 The situation, a hypothetical one, is the following. There's a machine that acts as leader, but not in the sense in which we'd been using the word: it's not the leader of a Raft cluster, but a machine that maintains the system's configuration and stores it in ZooKeeper so that everyone can access it.
 

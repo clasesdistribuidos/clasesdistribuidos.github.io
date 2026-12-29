@@ -2,12 +2,12 @@
 title: "3. Client-server organization"
 parent: "Lecture 1 — Introduction, TCP/IP and RPC"
 nav_order: 3
-traducido_de: 68a3c31
+traducido_de: 4785865
 ---
 
 # 3. Client-server organization
 
-We now change topics and move on to something much more concrete: the client-server organization. We'll often call it client-service, which is how the MIT book names it, to set it apart a little from the notion of client and server at the socket level. 
+We now change topics and move on to something much more concrete: the client-server organization. We'll often call it client-service, which is how Saltzer and Kaashoek's book names it, to set it apart a little from the notion of client and server at the socket level. 
 
 The first thing is to stop thinking about TCP/IP: this is something different. The emphasis, in this organization, lies somewhere else: in the fact that there is an asymmetry between these two nodes. The client is still the one that starts the communication, that's true, but the definition we care about is more semantic, almost philosophical: it isn't the client because it opens the TCP connection, but because it's the one that *needs something* that the service on the other side can provide. And the server responds to it.
 

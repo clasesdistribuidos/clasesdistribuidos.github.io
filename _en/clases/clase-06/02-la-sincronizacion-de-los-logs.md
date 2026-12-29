@@ -2,7 +2,7 @@
 title: "2. Log synchronization"
 parent: "Lecture 6 — Raft II"
 nav_order: 2
-traducido_de: 9ee61c5
+traducido_de: 4785865
 ---
 
 # 2. Log synchronization
@@ -93,7 +93,7 @@ S1 is the one that fell furthest behind: it has a single entry, the one at index
 
 From that walk-through comes the problem the algorithm has: it's slow. The base algorithm advances one entry at a time and it works, and that's its virtue. But if the follower is far behind the cost becomes significant: if there were a thousand entries of difference, they're going to have to exchange a thousand messages to catch up.
 
-There are optimizations to reduce that exchange. The idea is that the follower, besides answering negatively, sends information about its own log, so that the leader doesn't have to discover it by way of rejections. Specifically, the paper proposes including in the negative response the term of the conflicting entry along with the first index the follower stores for that term. With that the leader can skip all the conflicting entries of that term in one go, and the cost becomes one `AppendEntries` per conflicting term instead of one per entry. But it's not as simple as it looks, because there are around three different cases. The MIT video explains it well, and even so it's a difficult part. If the implementation has time constraints, some optimization is going to be needed.
+There are optimizations to reduce that exchange. The idea is that the follower, besides answering negatively, sends information about its own log, so that the leader doesn't have to discover it by way of rejections. Specifically, the paper proposes including in the negative response the term of the conflicting entry along with the first index the follower stores for that term. With that the leader can skip all the conflicting entries of that term in one go, and the cost becomes one `AppendEntries` per conflicting term instead of one per entry. But it's not as simple as it looks, because there are three different cases. The first is that the follower's log is shorter and has nothing at that position: there's no conflicting term to report, so it answers with the length of its log and the leader goes back to there. The second is that the follower has an entry from a term the leader doesn't have: all the entries of that term are surplus, and the leader goes back to the first index it was given. And the third is that the leader has entries from that term too: the two logs may match on some of them, so it goes back only to its own last entry of that term and compares again from there.
 
 What you have to hold on to is the basic algorithm: one entry at a time, comparing index and term, and it works because of the Log Matching Property.
 

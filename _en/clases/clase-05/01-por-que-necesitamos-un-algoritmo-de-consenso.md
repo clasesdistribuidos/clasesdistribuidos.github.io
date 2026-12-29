@@ -2,7 +2,7 @@
 title: "1. Motivation for consensus algorithms"
 parent: "Lecture 5 — Raft I"
 nav_order: 1
-traducido_de: 98e1cdd
+traducido_de: 4785865
 ---
 
 # 1. Motivation for consensus algorithms
@@ -77,7 +77,7 @@ Except that here we have a chicken-and-egg problem. That node was single precise
 
 Split brain is what happens when, in a distributed system with replication, the nodes lose coordination and the system starts behaving as if it were two systems. The state moves forward on both sides and diverges, and afterwards there's no automatic way to unify it—and maybe no reasonable way either. Let's think of a financial system where someone's account has one value in one place and a different one in another. There's no longer any technical way to determine which is the correct balance. That's far more undesirable than losing availability, and that's why the goal of everything that follows is to avoid it at all costs: it's an irreconcilable situation.
 
-The example deserves another look, now on a timing diagram, the drawing convention we already used in the first lecture: time runs from top to bottom, each participant is a vertical line, its lifeline, and each message is an arrow from one line to another; a message that doesn't arrive ends in a cross. A client sends a request to write the value 15. The notation—the same as MIT's—is `Wx15`: a write of the value 15 to the variable x. Then that client tries to write the same thing to the other replica. There are two replicas, S1 and S2, and let's suppose that with them we're trying to naively solve the problem of the central node: implementing a replicated state machine, but by hand.
+The example deserves another look, now on a timing diagram, the drawing convention we already used in the first lecture: time runs from top to bottom, each participant is a vertical line, its lifeline, and each message is an arrow from one line to another; a message that doesn't arrive ends in a cross. A client sends a request to write the value 15. The notation is `Wx15`: a write of the value 15 to the variable x. Then that client tries to write the same thing to the other replica. There are two replicas, S1 and S2, and let's suppose that with them we're trying to naively solve the problem of the central node: implementing a replicated state machine, but by hand.
 
 We write the 15 to one and also to the other. If the other responds affirmatively, the operation completes. The problem is when it doesn't respond. And as we saw in the first lecture, the happy case—ironically—is that that server has died: the disk burned out, the rack lost power. There at most we lost high availability: we keep operating with one server.
 
