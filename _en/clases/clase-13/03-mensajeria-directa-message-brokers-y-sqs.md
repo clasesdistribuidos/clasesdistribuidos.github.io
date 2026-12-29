@@ -2,7 +2,7 @@
 title: "3. Direct messaging, message brokers and SQS"
 parent: "Lecture 13 — Messaging systems"
 nav_order: 3
-traducido_de: 800f571
+traducido_de: 6a08910
 ---
 
 # 3. Direct messaging, message brokers and SQS
@@ -132,7 +132,7 @@ Let's see how the model is expected to be used: it seems obvious, but up close a
 On the right side of the queue there are many consumers doing `receive` constantly, every thirty seconds or blocked, depending on the configuration. They all compete for the messages. When a producer sends a message, the service delivers it to the consumer that does its `receive` and not to the others. That serves so that the consumers don't process the same message several times, and it's exactly what sets this model apart from the other two. What you get with that exclusivity is a load balancing effect: the messages are spread among the available consumers without anyone deciding which one goes to which.
 
 {: .nota }
-> The framing as load balancing is Martin Kleppmann's, who names the two patterns and contrasts them: *load balancing*, where "each message is delivered to *one* of the consumers," and *fan-out*, where "each message is delivered to *all* of the consumers." It's exactly the distinction between the model in this section and the publisher-subscriber one.
+> The framing as load balancing is Martin Kleppmann's, who names the two patterns and contrasts them: *load balancing*, where "each message is delivered to *one* of the consumers," and *fan-out*, where "each message is delivered to *all* of the consumers." It's exactly the distinction between the model in this section and the publisher-subscriber one. Kleppmann, *Designing Data-Intensive Applications*, O'Reilly, 2017, pp. 444-445.
 
 Now the question that comes up immediately, the big theme of the whole course: what happens if a consumer takes a message, starts processing it and fails? We don't want the message, because it was consumed, to have disappeared from the queue without anyone processing it. Systems solve it with variations of the same idea, and SQS's is called *visibility timeout*.
 

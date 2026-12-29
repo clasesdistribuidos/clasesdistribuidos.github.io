@@ -2,7 +2,7 @@
 title: "7. Event streaming and partitioned logs"
 parent: "Lecture 13 — Messaging systems"
 nav_order: 7
-traducido_de: 800f571
+traducido_de: 6a08910
 ---
 
 # 7. Event streaming and partitioned logs
@@ -96,8 +96,8 @@ Hence the practical sizing rule: you want more partitions than consumers. With o
   <img src="{{ '/assets/clase-13/figura-11-3-kleppmann.svg' | relative_url }}" alt="The producer picks the partition by the key">
   <figcaption>
     <span class="figura-label">Figure</span>
-    partitioning on the producer side, adapted from Kleppmann: hash(key) % 3 picks one of three partitions, the events of the same user stay together and in order, and across partitions there is no order
-    <span class="figura-ref">whiteboard p. 17; adapted from Kleppmann, DDIA fig. 11-3</span>
+    partitioning on the producer side: hash(key) % 3 picks one of three partitions, the events of the same user stay together and in order, and across partitions there is no order. Adapted from Kleppmann, <em>Designing Data-Intensive Applications</em>, Fig. 11-3
+    <span class="figura-ref">whiteboard p. 17</span>
   </figcaption>
 </figure>
 
