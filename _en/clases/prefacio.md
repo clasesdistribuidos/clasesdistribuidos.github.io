@@ -29,7 +29,7 @@ I will assume that the reader already has the knowledge of a course on concurren
 
 The times ahead will be marked by a strong integration between systems that process enormous amounts of data, among which those for machine learning training and inference stand out. This gives the discipline a central relevance today. I hope this volume lays the groundwork for students to acquire the fundamentals that will allow them to keep honing their skills in this fascinating area of study.
 
-As in any other intellectual discipline, acquiring this knowledge requires, above all, seeing how others solved these problems before us. Borges begins his poem "Un lector" (*Elogio de la sombra*, 1969) with these lines: "Que otros se jacten de las páginas que han escrito; / a mí me enorgullecen las que he leído".
+As in any other intellectual discipline, acquiring this knowledge requires, above all, seeing how others solved these problems before us. Borges begins his poem "A Reader" (*In Praise of Darkness*, translated by Norman Thomas di Giovanni, E. P. Dutton, 1974) with these lines: "Let others boast of pages they have written, / I take pride in those I've read."
 
 Emmanuel Espina<br>
 Buenos Aires, December 2026

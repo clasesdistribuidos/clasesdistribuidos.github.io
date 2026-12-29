@@ -36,8 +36,9 @@ en inglés de su clase, igual que en castellano. Las figuras se dejan con el
 `_en/assets/` si existe, y si no, deja la de castellano y avisa.
 
 El prefacio va igual, con su `traducido_de`. Los versos de Borges del final
-quedaron en castellano: en inglés tienen que ir en una traducción publicada,
-con su crédito, y todavía no hay una elegida.
+no son una traducción nuestra: son los de Norman Thomas di Giovanni, en *In
+Praise of Darkness* (edición bilingüe, New York, E. P. Dutton, 1974, ISBN
+0-525-13225-2), con la coma después de "written", y van con ese crédito.
 
 ## El recuadro de lecturas
 
