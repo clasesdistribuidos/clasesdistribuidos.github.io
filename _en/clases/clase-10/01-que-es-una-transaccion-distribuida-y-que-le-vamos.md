@@ -2,7 +2,7 @@
 title: "1. Distributed transactions and the ACID properties"
 parent: "Lecture 10 — Distributed transactions"
 nav_order: 1
-traducido_de: ea01b7c
+traducido_de: 800f571
 ---
 
 # 1. Distributed transactions and the ACID properties
@@ -63,7 +63,7 @@ Transactions are in this lecture because the problem is much more common than yo
 You don't always need a hugely complicated transaction system to solve those mini transactions of writing to a database and sending through a queue without losing anything; in the lecture on message queues and message oriented middleware we're going to rethink it with other tools. But if we want to solve it formally, as distributed transactions, we first need an introduction to the topic, and then we can look at how DynamoDB solved it. In DynamoDB you write individual items—they don't even call them rows—and nothing more. The request to write many items at once had been there forever, and eventually they implemented it; we're going to study that too. But let's first go for the most abstract part, transactions in general, which for anyone who saw databases is going to be almost the same.
 
 {: .nota }
-> This problem already came up in [Practical 1]({{ '/practica-01/08-dual-writes-y-contextos-de-ejecucion-durables/' | relative_url }}) under its best-known name, *dual writes*: an execution context with no durable state that writes to two systems that don't share a transaction. There it was solved without distributed transactions, with a variant of the *outbox pattern*: a consumer that reads the changes from the database's WAL. Martin Kleppmann and Chris Riccomini treat it under that same name in *Designing Data-Intensive Applications* (2nd ed., O'Reilly, 2026), ch. 12, "Keeping Systems in Sync," where they point out that getting the two writes to happen or fail together is a case of the atomic commit problem, the one two-phase commit solves.
+> This problem already came up in [Practical 1]({{ '/practica-01/08-dual-writes-y-contextos-de-ejecucion-durables/' | relative_url }}) under its best-known name, *dual writes*: an execution context with no durable state that writes to two systems that don't share a transaction. There it was solved without distributed transactions, with a variant of the *outbox pattern*: a consumer that reads the changes from the database's WAL. Martin Kleppmann and Chris Riccomini treat it under that same name, and they point out that getting the two writes to happen or fail together is a case of the atomic commit problem, the one two-phase commit solves.
 
 ## The ACID properties
 

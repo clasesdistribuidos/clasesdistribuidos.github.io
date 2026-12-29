@@ -2,7 +2,7 @@
 title: "5. RPC and delivery semantics"
 parent: "Lecture 1 — Introduction, TCP/IP and RPC"
 nav_order: 5
-traducido_de: 9ee61c5
+traducido_de: 800f571
 ---
 
 # 5. RPC and delivery semantics
@@ -221,7 +221,7 @@ That leaves the third, **exactly-once**, which is the simplest to state and does
 Exactly-once: it's the ideal case, and therefore it's impossible. Impossible in the strict sense. We can get quite close, and in fact that's what is generally done, using the two previous semantics and a few tricks. But we'll never be able to guarantee it in a strict sense. The reason is the physical separation of the machines: you send a request to the other machine and, at that very instant, the data center suffers a catastrophic failure. The operation was executed, but we're never going to get the response, so we can't guarantee anything. If the other side doesn't respond, no exactly-once is possible.
 
 {: .nota }
-> That's why Martin Kleppmann, in chapter 11 of *Designing Data-Intensive Applications*, writes that this principle "is known as exactly-once semantics, although **effectively-once** would be a more descriptive term." The argument is the same one we're about to make: retrying means a request can arrive and be processed many times, and the only thing you can get to happen just once is the observable effect. The phrase was coined by Viktor Klang in 2016, and his formulation is almost a recipe: *effectively-once* is what you get by combining at-least-once with idempotent operations. It's literally what we do next with the idempotency id.
+> That's why Martin Kleppmann writes that this principle "is known as exactly-once semantics, although **effectively-once** would be a more descriptive term." The argument is the same one we're about to make: retrying means a request can arrive and be processed many times, and the only thing you can get to happen just once is the observable effect. The name is almost a recipe: *effectively-once* is what you get by combining at-least-once with idempotent operations. It's literally what we do next with the idempotency id.
 
 Now, those cases are rare, so in general you can achieve something close enough. One way is to rely on at-least-once and, if the server's function isn't idempotent by nature—a transaction, for example—to introduce the idempotency into it ourselves.
 

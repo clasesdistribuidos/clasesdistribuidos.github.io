@@ -2,7 +2,7 @@
 title: "7. Event streaming and partitioned logs"
 parent: "Lecture 13 — Messaging systems"
 nav_order: 7
-traducido_de: cf4fa9e
+traducido_de: 800f571
 ---
 
 # 7. Event streaming and partitioned logs
@@ -96,13 +96,10 @@ Hence the practical sizing rule: you want more partitions than consumers. With o
   <img src="{{ '/assets/clase-13/figura-11-3-kleppmann.svg' | relative_url }}" alt="The producer picks the partition by the key">
   <figcaption>
     <span class="figura-label">Figure</span>
-    what matters in Kleppmann's Figure 11-3, on the producer side: hash(key) % 3 picks one of three partitions, the events of the same user stay together and in order, and across partitions there is no order
-    <span class="figura-ref">whiteboard p. 17</span>
+    partitioning on the producer side, adapted from Kleppmann: hash(key) % 3 picks one of three partitions, the events of the same user stay together and in order, and across partitions there is no order
+    <span class="figura-ref">whiteboard p. 17; adapted from Kleppmann, DDIA fig. 11-3</span>
   </figcaption>
 </figure>
-
-{: .nota }
-> The figure is Figure 11-3 from Chapter 11, "Stream Processing," on page 448 of the first edition of Martin Kleppmann, *Designing Data-Intensive Applications*, O'Reilly, 2017—the book that in class is identified by the boar on its cover, an *Indian wild boar*. Its caption is "Producers send messages by appending them to a topic-partition file, and consumers read these files sequentially".
 
 Here the missing terminology shows up: the group of consumers that splits up the partitions of a topic is called a consumer group. Conceptually, a consumer group is an application: a service that wants to find out about all user updates runs many consumers—many processes, many machines—and they all form a consumer group. The Kafka library gives them the synchronization to split the work without stepping on each other.
 
