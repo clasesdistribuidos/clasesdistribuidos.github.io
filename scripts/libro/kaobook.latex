@@ -153,6 +153,12 @@ $endif$
 \hypersetup{pdftitle={$title$}}
 \frontmatter
 \maketitle
+% El prefacio y el índice, en la misma columna que el texto: \frontmatter los
+% pone a lo ancho.
+\pagelayout{margin}
+$if(prefacio)$
+$prefacio$
+$endif$
 \tableofcontents
 \mainmatter
 

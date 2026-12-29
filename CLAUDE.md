@@ -362,6 +362,14 @@ la segunda figura de la clase 3. Los capítulos no llevan número (el título
 ya dice "Clase 3 — …"), así que el filtro suma el contador del capítulo antes
 de cada clase y el template arma el número.
 
+El prefacio es `_clases/prefacio.md`, el mismo del sitio. En el libro va
+en las páginas preliminares, antes del índice general, y con la firma a la
+derecha, como en el ejemplo de kaobook: `prep.py` lo pasa en un div
+`prefacio`, `libro.lua` lo saca del cuerpo y el template lo pone antes de
+`\tableofcontents`. No suma al contador de capítulos, así que las figuras de
+la clase 1 siguen siendo 1.x. Tanto el prefacio como el índice van en la
+columna del texto y no a lo ancho (`\pagelayout{margin}`, en el template).
+
 Cada clase arranca con su índice al margen, el `\margintoc` de kaobook, con
 su estilo: una entrada por página de la clase, sin los `##`.
 
