@@ -1,0 +1,88 @@
+# Las lecturas de cada clase, para el recuadro con que abre su capítulo en el
+# libro en PDF (scripts/libro/prep.py). El sitio no las muestra.
+#
+# Siguen el calendario de la cátedra (https://fiubata050.github.io/calendario/):
+# `principal` es lo que ahí figura como "Paper" y `complementarias`, lo que
+# figura como "Lecturas". Una clase sin principal lleva solo la lista.
+#
+# `titulo` tiene que coincidir con el de papers.yml, de donde salen el autor,
+# el link y `publicado`. `parte` dice qué capítulos o páginas.
+
+- clase: 1
+  complementarias:
+    - titulo: "Principles of Computer System Design: An Introduction"
+      parte: "secciones 2.1, 4.1 y 4.2"
+    - titulo: "How to Read a Paper"
+
+- clase: 2
+  principal:
+    titulo: "MapReduce: Simplified Data Processing on Large Clusters"
+
+- clase: 3
+  complementarias:
+    - titulo: "The Log: What every software engineer should know about real-time data's unifying abstraction"
+    - titulo: "Designing Data-Intensive Applications"
+      parte: "capítulo 5, págs. 152 a 161"
+    - titulo: "Chain Replication for Supporting High Throughput and Availability"
+
+- clase: 4
+  principal:
+    titulo: "The Google File System"
+
+- clase: 5
+  principal:
+    titulo: "In Search of an Understandable Consensus Algorithm (Raft)"
+
+- clase: 6
+  principal:
+    titulo: "In Search of an Understandable Consensus Algorithm (Raft)"
+
+- clase: 7
+  principal:
+    titulo: "ZooKeeper: Wait-free coordination for Internet-scale systems"
+  complementarias:
+    - titulo: "Linearizability: A Correctness Condition for Concurrent Objects"
+
+- clase: 8
+  principal:
+    titulo: "Dynamo: Amazon's Highly Available Key-value Store"
+  complementarias:
+    - titulo: "Time, Clocks, and the Ordering of Events in a Distributed System"
+    - titulo: "Distributed Systems: Concepts and Design (5.ª ed.)"
+      parte: "secciones 14.1 a 14.4"
+
+# El paper de Dynamo no figura en el calendario para esta clase, pero la
+# primera mitad lo termina de ver.
+- clase: 9
+  principal:
+    titulo: "Amazon DynamoDB: A Scalable, Predictably Performant, and Fully Managed NoSQL Database Service"
+  complementarias:
+    - titulo: "Dynamo: Amazon's Highly Available Key-value Store"
+
+- clase: 10
+  principal:
+    titulo: "Distributed Transactions at Scale in Amazon DynamoDB"
+
+- clase: 11
+  principal:
+    titulo: "Spanner: Google's Globally-Distributed Database"
+
+- clase: 12
+  principal:
+    titulo: "Scaling Memcache at Facebook"
+
+- clase: 13
+  principal:
+    titulo: "Kafka: a Distributed Messaging System for Log Processing"
+  complementarias:
+    - titulo: "Designing Data-Intensive Applications"
+      parte: "capítulo 11, págs. 439 a 451"
+    - titulo: "Distributed Systems: Concepts and Design (5.ª ed.)"
+      parte: "secciones 6.1, 6.3 y 6.4"
+
+- clase: 14
+  principal:
+    titulo: "MillWheel: Fault-Tolerant Stream Processing at Internet Scale"
+  complementarias:
+    - titulo: "Designing Data-Intensive Applications"
+      parte: "capítulo 11, págs. 464 a 479"
