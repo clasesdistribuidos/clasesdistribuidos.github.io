@@ -235,15 +235,9 @@ def prefacio(carpeta):
     return [f"::: prefacio\n# {meta['title']} {{.prefacio}}\n\n{convert_page(body)}\n:::"]
 
 
-# La bibliografía muestra la dirección, además de ponerla como link en el
-# título, solo si entra en un renglón: una más larga nadie la tipea.
-DIRECCION_MAX = 60
 INTRO_BIBLIOGRAFIA = """\
 Estos son los trabajos en los que se apoyan las clases, por orden alfabético
-del apellido del primer autor, con las clases que usan cada uno. El título
-lleva el link y, cuando la dirección es corta, también está escrita. Las que
-faltan son demasiado largas para copiarlas del papel: a esos trabajos conviene
-buscarlos por el título."""
+del apellido del primer autor, con las clases que usan cada uno."""
 
 
 def primer_autor(p):
@@ -291,12 +285,6 @@ def bibliografia(root):
         # sin punto detrás de "et al." ni de "Postgres!"
         texto = " ".join(x if re.search(r"[.!?]\*?(\]\([^)]*\))?$", x) else x + "."
                          for x in partes)
-        # la dirección, al final y sin punto, que se copiaría con ella
-        visible = re.sub(r"^https?://(www\.)?", "", url or "").rstrip("/")
-        visible = re.sub(r"^doi\.org/", "doi:", visible)
-        if 0 < len(visible) <= DIRECCION_MAX:
-            visible = re.sub(r"([^A-Za-z0-9])", r"\\\1", visible)
-            texto += f" [{visible}]({url}){{.direccion}}"
         return texto.replace("ª ed.", "ª\u00a0ed.")
 
     return "\n\n".join(["::: bibliografia", "# Bibliografía {.bibliografia}",

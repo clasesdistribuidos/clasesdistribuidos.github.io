@@ -501,18 +501,6 @@ local function trabajos(div)
   end
 end
 
--- La dirección escrita al final de un trabajo no se corta: si no entra en lo
--- que queda del renglón baja entera al siguiente, y el de arriba termina ahí,
--- sin estirarse. prep.py pone solo las que entran en un renglón.
-local function direccion(a)
-  if a.classes:includes("direccion") then
-    local texto = pandoc.utils.stringify(a):gsub("[%%#]", "\\%0")
-    a.content = { pandoc.RawInline("latex", "\\mbox{\\nolinkurl{" .. texto .. "}}") }
-    return { pandoc.RawInline("latex",
-      "\\unskip\\nobreak\\hfil\\penalty0\\hfilneg\\hskip.33em\\relax{}"), a }
-  end
-end
-
 local function rotulo(span)
   if span.classes:includes("rotulo") then
     return pandoc.RawInline("latex", "\\rotulo{" .. pandoc.utils.stringify(span) .. "}")
@@ -540,7 +528,7 @@ return {
   { Blocks = pies_de_codigo },
   { Figure = figure, CodeBlock = code, Code = code_inline, Header = capitulo,
     Div = function(div) return firma(div) or recuadro(div) or trabajos(div) end,
-    Span = rotulo, Link = direccion },
+    Span = rotulo },
   { Blocks = attach_notes },
   { Pandoc = sacar_prefacio },
   { Pandoc = function() avisar_ajustes() end },
