@@ -59,7 +59,7 @@ Operaciones de SNS: suscribirse a un tópico y publicar en él.
 
 Dos detalles de ese código. El primero es el `Protocol`, donde asoman los dos casos de uso: `sqs`, `lambda` y `http` son máquinas; `email` y `sms`, personas. El segundo es el valor elegido: `Protocol="sqs"` conecta SNS con una cola de SQS, un patrón muy común y exactamente donde termina esta sección.
 
-Queda un detalle que organiza la última parte de la clase. Si nos suscribimos ahora, recibimos los mensajes a partir de este momento, no los publicados antes. Parece trivial, pero obtener mensajes del pasado es un caso de uso genuinamente necesario que SNS no ofrece: es lo que vamos a ver con Kafka, y una de las razones de ser del tercer modelo.
+Queda un detalle que organiza la última parte de la clase. Si nos suscribimos ahora, recibimos los mensajes a partir de este momento, no los publicados antes. Parece trivial, pero obtener mensajes del pasado es un caso de uso genuinamente necesario que los tópicos estándar de SNS no ofrecen: es lo que vamos a ver con Kafka, y una de las razones de ser del tercer modelo.
 
 ## Arquitectura interna de SNS
 
