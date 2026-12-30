@@ -56,10 +56,10 @@ En los ochenta se enfatizaba mucho que el engaño fuera total, igual que en el c
 Así termina viéndose el código, sobre el mismo ejemplo del servidor de cotizaciones, ahora escrito con stubs.
 
 ```text
- 1  euro_en_dolares():
+ 1  euro_en_libras():
  2      euro = cotizar("EUR")
- 3      dolar = cotizar("USD")
- 4      return euro / dolar
+ 3      libra = cotizar("GBP")
+ 4      return euro / libra
  5
     # el stub del cliente para cotizar
  6  cotizar(moneda):
@@ -69,7 +69,7 @@ Así termina viéndose el código, sobre el mismo ejemplo del servidor de cotiza
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Programa del cliente con stubs: `euro_en_dolares` llama a `cotizar` como a una función local, y el stub del cliente se ocupa de los mensajes.
+Programa del cliente con stubs: `euro_en_libras` llama a `cotizar` como a una función local, y el stub del cliente se ocupa de los mensajes.
 
 ```text
     # el stub del servicio para cotizar
@@ -77,7 +77,7 @@ Programa del cliente con stubs: `euro_en_dolares` llama a `cotizar` como a una f
  2      while true:
  3          pedido = receive(canal)
  4          op, moneda = unmarshal(pedido)
- 5          if op == "cotizar" and moneda in ("EUR", "USD"):
+ 5          if op == "cotizar" and moneda in ("EUR", "GBP"):
  6              respuesta = cotizar(moneda)
  7          else:
  8              respuesta = "pedido inválido"

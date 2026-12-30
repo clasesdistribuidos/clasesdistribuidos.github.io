@@ -27,15 +27,15 @@ La asimetría se ve mejor por contraste con los sistemas peer to peer, donde tod
 
 Un ejemplo pequeño alcanza para ver la mecánica completa, y de paso introduce una convención de dibujo que vamos a usar varias veces: el diagrama de tiempo. El tiempo va de arriba hacia abajo, hay una línea para la máquina cliente y otra para el servidor, y los mensajes se representan con flechas.
 
-El servicio del ejemplo es un servidor de cotizaciones: lo único que hace es decir cuántos pesos vale una moneda. Cabe preguntarse por qué un cliente le preguntaría eso a otra máquina en lugar de tener los precios anotados él mismo, y la respuesta es que cambian todo el tiempo, y el que está al día es el servidor.
+El servicio del ejemplo es un servidor de cotizaciones: lo único que hace es decir cuántos dólares vale una moneda. Cabe preguntarse por qué un cliente le preguntaría eso a otra máquina en lugar de tener los precios anotados él mismo, y la respuesta es que cambian todo el tiempo, y el que está al día es el servidor.
 
-El cliente quiere calcular cuántos dólares vale un euro. La secuencia es esta: manda un `cotizar` con el euro y el servidor le responde con el precio de un euro en pesos; vuelve a mandar un `cotizar`, ahora con el dólar, y el servidor le responde de nuevo; y hace la división. Como los dos precios están en pesos, los pesos se cancelan y lo que queda son dólares por euro.
+El cliente quiere calcular cuántas libras vale un euro. La secuencia es esta: manda un `cotizar` con el euro y el servidor le responde con el precio de un euro en dólares; vuelve a mandar un `cotizar`, ahora con la libra, y el servidor le responde de nuevo; y hace la división. Como los dos precios están en dólares, los dólares se cancelan y lo que queda son libras por euro.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-01/servidor-de-cotizaciones.svg' | relative_url }}" alt="Diagrama de tiempo del servidor de cotizaciones, con sus dos pedidos">
   <figcaption>
     <span class="figura-label">Figura</span>
-    calcular cuántos dólares vale un euro con un servidor de cotizaciones: el cliente pide el precio en pesos de cada moneda, uno después del otro, y divide las dos respuestas
+    calcular cuántas libras vale un euro con un servidor de cotizaciones: el cliente pide el precio en dólares de cada moneda, uno después del otro, y divide las dos respuestas
     <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>
@@ -43,26 +43,26 @@ El cliente quiere calcular cuántos dólares vale un euro. La secuencia es esta:
 Implementarlo en abstracto no lleva mucho: alcanza con un pseudocódigo que después podría escribirse en cualquier lenguaje.
 
 ```text
- 1  euro_en_dolares():
+ 1  euro_en_libras():
  2      send(canal, marshal("cotizar", "EUR"))
  3      respuesta = receive(canal)
- 4      euro = unmarshal(respuesta)      # pesos por euro
- 5      send(canal, marshal("cotizar", "USD"))
+ 4      euro = unmarshal(respuesta)      # dólares por euro
+ 5      send(canal, marshal("cotizar", "GBP"))
  6      respuesta = receive(canal)
- 7      dolar = unmarshal(respuesta)     # pesos por dólar
- 8      return euro / dolar              # dólares por euro
+ 7      libra = unmarshal(respuesta)     # dólares por libra
+ 8      return euro / libra              # libras por euro
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Programa del cliente: calcula cuántos dólares vale un euro pidiéndole al servicio de cotizaciones el precio en pesos de cada moneda.
+Programa del cliente: calcula cuántas libras vale un euro pidiéndole al servicio de cotizaciones el precio en dólares de cada moneda.
 
 ```text
  9  servicio_de_cotizaciones():
 10      while true:
 11          pedido = receive(canal)
 12          op, moneda = unmarshal(pedido)
-13          if op == "cotizar" and moneda in ("EUR", "USD"):
-14              respuesta = precio_en_pesos(moneda)
+13          if op == "cotizar" and moneda in ("EUR", "GBP"):
+14              respuesta = precio_en_dolares(moneda)
 15          else:
 16              respuesta = "pedido inválido"
 17          send(canal, marshal(respuesta))
@@ -71,7 +71,7 @@ Programa del cliente: calcula cuántos dólares vale un euro pidiéndole al serv
 {: .fs-2 .text-grey-dk-000 }
 Programa del servicio de cotizaciones: un bucle que recibe pedidos, valida la operación y la moneda, y contesta con el precio o con un error.
 
-Del lado del cliente, la línea 2 es la función del socket: `send`, que recibe dos cosas. La primera es el nombre del canal, que en la práctica sería un file descriptor. La segunda es el mensaje que lleva adentro el nombre de la función que queremos ejecutar del otro lado, `"cotizar"`. Lo acompaña un parámetro, la moneda de la que pedimos el precio, y el servicio la valida: la línea 13 exige que la operación sea la que espera y que la moneda sea el euro o el dólar, y si algo de eso falla contesta `"pedido inválido"`.
+Del lado del cliente, la línea 2 es la función del socket: `send`, que recibe dos cosas. La primera es el nombre del canal, que en la práctica sería un file descriptor. La segunda es el mensaje que lleva adentro el nombre de la función que queremos ejecutar del otro lado, `"cotizar"`. Lo acompaña un parámetro, la moneda de la que pedimos el precio, y el servicio la valida: la línea 13 exige que la operación sea la que espera y que la moneda sea el euro o la libra, y si algo de eso falla contesta `"pedido inválido"`.
 
 Después de mandar hay que quedarse a la espera de la respuesta, y eso es la línea 3: `receive`, que sería un `read` del socket. Y cuando llega todavía falta la línea 4: hacer una conversión. Esos bytes hay que transformarlos en un precio, en algo con lo que el programa pueda operar, que aquí significa poder dividirlo. Vale la pena enfatizar las tres, porque se repiten siempre:
 
