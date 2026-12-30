@@ -1,4 +1,5 @@
-# Bibliografía de la materia. Alimenta papers.md.
+# Bibliografía de la materia. Alimenta papers.md y el capítulo de bibliografía
+# con que cierra el libro en PDF (scripts/libro/prep.py).
 #
 # Los ejes de lectura siguen el calendario de la cátedra
 # (https://fiubata050.github.io/calendario/): lo que no figura ahí no va.
@@ -10,6 +11,9 @@
 # todavía no, como número suelto.
 #
 # `url` es opcional: si no hay un enlace estable, va solo el título.
+#
+# `organizacion: true` dice que `autor` no es una persona. El libro ordena la
+# bibliografía por apellido, y a estos los deja como están.
 #
 # `publicado` es dónde y cuándo salió. Lo usa el libro en PDF, en el recuadro de
 # lecturas de cada clase (ver lecturas.yml); papers.md no lo muestra.
@@ -104,6 +108,7 @@
       clases: [9]
     - titulo: "Amazon DynamoDB Under the Hood: How We Built a Hyper-Scale Database"
       autor: "AWS re:Invent 2018 (DAT321)"
+      organizacion: true
       url: "https://www.youtube.com/watch?v=yvBR71D0nAQ"
       clases: [9]
       tipo: video
@@ -137,6 +142,8 @@
       clases: [13]
     - titulo: "Intra-cluster Replication in Apache Kafka"
       autor: "Apache Software Foundation"
+      publicado: "2013"
+      organizacion: true
       url: "https://www.youtube.com/watch?v=XcvHmqmh16g"
       clases: [13]
       tipo: video
@@ -157,128 +164,155 @@
   items:
     - titulo: "A Note on Distributed Computing"
       autor: "Jim Waldo, Geoff Wyant, Ann Wollrath y Sam Kendall"
+      publicado: "Sun Microsystems Laboratories, 1994"
       url: "https://doi.org/10.1007/3-540-62852-5_6"
       clases: [1, 2]
       nota: "Sun Microsystems Laboratories, SMLI TR-94-29, 1994. Las cuatro características de la red que no se pueden esconder."
     - titulo: "Remote Procedure Call"
       autor: "Bruce Jay Nelson"
+      publicado: "Carnegie Mellon, 1981"
       url: "https://bitsavers.org/pdf/xerox/parc/techReports/CSL-81-9_Remote_Procedure_Call.pdf"
       clases: [1]
       tipo: tesis
       nota: "Carnegie Mellon, 1981; publicada también como Xerox PARC CSL-81-9. La primera taxonomía de semánticas de llamada."
     - titulo: "Performing Remote Operations Efficiently on a Local Computer Network"
       autor: "Alfred Z. Spector"
+      publicado: "Communications of the ACM, 1982"
       url: "https://doi.org/10.1145/358468.358478"
       clases: [1]
     - titulo: "Implementing Remote Procedure Calls"
       autor: "Andrew D. Birrell y Bruce Jay Nelson"
+      publicado: "ACM TOCS, 1984"
       url: "https://doi.org/10.1145/2080.357392"
       clases: [1]
     - titulo: "The Datacenter as a Computer"
       autor: "Luiz André Barroso y Urs Hölzle"
+      publicado: "Synthesis Lectures on Computer Architecture, 2009"
       url: "https://doi.org/10.1007/978-3-031-01722-3"
       clases: [1]
       tipo: libro
     - titulo: "The Part-Time Parliament"
       autor: "Leslie Lamport"
+      publicado: "ACM TOCS, 1998"
       url: "https://doi.org/10.1145/279227.279229"
       clases: [2]
       nota: "Paxos. Circuló como reporte técnico en 1989 y se publicó en 1998."
     - titulo: "Paxos Made Live: An Engineering Perspective"
       autor: "Tushar Chandra, Robert Griesemer y Joshua Redstone"
+      publicado: "PODC, 2007"
       url: "https://doi.org/10.1145/1281100.1281103"
       clases: [2]
     - titulo: "Viewstamped Replication: A New Primary Copy Method to Support Highly-Available Distributed Systems"
       autor: "Brian M. Oki y Barbara Liskov"
+      publicado: "PODC, 1988"
       url: "https://doi.org/10.1145/62546.62549"
       clases: [2, 5]
     - titulo: "Timestamps in Message-Passing Systems That Preserve the Partial Ordering"
       autor: "Colin J. Fidge"
+      publicado: "Australian Computer Science Conference, 1988"
       url: "https://web.archive.org/web/20120217185703/http://sky.scitech.qut.edu.au/~fidgec/Publications/fidge88a.pdf"
       clases: [2]
       nota: "1988. Relojes vectoriales, en paralelo con Mattern."
     - titulo: "Virtual Time and Global States of Distributed Systems"
       autor: "Friedemann Mattern"
+      publicado: "Parallel and Distributed Algorithms, North-Holland, 1989"
       url: "https://www.vs.inf.ethz.ch/publ/papers/VirtTimeGlobStates.pdf"
       clases: [2]
     - titulo: "Specifying Systems"
       autor: "Leslie Lamport"
+      publicado: "Addison-Wesley, 2002"
       url: "https://lamport.azurewebsites.net/tla/book.html"
       clases: [2]
       tipo: libro
       nota: "TLA+. Disponible gratis."
     - titulo: "Bigtable: A Distributed Storage System for Structured Data"
       autor: "Fay Chang et al."
+      publicado: "OSDI, 2006"
       url: "https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/"
       clases: [2, 4, 9]
     - titulo: "Weighted Voting for Replicated Data"
       autor: "David K. Gifford"
+      publicado: "SOSP, 1979"
       url: "https://doi.org/10.1145/800215.806583"
       clases: [5, 9]
       nota: "El origen de los quórums: R + W > N."
     - titulo: "Session Guarantees for Weakly Consistent Replicated Data"
       autor: "Douglas B. Terry et al."
+      publicado: "PDIS, 1994"
       url: "https://doi.org/10.1109/PDIS.1994.331722"
       clases: [7]
       nota: "Bayou. De acá salen read your writes y monotonic reads."
     - titulo: "The Chubby Lock Service for Loosely-Coupled Distributed Systems"
       autor: "Mike Burrows"
+      publicado: "OSDI, 2006"
       url: "https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/"
       clases: [7, 9]
     - titulo: "CAP Twelve Years Later: How the \"Rules\" Have Changed"
       autor: "Eric Brewer"
+      publicado: "IEEE Computer, 2012"
       url: "https://doi.org/10.1109/MC.2012.37"
       clases: [8]
     - titulo: "MapReduce: A Major Step Backwards"
       autor: "David DeWitt y Michael Stonebraker"
+      publicado: "The Database Column, 2008"
       url: "https://homes.cs.washington.edu/~billhowe/mapreduce_a_major_step_backwards.html"
       clases: [8]
       nota: "The Database Column, enero de 2008. El blog original ya no existe; el link es una copia."
     - titulo: "Managing Update Conflicts in Bayou, a Weakly Connected Replicated Storage System"
       autor: "Douglas B. Terry et al."
+      publicado: "SOSP, 1995"
       url: "https://doi.org/10.1145/224056.224070"
       clases: [9]
       nota: "Donde se acuña el término consistencia eventual."
     - titulo: "Epidemic Algorithms for Replicated Database Maintenance"
       autor: "Alan Demers et al."
+      publicado: "PODC, 1987"
       url: "https://doi.org/10.1145/41840.41841"
       clases: [9]
       nota: "Gossip: la convergencia en orden logarítmico."
     - titulo: "The Notions of Consistency and Predicate Locks in a Database System"
       autor: "K. P. Eswaran, J. N. Gray, R. A. Lorie e I. L. Traiger"
+      publicado: "Communications of the ACM, 1976"
       url: "https://doi.org/10.1145/360363.360369"
       clases: [10, 11]
       nota: "Two-phase locking."
     - titulo: "Transaction Processing: Concepts and Techniques"
       autor: "Jim Gray y Andreas Reuter"
+      publicado: "Morgan Kaufmann, 1992"
       url: "https://shop.elsevier.com/books/transaction-processing/gray/978-1-55860-190-1"
       clases: [10]
       tipo: libro
     - titulo: "A Majority Consensus Approach to Concurrency Control for Multiple Copy Databases"
       autor: "Robert H. Thomas"
+      publicado: "ACM TODS, 1979"
       url: "https://doi.org/10.1145/320071.320076"
       clases: [10]
       nota: "La Thomas write rule."
     - titulo: "Concurrency Control in Distributed Database Systems"
       autor: "Philip A. Bernstein y Nathan Goodman"
+      publicado: "ACM Computing Surveys, 1981"
       url: "https://doi.org/10.1145/356842.356846"
       clases: [10]
     - titulo: "Timestamp-Based Algorithms for Concurrency Control in Distributed Database Systems"
       autor: "Philip A. Bernstein y Nathan Goodman"
+      publicado: "VLDB, 1980"
       clases: [10]
       nota: "VLDB, 1980. Es la versión que cita el paper de DynamoDB para el timestamp ordering."
     - titulo: "Implementing Atomic Actions on Decentralized Data"
       autor: "David P. Reed"
+      publicado: "ACM TOCS, 1983"
       url: "https://doi.org/10.1145/357353.357355"
       clases: [10]
       nota: "ACM TOCS, 1983. Junto con Bernstein y Goodman, el origen del timestamp ordering; el paper de DynamoDB cita el resumen extendido de SOSP '79."
     - titulo: "Concurrency Control and Recovery in Database Systems"
       autor: "Philip A. Bernstein, Vassos Hadzilacos y Nathan Goodman"
+      publicado: "Addison-Wesley, 1987"
       url: "https://www.microsoft.com/en-us/research/people/philbe/book/"
       clases: [10]
       tipo: libro
     - titulo: "Principles of Transaction Processing"
       autor: "Philip A. Bernstein y Eric Newcomer"
+      publicado: "2.ª ed., Morgan Kaufmann, 2009"
       url: "https://shop.elsevier.com/books/principles-of-transaction-processing/bernstein/978-1-55860-623-4"
       clases: [10]
       tipo: libro
@@ -289,55 +323,65 @@
       tipo: video
     - titulo: "Designing Data-Intensive Applications (2.ª ed.)"
       autor: "Martin Kleppmann y Chris Riccomini"
+      publicado: "O'Reilly, 2026"
       url: "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/"
       clases: [10]
       tipo: libro
       nota: "O'Reilly, 2026. Cap. 12, sobre dual writes. Las lecturas asignadas son de la primera edición."
     - titulo: "Spanner: Becoming a SQL System"
       autor: "David F. Bacon et al."
+      publicado: "SIGMOD, 2017"
       url: "https://research.google/pubs/spanner-becoming-a-sql-system/"
       clases: [11]
       nota: "SIGMOD 2017. Cómo Spanner pasó al dialecto SQL común de Google."
     - titulo: "Maintaining the Time in a Distributed System"
       autor: "Keith Marzullo y Susan Owicki"
+      publicado: "PODC, 1983"
       url: "https://doi.org/10.1145/800221.806730"
       clases: [11]
       nota: "PODC 1983. El algoritmo que TrueTime adapta para descartar los relojes que no coinciden con el resto."
     - titulo: "Performance Modeling and Design of Computer Systems"
       autor: "Mor Harchol-Balter"
+      publicado: "Cambridge University Press, 2013"
       url: "https://www.cs.cmu.edu/~harchol/PerformanceModeling/book.html"
       clases: [12]
       tipo: libro
       nota: "Cambridge University Press, 2013. El análisis operacional y el cuello de botella."
     - titulo: "Quantitative System Performance"
       autor: "Edward D. Lazowska, John Zahorjan, G. Scott Graham y Kenneth C. Sevcik"
+      publicado: "Prentice-Hall, 1984"
       url: "https://homes.cs.washington.edu/~lazowska/qsp/"
       clases: [12]
       tipo: libro
       nota: "1984. Disponible gratis."
     - titulo: "Usability Engineering"
       autor: "Jakob Nielsen"
+      publicado: "1993"
       url: "https://www.nngroup.com/books/usability-engineering/"
       clases: [12]
       tipo: libro
       nota: "1993. Los umbrales de tiempo de respuesta que percibe una persona."
     - titulo: "The Economic Value of Rapid Response Time"
       autor: "Walter J. Doherty y Ahrvind J. Thadani"
+      publicado: "IBM, 1982"
       url: "https://jlelliotton.blogspot.com/p/the-economic-value-of-rapid-response.html"
       clases: [12]
       nota: "IBM, 1982. El umbral de Doherty. El link es una copia."
     - titulo: "The Many Faces of Publish/Subscribe"
       autor: "Patrick Th. Eugster, Pascal A. Felber, Rachid Guerraoui y Anne-Marie Kermarrec"
+      publicado: "ACM Computing Surveys, 2003"
       url: "https://doi.org/10.1145/857076.857078"
       clases: [13]
       nota: "ACM Computing Surveys, 2003. Los tres desacoples."
     - titulo: "Software Engineering: Report on a Conference sponsored by the NATO Science Committee"
       autor: "Peter Naur y Brian Randell (eds.)"
+      publicado: "Garmisch, 1968"
       url: "http://homepages.cs.ncl.ac.uk/brian.randell/NATO/nato1968.PDF"
       clases: [13]
       nota: "Garmisch, 1968. Donde aparece la palabra middleware."
     - titulo: "Just Use Postgres!"
       autor: "Denis Magda"
+      publicado: "Manning, 2025"
       url: "https://www.manning.com/books/just-use-postgres"
       clases: [13]
       tipo: libro
