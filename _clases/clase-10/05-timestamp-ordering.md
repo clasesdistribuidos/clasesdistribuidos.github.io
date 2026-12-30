@@ -20,9 +20,9 @@ nav_order: 5
 Llegamos a la parte más interesante, porque es la ocasión de ver en concreto el control de concurrencia optimista —optimistic concurrency control, OCC—. La variante que aparece es muy antigua y se llama timestamp ordering. Está en un paper de Bernstein, otro nombre importante del área, que tiene además un par de libros sobre transacciones. No usa locks: garantiza la serializabilidad de manera optimista.
 
 {: .nota }
-> Es Philip A. Bernstein. El trabajo de referencia es *Concurrency Control in Distributed Database Systems*, de Bernstein y Nathan Goodman (ACM Computing Surveys 13(2), junio de 1981), donde el timestamp ordering aparece sistematizado junto con el resto de las familias de control de concurrencia; los libros son *Concurrency Control and Recovery in Database Systems* (con Hadzilacos y Goodman, Addison-Wesley, 1987) y *Principles of Transaction Processing* (con Eric Newcomer).
+> Es Philip A. Bernstein. El trabajo de referencia es {% include cita.html id="bernstein-1981" sin_autor=true %}, de Bernstein y Nathan Goodman, donde el timestamp ordering aparece sistematizado junto con el resto de las familias de control de concurrencia; los libros son {% include cita.html id="bernstein-1987" sin_autor=true %}, con Hadzilacos y Goodman, y {% include cita.html id="bernstein-2009" sin_autor=true %}, con Eric Newcomer.
 >
-> Bernstein no es el único al que se le atribuye la técnica. El paper de DynamoDB, cuando la introduce (§3.2), cita dos trabajos anteriores al survey: *Timestamp-Based Algorithms for Concurrency Control in Distributed Database Systems*, de Bernstein y Goodman (VLDB, 1980), e *Implementing Atomic Actions on Decentralized Data*, de David P. Reed (SOSP, 1979; la versión completa salió en ACM Transactions on Computer Systems en 1983). Akshat Vig, uno de sus autores, lo cuenta igual en la charla que dio en QCon London 2023: la técnica "has been credited to both David Reed and Phil Bernstein", y tiene unos cuarenta años. El paper de Reed sale de su tesis de doctorado en el MIT (1978), que describe además lo que hoy se llama *multiversion concurrency control*; el survey de 1981 la cita al presentar esa variante, que es la que vamos a reencontrar en Spanner.
+> Bernstein no es el único al que se le atribuye la técnica. El paper de DynamoDB, cuando la introduce (§3.2), cita dos trabajos anteriores al survey: {% include cita.html id="bernstein-1980" sin_autor=true %}, de Bernstein y Goodman, e {% include cita.html id="reed-1983" sin_autor=true %}, de David P. Reed; a este último lo cita por el resumen que salió en SOSP en 1979. Akshat Vig, uno de sus autores, lo cuenta igual en la charla que dio en QCon London 2023: la técnica "has been credited to both David Reed and Phil Bernstein", y tiene unos cuarenta años. El paper de Reed sale de su tesis de doctorado en el MIT (1978), que describe además lo que hoy se llama *multiversion concurrency control*; el survey de 1981 la cita al presentar esa variante, que es la que vamos a reencontrar en Spanner.
 
 ¿Cuál es la idea central? El orden serial de las transacciones se define a priori, por timestamp. Quien define el timestamp es el transaction coordinator. Imaginemos un orden serial de transacciones que fueron llegando una detrás de la otra. Cada una ahora se marca con un timestamp, y esto probablemente sí sea nuevo. Cuando la transacción inicia, el coordinador establece que "esta transacción ocurre a las diez y media de la noche" y la marca con ese valor. Usemos números chicos: esta tiene 11, esta otra 12, y así. Aunque no haya en ningún lado un log de transacciones —el dibujo es ilustrativo—, conceptualmente ocurrieron en el orden serial que define su timestamp.
 
@@ -80,7 +80,7 @@ La segunda pregunta es si puede pasar que un solo nodo amerite rechazar el prepa
 Sobre esa restricción hay una optimización que el paper de DynamoDB no menciona por su nombre, pero que en el paper original de Bernstein figura con un nombre curioso: la Thomas write rule. Va como nota al margen.
 
 {: .nota }
-> La regla lleva el nombre de Robert H. Thomas, que la introdujo en *A Majority Consensus Approach to Concurrency Control for Multiple Copy Databases* (ACM TODS 4(2), junio de 1979). El survey de Bernstein y Goodman de 1981 la recoge con ese nombre, que es donde aparece catalogada como variante del timestamp ordering.
+> La regla lleva el nombre de Robert H. Thomas, que la introdujo en {% include cita.html id="thomas-1979" sin_autor=true %}. El survey de Bernstein y Goodman de 1981 la recoge con ese nombre, que es donde aparece catalogada como variante del timestamp ordering.
 
 Supongamos que al final de la historia de un ítem hay una escritura con timestamp 8 y después otra con 10, y que esta última fue un put. En DynamoDB los puts pisan completamente el valor: no actualizan una columna, reemplazan el valor viejo con uno nuevo entero. Ahora llega un prepare con timestamp 9, también un put. Con la regla anterior sería rechazado, porque ya tenemos una escritura con 10. La Thomas write rule relaja un poco eso.
 
@@ -152,6 +152,6 @@ def processPrepare(PrepareInput input):
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Listing 3 de [*Distributed Transactions at Scale in Amazon DynamoDB*](https://www.usenix.org/system/files/atc23-idziorek.pdf): la fase de prepare en el storage node.
+Listing 3 de {% include cita.html id="idziorek-2023" corta=true %}: la fase de prepare en el storage node.
 
 ---

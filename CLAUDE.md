@@ -38,7 +38,7 @@ _practicas/practica-NN/
                       igual que una clase, en su propia collection
 assets/clase-NN/      las figuras de esa clase: recortes (png, jpg) y redibujos (svg)
 figuras/              fuentes TikZ de las figuras redibujadas; excluidas del build
-_includes/            navegación secuencial al pie
+_includes/            navegación secuencial al pie y las citas
 _sass/custom/         estilos propios (figuras, nav secuencial)
 _data/papers.yml      la bibliografía que lista papers.md
 _data/lecturas.yml    qué se lee en cada clase; solo lo usa el libro
@@ -100,6 +100,24 @@ Solo aporta si la página tiene dos o más `##`; con una sola es ruido.
 Arrancan en mayúscula, aunque en el borrador vengan en minúscula detrás de
 "Nota:". Se dejan como están cuando lo primero no es una palabra —una cita
 entrecomillada, un `§3.3`— porque ahí la mayúscula caería adentro de otra cosa.
+
+**Cita.** La referencia a un paper o a un libro sale de `_data/papers.yml`,
+por su `id`, y no se escribe a mano:
+
+```markdown
+{% include cita.html id="akidau-2013" %}, §1 y §2.
+{% include cita.html id="akidau-2013" corta=true %}, §7.1.
+{% include cita.html id="akidau-2013" sin_autor=true %}
+```
+
+La primera da "Tyler Akidau et al., *MillWheel: …* (VLDB, 2013)"; la segunda,
+"Akidau et al., VLDB 2013", y la tercera, "*MillWheel: …* (VLDB, 2013)", para
+cuando la frase ya nombra al autor. Las tres llevan link. La completa va la
+primera vez que la clase cita el trabajo, y la corta después o entre
+paréntesis; la sección o el capítulo se escriben a continuación, a mano.
+El trabajo tiene que tener `id`, `corta` y `publicado` en `papers.yml`: un `id`
+que no existe corta el build del sitio y el del libro. No funciona adentro de
+un `<figcaption>`.
 
 **Figura pendiente.** Recuadro punteado con la descripción de lo que va a ir
 ahí y la referencia a la página de donde va a salir el dibujo:
@@ -380,6 +398,18 @@ complementarias. Sale de `_data/lecturas.yml`, que sigue el calendario de la
 cátedra; el autor, el link y dónde se publicó salen de `_data/papers.yml`,
 buscados por título, y `prep.py` corta si uno no coincide. El sitio no lo
 muestra.
+
+El libro cierra con la bibliografía, un capítulo más, sin número ni índice al
+margen y sin sumar al contador de clases. La arma `prep.py` con `papers.yml`:
+entran todos los trabajos que tienen `clases`, en una sola lista por apellido
+del primer autor y, si se repite, por año. Ninguna referencia se escribe a
+mano. El apellido sale de `autor`, la última palabra del primer nombre con sus
+partículas ("van Renesse"); si el autor no es una persona, el trabajo lleva
+`organizacion: true` y va como está. A un trabajo sin `publicado` le falta ese
+dato y nada más, el build no corta: hoy son dos videos que ya dicen el evento
+y el año en `autor`. El título lleva el link, y la dirección no se imprime:
+en papel no va ninguna. La lista es el entorno `trabajos`, que está en los dos
+templates.
 
 Cada clase arranca con su índice al margen, el `\margintoc` de kaobook, con
 su estilo: una entrada por página de la clase, sin los `##`.

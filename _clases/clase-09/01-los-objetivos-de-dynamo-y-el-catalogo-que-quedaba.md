@@ -25,6 +25,6 @@ El otro objetivo era ser *always writable*, a costa de la consistencia. Se admit
 Eso lo lograba principalmente con tres ideas, de las cuales vamos a recordar dos. La primera es la consistencia eventual. Dynamo fue el primer sistema que puso de moda que una base de datos pudiera tener consistencia eventual; antes, una base de datos tenía que ofrecer las garantías fuertes de siempre —linealizabilidad, serializabilidad— y devolver siempre la última versión escrita. La segunda es la replicación con sloppy quorum: un quórum perezoso, o mejor dicho desordenado, que es probablemente la traducción correcta. Qué significa exactamente es lo que vamos a ver ahora.
 
 {: .nota }
-> El término "consistencia eventual" es anterior a Dynamo: lo acuñó Doug Terry en el paper del sistema Bayou, en 1995. Lo que Dynamo puso de moda fue llevar la idea a una base de datos de producción.
+> El término "consistencia eventual" es anterior a Dynamo: lo acuñó Doug Terry en el paper del sistema Bayou, en 1995 ({% include cita.html id="terry-1995" corta=true %}). Lo que Dynamo puso de moda fue llevar la idea a una base de datos de producción.
 
 ---
