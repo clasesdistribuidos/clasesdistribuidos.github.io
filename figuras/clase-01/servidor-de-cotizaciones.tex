@@ -1,0 +1,14 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \foreach \x/\t in {0/euro\_en\_libras(), 5.6/servicio\_de\_cotizaciones()} {
+    \draw (\x,0) -- (\x,-5.8);
+    \node[cod, font=\ttfamily\small, above] at (\x,0) {\t};
+  }
+  % las dos idas y vueltas iguales: misma pendiente, misma separación
+  \foreach \y/\i/\m in {-0.6/1/EUR, -3.4/2/GBP} {
+    \draw[msg] (0,\y) -- node[cod, above, sloped] {cotizar("\m")} (5.6,\y-0.9);
+    \draw[msg] (5.6,\y-1.0) -- node[below, sloped] {\var{p}\textsubscript{\i}} (0,\y-2.0);
+  }
+\end{tikzpicture}\end{figura}
+\end{document}

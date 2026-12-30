@@ -11,12 +11,12 @@
     \node at (\x+2.3,-4.05) {stub};
   }
   % la llamada baja al stub, cruza como request y sube a la aplicación del servicio
-  \node[cod, anchor=south west] at (0.6,-0.95) {get\_time()};
+  \node[cod, anchor=south west] at (0.6,-0.95) {cotizar()};
   \draw[msg] (0.9,-1.0) -- (0.9,-4.6) -- node[cod, above, pos=0.5] {request} (11.1,-4.6) -- (11.1,-1.0);
-  \node[cod, anchor=south east] at (11.4,-0.95) {get\_time()};
+  \node[cod, anchor=south east] at (11.4,-0.95) {cotizar()};
   % el resultado baja al stub del servicio, vuelve como response y sube al cliente
-  \node[cod, anchor=south west] at (8.3,-1.85) {return time};
+  \node[cod, anchor=south west] at (8.3,-1.85) {return precio};
   \draw[respuesta] (8.6,-1.9) -- (8.6,-3.5) -- node[cod, above, pos=0.5] {response} (3.4,-3.5) -- (3.4,-1.9);
-  \node[anchor=south east] at (4.05,-1.85) {10:42:18 PM};
+  \node[anchor=south east] at (4.05,-1.85) {1,10 USD};
 \end{tikzpicture}\end{figura}
 \end{document}
