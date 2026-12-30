@@ -70,7 +70,8 @@ Programa del depósito: un bucle que recibe pedidos, revisa que la operación ex
 
 Del lado del cliente, `faltantes` recorre la compra, y por cada producto lo primero que hace es mandar un mensaje. El `canal` es el socket, y `send` es el `write` que ya vimos en C. El mensaje lleva adentro el nombre de lo que queremos ejecutar del otro lado, `consultar_stock`, y lo acompaña un parámetro, el producto.
 
-Después de mandar hay que quedarse a la espera de la respuesta, y eso es `receive`, que sería el `read` del socket. Y cuando llega todavía falta hacer una conversión, que es lo que hace `unmarshal`: esos bytes hay que transformarlos en algo con lo que el programa pueda operar, que aquí significa poder comparar las unidades que quedan con las que pide la compra. Vale la pena enfatizar las tres, porque se repiten siempre: 
+Después de mandar hay que quedarse a la espera de la respuesta, y eso es `receive`, que sería el `read` del socket. Y cuando llega todavía falta hacer una conversión, que es lo que hace `unmarshal`: esos bytes hay que transformarlos en algo con lo que el programa pueda operar, que aquí significa poder comparar las unidades que quedan con las que pide la compra. Vale la pena enfatizar las tres, porque se repiten siempre:
+
 1. Hubo que mandar un mensaje
 1. Hubo que quedarse esperando la respuesta
 1. Hubo que convertir lo que llegó.
