@@ -38,7 +38,7 @@ _practicas/practica-NN/
                       igual que una clase, en su propia collection
 assets/clase-NN/      las figuras de esa clase: recortes (png, jpg) y redibujos (svg)
 figuras/              fuentes TikZ de las figuras redibujadas; excluidas del build
-_includes/            navegación secuencial al pie
+_includes/            navegación secuencial al pie y las citas
 _sass/custom/         estilos propios (figuras, nav secuencial)
 _data/papers.yml      la bibliografía que lista papers.md
 _data/lecturas.yml    qué se lee en cada clase; solo lo usa el libro
@@ -100,6 +100,21 @@ Solo aporta si la página tiene dos o más `##`; con una sola es ruido.
 Arrancan en mayúscula, aunque en el borrador vengan en minúscula detrás de
 "Nota:". Se dejan como están cuando lo primero no es una palabra —una cita
 entrecomillada, un `§3.3`— porque ahí la mayúscula caería adentro de otra cosa.
+
+**Cita.** La referencia a un paper o a un libro sale de `_data/papers.yml`,
+por su `id`, y no se escribe a mano:
+
+```markdown
+{% include cita.html id="akidau-2013" %}, §1 y §2.
+{% include cita.html id="akidau-2013" corta=true %}, §7.1.
+```
+
+La primera da "Tyler Akidau et al., *MillWheel: …* (VLDB, 2013)" y la segunda,
+"Akidau et al., VLDB 2013", las dos con link. La completa va la primera vez que
+la clase cita el trabajo; la sección o el capítulo se escriben después, a mano.
+El trabajo tiene que tener `id`, `corta` y `publicado` en `papers.yml`: un `id`
+que no existe corta el build del sitio y el del libro. No funciona adentro de
+un `<figcaption>`. Por ahora la usa solo la clase 14.
 
 **Figura pendiente.** Recuadro punteado con la descripción de lo que va a ir
 ahí y la referencia a la página de donde va a salir el dibujo:

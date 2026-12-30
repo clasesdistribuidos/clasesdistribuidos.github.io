@@ -20,6 +20,7 @@ Mapeo:
   {: .nota } + > blockquote             -> ::: nota          (\\marginnote)
   {: .fs-2 ... } + párrafo (listings)   -> ::: caption       (\\marginnote)
   {{ '/x/' | relative_url }}            -> URL absoluta del sitio
+  {% include cita.html id="x" %}        -> la referencia, armada de papers.yml
   TOC de just-the-docs, {: .no_toc }    -> se descartan
 """
 import html
@@ -41,7 +42,9 @@ FIGCAPTION = re.compile(r"<figcaption>(.*?)</figcaption>", re.S)
 SPAN = re.compile(r'<span class="figura-(label|ref)">.*?</span>', re.S)
 VIEWBOX = re.compile(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) [\d.]+"')
 ROOT = None  # la raíz del repo; la fija main()
+CITAS = {}  # los trabajos de papers.yml que tienen id, por id; los carga main()
 LIQUID_URL = re.compile(r"""\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}""")
+CITA = re.compile(r'\{%-?\s*include cita\.html\s+id="([^"]*)"(\s+corta=true)?\s*-?%\}')
 
 
 def split_front_matter(text):
@@ -134,9 +137,29 @@ def convert_blocks(lines):
     return out
 
 
+def cita(m):
+    """Lo mismo que arma _includes/cita.html en el sitio: la referencia
+    completa a un trabajo de papers.yml o, con corta=true, la abreviada."""
+    id_, corta = m.groups()
+    p = CITAS.get(id_)
+    faltan = [c for c in (["corta"] if corta else ["autor", "publicado"])
+              if p and c not in p]
+    if not p or faltan:
+        sys.exit(f"cita.html: en papers.yml falta el id «{id_}»" if not p else
+                 f"cita.html: a «{id_}» le falta en papers.yml {', '.join(faltan)}")
+    texto = p["corta"] if corta else f"*{p['titulo']}*"
+    if p.get("url"):
+        texto = f"[{texto}]({p['url']})"
+    return texto if corta else f"{p['autor']}, {texto} ({p['publicado']})"
+
+
 def convert_page(body):
     body = DETAILS.sub("", body)
     body = FIGURE.sub(figure_to_md, body)
+    body = CITA.sub(cita, body)
+    if "include cita.html" in body:
+        sys.exit("cita.html: una cita que prep.py no entiende: "
+                 + re.search(r".{0,20}include cita\.html.{0,60}", body).group())
     body = LIQUID_URL.sub(lambda m: SITE + m.group(1), body)
     return "\n".join(convert_blocks(body.splitlines())).strip() + "\n"
 
@@ -222,6 +245,8 @@ def main():
     global ROOT
     root = ROOT = Path(sys.argv[1])
     cfg = yaml.safe_load((root / "_config.yml").read_text(encoding="utf-8"))
+    papers = yaml.safe_load((root / "_data" / "papers.yml").read_text(encoding="utf-8"))
+    CITAS.update((p["id"], p) for eje in papers for p in eje["items"] if "id" in p)
     # El bloque YAML va en un solo string: el join de abajo mete líneas en
     # blanco, y pandoc no lo reconoce si al --- de apertura le sigue una.
     header = "\n".join([
