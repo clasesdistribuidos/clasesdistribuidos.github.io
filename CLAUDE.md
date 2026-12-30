@@ -251,10 +251,10 @@ Se adopta figura por figura, cuando el usuario elige el redibujo. Hoy usan SVG
 la clase 1 (salvo `aws-s3-comunicado`, que es una captura; `rack-google-1999`
 y `datacenter-bing-maps`, dos fotos CC BY de Wikimedia Commons, y
 `titanic-plano-lateral`, el plano de 1911 en dominio público, que reemplazaron
-a imágenes con copyright de la pizarra; y `memoria-dispositivos`,
+a imágenes con copyright de la pizarra; `servidor-de-cotizaciones`, agregada
+al apunte en lugar de `servidor-de-tiempo`; y `memoria-dispositivos`,
 que pasó a ser una tabla en la página: una figura también puede terminar así
-en vez de redibujarse; `servidor-de-cotizaciones`, agregada al apunte, ocupa
-el lugar de `servidor-de-tiempo`), la clase
+en vez de redibujarse), la clase
 2 (salvo `leslie-lamport`, la foto de uso libre de Wikimedia Commons;
 `dean-y-ghemawat`, que es una foto, y `tweet-jeff-dean`, que es una captura), la clase 3, la
 clase 4 (`coordinador-por-dentro` salió del apunte), la clase 5, la clase 6
