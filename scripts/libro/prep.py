@@ -13,6 +13,7 @@ Mapeo:
   portada de clase (index.md, title)   -> "# Título"        (\\chapter)
   lecturas.yml y papers.yml (_data)     -> ::: lecturas      (el recuadro con que
                                            abre cada clase)
+  papers.yml (_data)                    -> ::: bibliografia  (el último capítulo)
   "# N. Sección" de cada página         -> "## N. Sección"   (\\section)
   "## Subsección"                       -> "### Subsección"  (\\subsection)
   <figure> con <img>                    -> ![caption](assets/...)  (figura, caption al margen)
@@ -20,11 +21,13 @@ Mapeo:
   {: .nota } + > blockquote             -> ::: nota          (\\marginnote)
   {: .fs-2 ... } + párrafo (listings)   -> ::: caption       (\\marginnote)
   {{ '/x/' | relative_url }}            -> URL absoluta del sitio
+  {% include cita.html id="x" %}        -> la referencia, armada de papers.yml
   TOC de just-the-docs, {: .no_toc }    -> se descartan
 """
 import html
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 import yaml
@@ -41,7 +44,9 @@ FIGCAPTION = re.compile(r"<figcaption>(.*?)</figcaption>", re.S)
 SPAN = re.compile(r'<span class="figura-(label|ref)">.*?</span>', re.S)
 VIEWBOX = re.compile(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) [\d.]+"')
 ROOT = None  # la raíz del repo; la fija main()
+CITAS = {}  # los trabajos de papers.yml que tienen id, por id; los carga main()
 LIQUID_URL = re.compile(r"""\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}""")
+CITA = re.compile(r'\{%-?\s*include cita\.html\s+id="([^"]*)"(?:\s+(corta|sin_autor)=true)?\s*-?%\}')
 
 
 def split_front_matter(text):
@@ -134,9 +139,34 @@ def convert_blocks(lines):
     return out
 
 
+def cita(m):
+    """Lo mismo que arma _includes/cita.html en el sitio: la referencia
+    completa a un trabajo de papers.yml; con corta=true, la abreviada, y con
+    sin_autor=true, la completa sin el autor, que ya está en la frase."""
+    id_, forma = m.groups()
+    corta = forma == "corta"
+    p = CITAS.get(id_)
+    faltan = [c for c in (["corta"] if corta else ["autor", "publicado"])
+              if p and c not in p]
+    if not p or faltan:
+        sys.exit(f"cita.html: en papers.yml falta el id «{id_}»" if not p else
+                 f"cita.html: a «{id_}» le falta en papers.yml {', '.join(faltan)}")
+    texto = p["corta"] if corta else f"*{p['titulo']}*"
+    if p.get("url"):
+        texto = f"[{texto}]({p['url']})"
+    if corta:
+        return texto
+    autor = "" if forma == "sin_autor" else f"{p['autor']}, "
+    return f"{autor}{texto} ({p['publicado']})"
+
+
 def convert_page(body):
     body = DETAILS.sub("", body)
     body = FIGURE.sub(figure_to_md, body)
+    body = CITA.sub(cita, body)
+    if "include cita.html" in body:
+        sys.exit("cita.html: una cita que prep.py no entiende: "
+                 + re.search(r".{0,20}include cita\.html.{0,60}", body).group())
     body = LIQUID_URL.sub(lambda m: SITE + m.group(1), body)
     return "\n".join(convert_blocks(body.splitlines())).strip() + "\n"
 
@@ -205,6 +235,63 @@ def prefacio(carpeta):
     return [f"::: prefacio\n# {meta['title']} {{.prefacio}}\n\n{convert_page(body)}\n:::"]
 
 
+INTRO_BIBLIOGRAFIA = """\
+Estos son los trabajos en los que se apoyan las clases, por orden alfabético
+del apellido del primer autor, con las clases que usan cada uno."""
+
+
+def primer_autor(p):
+    """(apellido, nombre, lo que sigue) del primer autor. Las partículas van
+    con el apellido, "van Renesse", y una organización va entera."""
+    if p.get("organizacion"):
+        return p["autor"], "", ""
+    nombre, resto = re.match(r"(.+?)((?:,| y | e | et al\.| \().*)?$", p["autor"]).groups()
+    palabras = nombre.split()
+    i = len(palabras) - 1
+    while i > 1 and palabras[i - 1].islower():
+        i -= 1
+    return " ".join(palabras[i:]), " ".join(palabras[:i]), resto or ""
+
+
+def bibliografia(root):
+    """El último capítulo: los trabajos de papers.yml que usa alguna clase, en
+    una sola lista por apellido del primer autor y, si se repite, por año."""
+    ejes = yaml.safe_load((root / "_data" / "papers.yml").read_text(encoding="utf-8"))
+    trabajos = [p for eje in ejes for p in eje["items"] if p.get("clases")]
+
+    def orden(p):
+        apellido, nombre, _ = primer_autor(p)
+        sin_tildes = unicodedata.normalize("NFD", f"{apellido}, {nombre}".casefold())
+        anio = re.findall(r"\d{4}", p.get("publicado", ""))
+        return ("".join(c for c in sin_tildes if not unicodedata.combining(c)),
+                anio[-1:], p["titulo"])
+
+    def entrada(p):
+        apellido, nombre, resto = primer_autor(p)
+        autor = apellido + (f", {nombre}" if nombre else "")
+        # "Dean, Jeffrey, y Sanjay Ghemawat": la coma cierra el nombre invertido
+        autor += ("," if re.match(r" (y|e|et) ", resto) else "") + resto
+        titulo, url = f"*{p['titulo']}*", p.get("url")
+        if url:
+            titulo = f"[{titulo}]({url})"
+        partes = [autor, titulo]
+        tipo = p["tipo"].capitalize() if p.get("tipo") in ("tesis", "video") else ""
+        datos = ", ".join(filter(None, [tipo, p.get("publicado")]))
+        if datos:
+            partes.append(datos)
+        *varias, ultima = map(str, p["clases"])
+        partes.append(f"Clases {', '.join(varias)} y\u00a0{ultima}" if varias
+                      else f"Clase\u00a0{ultima}")
+        # sin punto detrás de "et al." ni de "Postgres!"
+        texto = " ".join(x if re.search(r"[.!?]\*?(\]\([^)]*\))?$", x) else x + "."
+                         for x in partes)
+        return texto.replace("ª ed.", "ª\u00a0ed.")
+
+    return "\n\n".join(["::: bibliografia", "# Bibliografía {.bibliografia}",
+                        INTRO_BIBLIOGRAFIA, "::: trabajos",
+                        *map(entrada, sorted(trabajos, key=orden)), ":::", ":::\n"])
+
+
 def tapa(title):
     """El título para la tapa, en LaTeX crudo. La tapa de tufte-book lo pone en
     versalitas espaciadas y enormes, y "Sistemas Distribuidos I" no entra en
@@ -222,6 +309,8 @@ def main():
     global ROOT
     root = ROOT = Path(sys.argv[1])
     cfg = yaml.safe_load((root / "_config.yml").read_text(encoding="utf-8"))
+    papers = yaml.safe_load((root / "_data" / "papers.yml").read_text(encoding="utf-8"))
+    CITAS.update((p["id"], p) for eje in papers for p in eje["items"] if "id" in p)
     # El bloque YAML va en un solo string: el join de abajo mete líneas en
     # blanco, y pandoc no lo reconoce si al --- de apertura le sigue una.
     header = "\n".join([
@@ -234,7 +323,8 @@ def main():
         "lang: es",
         "---",
     ])
-    doc = [header, *prefacio(root / "_clases"), *collection(root, "_clases")]
+    doc = [header, *prefacio(root / "_clases"), *collection(root, "_clases"),
+           bibliografia(root)]
     sys.stdout.write("\n\n".join(doc))
 
 

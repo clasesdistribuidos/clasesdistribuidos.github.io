@@ -90,6 +90,17 @@
 \newcommand\rotulo[1]{\ifvmode\else\par\fi
   {\usekomafont{section}\footnotesize\color{black!55}\MakeUppercase{#1}}}
 
+% La lista de la bibliografía (ver libro.lua): un párrafo por trabajo, con
+% sangría francesa y sin cortarlo entre dos páginas. Sin cortar palabras: casi
+% todos los títulos están en inglés y babel los partiría como si fueran
+% castellano.
+\newenvironment{trabajos}%
+  {\par\medskip\small\interlinepenalty=10000\hyphenpenalty=10000
+   \setlength{\parindent}{0pt}\setlength{\parskip}{3pt plus 1pt}%
+   \setlength{\emergencystretch}{3em}%
+   \everypar{\hangindent=1.5em\hangafter=1\relax}}%
+  {\par}
+
 % Lo que pandoc asume que existe
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \makeatletter

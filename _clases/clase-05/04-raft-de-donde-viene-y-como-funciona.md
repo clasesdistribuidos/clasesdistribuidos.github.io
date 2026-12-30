@@ -26,7 +26,7 @@ Hubo dos intentos originales, independientes y casi simultáneos. Uno probableme
 Casi simultáneamente apareció el otro intento, que tampoco vamos a tratar: Viewstamped Replication, de 1988, que resuelve básicamente el mismo problema. Sus autores son Oki y Liskov, que debería sonarnos de otra materia y que hizo otros aportes importantes.
 
 {: .nota }
-> Las fechas conviene tomarlas con cuidado. Viewstamped Replication se publicó en PODC en 1988. Paxos circuló como technical report en 1989 y se publicó en ACM TOCS solo en 1998, de modo que Viewstamped Replication precede a Paxos por las dos medidas, aunque Paxos haya quedado como la referencia histórica del problema.
+> Las fechas conviene tomarlas con cuidado. Viewstamped Replication se publicó en 1988 ({% include cita.html id="oki-1988" corta=true %}). Paxos circuló como technical report en 1989 y se publicó solo en 1998 ({% include cita.html id="lamport-1998" corta=true %}), de modo que Viewstamped Replication precede a Paxos por las dos medidas, aunque Paxos haya quedado como la referencia histórica del problema.
 
 Después pasó mucho tiempo, con muchas empresas resolviéndolo de distintas maneras, varias implementando Paxos. Paxos tiene fama de ser muy difícil de implementar; en realidad es muy difícil de entender, que no es lo mismo. La idea no es tan difícil: leyendo el paper uno se la encuentra. Pero Lamport es matemático y el paper es muy matemático, y si uno se pone a implementarlo va a encontrar muchos detalles que el paper no resuelve. Y esas partes, a diferencia de las de Lamport, no están demostradas matemáticamente. Paxos sí: está demostrado que no puede haber fallas si se cumplen ciertas condiciones.
 

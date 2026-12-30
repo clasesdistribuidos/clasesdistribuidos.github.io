@@ -47,7 +47,7 @@ En el mismo diagrama de tiempo que usamos para el look-aside, con una línea por
 
 A cambio hay una ventaja real, que anticipa buena parte de lo que sigue: look-through se lleva dentro de esa capa los problemas de consistencia con los que vamos a tropezar. En look-aside hay datos de un lado y del otro, con la base como fuente de verdad, y esos dos conjuntos se van a desincronizar: de ahí salen las race conditions. Look-through esconde ese asunto en la capa intermedia.
 
-Y sin embargo, ese diseño casi nunca se implementa. Es mucho más difícil, porque requiere construir un sistema de caché entero. Es más fácil tomar Redis o memcached, ya hechos, y armar alrededor el look-aside. Y look-aside es exactamente lo que usó Facebook en el paper que nos ocupa de aquí en adelante: *Scaling Memcache at Facebook*, de Nishtala y otros, NSDI 2013.
+Y sin embargo, ese diseño casi nunca se implementa. Es mucho más difícil, porque requiere construir un sistema de caché entero. Es más fácil tomar Redis o memcached, ya hechos, y armar alrededor el look-aside. Y look-aside es exactamente lo que usó Facebook en el paper que nos ocupa de aquí en adelante: {% include cita.html id="nishtala-2013" sin_autor=true %}, de Nishtala y otros.
 
 El sistema completo empieza por una cuestión de geografía: Facebook estaba en muchas regiones separadas, en distintos lugares del mundo o de Estados Unidos, con data centers enteros que tenían réplicas de todo.
 

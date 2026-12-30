@@ -1,0 +1,23 @@
+{%- comment -%}
+  La referencia a un trabajo de _data/papers.yml, buscado por `id`, con link.
+    completa:  Autor, *Título* (dónde, año)
+    corta:     Autor et al., dónde año        (con corta=true)
+    sin autor: *Título* (dónde, año)          (con sin_autor=true)
+  Sale en markdown, así que no sirve adentro de un <figcaption>. El libro no
+  pasa por acá: scripts/libro/prep.py arma lo mismo, y si se cambia el formato
+  hay que cambiarlo en los dos lados. Si el id no existe, el último include
+  apunta a un archivo que no está, y eso corta el build con el id en el error.
+{%- endcomment -%}
+{%- assign cita = nil -%}
+{%- for eje in site.data.papers -%}
+  {%- assign hallada = eje.items | where: "id", include.id | first -%}
+  {%- if hallada -%}{%- assign cita = hallada -%}{%- endif -%}
+{%- endfor -%}
+{%- if cita == nil -%}
+  {%- include no-esta-en-papers-yml-{{ include.id }}.html -%}
+{%- elsif include.corta -%}
+  {%- if cita.url -%}[{{ cita.corta }}]({{ cita.url }}){%- else -%}{{ cita.corta }}{%- endif -%}
+{%- else -%}
+  {%- unless include.sin_autor %}{{ cita.autor }}, {% endunless -%}
+  {%- if cita.url -%}[*{{ cita.titulo }}*]({{ cita.url }}){%- else -%}*{{ cita.titulo }}*{%- endif %} ({{ cita.publicado }})
+{%- endif -%}

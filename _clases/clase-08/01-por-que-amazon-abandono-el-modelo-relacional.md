@@ -49,7 +49,7 @@ Este paper, junto con algunos otros pero principalmente este, es además el que 
 Se dibuja como un triángulo con tres vértices. La C quiere decir consistencia, la A availability y la P partition tolerance, tolerancia a particiones. Lo que afirma es que se pueden tener dos de las tres, y nunca las tres al mismo tiempo. Enunciado así parece fácil; entenderlo de verdad es bastante más difícil.
 
 {: .nota }
-> El propio Eric Brewer matizó después esa formulación. En *CAP Twelve Years Later: How the "Rules" Have Changed* (IEEE Computer, febrero de 2012) escribe que el enunciado de "dos de tres" siempre fue engañoso, por tres razones: las particiones son raras, y mientras no hay partición no hay motivo para resignar ni C ni A; la elección entre C y A puede tomarse muchas veces dentro del mismo sistema y con granularidad muy fina, incluso según la operación o el dato; y las tres propiedades son continuas antes que binarias. La lectura que sigue —que P no se negocia y que la disyuntiva aparece cuando hay una partición— es justamente la versión corregida.
+> El propio Eric Brewer matizó después esa formulación. En {% include cita.html id="brewer-2012" sin_autor=true %} escribe que el enunciado de "dos de tres" siempre fue engañoso, por tres razones: las particiones son raras, y mientras no hay partición no hay motivo para resignar ni C ni A; la elección entre C y A puede tomarse muchas veces dentro del mismo sistema y con granularidad muy fina, incluso según la operación o el dato; y las tres propiedades son continuas antes que binarias. La lectura que sigue —que P no se negocia y que la disyuntiva aparece cuando hay una partición— es justamente la versión corregida.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-08/triangulo-cap.svg' | relative_url }}" alt="El triángulo CAP">
@@ -108,7 +108,7 @@ Ahí está la revolución, si se quiere. Es bastante osado decir "voy a hacer un
 Hay un científico muy conocido del mundo de las bases de datos, Michael Stonebraker, que ha sido un crítico severo de todo el movimiento NoSQL; junto con David DeWitt firmó un artículo diciendo que MapReduce es un enorme retroceso en el avance de las bases de datos, y vale nombrarlo porque la explicación que acabamos de dar sale de ahí: la receta para hacer una base NoSQL es tomar una SQL y sacarle las partes difíciles de implementar y de distribuir, a costa de quitarle features que suelen ser utilísimas.
 
 {: .nota }
-> El artículo es *MapReduce: A Major Step Backwards*, publicado en el blog The Database Column en enero de 2008.
+> El artículo salió en un blog: {% include cita.html id="dewitt-2008" sin_autor=true %}.
 
 Dicho de otra forma: al no tener SQL ni transacciones, muchas de las dificultades se trasladan al programador, que tiene que ser más habilidoso y resolver sus problemas sin esas dos features tan importantes.
 
