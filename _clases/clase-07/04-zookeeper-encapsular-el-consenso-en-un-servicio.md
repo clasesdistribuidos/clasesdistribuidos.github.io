@@ -17,7 +17,7 @@ nav_order: 4
 
 ## Consenso como biblioteca o como servicio
 
-Ahora sí pasamos a ZooKeeper. Todo lo anterior resulta pertinente porque se trata de un sistema muy similar a lo que estamos construyendo, y porque no emplea consistencia fuerte: deliberadamente no es linealizable, para obtener más performance.
+Ahora sí pasamos a ZooKeeper. Todo lo anterior resulta pertinente porque se trata de un sistema muy similar al que venimos estudiando, y porque no emplea consistencia fuerte: deliberadamente no es linealizable, para obtener más performance.
 
 Cuando uno se dedica a implementar Raft advierte algo que se refleja en las preguntas que surgen: es difícil. Era difícil implementar Paxos, es difícil implementar Raft, y los algoritmos de consenso siempre van a serlo. De allí surge una pregunta puramente de ingeniería: ¿cómo hacemos para que una empresa, o un sistema open source, pueda usar un algoritmo de consenso sin implementarlo desde cero?
 
