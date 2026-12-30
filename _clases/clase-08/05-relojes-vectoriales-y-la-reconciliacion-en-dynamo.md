@@ -27,41 +27,39 @@ Ese `V(a)` ya no es un contador suelto: es un vector, un array de números, uno 
 
 Las reglas son tres, con una aclaración previa: todos los contadores arrancan en cero. Los de Lamport también arrancaban en cero, aunque no lo hayamos dicho explícitamente; aquí el punto de partida es un vector entero de ceros. La primera regla es que justo antes de que ocurra un evento local se incrementa el contador, y lo interesante es cuál: el que corresponde a la posición propia. Si son tres posiciones, una le corresponde a este nodo, y esa es la única que toca; las otras dos quedan como estaban. La segunda es que se incluye el vector entero en cada mensaje, igual que con Lamport se mandaba el contador. Y la tercera es que, al recibirlo, hay que aplicar la misma regla que en Lamport, pero considerando que cada posición del vector es un reloj de Lamport individual.
 
-<figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-08/reglas-vector-clocks.svg' | relative_url }}" alt="Las reglas VC1 a VC4">
-  <figcaption>
-    <span class="figura-label">Figura</span>
-    las reglas de los relojes vectoriales: el vector arranca en cero, cada proceso incrementa su posición antes de cada evento, cada mensaje lleva el vector completo, y al recibir se toma el máximo componente a componente
-    <span class="figura-ref">reglas VC1 a VC4 del Coulouris, recortadas en pizarra pág. 8</span>
-  </figcaption>
-</figure>
+| Cuándo | Qué hace el proceso `i` |
+|:--|:--|
+| al arrancar | pone su vector `V` en cero |
+| antes de cada evento | `V[i] = V[i] + 1` |
+| al mandar un mensaje | le adjunta `V` entero |
+| al recibir un mensaje con el vector `W` | `V[j] = max(V[j], W[j])` en cada posición `j` |
 
 Es mucho más fácil verlo con un ejemplo. Tenemos tres procesos y todos arrancan en `(0,0,0)`.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-08/vector-clocks-ejemplo.svg' | relative_url }}" alt="La figura 14.7 del Coulouris">
+  <img src="{{ '/assets/clase-08/relojes-vectoriales-tres-procesos.svg' | relative_url }}" alt="Los relojes vectoriales de tres procesos">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los relojes vectoriales en la figura 14.7 del Coulouris: cada evento anota su vector; m1 lleva (2,0,0) al segundo proceso, que queda en (2,1,0), y m2 lleva (2,2,0) al tercero, que tenía (0,0,1) y pasa a (2,2,2)
-    <span class="figura-ref">figura 14.7 del Coulouris, recortada en pizarra pág. 8</span>
+    los relojes vectoriales de tres procesos: cada evento anota su vector, y al recibir un mensaje se combinan el propio y el que llega; al final, P sabe del evento de R sin haber hablado nunca con R
+    <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>
 
-En el primer proceso ocurre un evento: su posición sube a uno y el vector queda en `(1,0,0)`. Ocurre después otro —enviar un mensaje— y esa misma posición sube a dos: `(2,0,0)`. Ese vector, tal cual está, viaja junto con el mensaje.
+En el primer proceso, P, ocurre un evento: su posición sube a uno y el vector queda en `(1,0,0)`. Ocurre después otro —enviar un mensaje— y esa misma posición sube a dos: `(2,0,0)`. Ese vector, tal cual está, viaja junto con el mensaje.
 
-Del otro lado, el segundo proceso lo recibe y tiene que combinar los dos vectores, el propio y el que llegó, tratando cada posición como un reloj de Lamport independiente. Su vector venía en `(0,0,0)`. Para la primera posición compara su cero contra el dos que llegó, y gana el dos. Para la segunda, que es la propia, la incrementa en uno; como el mensaje traía un cero ahí, queda el uno. La tercera se queda en cero. El resultado es `(2,1,0)`.
+Del otro lado, Q lo recibe y tiene que combinar los dos vectores, el propio y el que llegó, tratando cada posición como un reloj de Lamport independiente. Su vector venía en `(0,0,0)`. Para la primera posición compara su cero contra el dos que llegó, y gana el dos. Para la segunda, que es la propia, la incrementa en uno; como el mensaje traía un cero ahí, queda el uno. La tercera se queda en cero. El resultado es `(2,1,0)`.
 
-Más abajo, en ese mismo proceso, ocurre otro evento local: incrementa su propio contador, el segundo, y el vector queda en `(2,2,0)`. Y desde ahí sale otro mensaje, que se lleva ese vector consigo.
+Mientras tanto, en R había ocurrido un evento que no tiene que ver con nada de lo anterior: también mandar un mensaje a Q, y su vector pasó de `(0,0,0)` a `(0,0,1)`. Cuando ese mensaje llega, Q tiene que mergear otra vez. En la primera posición compara su dos contra un cero y queda el dos; la segunda, que es la propia, la incrementa de uno a dos, y el mensaje traía un cero; y en la tercera compara su cero contra el uno que llegó, y gana el uno. El resultado es `(2,2,1)`: ese vector ya junta lo que venía de P y lo que venía de R.
 
-Mientras tanto, en el tercer proceso había ocurrido un evento suelto, que no tiene que ver con nada de lo anterior: su vector pasó de `(0,0,0)` a `(0,0,1)`. Cuando le llega el mensaje del segundo proceso, ese evento de recepción tiene que mergear su vector con el que llegó. Compara su cero contra el dos y queda el dos; compara su cero contra el dos y queda el dos de vuelta; y la tercera posición, que es la propia y valía uno, la incrementa a dos y la compara con el cero que traía el mensaje: gana el dos. El resultado es `(2,2,2)`.
+Más abajo, Q le manda un mensaje a P: incrementa su propio contador, el segundo, y el vector queda en `(2,3,1)`. P venía en `(2,0,0)`. Al recibirlo, incrementa su posición a tres, y en las otras dos gana lo que trae el mensaje. El resultado es `(3,3,1)`. Ese uno del final es interesante: P nunca recibió nada de R, y sin embargo su vector dice que el evento de R ocurrió antes. La información le llegó a través de Q.
 
 Comparada con otras cosas que uno se cruza en la carrera, la lógica es sencilla. Lo que quizás no sea tan fácil de ver es por qué funciona, y en eso no vamos a profundizar. Lo que sí importa es cómo se comparan dos de estos vectores, porque ahí está todo lo interesante: al compararlos de la forma correcta obtenemos exactamente qué ocurrió antes que qué, y qué es concurrente con qué.
 
 De manera informal, para que haya una relación de precedencia entre dos vectores tienen que darse dos condiciones: todos los elementos de uno tienen que ser mayores o iguales a los del otro, posición por posición, y por lo menos uno tiene que ser estrictamente mayor. Lo segundo hace falta porque si fueran todos iguales estaríamos hablando del mismo evento, y eso no puede ocurrir.
 
-Sobre el ejemplo se comprueba enseguida. El evento que quedó en `(2,2,2)` ocurrió después del que quedó en `(2,2,0)`: dos es mayor o igual que dos, dos es mayor o igual que dos, y dos es mayor que cero. Todos mayores o iguales, y el último estrictamente mayor: hay precedencia. Algo parecido pasa comparando `(2,1,0)` con `(2,2,0)`: el dos y el dos son iguales, el uno es menor que el dos, el cero y el cero son iguales, así que también hay precedencia, en la dirección esperada.
+Sobre el ejemplo se comprueba enseguida. El evento que quedó en `(2,2,1)` ocurrió después del que quedó en `(2,1,0)`: dos es mayor o igual que dos, dos es mayor que uno, y uno es mayor que cero. Todos mayores o iguales, y por lo menos uno estrictamente mayor: hay precedencia. Algo parecido pasa comparando `(0,0,1)` con `(3,3,1)`, el evento de R con el último de P: el cero es menor que el tres, otra vez el cero es menor que el tres, y el uno y el uno son iguales, así que también hay precedencia, en la dirección esperada.
 
-El caso interesante es el otro. Comparemos `(2,1,0)`, el evento de recepción del segundo proceso, con `(0,0,1)`, el evento suelto del tercero. Dos es mayor que cero, sí. Uno es mayor que cero, sí. Pero cero no es mayor que uno. Ahí la comparación no dio bien, y cuando no se cumple que todos sean mayores o iguales entre sí, lo que tenemos son dos eventos que fueron concurrentes.
+El caso interesante es el otro. Comparemos `(2,1,0)`, la primera recepción de Q, con `(0,0,1)`, el evento de R. Dos es mayor que cero, sí. Uno es mayor que cero, sí. Pero cero no es mayor que uno. Ahí la comparación no dio bien, y cuando no se cumple que todos sean mayores o iguales entre sí, lo que tenemos son dos eventos que fueron concurrentes.
 
 Ahí está lo que vuelve verdaderamente potente al mecanismo: no solo permite detectar la precedencia, sino además detectar cuáles eventos fueron concurrentes, cuáles no tienen ninguna relación entre ellos. Es muchísimo más potente que los relojes de Lamport.
 
