@@ -21,16 +21,16 @@ Con la cronología en la mano podemos preguntar: ¿qué resolvía MapReduce? Var
 
 El origen explica la forma que MapReduce terminó teniendo. Uno de sus dos creadores es Jeff Dean, hoy una figura muy visible y prácticamente una eminencia de la inteligencia artificial, pero que ya en esa época era importante.
 
-Dean publicó hace poco, en febrero, un mensaje en el que contaba el origen de MapReduce: por qué se inventó, y coincide con lo que ya se sabía por otras fuentes. Lo que tenían que hacer, relata, era reconstruir el pipeline que indexaba la web. El contexto le da peso al problema: principios de los 2000, sin máquinas de gran potencia, y querían indexar la web entera con las máquinas que había.
-
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-02/tweet-jeff-dean.jpg' | relative_url }}" alt="El tweet de Jeff Dean sobre el origen de MapReduce">
+  <img src="{{ '/assets/clase-02/jeff-dean.jpg' | relative_url }}" alt="Jeff Dean">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la publicación de Jeff Dean sobre el origen de MapReduce, con su traducción al español al lado
-    <span class="figura-ref">pizarra pág. 3</span>
+    Jeff Dean, uno de los dos creadores de MapReduce, en 2025
+    <span class="figura-ref">foto de <a href="https://commons.wikimedia.org/wiki/File:Jeff_Dean_in_2025_x.jpg">Cmichel67</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, vía Wikimedia Commons</span>
   </figcaption>
 </figure>
+
+Dean publicó en febrero de 2026 [un mensaje](https://x.com/JeffDean/status/2027761336080601277) en el que contaba el origen de MapReduce: por qué se inventó, y coincide con lo que ya se sabía por otras fuentes. Lo que tenían que hacer, relata, era reconstruir el pipeline que indexaba la web. El contexto le da peso al problema: principios de los 2000, sin máquinas de gran potencia, y querían indexar la web entera con las máquinas que había. Muchas de las etapas eran simples en lo conceptual: extraer el texto de los links de cada página, identificar en qué idioma estaba escrita, calcular un checksum del contenido para encontrar duplicados. Lo complicado era todo lo demás, porque cada una de esas etapas había que paralelizarla y hacerla resistente a las fallas de las máquinas.
 
 Y ahí viene la parte brillante, la que hoy damos por hecho: la separación entre transformar y agregar nos resulta natural porque la aprendimos ya hecha, pero a alguien se le tuvo que ocurrir. Se dieron cuenta de que muchos de esos algoritmos tenían la misma forma: matemáticamente, siempre una transformación y una agregación. Y los más complicados muchas veces se podían componer como una cadena de esas mismas operaciones: un MapReduce podía ser el input de otro, y con esa cadena se construían numerosos algoritmos. A las transformaciones las llamaron mappers, y a las agregaciones, reducers.
 
@@ -45,15 +45,6 @@ El paper lo escribieron ese mismo Jeff Dean y Sanjay Ghemawat. Es una dupla cono
 
 {: .nota }
 > El artículo es *The Friendship That Made Google Huge*, de James Somers, publicado en The New Yorker el 10 de diciembre de 2018. El paper de la clase es {% include cita.html id="dean-2004" %}.
-
-<figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-02/dean-y-ghemawat.jpg' | relative_url }}" alt="Sanjay Ghemawat y Jeff Dean">
-  <figcaption>
-    <span class="figura-label">Figura</span>
-    Sanjay Ghemawat y Jeff Dean, los dos autores del paper
-    <span class="figura-ref">foto de ACM, 2016</span>
-  </figcaption>
-</figure>
 
 ## Modelo de programación y clave intermedia
 

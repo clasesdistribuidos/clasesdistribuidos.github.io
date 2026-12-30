@@ -248,15 +248,15 @@ clase 6, con `x=` e `y=` en bp en las opciones del dibujo). Las vistas previas s
 miran a 144 dpi, que es como se ve el SVG al 100 %.
 
 Se adopta figura por figura, cuando el usuario elige el redibujo. Hoy usan SVG
-la clase 1 (salvo `aws-s3-comunicado`, que es una captura; `rack-google-1999`
+la clase 1 (salvo `rack-google-1999`
 y `datacenter-bing-maps`, dos fotos CC BY de Wikimedia Commons, y
 `titanic-plano-lateral`, el plano de 1911 en dominio público, que reemplazaron
 a imágenes con copyright de la pizarra; `servidor-de-cotizaciones`, agregada
 al apunte en lugar de `servidor-de-tiempo`; y `memoria-dispositivos`,
 que pasó a ser una tabla en la página: una figura también puede terminar así
 en vez de redibujarse), la clase
-2 (salvo `leslie-lamport`, la foto de uso libre de Wikimedia Commons;
-`dean-y-ghemawat`, que es una foto, y `tweet-jeff-dean`, que es una captura), la clase 3, la
+2 (salvo `leslie-lamport` y `jeff-dean`, dos fotos libres de Wikimedia
+Commons), la clase 3, la
 clase 4 (`coordinador-por-dentro` salió del apunte), la clase 5, la clase 6
 (con `eleccion-en-la-mitad-mayor` y las tres del ejemplo extenso, que salen de
 la figura 7 del paper, agregadas al apunte), la clase 7
@@ -359,6 +359,10 @@ Las figuras TikZ van a su tamaño natural, el del `viewBox` del SVG (el
 todas, y el ancho decide adónde van: hasta 160 bp al margen, hasta 340 bp en
 la columna y las más anchas a ancho completo. Si no entran, se achican. Las
 fotos y las capturas ocupan el ancho de la columna.
+
+La `figura-ref` no sale en el libro, salvo la de una imagen con licencia
+libre: si linkea a Creative Commons o a Wikimedia Commons, `prep.py` la suma
+al pie, porque la licencia exige el crédito.
 
 El libro es A4, el tamaño por defecto de kaobook. Con `LIBRO_PAPEL=8x10`,
 `build.sh` arma la alternativa en 8 × 10 pulgadas, un tamaño que KDP imprime

@@ -223,6 +223,14 @@
       url: "https://doi.org/10.1007/978-3-031-01722-3"
       clases: [1]
       tipo: libro
+    - titulo: "Summary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Region"
+      autor: "Amazon Web Services"
+      organizacion: true
+      id: aws-2017
+      corta: "Amazon Web Services, 2017"
+      publicado: "2017"
+      url: "https://aws.amazon.com/message/41926/"
+      clases: [1]
     - titulo: "The Part-Time Parliament"
       autor: "Leslie Lamport"
       id: lamport-1998
