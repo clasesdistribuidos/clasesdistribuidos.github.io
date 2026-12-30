@@ -295,9 +295,8 @@ local LENGUAJES = {  -- marca del bloque en markdown -> lenguaje de listings
   python = "Python", sql = "SQL", c = "C", java = "Java", cpp = "C++",
 }
 
--- Un bloque que ya trae sus propios números de renglón (el pseudocódigo de
--- Saltzer en la clase 1, que el texto cita por número; el lock de Zookeeper
--- en la clase 7). Cuenta como numerado si la mayoría de sus renglones con
+-- Un bloque que ya trae sus propios números de renglón (el lock de Zookeeper
+-- en la clase 7, que el texto cita por número). Cuenta como numerado si la mayoría de sus renglones con
 -- texto empieza con un número.
 local function ya_numerado(texto)
   local con, total = 0, 0

@@ -51,7 +51,7 @@ La forma en que típicamente se hace esto, desde los ochenta hasta la actualidad
   </figcaption>
 </figure>
 
-En los ochenta se enfatizaba mucho que el engaño fuera total, igual que en el caso del NFS: quien llamaba a la función no sabía que vivía en otro lado. El modelo se sigue usando hoy, pero el cliente (y en particular el programador que desarrollo al cliente) sabe que está llamando a algo que vive en otro lugar. Más que una forma de esconder la distribución, es una forma de acceder a un servidor remoto sin tener que programar uno mismo el socket y el marshalling, que es la parte engorrosa, repetitiva y propensa a errores.
+En los ochenta se enfatizaba mucho que el engaño fuera total, igual que en el caso del NFS: quien llamaba a la función no sabía que vivía en otro lado. El modelo se sigue usando hoy, pero el cliente (y en particular el programador que desarrolla el cliente) sabe que está llamando a algo que vive en otro lugar. Más que una forma de esconder la distribución, es una forma de acceder a un servidor remoto sin tener que programar uno mismo el socket y el marshalling, que es la parte engorrosa, repetitiva y propensa a errores.
 
 Así termina viéndose el código, sobre el mismo ejemplo del depósito, ahora escrito con stubs.
 
