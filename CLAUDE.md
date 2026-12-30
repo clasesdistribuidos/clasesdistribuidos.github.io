@@ -436,6 +436,17 @@ sudo tlmgr install latexmk xurl bera options xstring imakeidx hyphenat \
   marginfix
 ```
 
+Si la compilación se corta en la primera página con «auto expansion is only
+possible with scalable fonts» y está todo instalado, puede ser un `pdftex.map`
+de usuario que tapa al del sistema (`kpsewhich pdftex.map` muestra cuál se
+lee): queda de haber instalado fuentes con `tlmgr --usermode`, y no se entera
+de lo que se instala después con `sudo`. Se regenera con `updmap-user`, y hay
+que volver a correrlo cada vez que se instalan fuentes en el sistema.
+
+`cm-super` es opcional (`sudo tlmgr install cm-super`): sin él, unos pocos
+símbolos, como `×` y `²`, salen en mapa de bits en vez de vectoriales. Conviene
+tenerlo si el libro se va a imprimir.
+
 Si `latexmk` repite un error que ya se arregló, hay que borrar
 `build/*.fdb_latexmk`: a veces reusa el log de la corrida anterior.
 
