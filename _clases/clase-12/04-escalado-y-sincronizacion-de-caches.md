@@ -25,7 +25,7 @@ Con eso el diagrama se lee distinto: esos memcaches alineados no son réplicas, 
 
 ¿Por qué shardear un caché? Porque cada memcache es una máquina con memoria y una hash table dentro. Si nos quedamos sin memoria, la única salida es partir eso en varias máquinas: usar la memoria de muchas y repartir los requests entre ellas.
 
-Hay un detalle contraintuitivo del paper. Para armar un response, el frontend típicamente necesita muchísimas claves: la información del usuario, el timeline, el texto de cada elemento del timeline, y así siguiendo. El resultado es que, por cada request, termina accediendo a todos los memcaches. Así que si bien el sharding sirve para escalar en memoria, el frontend accede a todos y los carga a todos.
+Hay un detalle contraintuitivo del paper. Para armar un response, el frontend típicamente necesita muchísimas claves: la información del usuario, el timeline, el texto de cada elemento del timeline, y así siguiendo. El resultado es que cada request toca muchos memcaches, y en poco tiempo cada frontend termina hablando con todos. Así que si bien el sharding sirve para escalar en memoria, el frontend accede a todos y los carga a todos.
 
 La cuenta del `MD5` con módulo es, por otra parte, la versión didáctica. La técnica que se usa de verdad es consistent hashing, con algunos refinamientos: el anillo con máquinas distribuidas sobre él, que vimos en la clase 8 con Dynamo y que también usa DynamoDB.
 

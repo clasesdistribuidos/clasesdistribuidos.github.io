@@ -51,7 +51,7 @@ La clave es que a la transacción de lectura también hay que ponerle un timesta
 
 El sistema infiere que ese 9 es más viejo que el de escritura del ítem. Si ejecutáramos la lectura no leeríamos el valor de ese momento sino uno más nuevo, así que la rechaza. El cliente tiene que volver a mandarla, con la esperanza de que todos los valores sean más viejos que su timestamp.
 
-Más formalmente: el timestamp del read tiene que ser mayor que el timestamp del ítem. Queda la duda de si podría ser igual, y qué dice el paper habría que verificarlo; pero si se cumple esa condición el mecanismo funciona. Eso garantiza que, si todos responden que sí, leímos el valor actualizado de todos los participantes.
+Más formalmente: el timestamp del read tiene que ser mayor que el timestamp del ítem, y mayor estricto. Así aparece en la variante con timestamps que describe el paper (§4), que además pide que, si hay una transacción preparada sobre ese ítem, su timestamp sea posterior al de la lectura. Si se cumplen esas condiciones el mecanismo funciona. Eso garantiza que, si todos responden que sí, leímos el valor actualizado de todos los participantes.
 
 ## Timestamp de lectura del ítem
 
@@ -63,7 +63,7 @@ Esta es la parte fina. Si ya respondimos transaccionalmente una lectura con time
 
 Esa escritura tiene que ser rechazada, pero con los datos que tenemos no podemos: el 10 de la fila es más chico que el 11 que nos mandan, así que la verificación que teníamos la aceptaría.
 
-¿Cómo se soluciona? Se le ponen al ítem dos timestamps, uno de escritura y otro de lectura, lo cual es atípico. Cada vez que se lee el valor se actualiza el timestamp de lectura, de manera que si llega un write que lo hubiera modificado antes, comparamos contra los dos. Si el timestamp que viene es posterior a ambos, se acepta; si alguno es más nuevo, se rechaza. Y ahí funciona, porque 11 es más chico que 12.
+¿Cómo se soluciona? Se le ponen al ítem dos timestamps, uno de escritura y otro de lectura. Cada vez que se lee el valor se actualiza el timestamp de lectura, de manera que si llega un write que lo hubiera modificado antes, comparamos contra los dos. Si el timestamp que viene es posterior a ambos, se acepta; si alguno es más nuevo, se rechaza. Y ahí funciona, porque 11 es más chico que 12.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-10/dos-timestamps-del-item.svg' | relative_url }}" alt="Un ítem con timestamp de escritura y de lectura">
