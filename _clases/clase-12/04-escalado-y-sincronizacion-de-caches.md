@@ -27,7 +27,7 @@ Con eso el diagrama se lee distinto: esos memcaches alineados no son réplicas, 
 
 Hay un detalle contraintuitivo del paper. Para armar un response, el frontend típicamente necesita muchísimas claves: la información del usuario, el timeline, el texto de cada elemento del timeline, y así siguiendo. El resultado es que cada request toca muchos memcaches, y en poco tiempo cada frontend termina hablando con todos. Así que si bien el sharding sirve para escalar en memoria, el frontend accede a todos y los carga a todos.
 
-La cuenta del `MD5` con módulo es, por otra parte, la versión didáctica. La técnica que se usa de verdad es consistent hashing, con algunos refinamientos: el anillo con máquinas distribuidas sobre él, que vimos en la clase 8 con Dynamo y que también usa DynamoDB.
+La cuenta del `MD5` con módulo es, por otra parte, la versión didáctica. La técnica que se usa de verdad es consistent hashing, con algunos refinamientos: el anillo con máquinas distribuidas sobre él, que vimos en la clase 8 con Dynamo.
 
 Queda una última pieza, también del paper. Dentro de cada región arman muchos clusters. Cada cluster es uno de esos bloques que en el diagrama aparecen uno delante del otro: un conjunto de frontends y un conjunto de shards de memcache, y de esa pieza hay varias copias. Los requests llegan aleatoriamente a los distintos clusters, y así le agregan capacidad al sistema.
 
@@ -86,7 +86,7 @@ Para contestarla hay que volver al escenario. Tenemos el primary de un lado y el
 
 Conviene enunciar la consecuencia con claridad. En el secondary podemos seguir indefinidamente —sin expiración, indefinidamente de verdad— con el caché guardando un valor incorrecto. El frontend primario escribió `V2` en su base, y eso llegó a la otra base por la replicación. Pero el frontend remoto sigue teniendo hits en su memcache, y en cada uno recibe el valor viejo, de forma indefinida. Hay que invalidar ese otro caché de alguna forma, y eso es lo que estamos resolviendo: no tiene nada que ver con la velocidad.
 
-La forma más obvia —obvia de imaginar, difícil de armar— sería que el frontend, además de invalidar su caché local, le mandara un `delete` al caché de la otra región. Eso funcionaría. Pero no optaron por ese camino, porque requería que ese frontend conociera toda la estructura de otro data center. Lo hicieron indirectamente: el frontend invalida solo la copia local, y para la otra región el cambio viaja por la replicación, lo levanta mcsqueal, y eventualmente llega el delete. Dos caminos para el mismo objetivo, y eligieron el más desacoplado.
+La forma más obvia —obvia de imaginar, difícil de armar— sería que el frontend, además de invalidar su caché local, le mandara un `delete` al caché de la otra región. El problema, según el paper (§5), es el orden: ese `delete` puede llegar antes que el dato nuevo, que viaja aparte, por la replicación. Si en ese hueco alguien lee del otro lado, no encuentra la clave, va a su réplica, que todavía tiene `V1`, y lo vuelve a guardar en el caché. Quedamos como al principio, y ya no viene ningún otro `delete`. Por eso lo hicieron indirectamente: el frontend invalida solo la copia local, y para la otra región el cambio viaja por la replicación, lo levanta mcsqueal, y eventualmente llega el `delete`, que así nunca se adelanta al dato. Dos caminos para el mismo objetivo, y eligieron el que respeta ese orden, que de paso es el más desacoplado.
 
 Detrás de la objeción hay un sesgo que tenemos todos: pensamos que los cachés siempre tienen un tiempo de expiración y que las cosas se van solas. Es más fácil pensar el problema al revés: ¿cómo sería este sistema si nada expirara? De hecho, en sistemas como Twitter o Facebook tratan de que las cosas no expiren nunca, porque cuando expiran la carga es tan grande que todos acceden a la base, y eso puede ser problemático. Hay una solución para eso también, pero en general se trata de que, en lo posible, no expire nunca.
 
@@ -98,7 +98,7 @@ Queda la pregunta simétrica: si mcsqueal manda el delete de todos modos, ¿para
 
 ## Réplica atrasada y remote marker
 
-Hay otra race condition escondida, y aparece precisamente por haber agregado mcsqueal. Es una sutileza y hay que recorrerla despacio: lo importante es ver de cuántas maneras se pueden hacer mal las cosas.
+Hay otra race condition escondida, y tiene la misma raíz: un `delete` que se adelanta a la replicación. Es una sutileza y hay que recorrerla despacio: lo importante es ver de cuántas maneras se pueden hacer mal las cosas.
 
 Volvamos a la versión fácil del dibujo: la región primary con un frontend, un memcache y una base; la secondary con lo mismo, salvo que pondremos dos frontends en lugar de uno. Esa es toda la diferencia, y alcanza para meternos en problemas. Que sean dos importa: el que escribe y el que lee no son la misma máquina, y ninguno puede enterarse de lo que hace el otro.
 
