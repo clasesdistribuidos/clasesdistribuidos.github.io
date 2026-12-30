@@ -2,7 +2,7 @@
 title: "1. Systems and abstractions"
 parent: "Lecture 1 — Introduction, TCP/IP and RPC"
 nav_order: 1
-traducido_de: 4785865
+traducido_de: 376548d
 ---
 
 # 1. Systems and abstractions
@@ -65,7 +65,7 @@ And what is going to be our method of study? It is going to be papers about real
 
 We are going to organize all of that along several thematic areas of application. The first is compute: when a single machine can't handle the work, how do we partition a gigantic computation across many machines? The typical example is MapReduce. The second is storage, and we are going to devote a large part of the course to it, with lots of papers, because it is one of the hardest things to do; we'll gradually see why. That's where different variations of the same problem show up: distributed file systems, relational databases, non-relational databases. The third area we want to go deep into is stream processing, which is not about multimedia streams but about data streams, processed in real time or near real time, along with everything related to messaging.
 
-Regardless of whether at some point in our careers we find ourselves implementing one of these systems, the usefulness of the course lies in knowing how they work internally. With this knowledge you can, even before consulting any tool, sense what the problems might be and where the system might fail, and when we use it from the outside we will be able to understand much better the guarantees it offers us. A concrete example: if we write something to DynamoDB and read it immediately afterwards, it may return a value different from the one we just wrote. That kind of behavior is mysterious to most of the people who suffer it, and we are going to understand why DynamoDB has eventual consistency. After doing the work on Raft it will be obvious why it comes up: it will turn into an unavoidable problem you have to live with.
+Regardless of whether at some point in our careers we find ourselves implementing one of these systems, the usefulness of the course lies in knowing how they work internally. With this knowledge you can, even before consulting any tool, sense what the problems might be and where the system might fail, and when we use it from the outside we will be able to understand much better the guarantees it offers us. A concrete example: if we write something to DynamoDB and read it immediately afterwards, it may return a value different from the one we just wrote. That kind of behavior is mysterious to most of the people who suffer it, and we are going to understand why DynamoDB has eventual consistency. After studying Raft it will be obvious why it comes up: it will turn into an unavoidable problem you have to live with.
 
 {: .nota }
 > The paper that founded the system is *Dynamo: Amazon's Highly Available Key-value Store*, by DeCandia et al., presented at SOSP 2007; it received the ACM SIGOPS Hall of Fame Award in 2017. **Dynamo** is the internal system that paper describes, and **DynamoDB** the public service Amazon built later.

@@ -2,7 +2,7 @@
 title: "4. ZooKeeper: consensus as a service"
 parent: "Lecture 7 — Linearizability and ZooKeeper"
 nav_order: 4
-traducido_de: 9ee61c5
+traducido_de: 376548d
 ---
 
 # 4. ZooKeeper: consensus as a service
@@ -18,7 +18,7 @@ traducido_de: 9ee61c5
 
 ## Consensus as a library or as a service
 
-Now we finally move on to ZooKeeper. Everything before this is relevant because it's a system very similar to what we're building, and because it doesn't use strong consistency: it's deliberately not linearizable, to get more performance.
+Now we finally move on to ZooKeeper. Everything before this is relevant because it's a system very similar to the one we've been studying, and because it doesn't use strong consistency: it's deliberately not linearizable, to get more performance.
 
 When you set about implementing Raft you notice something that shows in the questions that come up: it's hard. It was hard to implement Paxos, it's hard to implement Raft, and consensus algorithms always will be. From there comes a purely engineering question: how do we make it possible for a company, or an open source system, to use a consensus algorithm without implementing it from scratch?
 
