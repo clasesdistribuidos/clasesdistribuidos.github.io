@@ -83,7 +83,7 @@ Con esa regla, agregar un nodo deja de ser un problema grave. Partamos de tres s
   </figcaption>
 </figure>
 
-Sobre esa base, lo que el paper de Dynamo agrega para distribuir mejor la carga son los virtual nodes. Cada servidor físico no aparece una sola vez en el círculo: genera muchos puntos repartidos sobre el anillo, y todos esos puntos lo representan.
+Sobre esa base, lo que el paper de Dynamo aprovecha para distribuir mejor la carga son los virtual nodes, una idea que ya estaba en el trabajo original de consistent hashing. Cada servidor físico no aparece una sola vez en el círculo: genera muchos puntos repartidos sobre el anillo, y todos esos puntos lo representan.
 
 Los efectos son tres. El primero es que, al agregar un servidor nuevo, ya no hay un único servidor que le tenga que pasar la mitad de su carga: el que entra también entra con muchos puntos, y los servidores adyacentes a cada uno de ellos, que son muchos y distintos, le pueden mandar la carga en paralelo. Agregar uno se vuelve más rápido. El segundo es que la distribución mejora: con muchos puntos por servidor, las porciones del anillo que le tocan a cada uno se promedian entre sí y la carga queda más uniforme, lo que en otros términos quiere decir que se reduce la varianza. El tercero es que aparece una manera natural de contemplar hardware heterogéneo: un servidor más grande puede generar más puntos y uno más chico, menos, así la carga se reparte según la capacidad de cada máquina y no en partes iguales.
 
