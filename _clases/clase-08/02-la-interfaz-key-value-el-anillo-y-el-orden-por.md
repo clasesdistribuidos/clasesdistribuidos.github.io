@@ -95,7 +95,7 @@ Nada de esto es demasiado profundo: es un detalle de implementación. Pero es la
 
 El consistent hashing resuelve el particionado: dada una clave, ya sabemos qué nodo se hace cargo de ella. Falta cómo se le agrega la replicación. Tomemos el anillo con unos cuantos nodos y una clave que cae en un punto cualquiera: con lo visto hasta ahora esa clave iría al nodo que le sigue, y ahí terminaría la historia, un nodo y una copia.
 
-La forma de replicar consiste en cambiar esa última parte por definición. El grupo de replicación no va a ser un solo nodo, sino típicamente tres, o un N configurable por quien use el sistema. Si N es 3, se toma ese nodo que le seguía a la clave y los dos que siguen a ese sobre el anillo. La clave termina guardada en los tres, y a ese conjunto se lo llama preference list.
+La forma de replicar consiste en cambiar esa última parte por definición. El grupo de replicación no va a ser un solo nodo, sino típicamente tres, o un N configurable por quien use el sistema. Si N es 3, se toma ese nodo que le seguía a la clave y los dos que siguen a ese sobre el anillo. Como con los virtual nodes dos puntos seguidos pueden ser de la misma máquina, al contar se saltean los repetidos: tienen que ser tres máquinas distintas. La clave termina guardada en las tres, y a esa lista se la llama preference list. En rigor la lista sigue un poco más allá, con máquinas de reserva por si alguna de las tres falla, pero eso lo vamos a ver la clase que viene; por ahora nos alcanza con las tres primeras.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-08/preference-list.svg' | relative_url }}" alt="La preference list sobre el anillo">
