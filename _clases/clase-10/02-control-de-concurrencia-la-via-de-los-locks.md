@@ -26,7 +26,7 @@ No fue el único que trabajó en esto, pero el más relevante fue Jim Gray, y el
 {: .nota }
 > El paper canónico del two-phase locking es {% include cita.html id="eswaran-1976" %}: Gray es uno de cuatro autores. El libro es {% include cita.html id="gray-1992" %}. La cita del Turing Award de 1998 es "for seminal contributions to database and transaction processing research and technical leadership in system implementation".
 
-Tiene además una historia trágica. A Gray le gustaba navegar, y el 28 de enero de 2007 salió solo en su velero desde la bahía de San Francisco, rumbo a las islas Farallón, a esparcir las cenizas de su madre por el mar. Desapareció y nunca lo encontraron. Hubo gente del ambiente que armó sistemas para analizar fotos satelitales del mar frente a la costa de San Francisco, sin resultado, y no fue hasta enero de 2012, cinco años después, que lo declararon legalmente muerto. Era una figura casi tan importante como Lamport pero para el mundo de las bases de datos: el que más contribuyó al tema de las transacciones.
+Tiene además una historia trágica. A Gray le gustaba navegar, y el 28 de enero de 2007 salió solo en su velero desde la bahía de San Francisco, rumbo a las islas Farallón, a esparcir las cenizas de su madre por el mar. Desapareció y nunca lo encontraron. Hubo gente del ambiente que armó sistemas para analizar fotos satelitales del mar frente a la costa de San Francisco, sin resultado, y recién en 2012 la justicia lo declaró legalmente muerto, con fecha 28 de enero, cinco años después de la desaparición. Era una figura casi tan importante como Lamport pero para el mundo de las bases de datos: el que más contribuyó al tema de las transacciones.
 
 ## Bloqueo frente a reintento
 
