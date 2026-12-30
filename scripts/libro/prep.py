@@ -46,7 +46,7 @@ VIEWBOX = re.compile(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) [\d.]+"')
 ROOT = None  # la raíz del repo; la fija main()
 CITAS = {}  # los trabajos de papers.yml que tienen id, por id; los carga main()
 LIQUID_URL = re.compile(r"""\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}""")
-CITA = re.compile(r'\{%-?\s*include cita\.html\s+id="([^"]*)"(\s+corta=true)?\s*-?%\}')
+CITA = re.compile(r'\{%-?\s*include cita\.html\s+id="([^"]*)"(?:\s+(corta|sin_autor)=true)?\s*-?%\}')
 
 
 def split_front_matter(text):
@@ -141,8 +141,10 @@ def convert_blocks(lines):
 
 def cita(m):
     """Lo mismo que arma _includes/cita.html en el sitio: la referencia
-    completa a un trabajo de papers.yml o, con corta=true, la abreviada."""
-    id_, corta = m.groups()
+    completa a un trabajo de papers.yml; con corta=true, la abreviada, y con
+    sin_autor=true, la completa sin el autor, que ya está en la frase."""
+    id_, forma = m.groups()
+    corta = forma == "corta"
     p = CITAS.get(id_)
     faltan = [c for c in (["corta"] if corta else ["autor", "publicado"])
               if p and c not in p]
@@ -152,7 +154,10 @@ def cita(m):
     texto = p["corta"] if corta else f"*{p['titulo']}*"
     if p.get("url"):
         texto = f"[{texto}]({p['url']})"
-    return texto if corta else f"{p['autor']}, {texto} ({p['publicado']})"
+    if corta:
+        return texto
+    autor = "" if forma == "sin_autor" else f"{p['autor']}, "
+    return f"{autor}{texto} ({p['publicado']})"
 
 
 def convert_page(body):

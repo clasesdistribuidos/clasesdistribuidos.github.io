@@ -25,7 +25,7 @@ Antes conviene dar un paso más atrás y hacer una cronología general de los si
 
 Todo este campo, cuando todavía no se llamaba sistemas distribuidos, surge de problemas teóricos: no de un producto ni de una necesidad comercial, sino de problemas que encontraron los primeros científicos que trabajaban con redes, a fines de los años 70 y durante los 80.
 
-La figura central de esa era es Leslie Lamport, y lo más fácil es presentarlo por algo más familiar que sus aportes a los sistemas distribuidos: inventó LaTeX, la herramienta con la que los científicos escriben sus papers. También inventó TLA+, un lenguaje para especificar sistemas, sobre el que escribió *Specifying Systems*, que está disponible gratuitamente en internet; es, en el fondo, un mecanismo para comprobar que un sistema distribuido es funcionalmente correcto. Estuvo cerca de entrar en el programa y quedó fuera porque nos llevaba demasiado lejos.
+La figura central de esa era es Leslie Lamport, y lo más fácil es presentarlo por algo más familiar que sus aportes a los sistemas distribuidos: inventó LaTeX, la herramienta con la que los científicos escriben sus papers. También inventó TLA+, un lenguaje para especificar sistemas, sobre el que escribió {% include cita.html id="lamport-2002" sin_autor=true %}, que está disponible gratuitamente en internet; es, en el fondo, un mecanismo para comprobar que un sistema distribuido es funcionalmente correcto. Estuvo cerca de entrar en el programa y quedó fuera porque nos llevaba demasiado lejos.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-02/leslie-lamport.jpg' | relative_url }}" alt="Leslie Lamport">
@@ -39,7 +39,7 @@ La figura central de esa era es Leslie Lamport, y lo más fácil es presentarlo 
 Lamport era matemático y además sabía de física y de relatividad. De ahí salió una de sus primeras observaciones, que él mismo contó en alguna entrevista: algo que pasa en la relatividad —la imposibilidad de sincronizar relojes— también pasaba en los sistemas distribuidos.
 
 {: .nota }
-> La relatividad especial establece que no hay un orden total invariante de los eventos: dos observadores pueden discrepar sobre cuál de dos eventos ocurrió primero, y lo único que queda es un orden parcial en el que un evento precede a otro si puede afectarlo causalmente. Es esa estructura la que Lamport trasladó a los sistemas distribuidos. Referencia: Leslie Lamport, *Time, Clocks, and the Ordering of Events in a Distributed System*, CACM, vol. 21, n.º 7, julio de 1978, pp. 558-565.
+> La relatividad especial establece que no hay un orden total invariante de los eventos: dos observadores pueden discrepar sobre cuál de dos eventos ocurrió primero, y lo único que queda es un orden parcial en el que un evento precede a otro si puede afectarlo causalmente. Es esa estructura la que Lamport trasladó a los sistemas distribuidos. Referencia: {% include cita.html id="lamport-1978" %}.
 
 Dos relojes quieren ponerse en hora y solo pueden comunicarse enviándose mensajes. El primero le envía al segundo la hora que tiene, y cuando ese mensaje llega, el segundo no sabe cuánto tardó en el camino: puede ser que la hora recibida ya sea vieja. Pueden intercambiar mensajes indefinidamente: la sincronización exacta no se va a poder lograr.
 
@@ -50,7 +50,7 @@ La pregunta de la era la planteaban, principalmente, matemáticos: no había tod
 Entre los aportes de esta época —no todos de Lamport— hay tres que conviene mencionar. El primero son los relojes de Lamport, más o menos por la mitad del programa, y con ellos los vectoriales. Aquí hay que evitar una confusión que el nombre invita: no vamos a solucionar el problema de tener un reloj global. "Reloj" refiere a un mecanismo para asegurar que un mensaje ocurrido en un nodo sucedió después que otro ocurrido en un nodo distinto: un orden relativo, no absoluto. Y lo que se resuelve con eso tiene nombre: la causalidad.
 
 {: .nota }
-> Los relojes vectoriales no son de Lamport. Los desarrollaron de forma independiente Colin Fidge —*Timestamps in Message-Passing Systems That Preserve the Partial Ordering*, 1988— y Friedemann Mattern —*Virtual Time and Global States of Distributed Systems*, 1989—. La diferencia técnica es la que los motiva: un reloj de Lamport captura una condición necesaria de la causalidad; uno vectorial, la implicación en los dos sentidos.
+> Los relojes vectoriales no son de Lamport. Los desarrollaron de forma independiente Colin Fidge —{% include cita.html id="fidge-1988" sin_autor=true %}— y Friedemann Mattern —{% include cita.html id="mattern-1989" sin_autor=true %}—. La diferencia técnica es la que los motiva: un reloj de Lamport captura una condición necesaria de la causalidad; uno vectorial, la implicación en los dos sentidos.
 
 El segundo aporte —este sí formalizado por Lamport— es la máquina de estados replicada, que vemos en detalle la clase que viene. La idea es simple y va a ser importante cuando lleguemos a los sistemas de storage y a cómo se obtiene ahí tolerancia a fallas. Una forma de tenerla es tener réplicas: en vez de una base de datos, dos bases iguales.
 
@@ -78,7 +78,7 @@ Hace falta algo distinto: un pequeño algoritmo para que las dos máquinas se po
 Bastante más tarde, hacia fines de los 80, Lamport propuso un algoritmo que resuelve el consenso: Paxos. Es notablemente difícil de entender, y tiene toda una historia alrededor de eso. Y sin embargo el problema que resuelve es central.
 
 {: .nota }
-> La fecha conviene aclararla, porque la referencia que se cita habitualmente es de casi diez años después. Lamport publicó el algoritmo como reporte técnico del DEC Systems Research Center —*The Part-Time Parliament*, SRC Research Report 49— y lo envió a Transactions on Computer Systems en 1989. El paper lo presentaba como una alegoría sobre los legisladores de la antigua isla de Paxos, y las reseñas fueron hostiles —una, según Lamport, era una diatriba contra el uso del humor en un paper científico—. Lo volvió a enviar en 1995 y salió recién en 1998, en ACM TOCS, vol. 16, n.º 2, pp. 133-169.
+> La fecha conviene aclararla, porque la referencia que se cita habitualmente es de casi diez años después. Lamport publicó el algoritmo como reporte técnico del DEC Systems Research Center —*The Part-Time Parliament*, SRC Research Report 49— y lo envió a Transactions on Computer Systems en 1989. El paper lo presentaba como una alegoría sobre los legisladores de la antigua isla de Paxos, y las reseñas fueron hostiles —una, según Lamport, era una diatriba contra el uso del humor en un paper científico—. Lo volvió a enviar en 1995 y salió recién en 1998 ({% include cita.html id="lamport-1998" corta=true %}).
 
 Quien trabaja el tiempo suficiente con sistemas distribuidos termina encontrando que, en algún lugar, hay que resolver que varias máquinas se pongan de acuerdo en algún valor.
 
@@ -112,7 +112,7 @@ Otro conocido de la época es Plan 9, que sí quería ser un sistema operativo d
 Y toda esta serie de intentos de esconder la red quedó refutada por un paper fundacional del que hablamos la clase anterior: *A Note on Distributed Computing*, de Waldo y otros, 1994. El argumento es directo: no es buena idea ignorar que hay una red abajo, porque después aparecen todos los problemas.
 
 {: .nota }
-> *A Note on Distributed Computing*, de Jim Waldo, Geoff Wyant, Ann Wollrath y Sam Kendall, Sun Microsystems Laboratories, informe técnico SMLI TR-94-29, noviembre de 1994. Las cuatro características de la red que el paper enumera como imposibles de esconder —latencia, acceso a memoria, concurrencia y fallas parciales— son las que vimos en detalle en la clase anterior.
+> {% include cita.html id="waldo-1994" %}. Las cuatro características de la red que el paper enumera como imposibles de esconder —latencia, acceso a memoria, concurrencia y fallas parciales— son las que vimos en detalle en la clase anterior.
 
 ## Era 3: middleware (90s)
 
@@ -178,6 +178,6 @@ Queda lo más interesante de la cronología, que es lo que la cierra. Cuando los
 Falta un matiz que explica por qué las fechas de los papers engañan: estas empresas internamente habían llegado antes a soluciones equivalentes, pero no las publicaron. Amazon tenía una versión interna de algo muy parecido a Raft.
 
 {: .nota }
-> De los sistemas internos de Amazon anteriores a 2014 no hay documentación pública, pero la afirmación está respaldada por dos casos publicados. Google usaba Paxos en **Chubby**, su servicio de locks, y contó cómo fue implementarlo en *Paxos Made Live* (Chandra, Griesemer y Redstone, 2007); y **ZAB**, el protocolo de atomic broadcast de ZooKeeper, es de 2008: los dos son anteriores a Raft y estaban en producción. Hay además un antecedente que corrige la idea del vacío de quince años: **Viewstamped Replication**, de la tesis de Brian Oki dirigida por Barbara Liskov (MIT, 1988), es un protocolo basado en líder anterior a Paxos y estructuralmente más parecido a Raft: el propio paper de Raft lo reconoce como su pariente más cercano. Lo que faltó durante quince años no fue un algoritmo de consenso que funcionara, sino uno pensado desde el principio para poder entenderse.
+> De los sistemas internos de Amazon anteriores a 2014 no hay documentación pública, pero la afirmación está respaldada por dos casos publicados. Google usaba Paxos en **Chubby**, su servicio de locks, y contó cómo fue implementarlo en *Paxos Made Live* ({% include cita.html id="chandra-2007" corta=true %}); y **ZAB**, el protocolo de atomic broadcast de ZooKeeper, es de 2008: los dos son anteriores a Raft y estaban en producción. Hay además un antecedente que corrige la idea del vacío de quince años: **Viewstamped Replication**, de la tesis de Brian Oki dirigida por Barbara Liskov (MIT, 1988), es un protocolo basado en líder anterior a Paxos y estructuralmente más parecido a Raft: el propio paper de Raft lo reconoce como su pariente más cercano. Lo que faltó durante quince años no fue un algoritmo de consenso que funcionara, sino uno pensado desde el principio para poder entenderse.
 
 ---

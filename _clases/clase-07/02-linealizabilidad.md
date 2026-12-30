@@ -19,7 +19,7 @@ nav_order: 2
 
 La consistencia eventual, tal como quedó planteada, admite casi cualquier comportamiento. Lo contrario tiene nombre —consistencia fuerte—, pero ese nombre significa cosas distintas según con quién se hable. Vamos a adoptar la definición concreta que se usa en los libros de sistemas distribuidos: linealizabilidad.
 
-Es concreta porque surgió de un paper: el de Herlihy y Wing, de 1990, *Linearizability: A Correctness Condition for Concurrent Objects*, donde se definió un criterio sobre cómo puede ser la consistencia fuerte en un sistema distribuido, pensado para diseñar sistemas.
+Es concreta porque surgió de un paper: el de Herlihy y Wing, {% include cita.html id="herlihy-1990" sin_autor=true %}, donde se definió un criterio sobre cómo puede ser la consistencia fuerte en un sistema distribuido, pensado para diseñar sistemas.
 
 La consistencia fuerte no emerge por sí sola: uno diseña el sistema deliberadamente para que sea linealizable. Después vamos a ver cómo garantizar que Raft lo sea, en contraste con lo que acabamos de observar al leer de un follower; y vamos a ver también que ZooKeeper deliberadamente no lo hace, para obtener más performance.
 

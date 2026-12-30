@@ -107,14 +107,17 @@ por su `id`, y no se escribe a mano:
 ```markdown
 {% include cita.html id="akidau-2013" %}, §1 y §2.
 {% include cita.html id="akidau-2013" corta=true %}, §7.1.
+{% include cita.html id="akidau-2013" sin_autor=true %}
 ```
 
-La primera da "Tyler Akidau et al., *MillWheel: …* (VLDB, 2013)" y la segunda,
-"Akidau et al., VLDB 2013", las dos con link. La completa va la primera vez que
-la clase cita el trabajo; la sección o el capítulo se escriben después, a mano.
+La primera da "Tyler Akidau et al., *MillWheel: …* (VLDB, 2013)"; la segunda,
+"Akidau et al., VLDB 2013", y la tercera, "*MillWheel: …* (VLDB, 2013)", para
+cuando la frase ya nombra al autor. Las tres llevan link. La completa va la
+primera vez que la clase cita el trabajo, y la corta después o entre
+paréntesis; la sección o el capítulo se escriben a continuación, a mano.
 El trabajo tiene que tener `id`, `corta` y `publicado` en `papers.yml`: un `id`
 que no existe corta el build del sitio y el del libro. No funciona adentro de
-un `<figcaption>`. Por ahora la usa solo la clase 14.
+un `<figcaption>`.
 
 **Figura pendiente.** Recuadro punteado con la descripción de lo que va a ir
 ahí y la referencia a la página de donde va a salir el dibujo:

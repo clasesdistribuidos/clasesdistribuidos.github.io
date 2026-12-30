@@ -2,6 +2,7 @@
   La referencia a un trabajo de _data/papers.yml, buscado por `id`, con link.
     completa:  Autor, *Título* (dónde, año)
     corta:     Autor et al., dónde año        (con corta=true)
+    sin autor: *Título* (dónde, año)          (con sin_autor=true)
   Sale en markdown, así que no sirve adentro de un <figcaption>. El libro no
   pasa por acá: scripts/libro/prep.py arma lo mismo, y si se cambia el formato
   hay que cambiarlo en los dos lados. Si el id no existe, el último include
@@ -17,5 +18,6 @@
 {%- elsif include.corta -%}
   {%- if cita.url -%}[{{ cita.corta }}]({{ cita.url }}){%- else -%}{{ cita.corta }}{%- endif -%}
 {%- else -%}
-  {{- cita.autor }}, {% if cita.url -%}[*{{ cita.titulo }}*]({{ cita.url }}){%- else -%}*{{ cita.titulo }}*{%- endif %} ({{ cita.publicado }})
+  {%- unless include.sin_autor %}{{ cita.autor }}, {% endunless -%}
+  {%- if cita.url -%}[*{{ cita.titulo }}*]({{ cita.url }}){%- else -%}*{{ cita.titulo }}*{%- endif %} ({{ cita.publicado }})
 {%- endif -%}
