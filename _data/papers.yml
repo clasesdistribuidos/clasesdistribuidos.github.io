@@ -45,7 +45,7 @@
       url: "https://dataintensive.net/"
       clases: [3, 13, 14]
       tipo: libro
-      nota: "Cap. 5, pp. 152–161, sobre replicación; cap. 11, pp. 439–451, sobre mensajería, y pp. 464–479, sobre procesamiento de streams."
+      nota: "Cap. 5, pp. 152–161, sobre replicación; cap. 11, pp. 439–451, sobre mensajería, y pp. 464–479, sobre procesamiento de streams. La clase 1 también cita el cap. 11, por el término *effectively-once*."
     - titulo: "Distributed Systems: Concepts and Design (5.ª ed.)"
       autor: "George Coulouris, Jean Dollimore, Tim Kindberg y Gordon Blair"
       publicado: "2012"
@@ -139,13 +139,6 @@
       publicado: "VLDB, 2013"
       url: "https://research.google/pubs/millwheel-fault-tolerant-stream-processing-at-internet-scale/"
       clases: [14]
-
-- eje: Consenso descentralizado
-  items:
-    - titulo: "Bitcoin: A Peer-to-Peer Electronic Cash System"
-      autor: "Satoshi Nakamoto"
-      url: "https://pdos.csail.mit.edu/6.824/papers/bitcoin.pdf"
-      clases: [15]
 
 - eje: Mencionados en clase
   mencion: true
@@ -246,7 +239,7 @@
     - titulo: "The Notions of Consistency and Predicate Locks in a Database System"
       autor: "K. P. Eswaran, J. N. Gray, R. A. Lorie e I. L. Traiger"
       url: "https://doi.org/10.1145/360363.360369"
-      clases: [10]
+      clases: [10, 11]
       nota: "Two-phase locking."
     - titulo: "Transaction Processing: Concepts and Techniques"
       autor: "Jim Gray y Andreas Reuter"
@@ -286,6 +279,61 @@
       url: "https://www.infoq.com/presentations/dynamodb-transactions/"
       clases: [10]
       tipo: video
+    - titulo: "Designing Data-Intensive Applications (2.ª ed.)"
+      autor: "Martin Kleppmann y Chris Riccomini"
+      url: "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/"
+      clases: [10]
+      tipo: libro
+      nota: "O'Reilly, 2026. Cap. 12, sobre dual writes. Las lecturas asignadas son de la primera edición."
+    - titulo: "Spanner: Becoming a SQL System"
+      autor: "David F. Bacon et al."
+      url: "https://research.google/pubs/spanner-becoming-a-sql-system/"
+      clases: [11]
+      nota: "SIGMOD 2017. Cómo Spanner pasó al dialecto SQL común de Google."
+    - titulo: "Maintaining the Time in a Distributed System"
+      autor: "Keith Marzullo y Susan Owicki"
+      url: "https://doi.org/10.1145/800221.806730"
+      clases: [11]
+      nota: "PODC 1983. El algoritmo que TrueTime adapta para descartar los relojes que no coinciden con el resto."
+    - titulo: "Performance Modeling and Design of Computer Systems"
+      autor: "Mor Harchol-Balter"
+      url: "https://www.cs.cmu.edu/~harchol/PerformanceModeling/book.html"
+      clases: [12]
+      tipo: libro
+      nota: "Cambridge University Press, 2013. El análisis operacional y el cuello de botella."
+    - titulo: "Quantitative System Performance"
+      autor: "Edward D. Lazowska, John Zahorjan, G. Scott Graham y Kenneth C. Sevcik"
+      url: "https://homes.cs.washington.edu/~lazowska/qsp/"
+      clases: [12]
+      tipo: libro
+      nota: "1984. Disponible gratis."
+    - titulo: "Usability Engineering"
+      autor: "Jakob Nielsen"
+      url: "https://www.nngroup.com/books/usability-engineering/"
+      clases: [12]
+      tipo: libro
+      nota: "1993. Los umbrales de tiempo de respuesta que percibe una persona."
+    - titulo: "The Economic Value of Rapid Response Time"
+      autor: "Walter J. Doherty y Ahrvind J. Thadani"
+      url: "https://jlelliotton.blogspot.com/p/the-economic-value-of-rapid-response.html"
+      clases: [12]
+      nota: "IBM, 1982. El umbral de Doherty. El link es una copia."
+    - titulo: "The Many Faces of Publish/Subscribe"
+      autor: "Patrick Th. Eugster, Pascal A. Felber, Rachid Guerraoui y Anne-Marie Kermarrec"
+      url: "https://doi.org/10.1145/857076.857078"
+      clases: [13]
+      nota: "ACM Computing Surveys, 2003. Los tres desacoples."
+    - titulo: "Software Engineering: Report on a Conference sponsored by the NATO Science Committee"
+      autor: "Peter Naur y Brian Randell (eds.)"
+      url: "http://homepages.cs.ncl.ac.uk/brian.randell/NATO/nato1968.PDF"
+      clases: [13]
+      nota: "Garmisch, 1968. Donde aparece la palabra middleware."
+    - titulo: "Just Use Postgres!"
+      autor: "Denis Magda"
+      url: "https://www.manning.com/books/just-use-postgres"
+      clases: [13]
+      tipo: libro
+      nota: "Manning, 2025. Cap. 11, Postgres como cola de mensajes."
     - titulo: "Exploiting Punctuation Semantics in Continuous Data Streams"
       autor: "Peter A. Tucker, David Maier, Tim Sheard y Leonidas Fegaras"
       url: "https://doi.org/10.1109/TKDE.2003.1198390"
