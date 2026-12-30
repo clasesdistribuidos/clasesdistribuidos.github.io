@@ -63,7 +63,7 @@ Esta es la parte fina. Si ya respondimos transaccionalmente una lectura con time
 
 Esa escritura tiene que ser rechazada, pero con los datos que tenemos no podemos: el 10 de la fila es más chico que el 11 que nos mandan, así que la verificación que teníamos la aceptaría.
 
-¿Cómo se soluciona? Se le ponen al ítem dos timestamps, uno de escritura y otro de lectura, que es lo que hace el timestamp ordering estándar. Cada vez que se lee el valor se actualiza el timestamp de lectura, de manera que si llega un write que lo hubiera modificado antes, comparamos contra los dos. Si el timestamp que viene es posterior a ambos, se acepta; si alguno es más nuevo, se rechaza. Y ahí funciona, porque 11 es más chico que 12.
+¿Cómo se soluciona? Se le ponen al ítem dos timestamps, uno de escritura y otro de lectura. Cada vez que se lee el valor se actualiza el timestamp de lectura, de manera que si llega un write que lo hubiera modificado antes, comparamos contra los dos. Si el timestamp que viene es posterior a ambos, se acepta; si alguno es más nuevo, se rechaza. Y ahí funciona, porque 11 es más chico que 12.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-10/dos-timestamps-del-item.svg' | relative_url }}" alt="Un ítem con timestamp de escritura y de lectura">
