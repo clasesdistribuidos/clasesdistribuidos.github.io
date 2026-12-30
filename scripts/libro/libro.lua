@@ -50,9 +50,9 @@ local AJUSTES = {
   ["Lo anterior vale para las colas standard de SQS"] = { parrafos = 2 },  -- clase 13
   ["El encuadre como balanceo de carga es de Martin Kleppmann"] = -4,  -- clase 13
   ["La definición del paper es recursiva y coincide"] = -9,             -- clase 14
-  -- las dos notas de la figura 19 no entran juntas en el margen: esta pasa
-  -- a la página siguiente
-  ["Esa figura tiene números, y conviene tenerlos"] = { parrafos = 2 },   -- clase 14
+  -- va arriba de la nota de Flink, para que ninguna caiga sobre la figura
+  -- ancha del pie de la página
+  ["Los números dan la escala del fenómeno"] = { parrafos = 1, renglones = -9 },  -- clase 14
   -- habla del código que está justo antes: al párrafo que lo presenta
   ["Quien vaya al paper a buscar las dos versiones"] = { parrafos = -3 },  -- clase 14
   -- a donde aparece Dataflow, en la página siguiente
@@ -71,7 +71,7 @@ local AJUSTES_PAPEL = {
     ["Los tres desacoples y la figura vienen de Patrick"] = -3,           -- clase 13
     ["La figura es la 11-3 del capítulo 11"] = { parrafos = 2 },          -- clase 13
     ["La definición del paper es recursiva y coincide"] = 12,             -- clase 14
-    ["Esa figura tiene números, y conviene tenerlos"] = false,            -- clase 14
+    ["Los números dan la escala del fenómeno"] = false,            -- clase 14
   },
 }
 local AJUSTE_USADO = {}
