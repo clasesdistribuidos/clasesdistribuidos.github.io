@@ -17,7 +17,7 @@ nav_order: 4
 
 ## Caso de estudio: HTTP
 
-El servidor de tiempo muestra la mecánica completa, pero es un ejemplo abstracto. Conviene entonces mirar uno real: HTTP.
+El servidor de cotizaciones muestra la mecánica completa, pero es un ejemplo abstracto. Conviene entonces mirar uno real: HTTP.
 
 Aquí el cliente es el browser que cada uno tiene delante: Chrome, Safari, Firefox. Y el servidor puede ser Apache, o Nginx, o alguno de los otros servidores disponibles. Lo interesante es que los dos mensajes se llaman exactamente como los veníamos llamando: el request se llama request y el response se llama response. Aquí no hubo que inventarles nombres distintos, porque el protocolo ya los usa.
 

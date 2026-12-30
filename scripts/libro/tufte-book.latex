@@ -23,6 +23,9 @@
 % es-minimal deja todo lo demás como lo pone la clase: sangría, títulos,
 % listas, comillas y fórmulas.
 \usepackage[spanish,es-minimal,es-tabla]{babel}
+% En español babel lee "c como una ce con cedilla, y rompe un código como
+% "cotizar" en el medio del texto. Las comillas rectas quedan como están.
+\AtBeginDocument{\shorthandoff{"}}
 % microtype estira o encoge las letras hasta un 2 % y deja sobresalir apenas
 % guiones y puntos del borde: llena el renglón justificado sin cortar tantas
 % palabras. La clase ya usa su parte letterspace y lo sugiere en su ejemplo.
