@@ -1,7 +1,7 @@
 \input{estilo}
 \begin{document}
 \begin{figura}\begin{tikzpicture}
-  \foreach \x/\t in {0/measure, 5/time\_service()} {
+  \foreach \x/\t in {0/medir, 5/servicio\_de\_tiempo()} {
     \draw (\x,0) -- (\x,-6.9);
     \node[cod, font=\ttfamily\small, above] at (\x,0) {\t};
   }
@@ -12,6 +12,6 @@
   }
   % entre las dos, la función que se mide
   \draw[marca] (0,-2.75) -- (0,-4.25);
-  \node[cod, left=3pt] at (0,-3.5) {func()};
+  \node[cod, left=3pt] at (0,-3.5) {funcion()};
 \end{tikzpicture}\end{figura}
 \end{document}

@@ -31,6 +31,9 @@ El servicio del ejemplo es un servidor de tiempo: lo único que hace es decir la
 
 El cliente quiere calcular cuánto tarda la ejecución de una función. La secuencia es esta: manda un `get time` y el servidor le responde con el tiempo; ejecuta la función; vuelve a mandar un `get time` y el servidor le responde de nuevo; y hace la resta. Eso le da la duración de la función, más un pequeño excedente que para el ejemplo no importa.
 
+{: .nota }
+> El ejemplo de medir una función con un servidor de tiempo es de {% include cita.html id="saltzer-2009" corta=true %}, cap. 4.
+
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-01/servidor-de-tiempo.svg' | relative_url }}" alt="Diagrama de tiempo del servidor de tiempo, con sus dos get time">
   <figcaption>
@@ -40,46 +43,45 @@ El cliente quiere calcular cuánto tarda la ejecución de una función. La secue
   </figcaption>
 </figure>
 
-Para ver cómo se escribe todo esto cambiemos de servicio, por uno en el que la asimetría sea más evidente. Una cadena de locales tiene un solo depósito, y el inventario vive en un servidor del depósito: cuántas unidades quedan de cada producto lo sabe él y nadie más. Antes de confirmar una compra, el programa del local necesita averiguar qué productos no alcanzan, y no tiene otra forma de hacerlo que preguntar. En pseudocódigo, y con la conexión ya abierta en `canal`, los dos programas quedan así.
+Implementarlo en abstracto no lleva mucho: alcanza con un pseudocódigo que después podría escribirse en cualquier lenguaje.
 
-```
-faltantes(compra):
-    for producto, cantidad in compra:
-        send(canal, marshal("consultar_stock", producto))
-        unidades = unmarshal(receive(canal))
-        if unidades < cantidad:
-            avisar que falta producto
-```
-
-{: .fs-2 .text-grey-dk-000 }
-Programa del local: por cada producto de la compra le pregunta al depósito cuántas unidades quedan, y avisa cuáles no alcanzan.
-
-```
-servir_deposito():
-    while true:
-        operacion, producto = unmarshal(receive(canal))
-        if operacion != "consultar_stock":
-            respuesta = "operación desconocida"
-        else:
-            respuesta = inventario[producto]
-        send(canal, marshal(respuesta))
+```text
+ 1  medir(funcion):
+ 2      send(canal, marshal("get_time", "ms"))
+ 3      inicio = unmarshal(receive(canal))
+ 4      funcion()
+ 5      send(canal, marshal("get_time", "ms"))
+ 6      fin = unmarshal(receive(canal))
+ 7      return fin - inicio
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Programa del depósito: un bucle que recibe pedidos, revisa que la operación exista y contesta con las unidades que quedan o con un error.
+Programa del cliente: mide cuánto tarda `funcion` pidiéndole la hora al servicio de tiempo antes y después de llamarla.
 
-Del lado del cliente, `faltantes` recorre la compra, y por cada producto lo primero que hace es mandar un mensaje. El `canal` es el socket, y `send` es el `write` que ya vimos en C. El mensaje lleva adentro el nombre de lo que queremos ejecutar del otro lado, `consultar_stock`, y lo acompaña un parámetro, el producto.
+```text
+ 8  servicio_de_tiempo():
+ 9      while true:
+10          operacion, unidad = unmarshal(receive(canal))
+11          if operacion != "get_time" or unidad not in UNIDADES:
+12              respuesta = "pedido inválido"
+13          else:
+14              respuesta = leer_reloj(unidad)
+15          send(canal, marshal(respuesta))
+```
 
-Después de mandar hay que quedarse a la espera de la respuesta, y eso es `receive`, que sería el `read` del socket. Y cuando llega todavía falta hacer una conversión, que es lo que hace `unmarshal`: esos bytes hay que transformarlos en algo con lo que el programa pueda operar, que aquí significa poder comparar las unidades que quedan con las que pide la compra. Vale la pena enfatizar las tres, porque se repiten siempre:
+{: .fs-2 .text-grey-dk-000 }
+Programa del servicio de tiempo: un bucle que recibe pedidos, valida la operación y la unidad, y contesta con la hora o con un error.
+
+Del lado del cliente, la línea 2 es la función del socket: `send`, que recibe dos cosas. La primera es el nombre del canal, que en la práctica sería un file descriptor. La segunda es el mensaje que lleva adentro el nombre de la función que queremos ejecutar del otro lado, `"get_time"`. Lo acompaña un parámetro, la unidad en la que pedimos el tiempo, y el servicio la valida: la línea 11 exige que la operación sea la que espera y que la unidad sea una de las que conoce, y si algo de eso falla contesta `"pedido inválido"`.
+
+Después de mandar hay que quedarse a la espera de la respuesta, y eso es el `receive` de la línea 3, que sería un `read` del socket. Y cuando llega todavía falta el `unmarshal` de la misma línea: hacer una conversión. Esos bytes hay que transformarlos en un tiempo, en algo con lo que el programa pueda operar, que aquí significa poder restarlo. Vale la pena enfatizar las tres, porque se repiten siempre:
 
 1. Hubo que mandar un mensaje
 1. Hubo que quedarse esperando la respuesta
 1. Hubo que convertir lo que llegó.
 
-Del lado del servidor está la contracara. `servir_deposito` es un bucle que no termina nunca: recibe un pedido, lo convierte, y mira qué operación le están pidiendo antes de hacer nada, porque del otro lado de un socket puede llegar cualquier cosa. Si no la conoce contesta un error, y si la conoce busca el producto en su inventario y contesta las unidades que quedan.
+Toda esa secuencia hay que repetirla, entera, para la segunda medición. Las líneas 5 y 6 son idénticas a las 2 y 3, y lo único que cambia es dónde se guarda el resultado.
 
-En este ejemplo la secuencia del cliente está escrita una sola vez porque hay una sola operación. Si el depósito ofreciera otra, reservar unidades, por ejemplo, habría que escribirla entera de nuevo: mandar, esperar y convertir, casi con las mismas líneas, y lo único que cambiaría es qué se manda y qué se hace con lo que vuelve.
-
-Esa conversión, que aparece en los dos programas y en los dos sentidos, tiene nombre propio: en la jerga se la suele llamar *marshalling*, y también serializar. Consiste en tomar un objeto de más alto nivel —un struct, un objeto, prácticamente cualquier estructura del lenguaje— y transformarlo en un stream de bytes, que es el trabajo de `marshal`. La razón es la que ya conocemos: por los sockets uno manda bytes, como si fuera un archivo. Del otro lado se recorre el camino inverso y se reconstruye algo que el programa pueda usar, que es lo que hace `unmarshal`.
+Esa función de conversión que aparece cuatro veces en un programa tan corto tiene nombre propio: en la jerga se lo suele llamar *marshalling*, y también serializar. Consiste en tomar un objeto de más alto nivel —un struct, un objeto, prácticamente cualquier estructura del lenguaje— y transformarlo en un stream de bytes. La razón es la que ya conocemos: por los sockets uno manda bytes, como si fuera un archivo. Del otro lado se recorre el camino inverso y se reconstruye algo que el programa pueda usar, que es lo que hacen las llamadas a `unmarshal`.
 
 ---
