@@ -13,6 +13,7 @@ Mapeo:
   portada de clase (index.md, title)   -> "# Título"        (\\chapter)
   lecturas.yml y papers.yml (_data)     -> ::: lecturas      (el recuadro con que
                                            abre cada clase)
+  papers.yml (_data)                    -> ::: bibliografia  (el último capítulo)
   "# N. Sección" de cada página         -> "## N. Sección"   (\\section)
   "## Subsección"                       -> "### Subsección"  (\\subsection)
   <figure> con <img>                    -> ![caption](assets/...)  (figura, caption al margen)
@@ -25,6 +26,7 @@ Mapeo:
 import html
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 import yaml
@@ -205,6 +207,75 @@ def prefacio(carpeta):
     return [f"::: prefacio\n# {meta['title']} {{.prefacio}}\n\n{convert_page(body)}\n:::"]
 
 
+# La bibliografía muestra la dirección, además de ponerla como link en el
+# título, solo si entra en un renglón: una más larga nadie la tipea.
+DIRECCION_MAX = 60
+INTRO_BIBLIOGRAFIA = """\
+Estos son los trabajos en los que se apoyan las clases, por orden alfabético
+del apellido del primer autor, con las clases que usan cada uno. El título
+lleva el link y, cuando la dirección es corta, también está escrita. Las que
+faltan son demasiado largas para copiarlas del papel: a esos trabajos conviene
+buscarlos por el título."""
+
+
+def primer_autor(p):
+    """(apellido, nombre, lo que sigue) del primer autor. Las partículas van
+    con el apellido, "van Renesse", y una organización va entera."""
+    if p.get("organizacion"):
+        return p["autor"], "", ""
+    nombre, resto = re.match(r"(.+?)((?:,| y | e | et al\.| \().*)?$", p["autor"]).groups()
+    palabras = nombre.split()
+    i = len(palabras) - 1
+    while i > 1 and palabras[i - 1].islower():
+        i -= 1
+    return " ".join(palabras[i:]), " ".join(palabras[:i]), resto or ""
+
+
+def bibliografia(root):
+    """El último capítulo: los trabajos de papers.yml que usa alguna clase, en
+    una sola lista por apellido del primer autor y, si se repite, por año."""
+    ejes = yaml.safe_load((root / "_data" / "papers.yml").read_text(encoding="utf-8"))
+    trabajos = [p for eje in ejes for p in eje["items"] if p.get("clases")]
+
+    def orden(p):
+        apellido, nombre, _ = primer_autor(p)
+        sin_tildes = unicodedata.normalize("NFD", f"{apellido}, {nombre}".casefold())
+        anio = re.findall(r"\d{4}", p.get("publicado", ""))
+        return ("".join(c for c in sin_tildes if not unicodedata.combining(c)),
+                anio[-1:], p["titulo"])
+
+    def entrada(p):
+        apellido, nombre, resto = primer_autor(p)
+        autor = apellido + (f", {nombre}" if nombre else "")
+        # "Dean, Jeffrey, y Sanjay Ghemawat": la coma cierra el nombre invertido
+        autor += ("," if re.match(r" (y|e|et) ", resto) else "") + resto
+        titulo, url = f"*{p['titulo']}*", p.get("url")
+        if url:
+            titulo = f"[{titulo}]({url})"
+        partes = [autor, titulo]
+        tipo = p["tipo"].capitalize() if p.get("tipo") in ("tesis", "video") else ""
+        datos = ", ".join(filter(None, [tipo, p.get("publicado")]))
+        if datos:
+            partes.append(datos)
+        *varias, ultima = map(str, p["clases"])
+        partes.append(f"Clases {', '.join(varias)} y\u00a0{ultima}" if varias
+                      else f"Clase\u00a0{ultima}")
+        # sin punto detrás de "et al." ni de "Postgres!"
+        texto = " ".join(x if re.search(r"[.!?]\*?(\]\([^)]*\))?$", x) else x + "."
+                         for x in partes)
+        # la dirección, al final y sin punto, que se copiaría con ella
+        visible = re.sub(r"^https?://(www\.)?", "", url or "").rstrip("/")
+        visible = re.sub(r"^doi\.org/", "doi:", visible)
+        if 0 < len(visible) <= DIRECCION_MAX:
+            visible = re.sub(r"([^A-Za-z0-9])", r"\\\1", visible)
+            texto += f" [{visible}]({url}){{.direccion}}"
+        return texto.replace("ª ed.", "ª\u00a0ed.")
+
+    return "\n\n".join(["::: bibliografia", "# Bibliografía {.bibliografia}",
+                        INTRO_BIBLIOGRAFIA, "::: trabajos",
+                        *map(entrada, sorted(trabajos, key=orden)), ":::", ":::\n"])
+
+
 def tapa(title):
     """El título para la tapa, en LaTeX crudo. La tapa de tufte-book lo pone en
     versalitas espaciadas y enormes, y "Sistemas Distribuidos I" no entra en
@@ -234,7 +305,8 @@ def main():
         "lang: es",
         "---",
     ])
-    doc = [header, *prefacio(root / "_clases"), *collection(root, "_clases")]
+    doc = [header, *prefacio(root / "_clases"), *collection(root, "_clases"),
+           bibliografia(root)]
     sys.stdout.write("\n\n".join(doc))
 
 

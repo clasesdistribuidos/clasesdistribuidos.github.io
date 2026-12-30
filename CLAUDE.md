@@ -377,6 +377,19 @@ cátedra; el autor, el link y dónde se publicó salen de `_data/papers.yml`,
 buscados por título, y `prep.py` corta si uno no coincide. El sitio no lo
 muestra.
 
+El libro cierra con la bibliografía, un capítulo más, sin número ni índice al
+margen y sin sumar al contador de clases. La arma `prep.py` con `papers.yml`:
+entran todos los trabajos que tienen `clases`, en una sola lista por apellido
+del primer autor y, si se repite, por año. Ninguna referencia se escribe a
+mano. El apellido sale de `autor`, la última palabra del primer nombre con sus
+partículas ("van Renesse"); si el autor no es una persona, el trabajo lleva
+`organizacion: true` y va como está. A un trabajo sin `publicado` le falta ese
+dato y nada más, el build no corta: hoy son dos videos que ya dicen el evento
+y el año en `autor`. El título lleva el link, y la dirección además se imprime
+si tiene 60 caracteres o menos (`DIRECCION_MAX`), que es lo que entra en un
+renglón: no se corta, y si no entra en lo que queda, baja entera al siguiente.
+La lista es el entorno `trabajos`, que está en los dos templates.
+
 Cada clase arranca con su índice al margen, el `\margintoc` de kaobook, con
 su estilo: una entrada por página de la clase, sin los `##`.
 

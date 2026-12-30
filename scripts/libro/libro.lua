@@ -490,6 +490,29 @@ local function recuadro(div)
   end
 end
 
+-- La bibliografía del final (::: bibliografia, de prep.py): un capítulo que no
+-- es una clase, así que no suma al contador ni lleva índice (ver capitulo). El
+-- entorno trabajos, con sangría francesa, está en los templates.
+local function trabajos(div)
+  if div.classes:includes("trabajos") then
+    div.content:insert(1, pandoc.RawBlock("latex", "\\begin{trabajos}"))
+    div.content:insert(pandoc.RawBlock("latex", "\\end{trabajos}"))
+    return div
+  end
+end
+
+-- La dirección escrita al final de un trabajo no se corta: si no entra en lo
+-- que queda del renglón baja entera al siguiente, y el de arriba termina ahí,
+-- sin estirarse. prep.py pone solo las que entran en un renglón.
+local function direccion(a)
+  if a.classes:includes("direccion") then
+    local texto = pandoc.utils.stringify(a):gsub("[%%#]", "\\%0")
+    a.content = { pandoc.RawInline("latex", "\\mbox{\\nolinkurl{" .. texto .. "}}") }
+    return { pandoc.RawInline("latex",
+      "\\unskip\\nobreak\\hfil\\penalty0\\hfilneg\\hskip.33em\\relax{}"), a }
+  end
+end
+
 local function rotulo(span)
   if span.classes:includes("rotulo") then
     return pandoc.RawInline("latex", "\\rotulo{" .. pandoc.utils.stringify(span) .. "}")
@@ -502,6 +525,11 @@ end
 -- kaobook: una entrada por página de la clase.
 local function capitulo(h)
   if h.classes:includes("prefacio") then return nil end
+  if h.classes:includes("bibliografia") then
+    -- no tiene secciones: el título va también en las páginas impares
+    local titulo = latex({ pandoc.Plain(h.content) })
+    return { h, pandoc.RawBlock("latex", "\\markright{" .. titulo .. "}") }
+  end
   if CLASE == "kaobook" and h.level == 1 then
     return { pandoc.RawBlock("latex",
       "\\stepcounter{chapter}\n\\setchapterpreamble[u]{\\margintoc}"), h }
@@ -511,7 +539,8 @@ end
 return {
   { Blocks = pies_de_codigo },
   { Figure = figure, CodeBlock = code, Code = code_inline, Header = capitulo,
-    Div = function(div) return firma(div) or recuadro(div) end, Span = rotulo },
+    Div = function(div) return firma(div) or recuadro(div) or trabajos(div) end,
+    Span = rotulo, Link = direccion },
   { Blocks = attach_notes },
   { Pandoc = sacar_prefacio },
   { Pandoc = function() avisar_ajustes() end },
