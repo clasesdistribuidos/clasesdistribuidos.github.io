@@ -1,0 +1,24 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % the five nodes in ring order, with the label on top (as on the
+  % whiteboard, which crosses out the ones that are down); bottom right,
+  % the version each one has
+  \foreach \n in {1,...,5} {
+    \node[nodo] (s\n) at ({1.9*(\n-1)},0) {};
+    \node[etiq, above=2pt of s\n] (r\n) {\var{S}\textsubscript{\n}};
+  }
+  \foreach \n/\v/\c in {1/2/tinta, 2/2/tinta, 4/2/tinta, 5/1/acento}
+    \node[etiq, text=\c, anchor=north west] at (s\n.south east) {\var{v}\textsubscript{\v}};
+  \tachar{s1} \tachar{s2}
+  % the read request enters the coordinator from below
+  \draw[msg] (s3 |- 0,-1.9) node[cod, below] {get(k)} -- (s3);
+  % the requests go below; the responses come back above, numbered
+  \draw[msg] (s3.south east) to[out=-35, in=215] (s4.south west);
+  \draw[msg] (s3.south east) to[out=-60, in=230] (s5.south west);
+  \draw[respuesta] (r4.north) to[out=125, in=55]
+    node[paso, pos=0.5, fill=white, solid] {2} ([xshift=2pt]r3.north);
+  \draw[respuesta] (r5.north) to[out=120, in=60, looseness=0.9]
+    node[paso, pos=0.5, fill=white, solid] {1} ([xshift=-2pt]r3.north);
+\end{tikzpicture}\end{figura}
+\end{document}

@@ -1,0 +1,25 @@
+\input{estilo}
+% Improved: the pentagon of candidato-request-vote, not rotated and with S1 on
+% the left vertex. The partition leaves three nodes on one side and two on the
+% other. Each candidate asks its neighbors on its side for their vote and the
+% votes come back in green. S1 reaches three and is leader (double circle); S4
+% stays at two, in red.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[lider] (s1) at (162:2.2) {\var{S}\textsubscript{1}};
+  \foreach \i/\a in {2/90, 3/18, 4/-54, 5/-126}
+    \node[nodo] (s\i) at (\a:2.2) {\var{S}\textsubscript{\i}};
+  \draw[msg] (s1) -- (s2);
+  \draw[msg] (s1) -- (s5);
+  \draw[msg] (s4) -- (s3);
+  \draw[respuesta, draw=segundo] (s2) to[bend right=30] (s1);
+  \draw[respuesta, draw=segundo] (s5) to[bend left=30] (s1);
+  \draw[respuesta, draw=segundo] (s3) to[bend left=30] (s4);
+  \node[left=3pt, text=segundo] at (s1.west) {3 votes};
+  \node[right=3pt, text=acento] at (s4.east) {2 votes};
+  \pic[rotate=-18, yscale=2.9] at (0.52,-0.17) {particion};
+  \draw[llave=6pt] (-0.3,-2.5) -- (-2.55,-2.5) node[midway, below=7pt] {not degraded};
+  \draw[llave=6pt] (2.55,-2.5) -- (0.5,-2.5) node[midway, below=7pt] {degraded};
+  \node[anchor=west] at (3.2,1.6) {\var{M} = 3};
+\end{tikzpicture}\end{figura}
+\end{document}

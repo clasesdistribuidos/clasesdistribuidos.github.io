@@ -1,0 +1,37 @@
+\input{estilo}
+% Improved: two servers like the one in the previous figures, with the
+% snapshot on the side facing the other. The leader sends its snapshot of 12
+% (1); the follower discards its log, which is no use to it, and passes the
+% snapshot to its app. State and snapshot, the cylinders from log-compaction.
+% The entries from 13 arrive afterward through the usual AppendEntries (2),
+% into the new log, still dotted.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[x=30bp, y=30bp, celda/.append style={minimum height=15bp, minimum width=15bp, font=\footnotesize}]
+  \foreach \x/\r in {0/leader, 7.0/follower} {
+    \draw[marco] (\x,0) rectangle (\x+4.8,4.4);
+    \draw (\x,2.6) -- (\x+4.8,2.6);
+    \node[etiq, anchor=north west] at (\x+0.1,4.3) {app};
+    \node[etiq, anchor=north west] at (\x+0.1,2.5) {Raft};
+    \node[font=\small, above=3pt] at (\x+2.4,4.4) {\r};
+  }
+  % leader
+  \node[bd] (appl) at (2.4,3.5) {};
+  \tiracontorno[0.5]{cl}{(0.5,0.9)}{,,,,}
+  \node[etiq, font=\scriptsize, below=1pt] at (cl-1.south) {13};
+  \node[bd, draw=segundo, cylinder body fill=segundo!12, cylinder end fill=segundo!6] (snapl) at (3.95,1.2) {};
+  \node[etiq, draw=segundo, text=segundo, inner sep=1.5bp, anchor=south east] at (snapl.north west) {12};
+  % follower
+  \node[bd] (appf) at (9.4,3.5) {};
+  \node[bd, draw=segundo, cylinder body fill=segundo!12, cylinder end fill=segundo!6] (snapf) at (7.85,1.2) {};
+  \node[etiq, draw=segundo, text=segundo, inner sep=1.5bp, anchor=south west] at (snapf.north east) {12};
+  \begin{scope}[celda/.append style={draw=suave, dashed}]
+    \tira[0.5]{cf}{(8.9,0.4)}{,,,,}
+  \end{scope}
+  \draw[msg, draw=segundo] (snapf.north) to[out=90, in=180] (appf.west);
+  % the messages
+  \draw[msg, draw=segundo] (snapl.east) -- node[paso, below=2pt] {1} (snapf.west);
+  \node[cod, text=segundo, above] at (5.9,2.6) {InstallSnapshot};
+  \draw[msg] (cl-3.south) to[out=-90, in=-90, looseness=0.45] node[paso, pos=0.5, above=2pt] {2}
+    node[cod, pos=0.5, below=2pt] {AppendEntries} (cf-1.south);
+\end{tikzpicture}\end{figura}
+\end{document}

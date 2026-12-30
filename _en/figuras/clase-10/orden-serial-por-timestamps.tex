@@ -1,0 +1,25 @@
+\input{estilo}
+% The strip of transactions in their serial order, like the snapshot in
+% section 6 and the Thomas write rule. Two arrive, numbered in the order they
+% arrive, each with its vertical arrow to the place it would take: 14 goes in
+% at the end (in green, with the check mark); 13 arrives later and doesn't get
+% in: its place, behind 14, is shaded with a dotted border, and the arrow
+% carries the cross.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \tiracontorno[1.7]{t}{(0,0)}{TS = 9, TS = 11, TS = 12}
+  \node[celda, minimum width=1.7cm, draw=segundo, text=segundo] (t-4) at (5.1,0) {TS = 14};
+  \node[celda, minimum width=1.7cm, draw=suave, densely dotted, fill=suave!20, text=suave] (t-5) at (6.8,0) {TS = 13};
+  \draw[suave, line width=0.5pt] (0,0) -- (-0.6,0) (0,0.9) -- (-0.6,0.9);
+  % 14 goes in
+  \node[caja, draw=segundo, text=segundo, fill=segundo!10] (a) at (t-4 |- 0,-1.9) {TS = 14};
+  \draw[msg, segundo] (a) -- (t-4);
+  \pic[scale=0.8] at ($(t-4 |- 0,-0.95)+(0.3,0)$) {ok};
+  \node[paso] at ($(a.west)+(-0.35,0)$) {1};
+  % 13 doesn't get in
+  \node[caja] (b) at (t-5 |- 0,-1.9) {TS = 13};
+  \draw[respuesta] (b) -- (t-5);
+  \pic[scale=0.7] at ($(t-5 |- 0,-0.95)+(0.3,0)$) {rechazo};
+  \node[paso] at ($(b.east)+(0.35,0)$) {2};
+\end{tikzpicture}\end{figura}
+\end{document}

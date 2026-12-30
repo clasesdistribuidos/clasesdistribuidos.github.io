@@ -5,6 +5,12 @@ markdown "pandoc-friendly", sin Liquid, sin HTML y sin IALs de kramdown.
 El libro es solo la teoría: las clases, sin las prácticas y sin partes.
 
     python3 prep.py RUTA_AL_REPO > libro.md
+    LIBRO_IDIOMA=en python3 prep.py RUTA_AL_REPO > libro.md   # la traducción
+
+En inglés lee _en/clases/ en vez de _clases/, el título y el subtítulo de
+_en/libro.yml, y cada figura de _en/assets/ en vez de assets/ si está ahí: los
+SVG traducidos y alguna captura recortada; las fotos son las mismas. Ver
+_en/LEEME.md.
 
 Mapeo:
   prefacio.md (title)                   -> "# Título {.prefacio}", en un div
@@ -23,12 +29,14 @@ Mapeo:
   TOC de just-the-docs, {: .no_toc }    -> se descartan
 """
 import html
+import os
 import re
 import sys
 from pathlib import Path
 
 import yaml
 
+IDIOMA = os.environ.get("LIBRO_IDIOMA", "es")
 SITE = "https://clasesdistribuidos.github.io"
 
 FRONT_MATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
@@ -41,6 +49,10 @@ FIGCAPTION = re.compile(r"<figcaption>(.*?)</figcaption>", re.S)
 SPAN = re.compile(r'<span class="figura-(label|ref)">.*?</span>', re.S)
 VIEWBOX = re.compile(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) [\d.]+"')
 ROOT = None  # la raíz del repo; la fija main()
+PENDIENTE = {
+    "es": {"figura": "Figura pendiente", "codigo": "Código pendiente"},
+    "en": {"figura": "Figure to come", "codigo": "Code to come"},
+}
 LIQUID_URL = re.compile(r"""\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}""")
 
 
@@ -55,6 +67,10 @@ def figure_to_md(m):
     body = m.group(2)
     cap = FIGCAPTION.search(body)
     caption = SPAN.sub("", cap.group(1)) if cap else ""
+    # El pie es HTML: en el markdown, pandoc descartaría estas etiquetas al
+    # escribir LaTeX y se perderían la itálica y los subíndices.
+    caption = re.sub(r"</?em>", "*", caption)
+    caption = re.sub(r"</?sub>", "~", caption)
     caption = " ".join(html.unescape(caption).split())
     caption = caption[:1].upper() + caption[1:]
     tags = IMG_TAG.findall(body)
@@ -71,6 +87,15 @@ def figure_to_md(m):
     if src:
         path = src.group(1).lstrip('/')
         attrs = ""
+        if IDIOMA == "en":
+            # La figura con los rótulos traducidos, o la captura recortada sin
+            # el texto en castellano. Si un SVG no está, queda el de castellano
+            # y se avisa: el libro sale igual, mezclado. Las fotos y las demás
+            # capturas no tienen texto en castellano y son las de assets/.
+            if (ROOT / "_en" / path).exists():
+                path = "_en/" + path
+            elif path.endswith('.svg'):
+                print(f"prep.py: sin traducir, {path}", file=sys.stderr)
         if path.endswith('.svg'):
             # El ancho del dibujo TikZ en bp, el del viewBox: el width del SVG
             # viene agrandado 1,5x para el sitio. libro.lua elige con él entre
@@ -80,7 +105,7 @@ def figure_to_md(m):
                 attrs = f"{{ancho={vb.group(1)}}}"
             path = path[:-4] + '.pdf'  # build.sh lo convirtió a build/svg/
         return f"\n![{caption}]({path}){attrs}\n"
-    kind = "Código pendiente" if "figura-codigo" in m.group(1) else "Figura pendiente"
+    kind = PENDIENTE[IDIOMA]["codigo" if "figura-codigo" in m.group(1) else "figura"]
     return f"\n::: pendiente\n**{kind}:** {caption}\n:::\n"
 
 
@@ -141,41 +166,53 @@ def convert_page(body):
     return "\n".join(convert_blocks(body.splitlines())).strip() + "\n"
 
 
-def lecturas(root):
+def lecturas(root, textos):
     """El recuadro de lecturas de cada clase, por número de clase: qué se lee
-    sale de _data/lecturas.yml, y el autor, el link y la fecha, de papers.yml."""
+    sale de _data/lecturas.yml, y el autor, el link y la fecha, de papers.yml.
+    Esos datos están en castellano: `textos` es la clave `lecturas` de
+    _en/libro.yml, con la traducción, y es None en castellano."""
     leer = lambda f: yaml.safe_load((root / "_data" / f).read_text(encoding="utf-8"))
     papers = {p["titulo"]: p for eje in leer("papers.yml") for p in eje["items"]}
+
+    def traducir(texto):
+        if textos is None:
+            return texto
+        if texto not in textos:
+            sys.exit(f"_en/libro.yml: en lecturas falta traducir «{texto}»")
+        return textos[texto]
 
     def referencia(lectura):
         p = papers.get(lectura["titulo"])
         if not p or "publicado" not in p:
             sys.exit(f"lecturas.yml: en papers.yml falta «{lectura['titulo']}», "
                      "o su campo publicado")
-        titulo = f"*{p['titulo']}*"
+        titulo, autor = p["titulo"], p["autor"]
+        if textos is not None:
+            titulo = textos.get(titulo, titulo)
+            autor = re.sub(r" [ye] (?=[A-ZÁÉÍÓÚÑ])", " and ", autor)
+        titulo = f"*{titulo}*"
         if p.get("url"):
             titulo = f"[{titulo}]({p['url']})"
-        parte = f", {lectura['parte']}" if lectura.get("parte") else ""
+        parte = f", {traducir(lectura['parte'])}" if lectura.get("parte") else ""
         parte = re.sub(r"(\d) a (\d)", "\\1\u00a0a\u00a0\\2", parte)  # sin cortar "14.1 a 14.4"
-        return f"{titulo}, de {p['autor']} ({p['publicado']}){parte}."
+        return f"{titulo}, {traducir('de')} {autor} ({p['publicado']}){parte}."
 
     recuadros = {}
     for c in leer("lecturas.yml"):
         principal, resto = c.get("principal"), c.get("complementarias", [])
         partes = []
         if principal:
-            partes += ["[Lectura principal]{.rotulo}", referencia(principal)]
+            partes += [f"[{traducir('Lectura principal')}]{{.rotulo}}", referencia(principal)]
         if resto:
             rotulo = "Lecturas complementarias" if principal else "Lecturas"
-            partes += [f"[{rotulo}]{{.rotulo}}", *map(referencia, resto)]
+            partes += [f"[{traducir(rotulo)}]{{.rotulo}}", *map(referencia, resto)]
         recuadros[c["clase"]] = "\n\n".join(["::: lecturas", *partes, ":::\n"])
     return recuadros
 
 
-def collection(root, name):
+def collection(carpeta, recuadros):
     chapters = []
-    recuadros = lecturas(root)
-    for d in sorted((root / name).iterdir()):
+    for d in sorted(carpeta.iterdir()):
         if not d.is_dir():
             continue
         meta, _ = split_front_matter((d / "index.md").read_text(encoding="utf-8"))
@@ -221,7 +258,12 @@ def tapa(title):
 def main():
     global ROOT
     root = ROOT = Path(sys.argv[1])
-    cfg = yaml.safe_load((root / "_config.yml").read_text(encoding="utf-8"))
+    if IDIOMA == "en":
+        cfg = yaml.safe_load((root / "_en" / "libro.yml").read_text(encoding="utf-8"))
+        clases = root / "_en" / "clases"
+    else:
+        cfg = yaml.safe_load((root / "_config.yml").read_text(encoding="utf-8"))
+        clases = root / "_clases"
     # El bloque YAML va en un solo string: el join de abajo mete líneas en
     # blanco, y pandoc no lo reconoce si al --- de apertura le sigue una.
     header = "\n".join([
@@ -231,10 +273,11 @@ def main():
         # sin !r: repr duplicaría las barras, y en YAML con comillas simples
         # no hay escapes
         f"tapa: '{tapa(cfg['title'])}'",
-        "lang: es",
+        f"lang: {IDIOMA}",
         "---",
     ])
-    doc = [header, *prefacio(root / "_clases"), *collection(root, "_clases")]
+    recuadros = lecturas(root, cfg.get("lecturas"))
+    doc = [header, *prefacio(clases), *collection(clases, recuadros)]
     sys.stdout.write("\n\n".join(doc))
 
 

@@ -1,0 +1,41 @@
+\input{estilo}
+% Scale: 0.5 cm per unit of time, with real time t at x = t + 1.
+% The TrueTime intervals go over the real times they cover.
+% The whiteboard puts the start rule and the "all OK" at the same instant; here
+% they go separately, as in the paper (§4.1.2 and §4.2.1) and in
+% two-phase-commit-con-commit-wait: the latest is taken when the commit arrives
+% (real time 10), the prepare runs, with all OK s = 12 is picked (real time 12,
+% which the text doesn't give) and only then the wait starts, until TrueTime
+% gives [13, 18] (real time 15).
+\begin{document}
+\begin{figura}\begin{tikzpicture}[x=0.5cm]
+  \tx[0.5]{0}{1}  \tx[0.5]{-4.0}{2}
+  % the write, until the commit reaches the coordinator (real time 10)
+  \hora[above]{(11,0)}{10}  \hora[above]{(16,0)}{15}
+  \transaccion{0}{3}{11}{\op{W}{x}}
+  % the start rule: that moment's latest, 12, is the bound for s
+  \draw[pedido] (11,0.6) -- (11,1.1);
+  \intervalott[above]{1.3}{10}{13}{9}{\elegido{12}}
+  \node[etiq, text=segundo, anchor=east] at (10.8,0.85) {start rule};
+  % the prepare, until everyone says OK; then s = 12 is picked
+  \draw[intervalo, draw=suave] (11,0) -- (13,0);
+  \node[etiq, text=suave, below=4pt] at (12,0) {prepare};
+  \ts[above]{(13,0)}{12}
+  \node[etiq, text=segundo, anchor=south] at (13,0.5) {all OK};
+  % the commit wait, until 12 is in the past (real time 15)
+  \draw[intervalo, draw=segundo] (13,0) -- (16,0);
+  \node[etiq, text=segundo, below=15pt, xshift=-10pt] at (14.5,0) {commit wait};
+  \draw[pedido] (16,0.6) -- (16,1.9);
+  \intervalott[above]{2.1}{14}{19}{13}{18}
+  \draw[->, segundo] (16,-0.2) -- (16,-1.35);
+  \node[text=segundo, anchor=north west, align=left] at (14.2,-1.4) {guarantee: the TS is already in the past\\[2pt]
+    \hspace{4mm}\flecha\ commit to everyone\\[1pt]
+    \hspace{4mm}\flecha\ reply to the client};
+  % the read that comes afterward, with its interval
+  \transaccion{-4.0}{16.3}{23.5}{\op{R}{x}}
+  \ts[above]{(16.3,-4.0)}{17}
+  \draw[pedido] (16.3,-4.25) -- (16.3,-4.85);
+  \intervalott{-5.1}{15}{18}{14}{\elegido{17}}
+  \tiempo[real time]{3}{24.5}{-6.4}
+\end{tikzpicture}\end{figura}
+\end{document}

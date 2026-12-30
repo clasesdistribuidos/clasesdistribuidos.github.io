@@ -1,0 +1,21 @@
+\input{estilo}
+% Improved: the first half of the trace in the notes, without the ready node,
+% with the writer's operations (left, with their ZXID) and the reader's
+% (right) interleaved in the order they happen as seen from the follower
+% being read, which is stuck at 101: A from 100 and B from 101, half old
+% configuration and half new (in red). Same geometry as servicio-de-configuracion.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[etiq, text=suave] at (0,0.6) {ZXID};
+  \foreach \z/\o/\k in {100/{setData(A, V1)}/0, 101/{setData(B, V2)}/1, 102/{setData(A, V3)}/4} {
+    \node[etiq] at (0,-0.6*\k) {\z};
+    \node[cod, anchor=west] at (0.5,-0.6*\k) {\o};
+  }
+  \foreach \v/\o/\z/\k in {V1/A/100/2, V2/B/101/3} {
+    \node[cod, anchor=west] (r) at (4.9,-0.6*\k) {read(\o)};
+    \draw[->] (r.east) -- (7.0,-0.6*\k);
+    \node[cod, text=acento, anchor=west] at (7.2,-0.6*\k) {\v};
+    \node[etiq, anchor=west] at (8.0,-0.6*\k) {\z};
+  }
+\end{tikzpicture}\end{figura}
+\end{document}

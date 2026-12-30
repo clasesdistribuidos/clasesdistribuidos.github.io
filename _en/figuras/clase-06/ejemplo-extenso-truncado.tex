@@ -1,0 +1,54 @@
+\input{estilo}
+% Added: A, now leader, syncs C and F, in two moments like the rebobinado
+% figure. 1: the AppendEntries arrive. What C and F are going to discard, as a
+% ghost; the point where they match A, in green (C's 9, F's 3); A's packet,
+% boxed. The dashed arrow under F is the backing up one entry at a time,
+% from 9 to 3. 2: C and F already synced, with the new entries in green.
+% Integer bp sizes (21 x 18 cells, rows every 28), see estilo.tex.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[x=1bp, y=1bp, celda/.append style={minimum height=18bp, font=\footnotesize}]
+  \def\W{21}
+  \newcommand\fantasma[3]{% index, y, value
+    \draw[suave, dashed] ({(#1-1)*\W},#2) rectangle ++(\W,18);
+    \node[font=\footnotesize, text=suave] at ({(#1-0.5)*\W},#2+9) {#3};}
+  \newcommand\fila[2]{\node[font=\small, anchor=east] at (-7,#1+9) {#2};}
+  \foreach \i in {1,...,12} \node[etiq] at ({(\i-0.5)*\W},30) {\i};
+  % 1: the AppendEntries arrive
+  \fila{0}{C} \fila{-28}{A} \fila{-56}{F}
+  \node[etiq, anchor=east] at (-20,-19) {leader};
+  \tiracontorno[21]{c}{(0,0)}{1,1,1,4,4,5,5,6,6}
+  \fantasma{10}{0}{6} \fantasma{11}{0}{6}
+  \tiracontorno[21]{a}{(0,-28)}{1,1,1,4,4,5,5,6,6,8}
+  \tiracontorno[21]{f}{(0,-56)}{1,1,1}
+  \foreach \i/\v in {4/2,5/2,6/2,7/3,8/3,9/3,10/3,11/3} {\fantasma{\i}{-56}{\v}}
+  \foreach \n/\k in {c/9, a/9, a/3, f/3}
+    \draw[segundo, line width=1.3pt] (\n-\k.south west) rectangle (\n-\k.north east);
+  \draw[line width=1.3pt] ([shift={(-2bp,-2bp)}]a-4.south west) rectangle ([shift={(2bp,2bp)}]a-10.north east);
+  \draw[msg] (a-10.north) -- (199.5,0);
+  \draw[msg] ($(a-7.south)+(0,-2bp)$) -- (136.5,-38);
+  \draw[msg, suave, dashed] (178.5,-62) to[bend left=18] (52.5,-62);
+  \node[caja, align=left, anchor=west, inner sep=3pt] at (268,8) {%
+    \ttfamily\scriptsize \textbf{AppendEntries}\\[1pt]
+    \ttfamily\scriptsize entries = [8]\\
+    \ttfamily\scriptsize prevLogIndex = 9\\
+    \ttfamily\scriptsize prevLogTerm = 6};
+  \node[caja, align=left, anchor=west, inner sep=3pt] at (268,-48) {%
+    \ttfamily\scriptsize \textbf{AppendEntries}\\[1pt]
+    \ttfamily\scriptsize entries = [4, 4, 5, 5, 6, 6, 8]\\
+    \ttfamily\scriptsize prevLogIndex = 3\\
+    \ttfamily\scriptsize prevLogTerm = 1};
+  \node[paso] at (-66,-19) {1};
+  % 2: C and F synced
+  \begin{scope}[shift={(0,-112)}]
+    \fila{0}{C} \fila{-28}{A} \fila{-56}{F}
+    \node[etiq, anchor=east] at (-20,-19) {leader};
+    \tiracontorno[21]{c2}{(0,0)}{1,1,1,4,4,5,5,6,6,\textcolor{segundo}{8}}
+    \tiracontorno[21]{a2}{(0,-28)}{1,1,1,4,4,5,5,6,6,8}
+    \tiracontorno[21]{f2}{(0,-56)}{1,1,1,\textcolor{segundo}{4},\textcolor{segundo}{4},\textcolor{segundo}{5},\textcolor{segundo}{5},\textcolor{segundo}{6},\textcolor{segundo}{6},\textcolor{segundo}{8}}
+    \draw[segundo, line width=1.3pt] (c2-10.south west) rectangle (c2-10.north east);
+    \draw[segundo, line width=1.3pt] (f2-4.south west) rectangle (f2-10.north east);
+    \foreach \i in {5,...,10} \draw[segundo, line width=1.3pt] (f2-\i.south west) -- (f2-\i.north west);
+    \node[paso] at (-66,-19) {2};
+  \end{scope}
+\end{tikzpicture}\end{figura}
+\end{document}

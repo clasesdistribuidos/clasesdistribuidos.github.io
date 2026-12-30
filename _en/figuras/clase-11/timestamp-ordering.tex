@@ -1,0 +1,29 @@
+\input{estilo}
+% The whiteboard draws the table and the comparisons on the side; here there's
+% one line per key over the timestamp axis (x = t − 8). Each key keeps only its
+% last value: the Vy from 9, in gray, disappeared when the Vy' from 12 arrived.
+% We haven't talked about versions yet, so they aren't named. Each read is a
+% vertical line at its timestamp. "Past" and "future" relative to the
+% read become left and right, and the @ 11 falls in the middle.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[x=0.9cm]
+  \newcommand\val[2][]{\var{V}\textsubscript{\var{#2}}\ensuremath{#1}}
+  \node[anchor=west] at (-0.4,1.2) {\var{x}};  \node[anchor=west] at (-0.4,0) {\var{y}};
+  \draw[suave, line width=0.5pt] (0.2,1.2) -- (11.2,1.2);  \draw[suave, line width=0.5pt] (0.2,0) -- (11.2,0);
+  \node[evento] (x) at (2,1.2) {};  \node[above left=1pt] at (x) {\val{x}};
+  \node[evento=suave] (y0) at (1,0) {};  \node[above left=1pt, text=suave] at (y0) {\val{y}};
+  \node[evento] (y) at (4,0) {};    \node[above left=1pt] at (y) {\val[']{y}};
+  % the read at 13: everything to the left
+  \draw[segundo, densely dashed] (5,-0.5) -- (5,1.8) node[above, text=segundo] {R/O @ 13};
+  \pic[scale=0.7] at (5.2,0.75) {ok};
+  % the read at 11: y ends up to the right
+  \draw[acento, densely dashed] (3,-0.5) -- (3,1.8) node[above, text=acento] {R/O @ 11};
+  \draw[->, acento] (3,-0.25) -- (3.9,-0.25) node[etiq, text=acento, pos=0, anchor=north west, yshift=-4pt, xshift=1pt] {future};
+  \pic[scale=0.7] at (2.6,0) {rechazo};
+  % the retry, later on
+  \draw[segundo, densely dashed] (10,-0.5) -- (10,1.8) node[above, text=segundo] {retry @ 18};
+  \draw[->, acento, bend left=15] (3.3,2.25) to node[etiq, above, text=acento] {fails: aborts and retries} (9.3,2.25);
+  \tiempo[timestamp]{0.2}{13.4}{-1.0}
+  \foreach \t in {9,10,11,12,13,18} {\hora{(\t-8,-1.0)}{\t}}
+\end{tikzpicture}\end{figura}
+\end{document}

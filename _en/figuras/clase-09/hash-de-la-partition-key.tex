@@ -1,0 +1,21 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % the hash space is a segment, not a ring: cut into partitions of
+  % different sizes, wherever the system wants
+  \node[font=\small] (pk) at (0,2.5) {partition key};
+  \node[caja] (h) at (2.6,2.5) {hash};
+  \draw[msg] (pk) -- (h);
+  \def\w{0.45}
+  \foreach \a/\b/\t in {3.9/5/1, 3.3/3.9/2, 2.0/3.3/3, 1.1/2.0/4, 0/1.1/5} {
+    \fill[relleno] (5,\a) rectangle (5+\w,\b);
+    \node[etiq, anchor=west] at (5+\w+0.1,{(\a+\b)/2}) {\var{P}\textsubscript{\t}};
+  }
+  \draw (5,0) rectangle (5+\w,5);
+  \foreach \y in {1.1, 2.0, 3.3, 3.9} \draw (5,\y) -- (5+\w,\y);
+  \node[etiq, anchor=south] at (5+\w/2,5) {0};
+  \node[etiq, anchor=north] at (5+\w/2,0) {2\textsuperscript{128}\,−\,1};
+  \draw[segundo, marca] (4.8,4.3) -- (5+\w+0.05,4.3);
+  \draw[->, segundo] (h.east) to[out=0, in=180] (4.75,4.3);
+\end{tikzpicture}\end{figura}
+\end{document}

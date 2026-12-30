@@ -1,0 +1,27 @@
+\input{estilo}
+% Proposal: fan-out with queues, first half of the pair with fan-out-con-log
+% (same input, same positions). SNS hands out to one queue per consumer, and
+% the new one (dashed) forces you to set up and connect another; each one
+% deletes what it reads. Added from the text: the new consumer and the rule.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[
+    s/.style={caja, minimum width=27mm, minimum height=9mm, font=\small},
+    nuevo/.style={s, draw=suave, dashed, fill=white, text=suave},
+  ]
+  \node[s] (p) at (0,0) {producer};
+  \node[caja, minimum width=13mm, minimum height=12mm] (sns) at (3.4,0) {SNS};
+  \draw[msg] (p) -- (sns);
+  \foreach \i/\y in {1/1.5, 2/0.5, 3/-0.5} {
+    \node[cola, minimum height=15mm] (q\i) at (6.4,\y) {};
+    \draw[msg] (sns.east) -- (q\i.west);
+    \node[s] (c\i) at (10.2,\y) {consumer};
+    \draw[msg] (q\i.east) -- (c\i.west);
+  }
+  \node[cola, minimum height=15mm, draw=suave, dashed, cylinder body fill=white, cylinder end fill=white] (q4) at (6.4,-1.5) {};
+  \draw[msg, draw=suave, dashed] (sns.east) -- (q4.west);
+  \node[nuevo] (c4) at (10.2,-1.5) {a new one};
+  \draw[msg, draw=suave, dashed] (q4.east) -- (c4.west);
+  \node[etiq, text=suave, anchor=north] at (6.4,-1.95) {one more queue};
+  \node[anchor=west, align=left, font=\small] at (12.2,0) {one queue per consumer;\\each one deletes what it reads};
+\end{tikzpicture}\end{figura}
+\end{document}

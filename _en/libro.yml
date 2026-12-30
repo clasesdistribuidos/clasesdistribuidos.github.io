@@ -1,0 +1,21 @@
+# El título y el subtítulo del libro en inglés: los lee prep.py con
+# LIBRO_IDIOMA=en, en lugar de los de _config.yml.
+title: Distributed Systems I
+description: Lecture notes — TA050, FIUBA
+
+# Los textos del recuadro de lecturas con que abre cada clase. Los datos salen
+# de _data/lecturas.yml y _data/papers.yml, que están en castellano: acá va la
+# traducción de cada rótulo y de cada `parte`, y prep.py corta si falta una. De
+# los títulos, solo los que tienen algo en castellano.
+lecturas:
+  "de": "by"
+  "Lectura principal": "Main reading"
+  "Lecturas complementarias": "Further reading"
+  "Lecturas": "Readings"
+  "secciones 2.1, 4.1 y 4.2": "sections 2.1, 4.1 and 4.2"
+  "secciones 14.1 a 14.4": "sections 14.1–14.4"
+  "secciones 6.1, 6.3 y 6.4": "sections 6.1, 6.3 and 6.4"
+  "capítulo 5, págs. 152 a 161": "chapter 5, pp. 152–161"
+  "capítulo 11, págs. 439 a 451": "chapter 11, pp. 439–451"
+  "capítulo 11, págs. 464 a 479": "chapter 11, pp. 464–479"
+  "Distributed Systems: Concepts and Design (5.ª ed.)": "Distributed Systems: Concepts and Design (5th ed.)"

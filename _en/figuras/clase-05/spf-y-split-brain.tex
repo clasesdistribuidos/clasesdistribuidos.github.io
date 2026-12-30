@@ -1,0 +1,23 @@
+\input{estilo}
+% Improved, close to the whiteboard: the privileged node with its subordinates,
+% the two names it gets (coordinator in MapReduce, master in GFS) and, from a
+% brace, the chain replication ⟹ split brain.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[nodo] (m) at (1.35,1.5) {};
+  \foreach \x [count=\i] in {0, 0.9, 1.8, 2.7} {
+    \node[componente] (s\i) at (\x,0) {};
+    \draw[control] (s\i) -- (m);
+  }
+  \node at (1.35,-0.8) {single point of failure};
+  % the two names, with the arrows lined up in a column
+  \foreach \y/\sis/\nombre in {1.1/MapReduce/coordinator, 0.3/GFS/master} {
+    \node[anchor=east] at (5.9,\y) {\sis};
+    \draw[->] (6.05,\y) -- (6.75,\y);
+    \node[anchor=west] at (6.9,\y) {\nombre};
+  }
+  \draw[llave=6pt] (9.55,1.45) -- (9.55,-0.05);
+  \node[anchor=west] (r) at (9.95,0.7) {replication};
+  \draw[implica] ([xshift=0.25cm]r.east) -- ++(0.9,0) node[anchor=west, xshift=0.2cm] {split brain};
+\end{tikzpicture}\end{figura}
+\end{document}

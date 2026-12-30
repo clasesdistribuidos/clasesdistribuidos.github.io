@@ -1,0 +1,16 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % the same table as partition-metadata and tabla-host-ip: no borders, with a
+  % rule, and the operations in code font
+  \matrix[tabla, column sep=14mm, row 2/.style={nodes=cod}, row 3/.style={nodes=cod},
+    row 4/.style={nodes=cod}] (t) {
+    control plane & data plane \\
+    create table & put item \\
+    create index & get item \\
+    update table & delete item \\
+    $\vdots$ & $\vdots$ \\
+  };
+  \filete{t}{2}
+\end{tikzpicture}\end{figura}
+\end{document}

@@ -1,0 +1,36 @@
+\input{estilo}
+% Figure 2 of the GFS paper, the control and data flow of a write, with the
+% paper's own labels. Of what the professor added on the whiteboard, the
+% (P, S, S) reply of step 2 stays; the check mark and the cross on the
+% replicas belong to the partial failure case, which the text tells later,
+% and are dropped. The legend goes at the bottom.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[r/.style={caja, align=center, font=\footnotesize, minimum width=30mm, minimum height=11mm},
+    n/.style={etiq, font=\footnotesize}]
+  \node[r, fill=white] (c) at (0,0) {client};
+  \node[r, minimum width=22mm] (m) at (4.9,0) {master};
+  \node[r] (a) at (0,-2.2) {secondary\\replica A};
+  \node[r] (p) at (0,-4.4) {primary\\replica};
+  \node[r] (b) at (0,-6.6) {secondary\\replica B};
+  % data
+  \draw[datos] (c) -- node[n, right=2pt] {3} (a);
+  \draw[datos] (a) -- (p);
+  \draw[datos] (p) -- (b);
+  % control with the master
+  \draw[control] ($(c.east)+(0,0.25)$) -- node[n, above] {1} ($(m.west)+(0,0.25)$);
+  \draw[control] ($(m.west)+(0,-0.25)$) -- node[n, below] {2} node[cod, below=12pt] {(P, S, S)} ($(c.east)+(0,-0.25)$);
+  % 4 and 7, around the left
+  \draw[control] ($(c.west)+(0,0.3)$) -| (-2.35,-4.65) node[n, pos=0.1, above] {4} -- ($(p.west)+(0,-0.25)$);
+  \draw[control] ($(p.west)+(0,0.25)$) -| (-1.95,-0.3) node[n, pos=0.1, above] {7} -- ($(c.west)+(0,-0.3)$);
+  % 5, from the primary to the two secondaries
+  \draw[control] ($(p.east)+(0,0)$) -| (2.55,-2.0) -- ($(a.east)+(0,0.2)$);
+  \draw[control] (2.55,-4.4) |- ($(b.east)+(0,-0.2)$);
+  \node[n, right=2pt] at (2.55,-4.4) {5};
+  % 6, the secondaries reply to the primary
+  \draw[control] ($(a.east)+(0,-0.25)$) -| (2.0,-4.15) node[n, pos=0.75, right] {6} -- ($(p.east)+(0,0.25)$);
+  \draw[control] ($(b.east)+(0,0.25)$) -| (2.0,-4.65) node[n, pos=0.75, right] {6} -- ($(p.east)+(0,-0.25)$);
+  % legend
+  \draw[control] (3.9,-6.2) -- ++(0.8,0) node[etiq, right, font=\scriptsize] {control};
+  \draw[datos] (3.9,-6.7) -- ++(0.8,0) node[etiq, right, font=\scriptsize] {data};
+\end{tikzpicture}\end{figura}
+\end{document}

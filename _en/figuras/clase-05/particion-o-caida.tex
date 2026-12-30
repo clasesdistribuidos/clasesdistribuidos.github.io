@@ -1,0 +1,21 @@
+\input{estilo}
+% Improved: a symmetric timing diagram, with the two clients as lifelines.
+% Each client writes to its server and its attempt toward the other one is
+% lost in the partition. On the right, the two readings the client can't tell
+% apart; at the bottom, each server's state: x is 15 on one side and 20 on the other.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \foreach \x/\n in {0/{\var{C}\textsubscript{1}}, 2.6/{\var{S}\textsubscript{1}}, 6.4/{\var{S}\textsubscript{2}}, 9.0/{\var{C}\textsubscript{2}}}
+    \draw[vida] (\x,-0.3) -- (\x,-3.3) node[pos=0, above=2pt, text=tinta] {\n};
+  \pic[yscale=2.1] at (4.5,-1.8) {particion};
+  \foreach \c/\s/\m/\v in {0/2.6/4.15/15, 9.0/6.4/4.85/20} {
+    \draw[msg] (\c,-0.6) -- node[etiq, above, sloped] {\op{W}{x}\v} (\s,-1.0);
+    \draw[msg] (\c,-1.5) -- node[etiq, above, sloped, pos=0.4] {\op{W}{x}\v} ($(\m,-2.05)!0.32cm!(\c,-1.5)$);
+    \pic at (\m,-2.05) {rechazo};
+    \node[caja] at (\s,-3.8) {\var{x} = \v};
+  }
+  \draw[llave=6pt] (9.6,-1.2) -- (9.6,-2.4);
+  \node[anchor=west] at (10.0,-1.55) {crash};
+  \node[anchor=west] at (10.0,-2.05) {partition};
+\end{tikzpicture}\end{figura}
+\end{document}

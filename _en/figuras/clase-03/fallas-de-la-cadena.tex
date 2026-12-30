@@ -1,0 +1,35 @@
+\input{estilo}
+% Improved: the three cases with the same geometry, one per row; each
+% node's role goes inside (H, T), in green the one that changes; the crashed node, grayed
+% and crossed out with a cross larger than it, and its links in gray; to the side, the steps in the order of the text. The
+% client of the first case is removed.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[paso/.style={font=\small, align=left, anchor=west},
+    nuevo/.style={text=segundo}, caido/.style={draw=suave}]
+  % the crashed node, grayed and with a cross larger than it
+  \newcommand\caido[1]{\node[nodo, draw=suave, fill=suave!35] at (#1) {};
+    \draw[acento, line width=1.6pt] ($(#1)+(-0.5,0.5)$) -- ($(#1)+(0.5,-0.5)$)
+      ($(#1)+(0.5,0.5)$) -- ($(#1)+(-0.5,-0.5)$);}
+  \newcommand\fila[4]{% y, role 1, role 2, role 3
+    \foreach \n/\x/\r in {a/0/#2, b/2.2/#3, c/4.4/#4} \node[nodo] (\n) at (\x,#1) {\r};}
+  % 1. the head fails
+  \fila{0}{}{\textcolor{segundo}{H}}{T}
+  \caido{a}
+  \draw[msg, caido] (a) -- (b);
+  \draw[msg] (b) -- (c);
+  \node[paso] at (5.6,0) {1. the head fails\\2. the second is promoted\\3. the clients are reconfigured};
+  % 2. the tail fails
+  \fila{-2.2}{H}{\textcolor{segundo}{T}}{}
+  \caido{c}
+  \draw[msg] (a) -- (b);
+  \draw[msg, caido] (b) -- (c);
+  \node[paso] at (5.6,-2.2) {1. the tail fails\\2. the middle one is the new tail\\3. the clients are reconfigured};
+  % 3. the middle one fails
+  \fila{-4.6}{H}{}{T}
+  \caido{b}
+  \draw[msg, caido] (a) -- (b);
+  \draw[msg, caido] (b) -- (c);
+  \draw[msg] (a.north east) to[bend left=30] (c.north west);
+  \node[paso] at (5.6,-4.6) {1. the middle one fails\\2. it's skipped\\3. the head asks the tail for its\\\phantom{3. }version and resends what's missing};
+\end{tikzpicture}\end{figura}
+\end{document}

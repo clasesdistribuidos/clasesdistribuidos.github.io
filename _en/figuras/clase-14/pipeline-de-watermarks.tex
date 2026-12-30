@@ -1,0 +1,20 @@
+\input{estilo}
+% The pipeline from the source, with each stage's watermark in red and the
+% stages evenly spaced. Each stage holds the watermark back by the time it
+% takes to process what it has pending (the 10 minutes of the example): hence
+% W(A) ≥ W(B) ≥ W(C).
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[caja, draw=suave, fill=white, text=suave] (f) at (0,0) {source};
+  \foreach \n/\x/\h in {a/2.8/8:30, b/5.6/8:20, c/8.4/8:10} {
+    \node[caja] (\n) at (\x,0) {\MakeUppercase{\n}};
+    \node[etiq, text=acento, above=2pt of \n] {\var{W} = \h};
+  }
+  \draw[msg] (f) -- (a);
+  \draw[msg] (a) -- node[etiq, text=suave, below=3pt] {−10 min} (b);
+  \draw[msg] (b) -- node[etiq, text=suave, below=3pt] {−10 min} (c);
+  \node[anchor=north west, align=left, font=\small] at (-0.55,-1.2) {%
+    \var{W}(A) ≥ \var{W}(B) ≥ \var{W}(C)\\[4pt]
+    \var{W}(B) = min (\var{W}(A), oldest pending work in B)};
+\end{tikzpicture}\end{figura}
+\end{document}

@@ -1,0 +1,16 @@
+\input{estilo}
+% The coordinator and its standby backup, two identical machines: each one
+% with its log, and the coordinator's log traveling over the network to the
+% standby's. Without the whiteboard's in-memory tables, so that only the
+% shipping of the log reads.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[e/.style={draw=tinta, fill=white, minimum width=4.5mm, minimum height=4mm, inner sep=0pt, outer sep=0pt}]
+  \foreach \m/\x/\r in {c/0/coordinator, b/5.6/standby} {
+    \node[marco, minimum width=30mm, minimum height=19mm] (\m) at (\x,0) {};
+    \foreach \i in {1,...,5} \node[e] (\m\i) at ({\x+(\i-3)*0.45},-0.1) {};
+    \node[etiq, font=\scriptsize, above=2pt of \m3] {log};
+    \node[etiq, below=3pt of \m] {\r};
+  }
+  \draw[msg] (c5.east) -- (b1.west);
+\end{tikzpicture}\end{figura}
+\end{document}

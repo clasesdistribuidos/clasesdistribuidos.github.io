@@ -1,0 +1,28 @@
+\input{estilo}
+% Proposal: the fan-out with the example from the text. The user system
+% publishes a user's removal (m₁) and SNS pushes a copy to each
+% subscriber: two systems and a person, each with its protocol. The
+% consumers, at the same distance; the copies, at the same height on the
+% arrows. Added from the text: the example, the protocols and the braces.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[
+    dest/.style={caja, minimum width=26mm, minimum height=11mm, align=center, font=\small},
+  ]
+  \newcommand\msj[1]{\node[draw=segundo, fill=segundo!14, text=segundo, minimum size=5mm,
+    inner sep=0pt, font=\scriptsize] at #1 {\var{m}\textsubscript{1}};}
+  \node[caja, minimum width=24mm, minimum height=11mm, align=center, font=\small] (p) at (0,0) {user\\system};
+  \node[caja, minimum width=14mm, minimum height=14mm] (s) at (4.2,0) {SNS};
+  \draw[msg] (p) -- node[cod, above=3pt] {publish} (s);
+  \msj{(2.3,-0.4)}
+  \foreach \y/\n/\proto in {1.9/{payroll}/http, 0/{another\\microservice}/sqs, -1.9/{a person}/email} {
+    \node[dest] at (9.8,\y) {\n};
+    \draw[msg, draw=segundo] (4.9,0) -- (8.5,\y);
+    \msj{({4.9+0.52*3.6},{0.52*\y})}
+    \path (4.9,0) -- (8.5,\y) node[cod, text=suave, pos=0.83, above=1pt, sloped] {\proto};
+  }
+  \draw[llave=8pt, draw=tinta] (11.3,2.6) -- (11.3,-2.6);
+  \node[anchor=west, align=left] at (11.75,0) {heterogeneous:\\systems\\and people};
+  \draw[llave=7pt, draw=segundo] (8.4,-2.9) -- (5.0,-2.9);
+  \node[text=segundo] at (6.7,-3.5) {fan-out: the same \var{m}\textsubscript{1} to all, by push};
+\end{tikzpicture}\end{figura}
+\end{document}

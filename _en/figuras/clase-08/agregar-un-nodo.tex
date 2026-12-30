@@ -1,0 +1,17 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \anillo
+  % the three servers from the previous ring, in the same place
+  \foreach \ang/\n/\pos in {60/0/south west, -70/1/north west, 180/2/east}
+    \nodoanillo{\ang}{\var{S}\textsubscript{\n}}{\pos}
+  % the new one, in the arc that belonged to S2
+  \nodoanillo[segundo]{-125}{\var{S}\textsubscript{3}}{north east}
+  % the old arc of S2, split in two
+  \draw[->] (-74:\R+0.4) arc[start angle=-74, end angle=-114, radius=\R+0.4];
+  \draw[->] (-136:\R+0.4) arc[start angle=-136, end angle=-176, radius=\R+0.4];
+  % the transfer, from a single neighbor
+  \draw[->, segundo, dashed] (-176:\R-0.35) arc[start angle=-176, end angle=-129, radius=\R-0.35]
+    node[etiq, midway, above right] {keys};
+\end{tikzpicture}\end{figura}
+\end{document}

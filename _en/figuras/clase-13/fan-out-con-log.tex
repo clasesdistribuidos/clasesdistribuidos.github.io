@@ -1,0 +1,31 @@
+\input{estilo}
+% Proposal: fan-out with a log, second half of the pair with
+% fan-out-con-colas (same input, same positions). A single topic, each
+% consumer reads at its own position, and the new one (dashed) hooks on and
+% can start from the beginning. Added from the text: the new consumer and
+% the rule.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[
+    s/.style={caja, minimum width=27mm, minimum height=9mm, font=\small},
+    nuevo/.style={s, draw=suave, dashed, fill=white, text=suave},
+  ]
+  \node[s] (p) at (0,0) {producer};
+  % the strip without per-cell borders, and each line only once: shared
+  % borders drawn twice look darker in the browser
+  \begin{scope}[celda/.append style={draw=none}]
+    \tira[0.6]{t}{(3.4,-0.45)}{,,,,,,,}
+  \end{scope}
+  \draw (t-1.south west) rectangle (t-8.north east);
+  \foreach \i in {1,...,7} \draw (t-\i.south east) -- (t-\i.north east);
+  \draw[msg] (p) -- (3.4,0);
+  \node[etiq, anchor=south west] at (3.4,0.5) {topic};
+  \foreach \i/\y/\k/\a in {1/2.1/6/north, 2/1.0/8/north, 3/-1.0/4/south} {
+    \node[s] (c\i) at (10.2,\y) {consumer};
+    \draw[msg] (c\i.west) -| (t-\k.\a);
+  }
+  \node[nuevo] (c4) at (10.2,-2.1) {a new one};
+  \draw[msg, draw=suave, dashed] (c4.west) -| (t-1.south);
+  \node[etiq, text=suave, anchor=north west] at (3.4,-2.75) {hooks on and can start from the beginning};
+  \node[anchor=west, align=left, font=\small] at (12.2,0) {a single log;\\nobody deletes anything};
+\end{tikzpicture}\end{figura}
+\end{document}

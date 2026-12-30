@@ -1,0 +1,14 @@
+\input{estilo}
+% Improved: a single, longer log, and three replicas pointing to the position
+% up to which they applied it: a replica's state is that position. Both the
+% whiteboard's example (3) and the text's (11 and 10) are there.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[celda/.append style={minimum height=6.5mm, font=\footnotesize}]
+  \tiracontorno[0.55]{l}{(0,0)}{0,1,2,3,4,5,6,7,8,9,10,11}
+  \foreach \c/\i in {4/1, 11/2, 12/3} {
+    \pic[scale=0.4] at ($(l-\c.south)+(0,-1.45)$) {base};
+    \draw[msg] ($(l-\c.south)+(0,-0.95)$) -- (l-\c.south);
+    \node[etiq, below=1pt] at ($(l-\c.south)+(0,-1.5)$) {\var{R}\textsubscript{\i}};
+  }
+\end{tikzpicture}\end{figura}
+\end{document}

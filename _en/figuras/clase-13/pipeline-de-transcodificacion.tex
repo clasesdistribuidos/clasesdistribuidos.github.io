@@ -1,0 +1,43 @@
+\input{estilo}
+% Proposal: the pipeline on a grid—the user, the frontend, SQS and the
+% workers in one row; S3 below SQS—with every step the text tells,
+% numbered: the two from the whiteboard (store and enqueue) and the ones the
+% worker does: receive, the heartbeats that extend the visibility timeout,
+% storing the transcoded version and delete. Steps 3, 4 and 6 are
+% additions from the text.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \newcommand\p[1]{\tikz[baseline=(x.base)]\node[paso] (x) {#1};}
+
+  % the top row
+  \pic at (0,-0.6) {persona};
+  \node[caja, minimum width=22mm, minimum height=14mm] (f) at (3.4,0) {frontend};
+  \draw[implica] (0.6,0) -- node[etiq, above=2pt] {upload} (2.3,0);
+  \node[cola, minimum height=24mm, minimum width=10mm] (q) at (7.6,0) {SQS};
+  \foreach \d in {0.3, 0.15} \node[caja, fill=white, minimum width=20mm, minimum height=14mm] at (12.2+\d,-\d) {};
+  \node[caja, minimum width=20mm, minimum height=14mm] (w) at (12.2,0) {FFmpeg};
+  \node[etiq, text=suave, anchor=north] at (12.35,-1.2) {workers};
+
+  % S3, below SQS
+  \pic[scale=2.0] at (7.6,-4.4) {base};
+  \node[anchor=north] at (7.6,-4.8) {S3};
+
+  % the steps
+  \draw[msg] (f.south) |- node[paso, pos=0.75, above] {1} (6.55,-3.3);
+  \draw[msg] (f.east) -- node[paso, above] {2} (q.west);
+  \draw[msg] ($(q.east)+(0,0.35)$) -- node[paso, above] {3} ($(w.west)+(0,0.35)$);
+  \draw[respuesta] ($(w.west)+(0,0)$) -- node[paso, solid, fill=white] {4} ($(q.east)+(0,0)$);
+  \draw[msg] ($(w.west)+(0,-0.35)$) -- node[paso, below] {6} ($(q.east)+(0,-0.35)$);
+  \draw[msg, draw=segundo] (w.south) |- node[paso, pos=0.75, above, draw=segundo, text=segundo] {5} (8.65,-3.3);
+
+  % the legend, in two aligned columns
+  \node[anchor=north west, align=left, font=\small] at (0.6,-5.3) {%
+    \p{1} stores the original video\\[2pt]
+    \p{2} enqueues the job: just the path\\[2pt]
+    \p{3} a worker takes it (receive)};
+  \node[anchor=north west, align=left, font=\small] at (7.6,-5.3) {%
+    \p{4} heartbeats: extends the timeout, about 40 times\\[2pt]
+    \p{5} stores the transcoded version\\[2pt]
+    \p{6} when done, delete};
+\end{tikzpicture}\end{figura}
+\end{document}

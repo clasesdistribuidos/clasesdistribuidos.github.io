@@ -1,0 +1,22 @@
+\input{estilo}
+% It isn't on the whiteboard: it draws the sawtooth the text describes with
+% the paper's numbers (§3): get time every 30 s, 200 µs/s of applied drift,
+% ε from 1 to 7 ms and almost always ≈ 4. To scale: x = 0.06 cm per second,
+% y = 0.4 cm per millisecond.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[x=0.06cm, y=0.4cm]
+  \draw[->] (0,0) -- (100,0) node[etiq, right] {time (\unid{s})};
+  \draw[->] (0,0) -- (0,8.6) node[etiq, above] {uncertainty \var{ε} (\unid{ms})};
+  % each get time, on the axis: with no arrows crossing it
+  \draw (0,0) -- (0,-0.2) node[etiq, below] {0};
+  \foreach \t in {30,60,90}
+    \draw (\t,0) -- (\t,-0.2) node[etiq, below, align=center] {\t\\[1pt]{\color{segundo}get time}};
+  \foreach \e in {1,7} \draw (0,\e) -- (-1.5,\e) node[etiq, left] {\e};
+  \draw (0,4) -- (-1.5,4) node[etiq, left] {{\color{suave}almost always ≈}\ 4};
+  % ε: grows 6 ms in 30 s and drops when asking again
+  \draw[segundo, line width=1pt] (0,1) -- (30,7) -- (30,1) -- (60,7) -- (60,1) -- (90,7) -- (90,1) -- (94,1.8);
+  % the arithmetic, to the right of everything
+  \draw[llave=4pt] (104,7) -- (104,1);
+  \node[etiq, align=left, text=suave, anchor=west] at (107,4) {\unid{30 s × 200 µs/s}\\\unid{= 6 ms}};
+\end{tikzpicture}\end{figura}
+\end{document}

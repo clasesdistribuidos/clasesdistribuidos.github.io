@@ -1,0 +1,25 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % the two tables, and between them a round trip per row: brute force
+  \def\h{0.6}
+  \newcommand\tablakv[2]{\begin{scope}[shift={#1}]
+    \draw (0,0) rectangle (2.2,6*\h);
+    \draw (0,5*\h) -- (2.2,5*\h) (1.1,0) -- (1.1,6*\h);
+    \node at (0.55,5.5*\h) {\var{k}}; \node at (1.65,5.5*\h) {\var{v}};
+    \foreach \i in {1,...,4} {
+      \draw[suave] (0,{(5-\i)*\h}) -- (2.2,{(5-\i)*\h});
+      \node[font=\small] at (0.55,{(5.5-\i)*\h}) {\var{k}\textsubscript{\i}};
+      \node[font=\small] at (1.65,{(5.5-\i)*\h}) {\var{v}\textsubscript{\i}};
+    }
+    \node[font=\small] at (0.55,0.5*\h) {$\vdots$}; \node[font=\small] at (1.65,0.5*\h) {$\vdots$};
+    \node[above, font=\small] at (1.1,6*\h) {\var{S}\textsubscript{#2}};
+  \end{scope}}
+  \tablakv{(0,0)}{1}
+  \tablakv{(4.4,0)}{2}
+  \foreach \i in {1,...,4} {
+    \draw[msg] (2.35,{(5.5-\i)*\h+0.08}) -- (4.25,{(5.5-\i)*\h+0.08});
+    \draw[respuesta] (4.25,{(5.5-\i)*\h-0.08}) -- (2.35,{(5.5-\i)*\h-0.08});
+  }
+\end{tikzpicture}\end{figura}
+\end{document}

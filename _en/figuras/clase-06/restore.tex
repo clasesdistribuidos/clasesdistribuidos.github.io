@@ -1,0 +1,23 @@
+\input{estilo}
+% Improved: the "after" server from log-compaction, with the same measures:
+% the log from 13, what came before as a ghost, and the snapshot of 12 (the
+% green cylinder). The restore in two steps: the snapshot to the app (1) and
+% the replay of the log from 13 (2). Whole measures in bp.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[x=30bp, y=30bp, celda/.append style={minimum height=15bp, minimum width=15bp, font=\footnotesize}]
+  \draw[marco] (0,0) rectangle (7,4.2);
+  \draw (0,2.4) -- (7,2.4);
+  \node[etiq, anchor=north west] at (0.1,4.1) {app};
+  \node[etiq, anchor=north west] at (0.1,2.3) {Raft};
+  \node[bd] (app) at (3.85,3.3) {};
+  \begin{scope}[celda/.append style={draw=suave, dashed}]
+    \foreach \k in {1,...,4} \node[celda] at ({0.6+(\k-1)*0.5},1.1) {};
+  \end{scope}
+  \tiracontorno[0.5]{c}{(2.6,1.1)}{,,,,}
+  \foreach \i [count=\k] in {13,...,17} \node[etiq, font=\scriptsize] at (c-\k.south) [below=1pt] {\i};
+  \node[bd, draw=segundo, cylinder body fill=segundo!12, cylinder end fill=segundo!6] (snap) at (6,1.2) {};
+  \node[etiq, draw=segundo, text=segundo, inner sep=1.5bp, anchor=south east] at (snap.north west) {12};
+  \draw[msg, draw=segundo] (snap.north) to[out=90, in=0] node[paso, pos=0.55, above right=0pt] {1} (app.east);
+  \draw[msg] (c-3.north) -- node[paso, pos=0.3, left=3pt] {2} (app.south);
+\end{tikzpicture}\end{figura}
+\end{document}

@@ -1,0 +1,23 @@
+\input{estilo}
+% Improved: the two rows with the same geometry—the app, the cache and the
+% database in the same columns—so that the difference reads in the
+% arrows: in look-aside the app talks to the cache and, separately, to the
+% database, below the cache; in look-through only to the cache, which is the
+% one that goes to the database. The look-aside cache is memcache; the
+% look-through one, a generic cache.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[pieza/.style={caja, minimum width=18mm, minimum height=9mm}]
+  \newcommand\fila[4]{
+    \node[anchor=east] at (-1.6,#1) {#2};
+    \node[pieza] (a#4) at (0,#1) {app};
+    \node[pieza] (c#4) at (3.2,#1) {#3};
+    \node[bd] (b#4) at (6.4,#1) {};
+  }
+  \fila{0}{look-aside}{memcache}{A}
+  \draw[msg] (aA) -- (cA);
+  \draw[msg] (aA.north) -- ++(0,0.65) -| (bA.north);
+  \fila{-2.2}{look-through}{cache}{T}
+  \draw[msg] (aT) -- (cT);
+  \draw[msg] (cT) -- (bT);
+\end{tikzpicture}\end{figura}
+\end{document}

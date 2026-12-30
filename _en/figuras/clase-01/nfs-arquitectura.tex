@@ -1,0 +1,34 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}[b/.style={caja, fill=white, font=\footnotesize, minimum width=#1, minimum height=7mm, align=center},
+    b/.default=14mm, nfs/.style={fill=segundo!15}]
+  % client
+  \draw[marco] (-0.6,0.4) rectangle (5.6,-5.4);
+  \node[b] (p1) at (0.6,-0.3) {process 1};
+  \node[b, nfs] (p2) at (2.25,-0.3) {process 2};
+  \node at (3.45,-0.3) {…};
+  \node[b] (pn) at (4.65,-0.3) {process \var{n}};
+  \node[b=55mm, nfs] (vfs) at (2.65,-1.6) {virtual file system};
+  \node[b=22mm] (ufs) at (0.8,-2.9) {UNIX file\\system};
+  \node[b=20mm, nfs] (nc) at (4.3,-2.9) {NFS client};
+  \node[b=20mm] (ld) at (0.8,-4.2) {local disk};
+  \node[font=\small] at (2.65,-5.05) {NFS client};
+  \foreach \p in {p1,p2,pn} \draw[msg] (\p) -- (\p |- vfs.north);
+  \draw[msg] (ufs |- vfs.south) -- (ufs);
+  \draw[msg] (nc |- vfs.south) -- (nc);
+  \draw[msg] (ufs) -- (ld);
+  % server (shifted 4 mm right of the original: "network link" is wider
+  % than "enlace de red" and needs the extra gap between the two frames)
+  \draw[marco] (7.0,0.4) rectangle (12.9,-5.4);
+  \node[b=55mm, nfs] (svfs) at (9.95,-1.6) {virtual file system};
+  \node[b=20mm, nfs] (ns) at (8.2,-2.9) {NFS server};
+  \node[b=22mm, nfs] (sufs) at (11.6,-2.9) {UNIX file\\system};
+  \node[b=20mm, nfs] (sld) at (11.6,-4.2) {local disk};
+  \node[font=\small] at (9.95,-5.05) {NFS server};
+  \draw[msg] (ns) -- (ns |- svfs.south);
+  \draw[msg] (sufs |- svfs.south) -- (sufs);
+  \draw[msg] (sufs) -- (sld);
+  % the network, which the professor labeled as the link
+  \draw[msg] (nc) -- node[below=3pt, etiq, font=\scriptsize, text=suave, align=center] {network\\link} (ns);
+\end{tikzpicture}\end{figura}
+\end{document}

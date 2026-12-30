@@ -1,0 +1,16 @@
+\input{estilo}
+% Improved: the arrows between machines go from log to log, which is what
+% communicates; the braces in gray, like every annotation; the three
+% replicas with the same content.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \maquinazk{m1}{(0,0)}{{},{},{},{}}
+  \maquinazk{m2}{(3.6,0)}{{},{},{},{}}
+  \maquinazk{m3}{(7.2,0)}{{},{},{},{}}
+  \foreach \m in {1,2,3} {\foreach \k in {1,...,4} {\resaltar[relleno]{m\m-\k}}}
+  \draw[<->] (m1-4.east) ++(0.3,0) -- ($(m2-1.west)+(-0.3,0)$);
+  \draw[<->] (m2-4.east) ++(0.3,0) -- ($(m3-1.west)+(-0.3,0)$);
+  \draw[llave] (10.1,2.4) -- (10.1,1.1) node[midway, right=8pt, etiq, text=suave] {ZooKeeper};
+  \draw[llave] (10.1,1.0) -- (10.1,0) node[midway, right=8pt, etiq, text=suave] {Zab};
+\end{tikzpicture}\end{figura}
+\end{document}

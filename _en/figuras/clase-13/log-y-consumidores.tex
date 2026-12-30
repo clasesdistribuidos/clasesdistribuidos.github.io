@@ -1,0 +1,26 @@
+\input{estilo}
+% Proposal: the log with its numbered positions, the producer appending at
+% the end and three consumers, each one at its offset: a is up to date, b is
+% further back, and c rewound to the start to replay. Messages aren't
+% deleted when read. Added from the text: the numbers, the append, the
+% offsets and the rewind.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[
+    cons/.style={caja, minimum width=9mm, minimum height=8mm},
+  ]
+  \def\w{0.75}
+  \tira[\w]{l}{(0,0)}{\var{m}\textsubscript{1},\var{m}\textsubscript{2},\var{m}\textsubscript{3},\var{m}\textsubscript{4},\var{m}\textsubscript{5},\var{m}\textsubscript{6},\var{m}\textsubscript{7},\var{m}\textsubscript{8},\var{m}\textsubscript{9},\var{m}\textsubscript{10}}
+  \node[celda, minimum width=\w cm, draw=suave, dashed] at (10*\w,0) {};
+  \node[caja, anchor=west, minimum width=17mm, minimum height=8mm] (p) at (11*\w+1.3,0.45) {producer};
+  \draw[msg] (p.west) -- node[cod, above] {append} (11*\w+0.05,0.45);
+  \foreach \i in {1,...,10} \node[etiq, text=suave] at ({(\i-0.5)*\w},1.15) {\i};
+  % the consumers, each one at its offset
+  \foreach \c/\k/\t in {a/10/up to date, b/6/further back, c/1/replay from the start} {
+    \node[cons] (\c) at ({(\k-0.5)*\w},-1.6) {\var{\c}};
+    \draw[msg] (\c.north) -- ({(\k-0.5)*\w},-0.05);
+    \node[etiq, anchor=north] at (\c.south) {\t};
+  }
+  \draw[msg, dashed, draw=suave] ({7.5*\w},1.45) to[bend right=18] node[etiq, text=suave, above] {\var{c} rewinds} ({0.5*\w},1.45);
+  \node[etiq, text=suave, anchor=west] at (0,-2.75) {messages are ordered and aren't deleted when read: each one reads from wherever it wants};
+\end{tikzpicture}\end{figura}
+\end{document}

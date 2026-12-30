@@ -1,0 +1,32 @@
+\input{estilo}
+% The exactly-once protocol, with the messages evenly spaced:
+% A generates the ID and sends; B checks the ID, processes in memory and saves
+% everything in a single atomic write (the rectangle on the store); only then
+% does it ack A, and afterwards it sends the productions to C. When C confirms,
+% B deletes the pending productions from the store (strong productions, §6.1
+% of the paper): the state stays, the timers go away when they fire and the ID
+% is garbage-collected later. No gray annotations: what each step says is in
+% its call.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \foreach \n/\x/\t in {a/0/A, b/4.2/B, s/8.4/backing store, c/11.6/C} {
+    \node[caja] (\n) at (\x,0) {\t};
+    \draw[vida] (\n.south) -- (\x,-9.6);
+  }
+  % A generates the ID
+  \draw[msg] (0,-0.85) -- ++(0.5,0) -- ++(0,-0.3) -- (0.05,-1.15);
+  \node[etiq, anchor=west] at (0.6,-1.0) {generates the unique ID};
+  \draw[msg] (0,-2.0) -- node[cod, above] {send(record, id)} (4.2,-2.0);
+  \draw[msg] (4.2,-3.0) -- node[cod, above] {check(id)} (8.4,-3.0);
+  % B processes in memory
+  \draw[msg] (4.2,-3.7) -- ++(0.5,0) -- ++(0,-0.3) -- (4.25,-4.0);
+  \node[cod, anchor=west] at (4.8,-3.85) {process\_record()};
+  % the atomic write
+  \draw[msg] (4.2,-5.0) -- node[cod, font=\ttfamily\scriptsize, above, align=center] {update(state, productions,\\timers, id)} (8.4,-5.0);
+  \draw[fill=relleno] (8.3,-4.7) rectangle (8.5,-5.3);
+  \draw[msg] (4.2,-6.0) -- node[cod, above] {ack} (0,-6.0);
+  \draw[msg] (4.2,-7.0) -- node[cod, above, pos=0.25] {send(productions)} (11.6,-7.0);
+  \draw[msg] (11.6,-8.0) -- node[cod, above, pos=0.25] {ack} (4.2,-8.0);
+  \draw[msg] (4.2,-9.0) -- node[cod, above] {delete(productions)} (8.4,-9.0);
+\end{tikzpicture}\end{figura}
+\end{document}

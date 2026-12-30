@@ -1,0 +1,19 @@
+\input{estilo}
+% The whiteboard draws the tape of snapshots; here it goes as a history in
+% physical time, like external-consistency and lector-atrasado: the read comes
+% after both writes. The two arrows are possible results, not a good one and
+% a bad one: reading T1's values is serializable but not linearizable;
+% reading T2's, both. That's why they're in ink and not in red and green.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \tx{2.4}{1}  \tx{1.2}{2}  \tx{0}{3}
+  \node[evento] (w1) at (1.6,2.4) {};  \node[above=2pt] at (w1) {\var{x} = 1, \var{y} = 2};
+  \node[evento] (w2) at (4.0,1.2) {};  \node[above=2pt] at (w2) {\var{x} = 3, \var{y} = 4};
+  \node[evento] (r)  at (7.6,0) {};    \node[right=3pt] at (r) {read \var{x}, \var{y}};
+  \draw[->] (r) .. controls (4.6,0.2) and (1.8,0.6) .. (w1)
+    node[pos=0.5, below=10pt, etiq, align=left] {reads \var{x} = 1, \var{y} = 2:\\serializable, not linearizable};
+  \draw[->] (r) .. controls +(-0.3,0.9) and +(0.8,-0.2) .. (w2)
+    node[pos=0.3, right=16pt, etiq, align=left] {reads \var{x} = 3, \var{y} = 4:\\serializable and linearizable};
+  \tiempo[physical time]{1.0}{10.0}{-1.0}
+\end{tikzpicture}\end{figura}
+\end{document}

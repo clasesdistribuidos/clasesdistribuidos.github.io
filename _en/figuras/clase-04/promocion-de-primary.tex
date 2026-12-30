@@ -1,0 +1,22 @@
+\input{estilo}
+% The normal case: the coordinator and three chunkservers sending it
+% heartbeats. The primary (CS3) fails and the coordinator promotes CS1. Same
+% geometry as split-brain, which is the same scene seen from the coordinator.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[cs/.style={caja, minimum width=13mm, minimum height=9mm},
+    rol/.style={etiq, font=\scriptsize, inner sep=1pt}]
+  \node[caja, minimum width=24mm, minimum height=9mm] (co) at (0,2.6) {coordinator};
+  \foreach \i/\x in {1/-2.8, 2/0, 3/2.8} {
+    \node[cs] (cs\i) at (\x,0) {CS\textsubscript{\i}};
+    \draw[msg] (cs\i.north) -- ($(co.south)+({(\i-2)*0.7},0)$);
+  }
+  \node[etiq, font=\scriptsize, anchor=east] at ($(cs1.north)!0.5!($(co.south)+(-0.7,0)$)+(-0.15,0)$) {heartbeats};
+  \tachar{cs3}
+  \node[rol, below=4pt of cs1, text=suave] (s1) {secondary};
+  \draw[suave] (s1.west) -- (s1.east);
+  \node[rol, below=1pt of s1, text=segundo] {primary};
+  \node[rol, below=4pt of cs2] {secondary};
+  \node[rol, below=4pt of cs3, text=acento] (p3) {primary};
+  \draw[acento] (p3.west) -- (p3.east);
+\end{tikzpicture}\end{figura}
+\end{document}

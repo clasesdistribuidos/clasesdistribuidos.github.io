@@ -1,0 +1,10 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \foreach \n in {1,2,3} \node[nodo] (s\n) at ({1.9*(\n-1)},0) {\var{S}\textsubscript{\n}};
+  \draw[msg] (s2 |- 0,1.5) node[cod, above] {put(k, x)} -- (s2);
+  \draw[msg] (s2) -- (s1);
+  \draw[msg] (s2) -- (s3);
+  \node[etiq, below=2pt of s2] {coordinator};
+\end{tikzpicture}\end{figura}
+\end{document}

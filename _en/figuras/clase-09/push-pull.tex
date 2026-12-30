@@ -1,0 +1,22 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % the three styles as sequence diagrams: A and its peer, time going down
+  \newcommand\intercambio[3]{\begin{scope}[shift={(#1,0)}]
+    \node[font=\small] at (1.1,0.85) {#2};
+    \foreach \x/\t in {0/A, 2.2/peer} {
+      \draw[vida] (\x,0) -- (\x,-2.1);
+      \node[etiq, above] at (\x,0) {\t};
+    }
+    #3
+  \end{scope}}
+  \intercambio{0}{push}{
+    \draw[msg] (0,-0.5) -- node[etiq, above, sloped] {state} (2.2,-0.9);}
+  \intercambio{3.6}{pull}{
+    \draw[msg] (0,-0.5) -- node[etiq, above, sloped] {request} (2.2,-0.9);
+    \draw[respuesta] (2.2,-1.2) -- node[etiq, below, sloped] {state} (0,-1.6);}
+  \intercambio{7.2}{push-pull}{
+    \draw[msg] (0,-0.5) -- node[etiq, above, sloped] {state} (2.2,-0.9);
+    \draw[respuesta] (2.2,-1.2) -- node[etiq, below, sloped] {state} (0,-1.6);}
+\end{tikzpicture}\end{figura}
+\end{document}

@@ -1,0 +1,16 @@
+\input{estilo}
+% Improved: the geometry of operaciones-no-concurrentes, with Rx0 instead of
+% Rx1; on the right the only possible order and, further right, the two
+% conditions at the height of each client: the first met and the second not.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \cliente{0}{1}  \cliente{-0.9}{2}
+  \transaccion{0}{1.0}{2.8}{\opx{W}{1}}                          \muesca[punto]{(1.9,0)}
+  \transaccion{-0.9}{3.6}{5.6}{\textcolor{acento}{\opx{R}{0}}}   \muesca[punto]{(4.6,-0.9)}
+  \node[anchor=west] at (6.6,-0.45) {\opx{W}{1} \flecha\ \textcolor{acento}{\opx{R}{0}}};
+  \node[paso] at (9.6,0) {1};  \node[anchor=west, etiq] at (9.9,0) {real time};
+  \pic at (12.25,0) {ok};
+  \node[paso] at (9.6,-0.9) {2};  \node[anchor=west, etiq] at (9.9,-0.9) {legal order};
+  \pic at (12.5,-0.9) {rechazo};
+\end{tikzpicture}\end{figura}
+\end{document}

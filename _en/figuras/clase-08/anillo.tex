@@ -1,0 +1,13 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \anillo
+  \node[etiq, anchor=south east] at ($(90:\R+0.15)+(-0.08,0)$) {2\textsuperscript{128}\,−\,1};
+  \node[etiq, anchor=south west] at ($(90:\R+0.15)+(0.08,0)$) {0};
+  \foreach \ang/\n/\pos in {60/0/south west, -70/1/north east, 180/2/east}
+    \nodoanillo{\ang}{\var{S}\textsubscript{\n}}{\pos}
+  \claveanillo{25}
+  \node[etiq, text=segundo, anchor=south west] at (27:\R+0.25) {\var{k}};
+  \draw[->, segundo] (21:\R+0.4) arc[start angle=21, end angle=-66, radius=\R+0.4];
+\end{tikzpicture}\end{figura}
+\end{document}

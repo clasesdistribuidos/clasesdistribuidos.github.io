@@ -1,0 +1,38 @@
+\input{estilo}
+% Proposal: polling over time. The bank asks every Δt; half of the responses
+% say nothing changed, and a price that lasted less than Δt is seen by
+% nobody. Added: the values, the lost 103 and the "× symbols × banks", which
+% come from the text and not from the whiteboard.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \def\yn{2.2}
+  % the two timelines
+  \foreach \y/\n in {\yn/NASDAQ, 0/bank} {
+    \node[anchor=east] at (-0.25,\y) {\n};
+    \draw[->, draw=suave, line width=0.5pt] (0,\y) -- (11.2,\y);
+  }
+  \node[etiq, text=suave, anchor=south west] at (0.1,\yn) {\var{GOOGL} = 100};
+  % the price changes at the NASDAQ
+  \foreach \x/\v in {4.7/103, 5.6/101} {
+    \node[evento=acento] at (\x,\yn) {};
+    \node[etiq, text=acento, above=2pt] at (\x,\yn) {\v};
+  }
+  \node[etiq, text=acento, anchor=south] at (4.7,\yn+0.45) {nobody sees it};
+  % the queries, every Δt, and what comes back
+  \foreach \x/\v/\c [count=\i] in {1.0/100/, 3.6/100/no change, 6.2/101/, 8.8/101/no change} {
+    \draw[msg] (\x,0) -- (\x+0.4,\yn);
+    \draw[respuesta] (\x+0.55,\yn) -- (\x+0.95,0);
+    \node[evento] at (\x,0) {};
+    \node[etiq, below=3pt] at (\x+0.95,0) {\v};
+    \node[etiq, text=suave, below=16pt] at (\x+0.95,0) {\c};
+  }
+  % the period
+  \draw[llave=5pt] (3.6,-1.25) -- (1.0,-1.25);
+  \begin{scope}[shift={(2.05,-1.85)}]
+    \draw (0,0) circle (2.2mm);
+    \draw (0,0) -- (0,0.15) (0,0) -- (0.1,-0.04);
+  \end{scope}
+  \node[etiq, anchor=west] at (2.3,-1.85) {Δ\var{t}};
+  \node[etiq, text=suave, anchor=east] at (11.2,-1.85) {and all of this, for every symbol and for every bank};
+\end{tikzpicture}\end{figura}
+\end{document}

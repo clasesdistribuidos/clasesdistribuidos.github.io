@@ -1,0 +1,17 @@
+\input{estilo}
+% Improved: the second part of example 4, with the same input as ejemplo-4
+% plus C4, which reads the two the other way around from C3. No marks are
+% possible: instead of the order, the cross, in the same column.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \cliente{0}{1}  \cliente{-0.9}{2}  \cliente{-1.8}{3}  \cliente{-2.7}{4}
+  \transaccion{0}{1.0}{2.2}{\opx{W}{0}}
+  \transaccion{0}{2.8}{6.2}{\opx{W}{1}}
+  \transaccion{-0.9}{3.2}{6.8}{\opx{W}{2}}
+  \transaccion{-1.8}{2.8}{4.4}{\opx{R}{2}}
+  \transaccion{-1.8}{5.0}{6.8}{\opx{R}{1}}
+  \transaccion{-2.7}{2.8}{4.4}{\opx{R}{1}}
+  \transaccion{-2.7}{5.0}{6.8}{\opx{R}{2}}
+  \pic at (8.0,-1.35) {rechazo};
+\end{tikzpicture}\end{figura}
+\end{document}

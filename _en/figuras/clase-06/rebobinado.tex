@@ -1,0 +1,41 @@
+\input{estilo}
+% Improved: the rewind in two moments, one below the other and with the same
+% columns. 1: the second AppendEntries arrives; at index 11 the logs
+% match (green) and S2's 4, the one that doesn't match, as a ghost. 2: S2
+% accepted it; the 5 takes the place of the 4 and the 6 is appended, both in green.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[x=28.8889bp, y=28bp, celda/.append style={minimum height=21bp}]
+  \foreach \i in {10,...,13} \node[etiq] at ({(\i-10)*0.9+0.45},3.0) {\i};
+  % 1: the packet arrives
+  \foreach \s/\y in {1/2, 2/1, 3/0}
+    \node[font=\small, anchor=east] at (-0.25,\y+0.375) {S\textsubscript{\s}};
+  \node[etiq, anchor=east] at (-0.85,0.375) {leader};
+  \tiracontorno[0.9]{a1}{(0,2)}{3}
+  \tiracontorno[0.9]{a2}{(0,1)}{3,3}
+  \draw[suave, dashed] (1.8,1) rectangle ++(0.9,0.75);
+  \node[font=\small, text=suave] at (2.25,1.375) {4};
+  \tiracontorno[0.9]{a3}{(0,0)}{3,3,5,6}
+  \foreach \s in {2,3} \draw[segundo, line width=1.3pt] (a\s-2.south west) rectangle (a\s-2.north east);
+  \draw[suave, dashed] (2.7,1) rectangle ++(0.9,0.75);
+  \draw[line width=1.3pt] ([shift={(-1.5bp,-1.5bp)}]a3-3.south west) rectangle ([shift={(1.5bp,1.5bp)}]a3-4.north east);
+  \draw[msg] (a3-4.east) to[out=0, in=0, looseness=1.6] (3.6,1.375);
+  \node[caja, align=left, anchor=west, inner sep=4pt] at (4.6,1.375) {%
+    \ttfamily\footnotesize \textbf{AppendEntries}\\[1pt]
+    \ttfamily\footnotesize entries = [5, 6]\\
+    \ttfamily\footnotesize prevLogIndex = 11\\
+    \ttfamily\footnotesize prevLogTerm = 3};
+  \node[paso] at (-2.3,1.375) {1};
+  % 2: S2 accepted it
+  \begin{scope}[shift={(0,-3.5)}]
+    \foreach \s/\y in {1/2, 2/1, 3/0}
+      \node[font=\small, anchor=east] at (-0.25,\y+0.375) {S\textsubscript{\s}};
+    \node[etiq, anchor=east] at (-0.85,0.375) {leader};
+    \tiracontorno[0.9]{b1}{(0,2)}{3}
+    \tiracontorno[0.9]{b2}{(0,1)}{3,3,\textcolor{segundo}{5},\textcolor{segundo}{6}}
+    \tiracontorno[0.9]{b3}{(0,0)}{3,3,5,6}
+    \draw[segundo, line width=1.3pt] (b2-3.south west) rectangle (b2-4.north east);
+    \draw[segundo, line width=1.3pt] (b2-4.south west) -- (b2-4.north west);
+    \node[paso] at (-2.3,1.375) {2};
+  \end{scope}
+\end{tikzpicture}\end{figura}
+\end{document}

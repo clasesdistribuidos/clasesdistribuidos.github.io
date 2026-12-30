@@ -1,0 +1,15 @@
+\input{estilo}
+% Improved: a single machine, with the HTTP server on top and the database
+% below, centered and the same width inside the box, and the client talking
+% to it over HTTP. Generic names (HTTP server, DB) instead of Apache and MySQL.
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[caja, minimum width=22mm, minimum height=9mm] (h) at (3.6,0) {HTTP server};
+  \node[bd, minimum width=22mm, minimum height=16mm, anchor=north] (b) at (3.6,-1.0) {DB};
+  \draw[msg] (h) -- (b);
+  \node[marco, fit=(h)(b), inner sep=5mm] (m) {};
+  \node[anchor=south] at (m.north) {one machine};
+  \pic at (0,-0.75) {persona};
+  \draw[msg] (0.45,0) -- node[etiq, above] {HTTP} (h.west);
+\end{tikzpicture}\end{figura}
+\end{document}

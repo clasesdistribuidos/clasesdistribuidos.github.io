@@ -1,0 +1,19 @@
+\input{estilo}
+% Improved: each server's log as a strip, with the index on top and the
+% term inside each cell; the slot S1 is missing, as a ghost.
+% The brace marks the ones that can be leader (the arrows on the whiteboard).
+\begin{document}
+\begin{figura}\begin{tikzpicture}[celda/.append style={minimum width=6mm, minimum height=6mm}]
+  \foreach \i in {1,2} \node[etiq, text=suave] at (\i*0.6-0.3,1.05) {\i};
+  \node[etiq, text=suave, anchor=east] at (-0.35,1.05) {index};
+  % a single cell: \tiracontorno doesn't work with one
+  \node[anchor=east] at (-0.35,0.3) {\var{S}\textsubscript{1}};
+  \node[celda, minimum width=0.6cm] at (0,0) {3};
+  \draw[dashed, draw=suave] (0.6,0) rectangle (1.2,0.6);
+  \node[anchor=east] at (-0.35,-0.6) {\var{S}\textsubscript{2}};
+  \tiracontorno[0.6]{r2}{(0,-0.9)}{3,3}
+  \node[anchor=east] at (-0.35,-1.5) {\var{S}\textsubscript{3}};
+  \tiracontorno[0.6]{r3}{(0,-1.8)}{3,3}
+  \draw[llave=6pt] (1.45,-0.3) -- (1.45,-1.8) node[midway, right=7pt] {can be leader};
+\end{tikzpicture}\end{figura}
+\end{document}

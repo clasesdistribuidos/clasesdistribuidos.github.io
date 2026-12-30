@@ -1,0 +1,17 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  % the same five nodes as in gossip-entre-pares, and the service in the
+  % center: everyone publishes and queries there
+  \node[caja, minimum width=24mm, minimum height=11mm, align=center, font=\small] (cs) at (0,0)
+    {configuration\\service};
+  \foreach \i/\ang in {1/90, 2/162, 3/234, 4/306, 5/18} {
+    \node[componente] (n\i) at (\ang:2.2) {};
+    \draw[<->] (n\i) -- (cs);
+  }
+  % what it can be
+  \draw[llave=5pt] (2.9,1.0) -- (2.9,-1.0);
+  \node[anchor=west, align=left, font=\small] at (3.15,0)
+    {ZooKeeper / Chubby\\[3pt] \textcolor{suave}{database}\\[3pt] \textcolor{suave}{host}};
+\end{tikzpicture}\end{figura}
+\end{document}

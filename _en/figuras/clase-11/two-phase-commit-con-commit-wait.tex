@@ -1,0 +1,54 @@
+\input{estilo}
+% It isn't on the whiteboard. A simplified version of two-phase-commit (section
+% 2), without the reads or the replicas, for section 6: where the start rule
+% and the commit wait fall inside the commit, according to the paper (§4.1.2
+% and §4.2.1). When the commit arrives, the coordinator takes TT.now().latest,
+% but s is picked only after hearing from all the participants: s ≥ that latest
+% and ≥ the prepare timestamps. Then it logs the commit in Paxos and, before
+% letting it be applied, waits until TT.after(s); that wait overlaps with Paxos.
+% The numbers are those of commit-wait: [9, 12] when the commit arrives,
+% s = 12, and the wait ends when TrueTime gives [13, 18].
+\begin{document}
+\begin{figura}\begin{tikzpicture}[y=1.35cm]
+  \def\C{0} \def\Pa{5.2} \def\Pb{10.0}
+  \node at (\C,0.35) {\var{C}};
+  \node at (\Pa,0.35) {\var{P}\textsubscript{1} = TC};
+  \node at (\Pb,0.35) {\var{P}\textsubscript{2}};
+  \foreach \x in {\C,\Pa,\Pb} \draw[vida] (\x,0) -- (\x,-6.0);
+  \tikzset{lock/.style={etiq, text=acento, anchor=west}, nota/.style={etiq, align=left, anchor=west},
+    izq/.style={etiq, text=segundo, align=right, anchor=east}}
+  % the client sends the commit, with the writes, to each participant
+  \draw[msg] (\C,-0.4) -- node[etiq, above, sloped, pos=0.75] {commit + writes} (\Pb,-0.8);
+  \draw[msg] (\C,-0.4) -- node[etiq, below, sloped] {commit + writes} (\Pa,-0.75);
+  \node[lock] at (\Pb+0.1,-0.8) {write lock};
+  \node[lock] at (\Pa+0.1,-1.05) {write lock};
+  % the start rule: when the commit arrives, that moment's latest is a bound for s
+  \node[evento=segundo] at (\Pa,-0.75) {};
+  \node[izq] at (\Pa-0.3,-1.35) {start rule: \texttt{TT.now()} = [9, 12]\\\var{s} has to be ≥ 12};
+  % the participant prepares
+  \node[evento] at (\Pb,-1.3) {};
+  \node[nota] at (\Pb+0.1,-1.45) {prepare: picks its prepare\\timestamp and logs it in Paxos};
+  \draw[respuesta] (\Pb,-1.95) -- node[etiq, above, sloped] {prepared, with its TS} (\Pa,-2.4);
+  % with everyone prepared, the coordinator picks s and logs the commit
+  \node[evento=segundo] at (\Pa,-2.4) {};
+  \node[izq] at (\Pa-0.7,-2.4) {picks \var{s} = \elegido{12}:\\≥ 12 and ≥ the prepare TSs};
+  \node[evento] at (\Pa,-3.0) {};
+  \node[nota] at (\Pa+0.1,-3.0) {logs the commit in Paxos};
+  % the commit wait, from when there's an s until TT.after(s)
+  \draw[intervalo, draw=segundo, line width=1.4pt] (\Pa-0.15,-2.4) -- (\Pa-0.15,-4.1);
+  \node[etiq, text=segundo, rotate=90, anchor=south] at (\Pa-0.25,-3.35) {commit wait};
+  \node[evento=segundo] at (\Pa,-4.1) {};
+  \node[izq] at (\Pa-0.7,-4.0) {\texttt{TT.now()} = [13, 18]: \texttt{TT.after(12)}\\12 is already in the past};
+  % only then, the commit to everyone and the reply to the client
+  \begin{scope}[every node/.style={etiq, text=segundo}]
+    \draw[msg, segundo] (\Pa,-4.4) -- node[below, sloped] {commit @ 12} (\C,-4.8);
+    \draw[msg, segundo] (\Pa,-4.4) -- node[above, sloped] {commit @ 12} (\Pb,-4.8);
+  \end{scope}
+  \node[nota] at (\C+0.1,-5.15) {reply to the client};
+  \node[evento] at (\Pb,-5.0) {};
+  \node[nota] at (\Pb+0.1,-5.0) {logs the commit in Paxos};
+  \node[evento] at (\Pa,-5.5) {}; \node[evento] at (\Pb,-5.5) {};
+  \node[nota] at (\Pa+0.1,-5.5) {applies @ 12 and releases locks};
+  \node[nota] at (\Pb+0.1,-5.5) {applies @ 12 and releases locks};
+\end{tikzpicture}\end{figura}
+\end{document}

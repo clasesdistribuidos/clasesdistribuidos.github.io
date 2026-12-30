@@ -1,0 +1,12 @@
+\input{estilo}
+% Improved: the pentagon of the section, with S1, the leader, crashed: gray and dashed, as in Lecture 5; the entry
+% was left only on S1 and on S2, so it was not committed.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[caido/.style={lider, draw=suave, fill=suave!25, double=suave!25, line width=0.6pt, dash pattern=on 3pt off 2.2pt}]
+  \foreach \i/\a/\f/\r in {1/162/caido/above, 2/234/nodo/below, 3/306/nodo/below,
+      4/18/nodo/right, 5/90/nodo/above}
+    \node[\f, label={[etiq]\r:S\textsubscript{\i}}] (s\i) at (\a:2) {};
+  \fill[suave] (s1) circle (2.2pt);
+  \entrada{s2}
+\end{tikzpicture}\end{figura}
+\end{document}

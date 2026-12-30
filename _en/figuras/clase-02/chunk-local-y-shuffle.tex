@@ -1,0 +1,20 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}[pieza/.style={caja, minimum width=24mm, minimum height=9mm}]
+  % two identical nodes: worker, chunk server and the local disk
+  \foreach \n/\x in {1/0, 2/5.2} {
+    \draw[marco] (\x,0) rectangle (\x+3.2,-6.2);
+    \node[above=1pt] at (\x+1.6,0) {node \n};
+    \node[pieza] (w\n) at (\x+1.6,-0.9) {worker};
+    \node[pieza] (cs\n) at (\x+1.6,-2.7) {chunk server};
+    \pic[scale=1.7] at (\x+1.6,-5.85) {base};
+  }
+  % in node 1, the local chunk comes in as the worker's input
+  \node[archivo, minimum width=6.5mm, minimum height=8mm] (ch) at (1.15,-4.8) {};
+  \node[anchor=west, font=\small] at (ch.east) {64 MB};
+  \draw[->] (ch.north) -- (cs1.south -| ch.north);
+  \draw[->] (cs1) -- node[etiq, right] {input} (w1);
+  % the shuffle goes from worker to worker, without going through GFS
+  \draw[->] (w1) -- node[above, etiq] {shuffle} (w2);
+\end{tikzpicture}\end{figura}
+\end{document}

@@ -1,0 +1,24 @@
+\input{estilo}
+% Improved: the order each machine ended up with goes in a two-cell strip,
+% like the log; o1 in ink and o2 in green, on the arrows and in the cells,
+% without repeating the label on each arrow.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[cli/.style={caja, minimum width=9mm, minimum height=8mm},
+    celda/.append style={minimum height=6.5mm}]
+  \newcommand\opn[1]{\var{o}\textsubscript{#1}}
+  \foreach \x/\i in {0/1, 3.6/2} {
+    \pic at (\x,2.6) {base};
+    \node[font=\small] at (\x,3.1) {\var{S}\textsubscript{\i}};
+  }
+  \tiracontorno[0.6]{a}{(-0.6,3.95)}{\opn{1}, \textcolor{segundo}{\opn{2}}}
+  \tiracontorno[0.6]{b}{(3.0,3.95)}{\textcolor{segundo}{\opn{2}}, \opn{1}}
+  \node[cli] (c1) at (0,0) {\var{C}\textsubscript{1}};
+  \node[cli] (c2) at (3.6,0) {\var{C}\textsubscript{2}};
+  \node[font=\small, below=3pt] at (c1.south) {sends \opn{1}};
+  \node[font=\small, below=3pt, text=segundo] at (c2.south) {sends \opn{2}};
+  \draw[msg] (c1.north) -- (0,2.45);
+  \draw[msg, draw=segundo] (c2.north) -- (3.6,2.45);
+  \draw[msg, draw=segundo] (c2.north west) -- (0.35,2.45);
+  \draw[msg] (c1.north east) -- (3.25,2.45);
+\end{tikzpicture}\end{figura}
+\end{document}

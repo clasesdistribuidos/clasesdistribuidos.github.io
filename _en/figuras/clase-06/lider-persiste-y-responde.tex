@@ -1,0 +1,19 @@
+\input{estilo}
+% Improved: the order of the operations, numbered. Each node with its disk
+% below: the leader saves the entry (2) before sending it, and the follower
+% saves it (4) before replying ok (5).
+\begin{document}
+\begin{figura}\begin{tikzpicture}
+  \node[lider] (l) at (0,0) {};
+  \node[nodo] (f) at (3.6,0) {};
+  \entrada{l}
+  \node[caja, minimum width=9mm, minimum height=8mm] (c) at (-2.6,0) {\var{C}\textsubscript{1}};
+  \foreach \n/\x in {l/0, f/3.6} \pic[scale=0.55] at (\x,-2.25) {base};
+  \draw[msg] (c) -- node[paso, above=2pt] {1} (l);
+  \draw[msg, shorten <=0.5mm] (l) -- node[paso, left=2pt] {2} (0,-1.55);
+  \draw[msg, shorten <=0.5mm] (f) -- node[paso, right=2pt] {4} (3.6,-1.55);
+  \idayvuelta{l}{f}{AE}{ok}
+  \node[paso] at (1.25,0.45) {3};
+  \node[paso] at (1.25,-0.45) {5};
+\end{tikzpicture}\end{figura}
+\end{document}

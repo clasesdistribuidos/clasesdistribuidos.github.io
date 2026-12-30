@@ -1,0 +1,27 @@
+\input{estilo}
+% Improved, schematic: a data item goes into the mapping and out comes the
+% machine where it lives; the mapping can be a table (a grid someone
+% maintains, as in GFS) or a function (which is computed, as in consistent
+% hashing), symmetric under the mapping.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[maq/.style={caja, minimum width=7mm, minimum height=6mm}]
+  \node[caja, minimum width=14mm] (d) at (0,0) {data item};
+  \node[caja, minimum width=16mm, minimum height=9mm] (m) at (3.0,0) {mapping};
+  \draw[msg] (d) -- (m);
+  % the physical location: one of several machines
+  \foreach \i/\y in {1/0.8, 2/0, 3/-0.8} \node[maq] (q\i) at (6.0,\y) {};
+  \node[maq, fill=segundo!25, draw=segundo] at (6.0,0) {};
+  \node[etiq, align=center, right=4pt] at (q2.east) {physical\\location};
+  \draw[msg, draw=segundo] (m) -- (q2);
+  % the two ways
+  % the grid, with each line drawn only once so they all weigh the same
+  \draw[fill=white] (1.5,-2.55) rectangle (2.5,-1.65);
+  \draw (2.0,-2.55) -- (2.0,-1.65) (1.5,-1.95) -- (2.5,-1.95) (1.5,-2.25) -- (2.5,-2.25);
+  \coordinate (tb) at (2.0,-1.6);
+  \node[etiq, anchor=base] (tl) at (2.0,-2.95) {table};
+  \node[caja, minimum width=10mm, minimum height=9mm] (f) at (4.0,-2.1) {\var{f}};
+  \node[etiq, anchor=base] (fl) at (4.0,-2.95) {function};
+  \draw[respuesta] (m.south) -- (tb);
+  \draw[respuesta] (m.south) -- (f.north);
+\end{tikzpicture}\end{figura}
+\end{document}
