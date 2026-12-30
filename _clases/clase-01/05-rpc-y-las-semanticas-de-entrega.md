@@ -56,70 +56,42 @@ En los ochenta se enfatizaba mucho que el engaño fuera total, igual que en el c
 Así termina viéndose el código, sobre el mismo ejemplo del depósito, ahora escrito con stubs.
 
 ```python
-import json
-import socket
-
-DEPOSITO = ("deposito", 9000)
-
-# el programa
 def faltantes(compra):
     return [producto for producto, cantidad in compra.items()
             if consultar_stock(producto) < cantidad]
 
 # el stub del cliente
 def consultar_stock(producto):
-    pedido = {"funcion": "consultar_stock", "args": [producto]}
-    s = socket.create_connection(DEPOSITO)
-    with s, s.makefile("rwb") as canal:
-        mensaje = json.dumps(pedido) + "\n"
-        canal.write(mensaje.encode())
-        canal.flush()
-        respuesta = json.loads(canal.readline())
-    if "error" in respuesta:
-        raise RuntimeError(respuesta["error"])
-    return respuesta["resultado"]
+    canal.enviar(json.dumps(["consultar_stock", producto]))
+    respuesta = json.loads(canal.recibir())
+    return respuesta["unidades"]
 ```
 
 {: .fs-2 .text-grey-dk-000 }
 Programa del local con stubs: `faltantes` llama a `consultar_stock` como a una función local, y el stub del cliente se ocupa de los mensajes.
 
 ```python
-import json
-import socket
-
-STOCK = {"teclado": 12, "monitor": 3, "parlante": 0}
-
 # la implementación
 def consultar_stock(producto):
     return STOCK.get(producto, 0)
 
 # el stub del servidor
-FUNCIONES = {"consultar_stock": consultar_stock}
-
-def ejecutar(pedido):
-    funcion = FUNCIONES.get(pedido["funcion"])
-    if funcion is None:
-        return {"error": "función desconocida"}
-    return {"resultado": funcion(*pedido["args"])}
-
-def servir():
-    puerta = socket.create_server(("", 9000))
+def servir_deposito():
     while True:
-        s, _ = puerta.accept()
-        with s, s.makefile("rwb") as canal:
-            for linea in canal:
-                respuesta = ejecutar(json.loads(linea))
-                mensaje = json.dumps(respuesta) + "\n"
-                canal.write(mensaje.encode())
-                canal.flush()
+        operacion, producto = json.loads(canal.recibir())
+        if operacion != "consultar_stock":
+            respuesta = {"error": "operación desconocida"}
+        else:
+            respuesta = {"unidades": consultar_stock(producto)}
+        canal.enviar(json.dumps(respuesta))
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Programa del depósito con stubs: la implementación de `consultar_stock` es una función común, y el stub del servidor recibe el pedido, busca la función por su nombre, la llama y manda el resultado.
+Programa del depósito con stubs: la implementación de `consultar_stock` es una función común, y el stub del servidor recibe el pedido, la llama y manda el resultado.
 
-Comparadas las dos versiones, lo que antes era una función que en el medio tenía que mandar, esperar y convertir ahora se ve como si fuera una llamada local. `faltantes` es una función común y corriente, que compara lo que le devuelve otra función con la cantidad que necesita. Todo lo que antes estaba a la vista —el `write`, el `readline`, la conversión— quedó encapsulado en el `consultar_stock` del cliente, que es el stub: tiene el nombre y los parámetros de la función remota, pero adentro no hay ningún inventario. Hasta el error que contesta el servidor sale de ahí convertido en una excepción, que es como falla una función local. El stub abre una conexión por llamada, para no complicar el ejemplo; uno de verdad la reutilizaría.
+Comparadas las dos versiones, lo que antes era una función que en el medio tenía que mandar, esperar y convertir ahora se ve como si fuera una llamada local. `faltantes` es una función común y corriente, que compara lo que le devuelve otra función con la cantidad que necesita. Todo lo que antes estaba a la vista —el enviar, el recibir, la conversión— quedó encapsulado en el `consultar_stock` del cliente, que es el stub: tiene el nombre y los parámetros de la función remota, pero adentro no hay ningún inventario.
 
-Del otro lado ocurre lo simétrico. El `consultar_stock` del servidor es la implementación real, y no se entera de que quien la llama está en otra máquina. De eso se ocupa el stub del servidor: `servir` recibe los pedidos y manda las respuestas, y `ejecutar` busca en una tabla la función que corresponde a ese nombre y la llama con los parámetros que venían en el mensaje. Nada de eso habla de productos ni de depósitos: para ofrecer otra función alcanza con escribirla y agregarla a la tabla.
+Del otro lado ocurre lo simétrico. El `consultar_stock` del servidor es la implementación real, y no se entera de que quien la llama está en otra máquina. De eso se ocupa `servir_deposito`, que es el stub del servidor: recibe el pedido, lo desarma, llama a la función y manda lo que devuelve.
 
 Alguien tiene que escribir esos stubs, y si hubiera que escribirlos a mano para cada función, buena parte de la ganancia se perdería. La clave, y lo que hace que RPC sea usable en la práctica, es que los stubs se generan automáticamente.
 
