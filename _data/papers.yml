@@ -517,7 +517,7 @@
       publicado: "NSDI, 2010"
       url: "https://www.usenix.org/legacy/event/nsdi10/tech/full_papers/adya.pdf"
       clases: [14]
-      nota: "NSDI 2010. De acá toma MillWheel los leases con sequencer, el epoch que rechaza al zombie."
+      nota: "NSDI 2010. MillWheel compara con este sistema sus leases con sequencer, el epoch que rechaza al zombie."
     - titulo: "The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing"
       autor: "Tyler Akidau et al."
       id: akidau-2015
