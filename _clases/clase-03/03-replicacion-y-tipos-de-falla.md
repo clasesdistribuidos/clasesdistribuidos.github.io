@@ -48,6 +48,6 @@ Todo esto es en oposición al otro tipo de problemas. Si hay bugs en las impleme
 
 Raft, cuando lleguemos a él, va a apoyarse fuertemente en que todas las máquinas implementen correctamente el algoritmo: si alguna se aparta del protocolo, o si está mal implementado, todas sus garantías dejan de funcionar. Y eso se va a experimentar al implementarlo, porque un bug propio cae en esta categoría y ahí Raft no nos va a proteger.
 
-La definición sencilla es la que vamos a usar de aquí en adelante: fail-stop es cuando no podemos comunicarnos con una máquina. No sabemos por qué, pero los mensajes no llegan. Lo que queda por ver es con qué mecanismos se consigue la replicación.
+La definición sencilla es la que vamos a usar de aquí en adelante: fail-stop es cuando no podemos comunicarnos con una máquina. No sabemos por qué, pero los mensajes no llegan. En la bibliografía el término es más estricto —la máquina se detiene en vez de responder mal y, además, las otras pueden detectar que se detuvo—, así que una partición de red queda afuera; nosotros la incluimos a propósito, porque desde el otro lado las dos cosas se ven igual. Lo que queda por ver es con qué mecanismos se consigue la replicación.
 
 ---

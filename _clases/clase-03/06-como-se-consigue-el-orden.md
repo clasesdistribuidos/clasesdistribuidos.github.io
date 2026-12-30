@@ -114,6 +114,6 @@ Ahora, si observamos el dibujo completo, aparece la lectura que es el punto de e
 
 Todos los nodos del dibujo son distintos tipos de máquina de estados replicada, todas recibiendo las operaciones en el mismo orden. El Postgres define unilateralmente ese orden, pero todas terminan teniendo la misma información: una vista diferente de lo mismo.
 
-Y con esto se comprende una frase del artículo de Kreps que de otro modo resulta extraña: que el log es el dual de la base de datos. Lo dice en el sentido de que con el log podemos reconstruir la base. Aunque "dual" no es del todo correcto, porque en sentido inverso no funciona: de la base no podemos obtener el log, ya que no contiene todas las operaciones.
+Y con esto se comprende una frase del artículo de Kreps que de otro modo resulta extraña: que el log es el dual de la base de datos. Lo dice en el sentido de que con el log podemos reconstruir la base. En sentido inverso también funciona, pero con una condición: de una foto de la base no podemos obtener el log, porque no contiene todas las operaciones; si en cambio se van registrando los cambios a medida que ocurren, sí, y es lo que hacen aquí Postgres, que los anota en su WAL, y Debezium, que los publica.
 
 ---
