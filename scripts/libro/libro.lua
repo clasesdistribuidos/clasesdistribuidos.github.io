@@ -43,7 +43,7 @@ end
 -- hay lugar y conviene que pase a la de al lado. Si el texto de una nota
 -- cambia y deja de coincidir, build.sh avisa.
 local AJUSTES = {
-  ["El Titanic tenía quince mamparos estancos"] = -2,                   -- clase 1
+  ["El Titanic tenía quince mamparos estancos"] = -5,                   -- clase 1
   ["El paper confirma esto y agrega dos precisiones"] = -10,          -- clase 2
   ["Es Philip A. Bernstein. El trabajo de referencia"] = -5,            -- clase 10
   ["La documentación oficial de zmq"] = { parrafos = 3 },               -- clase 13

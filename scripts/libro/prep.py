@@ -39,6 +39,8 @@ AR = re.compile(r"--ar:\s*([\d.]+)")
 IMG_SRC = re.compile(r"""<img src="\{\{\s*'(/assets/[^']+)'\s*\|\s*relative_url\s*\}\}\"""")
 FIGCAPTION = re.compile(r"<figcaption>(.*?)</figcaption>", re.S)
 SPAN = re.compile(r'<span class="figura-(label|ref)">.*?</span>', re.S)
+REF = re.compile(r'<span class="figura-ref">(.*?)</span>', re.S)
+LINK_HTML = re.compile(r'<a href="([^"]+)">(.*?)</a>', re.S)
 VIEWBOX = re.compile(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) [\d.]+"')
 ROOT = None  # la raíz del repo; la fija main()
 LIQUID_URL = re.compile(r"""\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}""")
@@ -51,10 +53,22 @@ def split_front_matter(text):
     return yaml.safe_load(m.group(1)) or {}, text[m.end():]
 
 
+def credito(caption):
+    """El crédito de una imagen ajena con licencia libre, para el pie. En el
+    libro la figura-ref no sale (dice de qué página de la pizarra vino el
+    dibujo), pero estas licencias exigen nombrar al autor y la licencia."""
+    ref = REF.search(caption)
+    if not ref or not re.search(r"creativecommons\.org|wikimedia\.org", ref.group(1)):
+        return ""
+    texto = LINK_HTML.sub(r"[\2](\1)", ref.group(1).strip())
+    texto = re.sub(r"</?em>", "*", texto)
+    return f". {texto[:1].upper()}{texto[1:]}"
+
+
 def figure_to_md(m):
     body = m.group(2)
     cap = FIGCAPTION.search(body)
-    caption = SPAN.sub("", cap.group(1)) if cap else ""
+    caption = SPAN.sub("", cap.group(1)).strip() + credito(cap.group(1)) if cap else ""
     caption = " ".join(html.unescape(caption).split())
     caption = caption[:1].upper() + caption[1:]
     tags = IMG_TAG.findall(body)

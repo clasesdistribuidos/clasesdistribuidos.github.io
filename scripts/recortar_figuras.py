@@ -102,7 +102,8 @@ FIGURAS_POR_CLASE = {
         # La pizarra pág. 7 (el diagrama de inundación de S. Halpern) no se recorta:
         # tiene copyright. En su lugar va titanic-plano-lateral.png, el plano de
         # 1911 en dominio público, bajado de Wikimedia Commons; no sale de acá.
-        ("aws-s3-comunicado",              ("pizarra", 9),  (50, 215, 1180, 555),    True),
+        # La pizarra pág. 9 (el comunicado de AWS por la caída de S3) tampoco se
+        # recorta: es texto ajeno. La página lo cuenta y lo linkea.
         # La pizarra pág. 8 quedó sin dibujo: el monigote está solo en las notas.
         ("transparencia-usuario",          ("notas", 3),    (420, 1550, 870, 1770),  False),
         ("nfs-arquitectura",               ("pizarra", 10), (150, 90, 1210, 690),    True),
@@ -132,7 +133,8 @@ FIGURAS_POR_CLASE = {
         ("recursos-no-compartidos",     ("pizarra", 1),  (380, 150, 1241, 400),   True),
         ("maquina-de-estados-orden",    ("pizarra", 1),  (330, 555, 1000, 880),   True),
         ("capas-y-middleware",          ("pizarra", 2),  (285, 40, 950, 300),     True),
-        ("tweet-jeff-dean",             ("pizarra", 3),  (60, 100, 1180, 440),    True),
+        # La pizarra pág. 3 (la captura de un tweet de Jeff Dean) no se recorta: es
+        # texto ajeno. La página lo cuenta y lo linkea.
         # La pizarra pág. 6 dibuja el flujo pero no llegó a escribir los
         # resultados (a,2) (b,2) (c,1); las notas sí los tienen.
         ("flujo-map-reduce",            ("notas", 3),    (225, 820, 1265, 1450),  False),
@@ -595,8 +597,9 @@ FIGURAS_POR_CLASE = {
 # versionadas en `assets/` y este script no las toca; van acá para que no queden
 # como archivos sueltos sin explicación al leer la tabla.
 #
-# `dean-y-ghemawat.jpg` de la clase 2 es la foto que publicó ACM al darles el
-# premio ACM-Infosys (https://x.com/TheOfficialACM/status/714464706195378176).
+# `jeff-dean.jpg` de la clase 2 es una foto CC BY-SA 4.0 de Wikimedia Commons
+# (https://commons.wikimedia.org/wiki/File:Jeff_Dean_in_2025_x.jpg), sin
+# recortar. Reemplazó a la de Dean y Ghemawat que publicó ACM.
 #
 # `arbol-de-znodes.png` de la clase 7 es la figura 1 del paper de ZooKeeper
 # (https://www.usenix.org/legacy/event/atc10/tech/full_papers/Hunt.pdf), a la
