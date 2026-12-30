@@ -37,7 +37,7 @@ Y no es un caso rebuscado, porque las claves están repartidas por todos lados. 
 Durante muchísimo tiempo DynamoDB no tuvo nada de esto: quien quería una escritura así, sencillamente no la hacía. Existía un repositorio semioficial de Amazon que explicaba cómo armar transacciones sobre DynamoDB con las técnicas que venimos viendo. Hoy está deprecado: lo archivaron en 2024. Vale la pena revisarlo de todos modos, porque explica cómo implementarlas manualmente y es un buen sistema distribuido para estudiar. Pero eventualmente las hicieron oficiales, dentro de DynamoDB, y ese es el paper de hoy.
 
 {: .nota }
-> El repositorio es *awslabs/dynamodb-transactions*, una biblioteca Java que resolvía las transacciones del lado del cliente; se archivó el 6 de septiembre de 2024 y su README remite a las APIs transaccionales nativas, disponibles desde noviembre de 2018. El paper es *Distributed Transactions at Scale in Amazon DynamoDB*, de Idziorek, Keyes, Lazier, Perianayagam, Ramanathan, Sorenson III, Terry y Vig (USENIX ATC 2023); de ahí salen los listings y las figuras que la clase recorre en pantalla.
+> El repositorio es *awslabs/dynamodb-transactions*, una biblioteca Java que resolvía las transacciones del lado del cliente; se archivó el 6 de septiembre de 2024 y su README remite a las APIs transaccionales nativas, disponibles desde noviembre de 2018. El paper es {% include cita.html id="idziorek-2023" %}; de ahí salen los listings y las figuras que la clase recorre en pantalla.
 
 ## API transaccional y two-phase commit en DynamoDB
 
@@ -82,7 +82,7 @@ DynamoDBclient.transactWriteItems(twiReq);
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Listing 1 de [*Distributed Transactions at Scale in Amazon DynamoDB*](https://www.usenix.org/system/files/atc23-idziorek.pdf): una compra que en una sola llamada a `TransactWriteItems` verifica que el cliente exista, marca el libro como vendido y crea la orden.
+Listing 1 de {% include cita.html id="idziorek-2023" corta=true %}: una compra que en una sola llamada a `TransactWriteItems` verifica que el cliente exista, marca el libro como vendido y crea la orden.
 
 ¿Cómo se resuelve? Con dos técnicas: un two-phase commit con algunas particularidades, y optimistic locking. Antes del two-phase commit conviene mirar la figura de arquitectura del paper. El authentication system y el metadata system ya los conocemos. Lo que hicieron fue agregar un componente nuevo: el transaction coordinator.
 
@@ -145,7 +145,7 @@ TransactWriteItem(TransactWriteItems input):
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Listing 2 de [*Distributed Transactions at Scale in Amazon DynamoDB*](https://www.usenix.org/system/files/atc23-idziorek.pdf): el protocolo de `TransactWriteItem` en el transaction coordinator.
+Listing 2 de {% include cita.html id="idziorek-2023" corta=true %}: el protocolo de `TransactWriteItem` en el transaction coordinator.
 
 Lo primero que salta a la vista es una máquina de estados: `PREPARING`, `COMMITTING`, `CANCELLING`. El coordinador, para esa transacción, va pasando por distintos estados. Arranca en `PREPARING`, y con un for les envía el prepare a todos; después espera las respuestas.
 

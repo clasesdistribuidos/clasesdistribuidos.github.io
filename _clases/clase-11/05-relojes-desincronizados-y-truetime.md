@@ -129,6 +129,6 @@ Esos 4 milisegundos son la moneda con la que vamos a pagar todo lo que viene des
 Lo del reloj atómico no es esencial para nuestra clase, pero es interesante: está para que la fuente de verdad no vaya estirando su intervalo, sino que se mantenga pequeño y confiable. Todo el drift lo tenemos localmente, y pidiendo cada 30 segundos nos vamos actualizando. Es un detalle técnico curioso; el paper le dedica una porción grande, que a nosotros no nos importa tanto.
 
 {: .nota }
-> Los números de este pasaje —la tasa aplicada de 200 microsegundos por segundo, el intervalo de consulta de 30 segundos y el diente de sierra de 1 a 7 milisegundos— están en la sección 3 del paper, donde también se cuenta que cada máquina corre un daemon que consulta a varios time masters, de su data center y de otros, y que antes de sincronizar el reloj local descarta a los que no coinciden con el resto con una variante del algoritmo de Marzullo (Marzullo y Owicki, "Maintaining the time in a distributed system", PODC 1983).
+> Los números de este pasaje —la tasa aplicada de 200 microsegundos por segundo, el intervalo de consulta de 30 segundos y el diente de sierra de 1 a 7 milisegundos— están en la sección 3 del paper, donde también se cuenta que cada máquina corre un daemon que consulta a varios time masters, de su data center y de otros, y que antes de sincronizar el reloj local descarta a los que no coinciden con el resto con una variante del algoritmo de Marzullo ({% include cita.html id="marzullo-1983" corta=true %}).
 
 ---

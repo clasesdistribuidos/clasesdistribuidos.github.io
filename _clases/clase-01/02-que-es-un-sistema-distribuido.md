@@ -94,7 +94,7 @@ De hecho, el *cluster computing* en este sentido —tomar muchas máquinas comun
 Al final de la materia vamos a ver que en Google publicaron una monografía que se llama *The Datacenter as a Computer*, donde consideran que el data center entero funciona como una especie de computadora gigante. De ahí surgió el orquestador para ejecutar cosas dentro de ese data center, que Google llamó Borg y del que años después salió Kubernetes: no es Borg liberado, sino un proyecto nuevo, de código abierto, que retoma sus ideas.
 
 {: .nota }
-> *The Datacenter as a Computer: An Introduction to the Design of Warehouse-Scale Machines*, de Luiz André Barroso y Urs Hölzle (2009). Borg es de alrededor de 2003-2004 y sigue siendo interno de Google; Kubernetes se liberó en 2014.
+> {% include cita.html id="barroso-2009" %}. Borg es de alrededor de 2003-2004 y sigue siendo interno de Google; Kubernetes se liberó en 2014.
 
 ## Modularidad forzada: aislamiento de fallas y de equipos
 
@@ -166,7 +166,7 @@ Había dos formas en que esto podía tolerar los fallos. Una era fallar directam
 Hay un paper, escrito por Jim Waldo y sus colegas en los laboratorios de Sun, que dice básicamente por qué no se puede exagerar con la transparencia al nivel del NFS —de hecho, el ejemplo del NFS sale de ese paper—. El fondo del argumento es que hay limitaciones físicas que la red impone, y que no se dejan esconder del todo detrás de una interfaz. Estos enlaces tienen cuatro características indeseables que no podemos ignorar, y son exactamente las cuatro que el paper enumera.
 
 {: .nota }
-> *A Note on Distributed Computing*, de Jim Waldo, Geoff Wyant, Ann Wollrath y Sam Kendall, Sun Microsystems Laboratories, informe técnico SMLI TR-94-29, noviembre de 1994. Las cuatro que enumera son latencia, acceso a memoria, concurrencia y fallas parciales.
+> {% include cita.html id="waldo-1994" %}. Las cuatro que enumera son latencia, acceso a memoria, concurrencia y fallas parciales.
 
 La primera es la latencia. En general las redes son más lentas que escribir directamente en el disco, pero lo que más importa no es tanto que sean lentas sino que tienen mucha varianza. Los links dentro de un data center son muy rápidos, solo que no son tan constantes como escribir en un disco. Depende de si un router se rompió, de si pasó algo raro, o de si el host al que nos queremos conectar está cerca o lejos —y en general ni siquiera sabemos dónde está físicamente— y tiene que dar muchos saltos. Y por eso, para un diseñador, es mucho más difícil asumir garantías sobre cuál es un timeout apropiado. Si ponemos un timeout de 10 milisegundos estamos muy justos: muchas veces la red va a tardar más por una cuestión perfectamente normal, y vamos a recibir un error que no corresponde a ninguna falla. Cuán justos estamos se ve poniendo números. La luz viaja por una fibra óptica a unos doscientos mil kilómetros por segundo, y de Buenos Aires a Virginia hay unos ocho mil kilómetros; el ida y vuelta, entonces, no puede bajar de ochenta milisegundos, y eso suponiendo que el cable va derecho y que ningún equipo intermedio se toma un instante para pensar. Con un timeout de diez milisegundos, ninguna llamada a otro continente llegaría jamás a tiempo: estaríamos declarando caído un servidor que funciona perfectamente, por pedirle algo que la física no permite. Si en cambio lo ponemos demasiado largo, el precio es el opuesto: cuando algo efectivamente falle, muchas aplicaciones se van a volver lentas.
 

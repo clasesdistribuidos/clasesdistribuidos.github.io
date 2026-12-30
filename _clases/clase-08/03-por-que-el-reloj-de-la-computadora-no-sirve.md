@@ -20,7 +20,7 @@ nav_order: 3
 El que se puso a pensar este problema fue Leslie Lamport, en un paper que no era el obligatorio de esta clase pero que bien podría haberlo sido. Vale muchísimo la pena leerlo: es el paper más famoso de sistemas distribuidos, y hay quien dice que es el que inició la disciplina. Lo escribió en el 78; un paper fundacional en el sentido fuerte de la palabra.
 
 {: .nota }
-> La referencia completa es Leslie Lamport, *Time, Clocks, and the Ordering of Events in a Distributed System*, Communications of the ACM, vol. 21, n.º 7, julio de 1978, pp. 558-565.
+> La referencia completa es {% include cita.html id="lamport-1978" %}.
 
 Lo que hizo ahí —y conviene decir que se puso a pensar antes que decir que descubrió, porque el mérito está sobre todo en haber formulado el problema— fue lo siguiente: si queremos ordenar las operaciones de un sistema distribuido usando el timestamp, el reloj de la computadora, funciona todo mal.
 

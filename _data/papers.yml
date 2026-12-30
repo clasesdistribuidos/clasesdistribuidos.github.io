@@ -1,4 +1,5 @@
-# Bibliografía de la materia. Alimenta papers.md.
+# Bibliografía de la materia. Alimenta papers.md y el capítulo de bibliografía
+# con que cierra el libro en PDF (scripts/libro/prep.py).
 #
 # Los ejes de lectura siguen el calendario de la cátedra
 # (https://fiubata050.github.io/calendario/): lo que no figura ahí no va.
@@ -11,8 +12,15 @@
 #
 # `url` es opcional: si no hay un enlace estable, va solo el título.
 #
+# `organizacion: true` dice que `autor` no es una persona. El libro ordena la
+# bibliografía por apellido, y a estos los deja como están.
+#
 # `publicado` es dónde y cuándo salió. Lo usa el libro en PDF, en el recuadro de
 # lecturas de cada clase (ver lecturas.yml); papers.md no lo muestra.
+#
+# `id` y `corta` son para citar el trabajo desde una página, con
+# _includes/cita.html: `id` es apellido y año, y `corta`, la cita abreviada.
+# Los lleva solo lo que se cita así, y ahí también hace falta `publicado`.
 
 - eje: Fundamentos y método
   items:
@@ -24,24 +32,32 @@
       nota: "El método de las tres pasadas. Conviene leerlo antes que cualquier otro."
     - titulo: "Principles of Computer System Design: An Introduction"
       autor: "Jerome H. Saltzer y M. Frans Kaashoek"
-      publicado: "2009"
+      id: saltzer-2009
+      corta: "Saltzer y Kaashoek, 2009"
+      publicado: "Morgan Kaufmann, 2009"
       url: "https://ocw.mit.edu/courses/res-6-004-principles-of-computer-system-design-an-introduction-spring-2009/"
       clases: [1]
       tipo: libro
       nota: "Caps. 2.1, 4.1 y 4.2. De acá sale el marco de las tres abstracciones —memoria, intérpretes, enlaces— y la organización cliente-servicio."
     - titulo: "Linearizability: A Correctness Condition for Concurrent Objects"
       autor: "Maurice Herlihy y Jeannette Wing"
+      id: herlihy-1990
+      corta: "Herlihy y Wing, TOPLAS 1990"
       publicado: "ACM TOPLAS, 1990"
       url: "https://pdos.csail.mit.edu/6.824/papers/p463-herlihy.pdf"
       clases: [7]
     - titulo: "Time, Clocks, and the Ordering of Events in a Distributed System"
       autor: "Leslie Lamport"
+      id: lamport-1978
+      corta: "Lamport, CACM 1978"
       publicado: "Communications of the ACM, 1978"
       url: "https://lamport.azurewebsites.net/pubs/time-clocks.pdf"
       clases: [8]
     - titulo: "Designing Data-Intensive Applications"
       autor: "Martin Kleppmann"
-      publicado: "2017"
+      id: kleppmann-2017
+      corta: "Kleppmann, 2017"
+      publicado: "O'Reilly, 2017"
       url: "https://dataintensive.net/"
       clases: [3, 13, 14]
       tipo: libro
@@ -58,6 +74,8 @@
   items:
     - titulo: "MapReduce: Simplified Data Processing on Large Clusters"
       autor: "Jeffrey Dean y Sanjay Ghemawat"
+      id: dean-2004
+      corta: "Dean y Ghemawat, OSDI 2004"
       publicado: "OSDI, 2004"
       url: "https://static.googleusercontent.com/media/research.google.com/es//archive/mapreduce-osdi04.pdf"
       clases: [2]
@@ -87,32 +105,43 @@
       clases: [7]
     - titulo: "Dynamo: Amazon's Highly Available Key-value Store"
       autor: "Giuseppe DeCandia et al."
+      id: decandia-2007
+      corta: "DeCandia et al., SOSP 2007"
       publicado: "SOSP, 2007"
       url: "https://www.amazon.science/publications/dynamo-amazons-highly-available-key-value-store"
       clases: [8, 9]
       nota: "SOSP 2007. Recibió el ACM SIGOPS Hall of Fame Award en 2017."
     - titulo: "Amazon DynamoDB: A Scalable, Predictably Performant, and Fully Managed NoSQL Database Service"
       autor: "Mostafa Elhemali et al."
+      id: elhemali-2022
+      corta: "Elhemali et al., USENIX ATC 2022"
       publicado: "USENIX ATC, 2022"
       url: "https://www.usenix.org/system/files/atc22-elhemali.pdf"
       clases: [9]
     - titulo: "Amazon DynamoDB Under the Hood: How We Built a Hyper-Scale Database"
       autor: "AWS re:Invent 2018 (DAT321)"
+      organizacion: true
       url: "https://www.youtube.com/watch?v=yvBR71D0nAQ"
       clases: [9]
       tipo: video
     - titulo: "Distributed Transactions at Scale in Amazon DynamoDB"
       autor: "Joseph Idziorek et al."
+      id: idziorek-2023
+      corta: "Idziorek et al., USENIX ATC 2023"
       publicado: "USENIX ATC, 2023"
       url: "https://www.usenix.org/system/files/atc23-idziorek.pdf"
       clases: [10]
     - titulo: "Spanner: Google's Globally-Distributed Database"
       autor: "James C. Corbett et al."
+      id: corbett-2012
+      corta: "Corbett et al., OSDI 2012"
       publicado: "OSDI, 2012"
       url: "http://nil.csail.mit.edu/6.5840/2025/papers/spanner.pdf"
       clases: [11]
     - titulo: "Scaling Memcache at Facebook"
       autor: "Rajesh Nishtala et al."
+      id: nishtala-2013
+      corta: "Nishtala et al., NSDI 2013"
       publicado: "NSDI, 2013"
       url: "https://pdos.csail.mit.edu/6.824/papers/memcache-fb.pdf"
       clases: [12]
@@ -121,21 +150,29 @@
   items:
     - titulo: "The Log: What every software engineer should know about real-time data's unifying abstraction"
       autor: "Jay Kreps"
+      id: kreps-2013
+      corta: "Kreps, 2013"
       publicado: "LinkedIn Engineering, 2013"
       url: "https://www.linkedin.com/blog/engineering/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying"
       clases: [3]
     - titulo: "Kafka: a Distributed Messaging System for Log Processing"
       autor: "Jay Kreps, Neha Narkhede y Jun Rao"
+      id: kreps-2011
+      corta: "Kreps et al., NetDB 2011"
       publicado: "NetDB, 2011"
       url: "https://www.microsoft.com/en-us/research/wp-content/uploads/2017/09/Kafka.pdf"
       clases: [13]
     - titulo: "Intra-cluster Replication in Apache Kafka"
       autor: "Apache Software Foundation"
+      publicado: "2013"
+      organizacion: true
       url: "https://www.youtube.com/watch?v=XcvHmqmh16g"
       clases: [13]
       tipo: video
     - titulo: "MillWheel: Fault-Tolerant Stream Processing at Internet Scale"
       autor: "Tyler Akidau et al."
+      id: akidau-2013
+      corta: "Akidau et al., VLDB 2013"
       publicado: "VLDB, 2013"
       url: "https://research.google/pubs/millwheel-fault-tolerant-stream-processing-at-internet-scale/"
       clases: [14]
@@ -149,128 +186,205 @@
   items:
     - titulo: "A Note on Distributed Computing"
       autor: "Jim Waldo, Geoff Wyant, Ann Wollrath y Sam Kendall"
+      id: waldo-1994
+      corta: "Waldo et al., 1994"
+      publicado: "Sun Microsystems Laboratories, 1994"
       url: "https://doi.org/10.1007/3-540-62852-5_6"
       clases: [1, 2]
       nota: "Sun Microsystems Laboratories, SMLI TR-94-29, 1994. Las cuatro características de la red que no se pueden esconder."
     - titulo: "Remote Procedure Call"
       autor: "Bruce Jay Nelson"
+      id: nelson-1981
+      corta: "Nelson, 1981"
+      publicado: "Carnegie Mellon, 1981"
       url: "https://bitsavers.org/pdf/xerox/parc/techReports/CSL-81-9_Remote_Procedure_Call.pdf"
       clases: [1]
       tipo: tesis
       nota: "Carnegie Mellon, 1981; publicada también como Xerox PARC CSL-81-9. La primera taxonomía de semánticas de llamada."
     - titulo: "Performing Remote Operations Efficiently on a Local Computer Network"
       autor: "Alfred Z. Spector"
+      id: spector-1982
+      corta: "Spector, CACM 1982"
+      publicado: "Communications of the ACM, 1982"
       url: "https://doi.org/10.1145/358468.358478"
       clases: [1]
     - titulo: "Implementing Remote Procedure Calls"
       autor: "Andrew D. Birrell y Bruce Jay Nelson"
+      id: birrell-1984
+      corta: "Birrell y Nelson, TOCS 1984"
+      publicado: "ACM TOCS, 1984"
       url: "https://doi.org/10.1145/2080.357392"
       clases: [1]
     - titulo: "The Datacenter as a Computer"
       autor: "Luiz André Barroso y Urs Hölzle"
+      id: barroso-2009
+      corta: "Barroso y Hölzle, 2009"
+      publicado: "Synthesis Lectures on Computer Architecture, 2009"
       url: "https://doi.org/10.1007/978-3-031-01722-3"
       clases: [1]
       tipo: libro
     - titulo: "The Part-Time Parliament"
       autor: "Leslie Lamport"
+      id: lamport-1998
+      corta: "Lamport, TOCS 1998"
+      publicado: "ACM TOCS, 1998"
       url: "https://doi.org/10.1145/279227.279229"
       clases: [2]
       nota: "Paxos. Circuló como reporte técnico en 1989 y se publicó en 1998."
     - titulo: "Paxos Made Live: An Engineering Perspective"
       autor: "Tushar Chandra, Robert Griesemer y Joshua Redstone"
+      id: chandra-2007
+      corta: "Chandra et al., PODC 2007"
+      publicado: "PODC, 2007"
       url: "https://doi.org/10.1145/1281100.1281103"
       clases: [2]
     - titulo: "Viewstamped Replication: A New Primary Copy Method to Support Highly-Available Distributed Systems"
       autor: "Brian M. Oki y Barbara Liskov"
+      id: oki-1988
+      corta: "Oki y Liskov, PODC 1988"
+      publicado: "PODC, 1988"
       url: "https://doi.org/10.1145/62546.62549"
       clases: [2, 5]
     - titulo: "Timestamps in Message-Passing Systems That Preserve the Partial Ordering"
       autor: "Colin J. Fidge"
+      id: fidge-1988
+      corta: "Fidge, 1988"
+      publicado: "Australian Computer Science Conference, 1988"
       url: "https://web.archive.org/web/20120217185703/http://sky.scitech.qut.edu.au/~fidgec/Publications/fidge88a.pdf"
       clases: [2]
       nota: "1988. Relojes vectoriales, en paralelo con Mattern."
     - titulo: "Virtual Time and Global States of Distributed Systems"
       autor: "Friedemann Mattern"
+      id: mattern-1989
+      corta: "Mattern, 1989"
+      publicado: "Parallel and Distributed Algorithms, North-Holland, 1989"
       url: "https://www.vs.inf.ethz.ch/publ/papers/VirtTimeGlobStates.pdf"
       clases: [2]
     - titulo: "Specifying Systems"
       autor: "Leslie Lamport"
+      id: lamport-2002
+      corta: "Lamport, 2002"
+      publicado: "Addison-Wesley, 2002"
       url: "https://lamport.azurewebsites.net/tla/book.html"
       clases: [2]
       tipo: libro
       nota: "TLA+. Disponible gratis."
     - titulo: "Bigtable: A Distributed Storage System for Structured Data"
       autor: "Fay Chang et al."
+      publicado: "OSDI, 2006"
       url: "https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/"
       clases: [2, 4, 9]
     - titulo: "Weighted Voting for Replicated Data"
       autor: "David K. Gifford"
+      id: gifford-1979
+      corta: "Gifford, SOSP 1979"
+      publicado: "SOSP, 1979"
       url: "https://doi.org/10.1145/800215.806583"
       clases: [5, 9]
       nota: "El origen de los quórums: R + W > N."
     - titulo: "Session Guarantees for Weakly Consistent Replicated Data"
       autor: "Douglas B. Terry et al."
+      id: terry-1994
+      corta: "Terry et al., PDIS 1994"
+      publicado: "PDIS, 1994"
       url: "https://doi.org/10.1109/PDIS.1994.331722"
       clases: [7]
       nota: "Bayou. De acá salen read your writes y monotonic reads."
     - titulo: "The Chubby Lock Service for Loosely-Coupled Distributed Systems"
       autor: "Mike Burrows"
+      publicado: "OSDI, 2006"
       url: "https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/"
       clases: [7, 9]
     - titulo: "CAP Twelve Years Later: How the \"Rules\" Have Changed"
       autor: "Eric Brewer"
+      id: brewer-2012
+      corta: "Brewer, IEEE Computer 2012"
+      publicado: "IEEE Computer, 2012"
       url: "https://doi.org/10.1109/MC.2012.37"
       clases: [8]
     - titulo: "MapReduce: A Major Step Backwards"
       autor: "David DeWitt y Michael Stonebraker"
+      id: dewitt-2008
+      corta: "DeWitt y Stonebraker, 2008"
+      publicado: "The Database Column, 2008"
       url: "https://homes.cs.washington.edu/~billhowe/mapreduce_a_major_step_backwards.html"
       clases: [8]
       nota: "The Database Column, enero de 2008. El blog original ya no existe; el link es una copia."
     - titulo: "Managing Update Conflicts in Bayou, a Weakly Connected Replicated Storage System"
       autor: "Douglas B. Terry et al."
+      id: terry-1995
+      corta: "Terry et al., SOSP 1995"
+      publicado: "SOSP, 1995"
       url: "https://doi.org/10.1145/224056.224070"
       clases: [9]
       nota: "Donde se acuña el término consistencia eventual."
     - titulo: "Epidemic Algorithms for Replicated Database Maintenance"
       autor: "Alan Demers et al."
+      id: demers-1987
+      corta: "Demers et al., PODC 1987"
+      publicado: "PODC, 1987"
       url: "https://doi.org/10.1145/41840.41841"
       clases: [9]
       nota: "Gossip: la convergencia en orden logarítmico."
     - titulo: "The Notions of Consistency and Predicate Locks in a Database System"
       autor: "K. P. Eswaran, J. N. Gray, R. A. Lorie e I. L. Traiger"
+      id: eswaran-1976
+      corta: "Eswaran et al., CACM 1976"
+      publicado: "Communications of the ACM, 1976"
       url: "https://doi.org/10.1145/360363.360369"
       clases: [10, 11]
       nota: "Two-phase locking."
     - titulo: "Transaction Processing: Concepts and Techniques"
       autor: "Jim Gray y Andreas Reuter"
+      id: gray-1992
+      corta: "Gray y Reuter, 1992"
+      publicado: "Morgan Kaufmann, 1992"
       url: "https://shop.elsevier.com/books/transaction-processing/gray/978-1-55860-190-1"
       clases: [10]
       tipo: libro
     - titulo: "A Majority Consensus Approach to Concurrency Control for Multiple Copy Databases"
       autor: "Robert H. Thomas"
+      id: thomas-1979
+      corta: "Thomas, TODS 1979"
+      publicado: "ACM TODS, 1979"
       url: "https://doi.org/10.1145/320071.320076"
       clases: [10]
       nota: "La Thomas write rule."
     - titulo: "Concurrency Control in Distributed Database Systems"
       autor: "Philip A. Bernstein y Nathan Goodman"
+      id: bernstein-1981
+      corta: "Bernstein y Goodman, 1981"
+      publicado: "ACM Computing Surveys, 1981"
       url: "https://doi.org/10.1145/356842.356846"
       clases: [10]
     - titulo: "Timestamp-Based Algorithms for Concurrency Control in Distributed Database Systems"
       autor: "Philip A. Bernstein y Nathan Goodman"
+      id: bernstein-1980
+      corta: "Bernstein y Goodman, VLDB 1980"
+      publicado: "VLDB, 1980"
       clases: [10]
       nota: "VLDB, 1980. Es la versión que cita el paper de DynamoDB para el timestamp ordering."
     - titulo: "Implementing Atomic Actions on Decentralized Data"
       autor: "David P. Reed"
+      id: reed-1983
+      corta: "Reed, TOCS 1983"
+      publicado: "ACM TOCS, 1983"
       url: "https://doi.org/10.1145/357353.357355"
       clases: [10]
       nota: "ACM TOCS, 1983. Junto con Bernstein y Goodman, el origen del timestamp ordering; el paper de DynamoDB cita el resumen extendido de SOSP '79."
     - titulo: "Concurrency Control and Recovery in Database Systems"
       autor: "Philip A. Bernstein, Vassos Hadzilacos y Nathan Goodman"
+      id: bernstein-1987
+      corta: "Bernstein et al., 1987"
+      publicado: "Addison-Wesley, 1987"
       url: "https://www.microsoft.com/en-us/research/people/philbe/book/"
       clases: [10]
       tipo: libro
     - titulo: "Principles of Transaction Processing"
       autor: "Philip A. Bernstein y Eric Newcomer"
+      id: bernstein-2009
+      corta: "Bernstein y Newcomer, 2009"
+      publicado: "2.ª ed., Morgan Kaufmann, 2009"
       url: "https://shop.elsevier.com/books/principles-of-transaction-processing/bernstein/978-1-55860-623-4"
       clases: [10]
       tipo: libro
@@ -281,86 +395,134 @@
       tipo: video
     - titulo: "Designing Data-Intensive Applications (2.ª ed.)"
       autor: "Martin Kleppmann y Chris Riccomini"
+      id: kleppmann-2026
+      corta: "Kleppmann y Riccomini, 2026"
+      publicado: "O'Reilly, 2026"
       url: "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/"
       clases: [10]
       tipo: libro
       nota: "O'Reilly, 2026. Cap. 12, sobre dual writes. Las lecturas asignadas son de la primera edición."
     - titulo: "Spanner: Becoming a SQL System"
       autor: "David F. Bacon et al."
+      id: bacon-2017
+      corta: "Bacon et al., SIGMOD 2017"
+      publicado: "SIGMOD, 2017"
       url: "https://research.google/pubs/spanner-becoming-a-sql-system/"
       clases: [11]
       nota: "SIGMOD 2017. Cómo Spanner pasó al dialecto SQL común de Google."
     - titulo: "Maintaining the Time in a Distributed System"
       autor: "Keith Marzullo y Susan Owicki"
+      id: marzullo-1983
+      corta: "Marzullo y Owicki, PODC 1983"
+      publicado: "PODC, 1983"
       url: "https://doi.org/10.1145/800221.806730"
       clases: [11]
       nota: "PODC 1983. El algoritmo que TrueTime adapta para descartar los relojes que no coinciden con el resto."
     - titulo: "Performance Modeling and Design of Computer Systems"
       autor: "Mor Harchol-Balter"
+      id: harchol-balter-2013
+      corta: "Harchol-Balter, 2013"
+      publicado: "Cambridge University Press, 2013"
       url: "https://www.cs.cmu.edu/~harchol/PerformanceModeling/book.html"
       clases: [12]
       tipo: libro
       nota: "Cambridge University Press, 2013. El análisis operacional y el cuello de botella."
     - titulo: "Quantitative System Performance"
       autor: "Edward D. Lazowska, John Zahorjan, G. Scott Graham y Kenneth C. Sevcik"
+      id: lazowska-1984
+      corta: "Lazowska et al., 1984"
+      publicado: "Prentice-Hall, 1984"
       url: "https://homes.cs.washington.edu/~lazowska/qsp/"
       clases: [12]
       tipo: libro
       nota: "1984. Disponible gratis."
     - titulo: "Usability Engineering"
       autor: "Jakob Nielsen"
+      id: nielsen-1993
+      corta: "Nielsen, 1993"
+      publicado: "1993"
       url: "https://www.nngroup.com/books/usability-engineering/"
       clases: [12]
       tipo: libro
       nota: "1993. Los umbrales de tiempo de respuesta que percibe una persona."
     - titulo: "The Economic Value of Rapid Response Time"
       autor: "Walter J. Doherty y Ahrvind J. Thadani"
+      id: doherty-1982
+      corta: "Doherty y Thadani, IBM 1982"
+      publicado: "IBM, 1982"
       url: "https://jlelliotton.blogspot.com/p/the-economic-value-of-rapid-response.html"
       clases: [12]
       nota: "IBM, 1982. El umbral de Doherty. El link es una copia."
     - titulo: "The Many Faces of Publish/Subscribe"
       autor: "Patrick Th. Eugster, Pascal A. Felber, Rachid Guerraoui y Anne-Marie Kermarrec"
+      id: eugster-2003
+      corta: "Eugster et al., 2003"
+      publicado: "ACM Computing Surveys, 2003"
       url: "https://doi.org/10.1145/857076.857078"
       clases: [13]
       nota: "ACM Computing Surveys, 2003. Los tres desacoples."
     - titulo: "Software Engineering: Report on a Conference sponsored by the NATO Science Committee"
       autor: "Peter Naur y Brian Randell (eds.)"
+      id: naur-1968
+      corta: "Naur y Randell, 1968"
+      publicado: "Garmisch, 1968"
       url: "http://homepages.cs.ncl.ac.uk/brian.randell/NATO/nato1968.PDF"
       clases: [13]
       nota: "Garmisch, 1968. Donde aparece la palabra middleware."
     - titulo: "Just Use Postgres!"
       autor: "Denis Magda"
+      id: magda-2025
+      corta: "Magda, 2025"
+      publicado: "Manning, 2025"
       url: "https://www.manning.com/books/just-use-postgres"
       clases: [13]
       tipo: libro
       nota: "Manning, 2025. Cap. 11, Postgres como cola de mensajes."
     - titulo: "Exploiting Punctuation Semantics in Continuous Data Streams"
       autor: "Peter A. Tucker, David Maier, Tim Sheard y Leonidas Fegaras"
+      id: tucker-2003
+      corta: "Tucker et al., TKDE 2003"
+      publicado: "IEEE TKDE, 2003"
       url: "https://doi.org/10.1109/TKDE.2003.1198390"
       clases: [14]
       nota: "Las punctuations, una de las ideas de las que sale el low watermark de MillWheel."
     - titulo: "A Heartbeat Mechanism and its Application in Gigascope"
       autor: "Theodore Johnson, S. Muthukrishnan, Vladislav Shkapenyuk y Oliver Spatscheck"
+      id: johnson-2005
+      corta: "Johnson et al., VLDB 2005"
+      publicado: "VLDB, 2005"
       url: "https://www.vldb.org/conf/2005/papers/p1079-johnson.pdf"
       clases: [14]
       nota: "VLDB 2005. Los heartbeats, la otra idea emparentada con el low watermark."
     - titulo: "Out-of-Order Processing: A New Architecture for High-Performance Stream Systems"
       autor: "Jin Li, Kristin Tufte, Vladislav Shkapenyuk, Vassilis Papadimos, Theodore Johnson y David Maier"
+      id: li-2008
+      corta: "Li et al., VLDB 2008"
+      publicado: "VLDB, 2008"
       url: "https://doi.org/10.14778/1453856.1453890"
       clases: [14]
       nota: "De acá vienen el low watermark y la idea de calcularlo en un agregador global."
     - titulo: "Centrifuge: Integrated Lease Management and Partitioning for Cloud Services"
       autor: "Atul Adya, John Dunagan y Alec Wolman"
+      id: adya-2010
+      corta: "Adya et al., NSDI 2010"
+      publicado: "NSDI, 2010"
       url: "https://www.usenix.org/legacy/event/nsdi10/tech/full_papers/adya.pdf"
       clases: [14]
       nota: "NSDI 2010. De acá toma MillWheel los leases con sequencer, el epoch que rechaza al zombie."
     - titulo: "The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing"
       autor: "Tyler Akidau et al."
+      id: akidau-2015
+      corta: "Akidau et al., VLDB 2015"
+      publicado: "VLDB, 2015"
       url: "https://doi.org/10.14778/2824032.2824076"
       clases: [14]
       nota: "El modelo de programación que vino después de MillWheel y terminó en Apache Beam; de acá salen los watermarks perfectos y heurísticos."
     - titulo: "Watermarks in Stream Processing Systems: Semantics and Comparative Analysis of Apache Flink and Google Cloud Dataflow"
       autor: "Tyler Akidau et al."
-      url: "https://doi.org/10.14778/3476311.3476389"
+      id: akidau-2021
+      corta: "Akidau et al., PVLDB 2021"
+      publicado: "PVLDB 14(12), 2021"
+      url: "https://vldb.org/pvldb/vol14/p3135-begoli.pdf"
       clases: [14]
       nota: "PVLDB 2021. El watermark in-band de Flink contra el agregador central de Dataflow."

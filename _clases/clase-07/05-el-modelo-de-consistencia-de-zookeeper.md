@@ -31,7 +31,7 @@ Lo importante es que acepta la escritura si el valor era igual a determinado val
 
 Pasemos al segundo requerimiento, más sencillo y quizás más interesante: *FIFO client order*, otra denominación poco transparente del paper. Conviene pensarlo como dos propiedades, planteadas desde la perspectiva del cliente. Si no queda claro ahora, al ver la implementación probablemente se aclare.
 
-Se denominan *read your writes* y *monotonic reads*. En el paper de ZooKeeper esto no se menciona, pero conviene saber que esos dos términos, y dos más, provienen de un paper anterior, de una base de datos denominada Bayou: un paper de 1994, de Terry y varios coautores.
+Se denominan *read your writes* y *monotonic reads*. En el paper de ZooKeeper esto no se menciona, pero conviene saber que esos dos términos, y dos más, provienen de un paper anterior, de una base de datos denominada Bayou: un paper de 1994, de Terry y varios coautores ({% include cita.html id="terry-1994" corta=true %}).
 
 *Read your writes* establece que si escribimos algo y después leemos, necesariamente debemos leer lo que escribimos. A menos que otro cliente haya escrito ese mismo valor en el intervalo, y en ese caso vamos a leer algo diferente, pero con la garantía de que se escribió después del nuestro. Dicho a la inversa: si escribimos `x = 1` y después leemos, nunca puede ocurrir que obtengamos un valor anterior. En un sistema simplemente de consistencia eventual eso era posible: de hecho, la clase comenzó con ese ejemplo. ZooKeeper plantea: no es linealizable, pero tampoco carece por completo de garantías. Siempre vamos a poder leer lo que escribimos.
 
