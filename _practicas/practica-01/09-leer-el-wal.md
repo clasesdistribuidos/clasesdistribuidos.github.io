@@ -26,8 +26,8 @@ Un `INSERT` en `items` produce una secuencia de eventos. Primero un `begin`, con
 inicio de la transacción. Después un `relation`, que describe el esquema de la tabla y que el lector
 ignora. Después el `insert`, con **todas las columnas de la fila y sus valores**: aunque nuestro
 `INSERT` no incluía el id, el evento lo trae, porque cuando el cambio llega al WAL todo lo que decidió
-la base (secuencias, valores por defecto, columnas calculadas) ya está escrito en disco. Por último un
-`commit`, con otro LSN. Cada transacción ocupa varias posiciones del WAL, no una sola.
+la base (secuencias, valores por defecto) ya está escrito en disco. Por último un `commit`, con otro
+LSN. Cada transacción ocupa varias posiciones del WAL, no una sola.
 
 Para ver el ACK en acción, dejamos abierta en A esta consulta sobre los slots:
 

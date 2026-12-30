@@ -58,8 +58,8 @@ El standby tiene un costo que conviene mirar. Si no recibe consultas —y como s
 en muchos esquemas no recibe ninguna— estamos pagando doble disco, doble CPU y doble memoria por algo
 que no usamos, que solo espera. Es lo que pasaba con RDS Multi-AZ de Amazon en su versión clásica:
 costaba exactamente el doble y no daba el doble de capacidad, porque el standby no atendía consultas;
-replicaba a nivel de almacenamiento y solo entraba en juego en el failover. Es la misma idea que el
-*shadow master* de Google File System: una réplica que está ahí sin mejorar el rendimiento, para cuando
+replicaba a nivel de almacenamiento y solo entraba en juego en el failover. Es la misma idea que las
+copias del log del coordinador en Google File System: están ahí sin mejorar el rendimiento, para cuando
 haga falta. La alternativa es usar las réplicas para leer, que es el tema de la próxima sección.
 
 También podemos mezclar. Una réplica sincrónica para los datos transaccionales, donde hay que sostener
