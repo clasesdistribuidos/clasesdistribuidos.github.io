@@ -27,7 +27,7 @@ Todo este campo, cuando todavía no se llamaba sistemas distribuidos, surge de p
 
 La figura central de esa era es Leslie Lamport, y lo más fácil es presentarlo por algo más familiar que sus aportes a los sistemas distribuidos: inventó LaTeX, la herramienta con la que los científicos escriben sus papers. También inventó TLA+, un lenguaje para especificar sistemas, sobre el que escribió {% include cita.html id="lamport-2002" sin_autor=true %}, que está disponible gratuitamente en internet; es, en el fondo, un mecanismo para comprobar que un sistema distribuido es funcionalmente correcto. Estuvo cerca de entrar en el programa y quedó fuera porque nos llevaba demasiado lejos.
 
-<figure class="figura figura-con-imagen">
+<figure class="figura figura-con-imagen figura-retrato">
   <img src="{{ '/assets/clase-02/leslie-lamport.jpg' | relative_url }}" alt="Leslie Lamport">
   <figcaption>
     <span class="figura-label">Figura</span>
