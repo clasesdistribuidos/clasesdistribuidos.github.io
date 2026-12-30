@@ -40,52 +40,70 @@ El cliente quiere calcular cuánto tarda la ejecución de una función. La secue
   </figcaption>
 </figure>
 
-Implementarlo en abstracto no lleva mucho: alcanza con un pseudocódigo que después podría escribirse en cualquier lenguaje.
+Para ver cómo se escribe todo esto cambiemos de servicio, por uno en el que la asimetría sea más evidente. Una cadena de locales tiene un solo depósito, y el inventario vive en un servidor del depósito: cuántas unidades quedan de cada producto lo sabe él y nadie más. Antes de confirmar una compra, el programa del local necesita averiguar qué productos no alcanzan, y no tiene otra forma de hacerlo que preguntar. En Python, y directamente sobre los sockets, el cliente queda así.
 
-```text
- 1  procedure MEASURE (func)
- 2      SEND_MESSAGE (NameForTimeService,
-                      {"Get time", CONVERT2EXTERNAL(SECONDS)})
- 3      response ← RECEIVE_MESSAGE (NameForClient)
- 4      start ← CONVERT2INTERNAL (response)
- 5      func ()                          // invoke the function
- 6      SEND_MESSAGE (NameForTimeService,
-                      {"Get time", CONVERT2EXTERNAL(SECONDS)})
- 7      response ← RECEIVE_MESSAGE (NameForClient)
- 8      end ← CONVERT2INTERNAL (response)
- 9      return end - start
+```python
+import json
+import socket
+
+DEPOSITO = ("deposito", 9000)
+
+def faltantes(compra):
+    faltan = []
+    s = socket.create_connection(DEPOSITO)
+    with s, s.makefile("rwb") as canal:
+        for producto, cantidad in compra.items():
+            pedido = {"op": "consultar_stock",
+                      "producto": producto}
+            mensaje = json.dumps(pedido) + "\n"
+            canal.write(mensaje.encode())
+            canal.flush()
+            respuesta = json.loads(canal.readline())
+            if respuesta["unidades"] < cantidad:
+                faltan.append(producto)
+    return faltan
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Programa del cliente: mide cuánto tarda `func` pidiéndole la hora al servicio de tiempo antes y después de llamarla.
+Programa del local: por cada producto de la compra le pregunta al depósito cuántas unidades quedan, y devuelve los que no alcanzan.
 
-```text
-10  procedure TIME_SERVICE ()
-11      do forever
-12          request ← RECEIVE_MESSAGE (NameForTimeService)
-13          opcode ← GET_OPCODE (request)
-14          unit ← CONVERT2INTERNAL (GET_ARGUMENT (request))
-15          if opcode = "Get time" and
-                    (unit = SECONDS or unit = MINUTES) then
-16              time ← CONVERT_TO_UNITS (CLOCK, unit)
-17              response ← {"OK", CONVERT2EXTERNAL (time)}
-18          else
-19              response ← {"Bad request"}
-20          SEND_MESSAGE (NameForClient, response)
+```python
+import json
+import socket
+
+STOCK = {"teclado": 12, "monitor": 3, "parlante": 0}
+
+def servir_deposito():
+    puerta = socket.create_server(("", 9000))
+    while True:
+        s, _ = puerta.accept()
+        with s, s.makefile("rwb") as canal:
+            for linea in canal:
+                pedido = json.loads(linea)
+                if pedido["op"] != "consultar_stock":
+                    respuesta = {"error": "operación desconocida"}
+                else:
+                    unidades = STOCK.get(pedido["producto"], 0)
+                    respuesta = {"unidades": unidades}
+                mensaje = json.dumps(respuesta) + "\n"
+                canal.write(mensaje.encode())
+                canal.flush()
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Programa del servicio de tiempo: un bucle que recibe pedidos, valida la operación y la unidad, y contesta con la hora o con `"Bad request"`.
+Programa del depósito: un bucle que recibe pedidos, revisa que la operación exista y contesta con las unidades que quedan o con un error.
 
-Del lado del cliente, la línea 2 es la función del socket: `SEND_MESSAGE` es el `send`, y recibe dos cosas. La primera es el nombre del canal, que en la práctica sería un file descriptor. La segunda es el mensaje que lleva adentro el nombre de la función que queremos ejecutar del otro lado, `"Get time"`. Lo acompaña un parámetro, la unidad en la que pedimos el tiempo, y el servicio la valida: la línea 15 exige que la operación sea la que espera y que la unidad sea segundos o minutos, y si algo de eso falla contesta `"Bad request"`. El ejemplo usa además dos nombres de canal distintos, uno para cada sentido, un detalle que vamos a revisar más adelante.
+Del lado del cliente, `faltantes` abre la conexión y recorre la compra. El `canal` es el socket visto como un archivo, en el que se puede escribir y del que se puede leer, y por cada producto lo primero que hacemos es mandar un mensaje con `canal.write`. El `flush` que le sigue es para que salga en ese momento y no se quede esperando en un buffer. El mensaje lleva adentro el nombre de lo que queremos ejecutar del otro lado, `consultar_stock`, y lo acompaña un parámetro, el producto. Termina con un fin de línea porque TCP entrega un stream de bytes, sin marcas que digan dónde termina un mensaje y empieza el siguiente, así que esa marca la tenemos que poner nosotros: un mensaje por línea.
 
-Después de mandar hay que quedarse a la espera de la respuesta, y eso es la línea 3: `RECEIVE_MESSAGE`, que sería un `read` del socket. Y cuando llega todavía falta la línea 4: hacer una conversión. Esos bytes hay que transformarlos en un tiempo, en algo con lo que el programa pueda operar, que aquí significa poder restarlo. Vale la pena enfatizar las tres, porque se repiten siempre: 
+Después de mandar hay que quedarse a la espera de la respuesta, y eso es `canal.readline`, que no vuelve hasta que llega una línea entera. Y cuando llega todavía falta hacer una conversión, que es lo que hace `json.loads`: esos bytes hay que transformarlos en algo con lo que el programa pueda operar, que aquí significa poder comparar las unidades que quedan con las que pide la compra. Vale la pena enfatizar las tres, porque se repiten siempre: 
 1. Hubo que mandar un mensaje
 1. Hubo que quedarse esperando la respuesta
 1. Hubo que convertir lo que llegó.
 
-Toda esa secuencia hay que repetirla, entera, para la segunda medición. Las líneas 6, 7 y 8 son idénticas a las 2, 3 y 4, y lo único que cambia es dónde se guarda el resultado.
+Del lado del servidor está la contracara. `servir_deposito` es un bucle que no termina nunca: acepta a un cliente, lee sus pedidos de a uno, los convierte, y mira qué operación le están pidiendo antes de hacer nada, porque del otro lado de un socket puede llegar cualquier cosa. Si no la conoce contesta un error, y si la conoce busca el producto en su inventario y contesta las unidades que quedan.
 
-Esa función de conversión que aparece cuatro veces en un programa tan corto tiene nombre propio: en la jerga se lo suele llamar *marshalling*, y también serializar. Consiste en tomar un objeto de más alto nivel —un struct, un objeto, prácticamente cualquier estructura del lenguaje— y transformarlo en un stream de bytes. La razón es la que ya conocemos: por los sockets uno manda bytes, como si fuera un archivo. Del otro lado se recorre el camino inverso y se reconstruye algo que el programa pueda usar, que es lo que hacen las llamadas a `CONVERT2INTERNAL`.
+En este ejemplo la secuencia del cliente está escrita una sola vez porque hay una sola operación. Si el depósito ofreciera otra, reservar unidades, por ejemplo, habría que escribirla entera de nuevo: mandar, esperar y convertir, casi con las mismas líneas, y lo único que cambiaría es qué se manda y qué se hace con lo que vuelve.
+
+Esa conversión, que aparece en los dos programas y en los dos sentidos, tiene nombre propio: en la jerga se la suele llamar *marshalling*, y también serializar. Consiste en tomar un objeto de más alto nivel —un struct, un objeto, prácticamente cualquier estructura del lenguaje— y transformarlo en un stream de bytes, que es lo que hacen `json.dumps` y `encode`. La razón es la que ya conocemos: por los sockets uno manda bytes, como si fuera un archivo. Del otro lado se recorre el camino inverso y se reconstruye algo que el programa pueda usar, que es lo que hace `json.loads`.
 
 ---

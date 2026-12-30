@@ -17,9 +17,7 @@ nav_order: 5
 
 ## Remote procedure call
 
-El pseudocódigo del servidor de tiempo dejó un cabo suelto. En el programa del cliente el mensaje se manda a un canal y la respuesta se recibe de otro: `NameForTimeService` para la ida y `NameForClient` para la vuelta. A primera vista tendría que ser el mismo nombre, y la asimetría desconcierta. La explicación es que el ejemplo asume que el canal no es bidireccional, y por eso abre dos. En TCP, típicamente, los canales sí son bidireccionales, y el segundo nombre no haría falta. Es una particularidad del ejemplo y podemos dejarla de lado.
-
-Lo que no es una particularidad del ejemplo, y que en cambio resulta prácticamente inevitable, es la terna de operaciones que aparece cada vez. Decir "siempre" sería demasiado, pero muy frecuentemente los canales de comunicación se van a usar de una forma muy particular: mandamos un mensaje, recibimos un mensaje, y lo deserializamos para saber qué contenido tiene. Eso se repite infinitas veces, cada vez que queramos que un componente se comunique con otro.
+En el programa que le pregunta al depósito, los productos y las cantidades son cosa del ejemplo. Lo que no lo es, y que en cambio resulta prácticamente inevitable, es la terna de operaciones que aparece cada vez. Decir "siempre" sería demasiado, pero muy frecuentemente los canales de comunicación se van a usar de una forma muy particular: mandamos un mensaje, recibimos un mensaje, y lo deserializamos para saber qué contenido tiene. Eso se repite infinitas veces, cada vez que queramos que un componente se comunique con otro.
 
 ¿Y por qué vamos a estar haciendo eso una y otra vez? Porque esa secuencia se parece bastante a la forma que ya tenemos de llamar a un procedimiento. Cuando uno llama a un procedimiento, llama a una funcionalidad; esa funcionalidad hace algo y devuelve un valor. Son los parámetros que se le pasan, más el nombre del procedimiento, más la respuesta: exactamente las mismas tres piezas.
 
@@ -42,7 +40,7 @@ Este es uno de los tantos ejemplos de lo que se suele llamar el **middleware** e
 
 El truco de RPC fue poder generar esa parte de manera reutilizable, de modo de no tener que programar nosotros mismos esa secuencia de tres operaciones cada vez. Queremos que lo que veamos tenga la interfaz de un procedimiento común, aunque por debajo esté ocurriendo algo completamente distinto.
 
-La forma en que típicamente se hace esto, desde los ochenta hasta la actualidad, es mediante generación automática de código, en lo que se ha dado en llamar un **stub**. Un stub es una pieza que representa a la función, pero donde la función en realidad no está. Desde nuestro código de aplicación vamos a ver una función común, con todo el aspecto de una función común: en el ejemplo se llama `GET_TIME`. Pero cuando la llamemos, y siendo que la implementación real vive en el servidor remoto, no vamos a estar llamando a esa implementación sino al stub: una especie de proxy, un sustituto que está ahí en el medio. Lo que ese stub hace es el marshalling de los parámetros: toma los parámetros y el nombre de la función, y se los manda por el socket a otro stub que está del otro lado. Ese segundo stub los desarma, los extrae, y es él quien termina llamando a la implementación real. La función hace lo que tiene que hacer y devuelve algo; el stub del servidor captura ese resultado y se lo devuelve al que había llamado. Es, en definitiva, un truco: pareciera que la función está implementada de este lado, y en realidad está del otro.
+La forma en que típicamente se hace esto, desde los ochenta hasta la actualidad, es mediante generación automática de código, en lo que se ha dado en llamar un **stub**. Un stub es una pieza que representa a la función, pero donde la función en realidad no está. Desde nuestro código de aplicación vamos a ver una función común, con todo el aspecto de una función común: en el ejemplo del depósito se va a llamar `consultar_stock`. Pero cuando la llamemos, y siendo que la implementación real vive en el servidor remoto, no vamos a estar llamando a esa implementación sino al stub: una especie de proxy, un sustituto que está ahí en el medio. Lo que ese stub hace es el marshalling de los parámetros: toma los parámetros y el nombre de la función, y se los manda por el socket a otro stub que está del otro lado. Ese segundo stub los desarma, los extrae, y es él quien termina llamando a la implementación real. La función hace lo que tiene que hacer y devuelve algo; el stub del servidor captura ese resultado y se lo devuelve al que había llamado. Es, en definitiva, un truco: pareciera que la función está implementada de este lado, y en realidad está del otro. La figura muestra ese recorrido con el servidor de tiempo, donde la función es `get_time` y lo que vuelve es la hora, pero es el mismo para cualquier función.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-01/rpc-stubs.svg' | relative_url }}" alt="Cliente y servicio, cada uno con su aplicación y su stub">
@@ -53,46 +51,75 @@ La forma en que típicamente se hace esto, desde los ochenta hasta la actualidad
   </figcaption>
 </figure>
 
-En los ochenta se enfatizaba mucho que el engaño fuera total, igual que en el caso del NFS: quien llamaba a `GET_TIME` no sabía que la función vivía en otro lado. El modelo se sigue usando hoy, pero el cliente (y en particular el programador que desarrollo al cliente) sabe que está llamando a algo que vive en otro lugar. Más que una forma de esconder la distribución, es una forma de acceder a un servidor remoto sin tener que programar uno mismo el socket y el marshalling, que es la parte engorrosa, repetitiva y propensa a errores.
+En los ochenta se enfatizaba mucho que el engaño fuera total, igual que en el caso del NFS: quien llamaba a la función no sabía que vivía en otro lado. El modelo se sigue usando hoy, pero el cliente (y en particular el programador que desarrollo al cliente) sabe que está llamando a algo que vive en otro lugar. Más que una forma de esconder la distribución, es una forma de acceder a un servidor remoto sin tener que programar uno mismo el socket y el marshalling, que es la parte engorrosa, repetitiva y propensa a errores.
 
-Así termina viéndose el código, sobre el mismo ejemplo del servidor de tiempo, ahora escrito con stubs.
+Así termina viéndose el código, sobre el mismo ejemplo del depósito, ahora escrito con stubs.
 
-```text
- 1  procedure MEASURE (func)
- 2      start ← GET_TIME (SECONDS)
- 3      func ()                          // invoke the function
- 4      end ← GET_TIME (SECONDS)
- 5      return end - start
- 6
-    // the client stub for GET_TIME
- 7  procedure GET_TIME (unit)
- 8      SEND_MESSAGE (NameForTimeService, {"Get time", unit})
- 9      response ← RECEIVE_MESSAGE (NameForClient)
-10      return CONVERT2INTERNAL (response)
+```python
+import json
+import socket
+
+DEPOSITO = ("deposito", 9000)
+
+# el programa
+def faltantes(compra):
+    return [producto for producto, cantidad in compra.items()
+            if consultar_stock(producto) < cantidad]
+
+# el stub del cliente
+def consultar_stock(producto):
+    pedido = {"funcion": "consultar_stock", "args": [producto]}
+    s = socket.create_connection(DEPOSITO)
+    with s, s.makefile("rwb") as canal:
+        mensaje = json.dumps(pedido) + "\n"
+        canal.write(mensaje.encode())
+        canal.flush()
+        respuesta = json.loads(canal.readline())
+    if "error" in respuesta:
+        raise RuntimeError(respuesta["error"])
+    return respuesta["resultado"]
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Programa del cliente con stubs: `MEASURE` llama a `GET_TIME` como a una función local, y el stub del cliente se ocupa de los mensajes.
+Programa del local con stubs: `faltantes` llama a `consultar_stock` como a una función local, y el stub del cliente se ocupa de los mensajes.
 
-```text
-    // the service stub for GET_TIME
- 1  procedure TIME_SERVICE ()
- 2      do forever
- 3          request ← RECEIVE_MESSAGE (NameForTimeService)
- 4          opcode ← GET_OPCODE (request)
- 5          unit ← GET_ARGUMENT (request)
- 6          if opcode = "Get time" and
-                    (unit = SECONDS or unit = MINUTES) then
- 7              response ← {"ok", GET_TIME (unit)}
- 8          else
- 9              response ← {"Bad request"}
-10          SEND_MESSAGE (NameForClient, response)
+```python
+import json
+import socket
+
+STOCK = {"teclado": 12, "monitor": 3, "parlante": 0}
+
+# la implementación
+def consultar_stock(producto):
+    return STOCK.get(producto, 0)
+
+# el stub del servidor
+FUNCIONES = {"consultar_stock": consultar_stock}
+
+def ejecutar(pedido):
+    funcion = FUNCIONES.get(pedido["funcion"])
+    if funcion is None:
+        return {"error": "función desconocida"}
+    return {"resultado": funcion(*pedido["args"])}
+
+def servir():
+    puerta = socket.create_server(("", 9000))
+    while True:
+        s, _ = puerta.accept()
+        with s, s.makefile("rwb") as canal:
+            for linea in canal:
+                respuesta = ejecutar(json.loads(linea))
+                mensaje = json.dumps(respuesta) + "\n"
+                canal.write(mensaje.encode())
+                canal.flush()
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Programa del servicio con stubs: el stub del servicio recibe el pedido, lo valida y contesta con la hora o con `"Bad request"`.
+Programa del depósito con stubs: la implementación de `consultar_stock` es una función común, y el stub del servidor recibe el pedido, busca la función por su nombre, la llama y manda el resultado.
 
-Comparadas las dos versiones, lo que antes era una función que en el medio tenía que mandar, esperar y convertir ahora se ve como si fuera una llamada local. Las líneas 1 a 5 del programa cliente son una función común y corriente. Todo lo que antes estaba a la vista —el send, el receive, la conversión— quedó encapsulado en las líneas 7 a 10, que son el stub del cliente. Del otro lado ocurre lo simétrico: el programa del servicio es el stub del servicio.
+Comparadas las dos versiones, lo que antes era una función que en el medio tenía que mandar, esperar y convertir ahora se ve como si fuera una llamada local. `faltantes` es una función común y corriente, que compara lo que le devuelve otra función con la cantidad que necesita. Todo lo que antes estaba a la vista —el `write`, el `readline`, la conversión— quedó encapsulado en el `consultar_stock` del cliente, que es el stub: tiene el nombre y los parámetros de la función remota, pero adentro no hay ningún inventario. Hasta el error que contesta el servidor sale de ahí convertido en una excepción, que es como falla una función local. El stub abre una conexión por llamada, para no complicar el ejemplo; uno de verdad la reutilizaría.
+
+Del otro lado ocurre lo simétrico. El `consultar_stock` del servidor es la implementación real, y no se entera de que quien la llama está en otra máquina. De eso se ocupa el stub del servidor: `servir` recibe los pedidos y manda las respuestas, y `ejecutar` busca en una tabla la función que corresponde a ese nombre y la llama con los parámetros que venían en el mensaje. Nada de eso habla de productos ni de depósitos: para ofrecer otra función alcanza con escribirla y agregarla a la tabla.
 
 Alguien tiene que escribir esos stubs, y si hubiera que escribirlos a mano para cada función, buena parte de la ganancia se perdería. La clave, y lo que hace que RPC sea usable en la práctica, es que los stubs se generan automáticamente.
 
@@ -103,7 +130,7 @@ El ejemplo concreto va a ser la forma en que lo implementa Google en el lenguaje
 {: .nota }
 > El repositorio del proyecto mantiene el archivo `doc/g_stands_for.md` con la lista completa: en la versión 1.0 la G era por *gRPC*, en la 1.1 por *good*, en la 1.2 por *green*, en la 1.3 por *gentle*, y así sucesivamente.
 
-Tanto el programa del cliente como el del servidor tienen sus particularidades, pero lo más llamativo aparece antes que los dos. La especificación del protocolo no vive adentro del código: va en un archivo aparte, que en este ejemplo se llama `time.proto`. Ahí adentro se define un **servicio** —así se llama—, con el nombre que uno quiera, y dentro de ese servicio el nombre de cada función que se quiera poder ejecutar, junto con el tipo de lo que recibe y el tipo de lo que devuelve. En el servidor de tiempo, el pedido no lleva ningún parámetro, porque es simplemente un get; y la respuesta lleva justamente el tiempo. Ese archivo es lo que une todo con todo.
+Tanto el programa del cliente como el del servidor tienen sus particularidades, pero lo más llamativo aparece antes que los dos. La especificación del protocolo no vive adentro del código: va en un archivo aparte, que en este ejemplo, donde volvemos al servidor de tiempo, se llama `time.proto`. Ahí adentro se define un **servicio** —así se llama—, con el nombre que uno quiera, y dentro de ese servicio el nombre de cada función que se quiera poder ejecutar, junto con el tipo de lo que recibe y el tipo de lo que devuelve. En este caso el pedido no lleva ningún parámetro, porque es simplemente un get; y la respuesta lleva justamente el tiempo. Ese archivo es lo que une todo con todo.
 
 <figure class="figura figura-codigo">
   <figcaption>
