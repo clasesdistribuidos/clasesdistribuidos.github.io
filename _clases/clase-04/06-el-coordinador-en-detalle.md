@@ -21,7 +21,7 @@ Conviene abrir el coordinador y examinar qué guarda dentro, porque de aquí en 
 
 La primera decisión es sobre las estructuras de datos, y está tomada pensando en la velocidad: el coordinador tiene prácticamente todas sus estructuras en memoria, seguramente muchas hash tables. De ahí salen las respuestas que les da a los clientes. Y además tiene una parte persistente: un log, en el sentido de base de datos, al que de vez en cuando se le sacan snapshots.
 
-En ese log se guarda cada operación que le llega: cada archivo nuevo, cada chunk nuevo, cada cambio. Y no sirve únicamente para el propio coordinador: también para enviárselo a un backup, del que nos vamos a ocupar enseguida.
+En ese log se guarda cada operación que le llega: cada archivo nuevo, cada chunk nuevo, cada cambio. Y no sirve únicamente para el propio coordinador: también para copiarlo en otras máquinas, de las que nos vamos a ocupar enseguida.
 
 La idea de fondo es que, si el coordinador falla y tiene que reiniciarse, no toda la información que tenía en memoria le va a hacer falta: parte la puede reconstruir, otra parte necesariamente tiene que ser persistente. Distinguirlas es el ejercicio interesante, porque no es lo mismo perder algo que se puede volver a averiguar preguntando que perder algo que no está en ningún otro lado.
 

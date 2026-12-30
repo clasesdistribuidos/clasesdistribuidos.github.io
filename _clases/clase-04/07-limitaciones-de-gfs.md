@@ -10,18 +10,18 @@ El punto sensible es el coordinador, el mismo que ya nos había aparecido en Map
 
 Emplea dos técnicas para evitar ese desenlace. La primera ya la vimos: escribir en disco el log y los snapshots, para poder restaurar a partir de ellos.
 
-La segunda es que también implementa un esquema de primary-backup, igual que los replica groups de los chunks, pero con una diferencia importante: es fijo, no dinámico. No hay roles que se reconfiguren sobre la marcha según qué máquinas sigan en funcionamiento. Hay un coordinador y un coordinador backup, y son siempre esos dos. El backup tiene todas las estructuras que acabamos de recorrer y también el log; y lo que hace el principal es enviarle ese log por la red, para que del otro lado se aplique lo mismo.
+La segunda es que también implementa un esquema de primary-backup, igual que los replica groups de los chunks, pero con una diferencia importante: no hay nadie, dentro del sistema, que reconfigure los roles sobre la marcha. Hay un solo coordinador a cargo de todo, y varias máquinas que guardan una copia de su log y de sus snapshots. El coordinador les envía ese log por la red y no da por hecha ninguna operación hasta que está escrita en su disco y en el de todas ellas, para que se pueda levantar otro coordinador a partir de cualquiera de esas copias.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-04/coordinador-y-backup.svg' | relative_url }}" alt="El coordinador y su backup en standby">
+  <img src="{{ '/assets/clase-04/coordinador-y-backup.svg' | relative_url }}" alt="El coordinador y una réplica de su log, en standby">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el coordinador y su backup: dos máquinas iguales, cada una con su log, y el log del coordinador viajando por la red al del standby
+    el coordinador y una de las máquinas que replican su log: el log del coordinador viaja por la red al del standby
     <span class="figura-ref">pizarra pág. 8 / notas pág. 6</span>
   </figcaption>
 </figure>
 
-El backup, mientras tanto, no hace nada. Es lo que se suele llamar un standby: una máquina que consume recursos sin atender un solo pedido y que existe únicamente para el caso en que el principal falle. Cuando eso ocurre se la promueve a coordinador pleno y el sistema sigue adelante; después, cuando la máquina averiada se restablece, quizá sea esa la que pase a ser backup, y así van alternando. No tiene rol activo salvo en el failover. Es otra versión del primary-backup, pero rígida, sin la reconfiguración dinámica de los grupos de réplicas: la forma de mitigar el punto único de falla que en estos sistemas es siempre el coordinador.
+Esas copias, mientras tanto, no hacen otra cosa. Cumplen el papel de lo que se suele llamar un standby: algo que consume recursos sin atender un solo pedido y que existe únicamente para el caso en que el principal falle. Si lo que falló es el proceso, el coordinador se reinicia en segundos; si se rompió la máquina, un sistema de monitoreo que está por fuera del GFS levanta otro coordinador donde haga falta, con el log replicado, y los clientes lo encuentran porque lo buscan por un nombre de DNS que pasa a apuntar ahí. Aparte están los *shadow masters*, que van aplicando una copia del log y sí atienden pedidos, aunque solo de lectura, incluso con el coordinador caído. Van un poco atrasados, por lo general fracciones de segundo, así que pueden devolver metadata vieja a cambio de seguir disponibles. Con todo, es otra versión del primary-backup, pero rígida, sin la reconfiguración dinámica de los grupos de réplicas: la forma de mitigar el punto único de falla que en estos sistemas es siempre el coordinador.
 
 Con el log en disco y el standby, el coordinador queda razonablemente cubierto. Pero eso no vuelve confiable al conjunto: ¿es apenas la base, y por encima hay protocolos ya implementados que se ocupan del resto, o habría que rehacer todo manualmente cada vez que se quiera construir algo encima?
 
@@ -39,7 +39,7 @@ Y sin embargo —este es el contrapeso que no hay que perder de vista— es un b
 
 Podemos hacer entonces el inventario de lo que quedó mal, y conviene hacerlo en pasado, porque hasta donde se sabe este sistema ya no se usa: fue superado por Colossus, que resuelve en parte algunos de estos problemas.
 
-El primero ya lo tenemos: el coordinador centralizado. Si falla ese, falla todo, y la tolerancia a fallas del log y el standby es poca.
+El primero ya lo tenemos: el coordinador centralizado. Si falla ese, los shadow masters alcanzan a lo sumo para leer, y la tolerancia a fallas del log y el standby es poca.
 
 El segundo es más prosaico: se quedaban sin memoria. Como todas esas estructuras vivían en RAM, el coordinador resultaba poco escalable, y en esa época no había tanta memoria disponible; llegaba un punto en que no entraba una tabla más y el sistema dejaba de funcionar. En Colossus, aparentemente, el coordinador está shardeado: probablemente el file system entero esté particionado en regiones de archivos, cada una con su propio coordinador, de manera que también él escale horizontalmente.
 

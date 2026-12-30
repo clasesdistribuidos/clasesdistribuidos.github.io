@@ -25,7 +25,7 @@ Se cobra aquí el anticipo que dejamos al abrir las escrituras: las réplicas de
 
 ¿Qué se espera que pase cuando ocurre un error y quedamos inconsistentes? Que el cliente reintente. Pero el reintento tampoco es gratis.
 
-Lo que explica el paper es que el primary, si le manda la mutación a un secondary y falla, va a reintentar un par de veces —puede haber quedado fuera de servicio temporalmente y volver un instante después—, pero eventualmente desiste y le devuelve error al cliente. Ese es un error parcial: parte del trabajo quedó hecho y parte no, y tampoco está claro cuán explícito llega a ser el mensaje.
+Lo que explica el paper es que, si la mutación falla en alguna réplica, el primary no insiste: le devuelve el error al cliente, y es la biblioteca del cliente la que reintenta, primero unas pocas veces desde el envío de los datos —la réplica puede haber quedado fuera de servicio temporalmente y volver un instante después— y, si no alcanza, desde el principio de la escritura. Ese error que devuelve el primary es un error parcial: parte del trabajo quedó hecho y parte no, y tampoco está claro cuán explícito llega a ser el mensaje.
 
 El sistema tiene dos tipos de escritura, y el interesante es el segundo. Uno es el write común, del que casi no se habla en el paper: recibe el archivo, los datos y el offset donde hay que escribirlos. El otro es el append, el importante y el que usa muchísimo MapReduce: recibe el archivo y los datos, y nada más, porque agrega al final del archivo. Y este sí devuelve algo: el offset donde terminó de escribir.
 
@@ -33,7 +33,7 @@ La implementación es razonable. La diferencia importante entre el write común 
 
 Veámoslo con un ejemplo. Tenemos un archivo y sus tres réplicas en tres servidores: la del centro es el primary, las laterales los secondaries. Empecemos por el caso feliz. El cliente 1 hace `append(A)`, donde A es un registro de cualquier tipo: primero se aplica en el primary, y después el primary les indica a las otras dos réplicas que apliquen A, enviándoles también el offset. Una lo aplica y la otra también.
 
-Después el cliente 1, o el 2, o cualquier otro, hace un nuevo append de un registro diferente, B. Como siempre, entra por el primary, que se lo envía a un secondary y funciona, y al otro y no funciona. Hace retry, insiste, pero eventualmente falla por completo e informa al cliente que la operación no se completó. En este punto dos réplicas tienen B y la tercera no.
+Después el cliente 1, o el 2, o cualquier otro, hace un nuevo append de un registro diferente, B. Como siempre, entra por el primary, que se lo envía a un secondary y funciona, y al otro y no funciona. No insiste: le informa al cliente que la operación no se completó. En este punto dos réplicas tienen B y la tercera no.
 
 Y aquí es donde la situación se vuelve interesante, porque concurrentemente hay otro cliente que quiere escribir el registro C. Ese append también entra por el primary, que elige ubicarlo al final del archivo —a continuación de B— y les envía a las dos réplicas laterales la orden de escribir C en ese offset. La tercera, la que se había perdido B, escribe C exactamente en ese offset: C queda alineado con las otras dos copias y en el lugar donde debería haber estado B queda un hueco. A ese hueco se lo suele llamar padding: pueden ser ceros o cualquier otro carácter. Es un espacio vacío en el archivo, y esa región es la que el paper llama inconsistente: quiere decir precisamente esto, que las tres réplicas pueden tener información diferente.
 
