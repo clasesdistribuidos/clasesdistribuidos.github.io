@@ -40,39 +40,37 @@ El cliente quiere calcular cuánto tarda la ejecución de una función. La secue
   </figcaption>
 </figure>
 
-Para ver cómo se escribe todo esto cambiemos de servicio, por uno en el que la asimetría sea más evidente. Una cadena de locales tiene un solo depósito, y el inventario vive en un servidor del depósito: cuántas unidades quedan de cada producto lo sabe él y nadie más. Antes de confirmar una compra, el programa del local necesita averiguar qué productos no alcanzan, y no tiene otra forma de hacerlo que preguntar. En Python, y dando por abierta la conexión, que es el `canal`, los dos programas quedan así.
+Para ver cómo se escribe todo esto cambiemos de servicio, por uno en el que la asimetría sea más evidente. Una cadena de locales tiene un solo depósito, y el inventario vive en un servidor del depósito: cuántas unidades quedan de cada producto lo sabe él y nadie más. Antes de confirmar una compra, el programa del local necesita averiguar qué productos no alcanzan, y no tiene otra forma de hacerlo que preguntar. En pseudocódigo, y con la conexión ya abierta en `canal`, los dos programas quedan así.
 
-```python
-def faltantes(compra):
-    faltan = []
-    for producto, cantidad in compra.items():
-        canal.enviar(json.dumps(["consultar_stock", producto]))
-        respuesta = json.loads(canal.recibir())
-        if respuesta["unidades"] < cantidad:
-            faltan.append(producto)
-    return faltan
+```
+faltantes(compra):
+    for producto, cantidad in compra:
+        send(canal, marshal("consultar_stock", producto))
+        unidades = unmarshal(receive(canal))
+        if unidades < cantidad:
+            avisar que falta producto
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Programa del local: por cada producto de la compra le pregunta al depósito cuántas unidades quedan, y devuelve los que no alcanzan.
+Programa del local: por cada producto de la compra le pregunta al depósito cuántas unidades quedan, y avisa cuáles no alcanzan.
 
-```python
-def servir_deposito():
-    while True:
-        operacion, producto = json.loads(canal.recibir())
+```
+servir_deposito():
+    while true:
+        operacion, producto = unmarshal(receive(canal))
         if operacion != "consultar_stock":
-            respuesta = {"error": "operación desconocida"}
+            respuesta = "operación desconocida"
         else:
-            respuesta = {"unidades": STOCK.get(producto, 0)}
-        canal.enviar(json.dumps(respuesta))
+            respuesta = inventario[producto]
+        send(canal, marshal(respuesta))
 ```
 
 {: .fs-2 .text-grey-dk-000 }
 Programa del depósito: un bucle que recibe pedidos, revisa que la operación exista y contesta con las unidades que quedan o con un error.
 
-Del lado del cliente, `faltantes` recorre la compra, y por cada producto lo primero que hace es mandar un mensaje. El `canal` es el socket, y `canal.enviar` es el `write` que ya vimos en C. El mensaje lleva adentro el nombre de lo que queremos ejecutar del otro lado, `consultar_stock`, y lo acompaña un parámetro, el producto.
+Del lado del cliente, `faltantes` recorre la compra, y por cada producto lo primero que hace es mandar un mensaje. El `canal` es el socket, y `send` es el `write` que ya vimos en C. El mensaje lleva adentro el nombre de lo que queremos ejecutar del otro lado, `consultar_stock`, y lo acompaña un parámetro, el producto.
 
-Después de mandar hay que quedarse a la espera de la respuesta, y eso es `canal.recibir`, que sería el `read` del socket. Y cuando llega todavía falta hacer una conversión, que es lo que hace `json.loads`: esos bytes hay que transformarlos en algo con lo que el programa pueda operar, que aquí significa poder comparar las unidades que quedan con las que pide la compra. Vale la pena enfatizar las tres, porque se repiten siempre: 
+Después de mandar hay que quedarse a la espera de la respuesta, y eso es `receive`, que sería el `read` del socket. Y cuando llega todavía falta hacer una conversión, que es lo que hace `unmarshal`: esos bytes hay que transformarlos en algo con lo que el programa pueda operar, que aquí significa poder comparar las unidades que quedan con las que pide la compra. Vale la pena enfatizar las tres, porque se repiten siempre: 
 1. Hubo que mandar un mensaje
 1. Hubo que quedarse esperando la respuesta
 1. Hubo que convertir lo que llegó.
@@ -81,6 +79,6 @@ Del lado del servidor está la contracara. `servir_deposito` es un bucle que no 
 
 En este ejemplo la secuencia del cliente está escrita una sola vez porque hay una sola operación. Si el depósito ofreciera otra, reservar unidades, por ejemplo, habría que escribirla entera de nuevo: mandar, esperar y convertir, casi con las mismas líneas, y lo único que cambiaría es qué se manda y qué se hace con lo que vuelve.
 
-Esa conversión, que aparece en los dos programas y en los dos sentidos, tiene nombre propio: en la jerga se la suele llamar *marshalling*, y también serializar. Consiste en tomar un objeto de más alto nivel —un struct, un objeto, prácticamente cualquier estructura del lenguaje— y transformarlo en un stream de bytes, que es el trabajo de `json.dumps`. La razón es la que ya conocemos: por los sockets uno manda bytes, como si fuera un archivo. Del otro lado se recorre el camino inverso y se reconstruye algo que el programa pueda usar, que es lo que hace `json.loads`.
+Esa conversión, que aparece en los dos programas y en los dos sentidos, tiene nombre propio: en la jerga se la suele llamar *marshalling*, y también serializar. Consiste en tomar un objeto de más alto nivel —un struct, un objeto, prácticamente cualquier estructura del lenguaje— y transformarlo en un stream de bytes, que es el trabajo de `marshal`. La razón es la que ya conocemos: por los sockets uno manda bytes, como si fuera un archivo. Del otro lado se recorre el camino inverso y se reconstruye algo que el programa pueda usar, que es lo que hace `unmarshal`.
 
 ---
