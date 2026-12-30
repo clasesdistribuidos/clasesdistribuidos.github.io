@@ -27,60 +27,59 @@ La asimetría se ve mejor por contraste con los sistemas peer to peer, donde tod
 
 Un ejemplo pequeño alcanza para ver la mecánica completa, y de paso introduce una convención de dibujo que vamos a usar varias veces: el diagrama de tiempo. El tiempo va de arriba hacia abajo, hay una línea para la máquina cliente y otra para el servidor, y los mensajes se representan con flechas.
 
-El servicio del ejemplo es un servidor de tiempo: lo único que hace es decir la hora que es. Cabe preguntarse por qué un cliente le preguntaría eso a otra máquina en lugar de mirar su propio reloj, y la respuesta es que no confía en su reloj y quiere un reloj global.
+El servicio del ejemplo es un servidor de cotizaciones: lo único que hace es decir cuántos pesos vale una moneda. Cabe preguntarse por qué un cliente le preguntaría eso a otra máquina en lugar de tener los precios anotados él mismo, y la respuesta es que cambian todo el tiempo, y el que está al día es el servidor.
 
-El cliente quiere calcular cuánto tarda la ejecución de una función. La secuencia es esta: manda un `get time` y el servidor le responde con el tiempo; ejecuta la función; vuelve a mandar un `get time` y el servidor le responde de nuevo; y hace la resta. Eso le da la duración de la función, más un pequeño excedente que para el ejemplo no importa.
-
-{: .nota }
-> El ejemplo de medir una función con un servidor de tiempo es de {% include cita.html id="saltzer-2009" corta=true %}, cap. 4.
+El cliente quiere calcular cuántos dólares vale un euro. La secuencia es esta: manda un `cotizar` con el euro y el servidor le responde con el precio de un euro en pesos; vuelve a mandar un `cotizar`, ahora con el dólar, y el servidor le responde de nuevo; y hace la división. Como los dos precios están en pesos, los pesos se cancelan y lo que queda son dólares por euro.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-01/servidor-de-tiempo.svg' | relative_url }}" alt="Diagrama de tiempo del servidor de tiempo, con sus dos get time">
+  <img src="{{ '/assets/clase-01/servidor-de-cotizaciones.svg' | relative_url }}" alt="Diagrama de tiempo del servidor de cotizaciones, con sus dos pedidos">
   <figcaption>
     <span class="figura-label">Figura</span>
-    medir cuánto tarda una función con un servidor de tiempo: el cliente pide la hora antes y después de ejecutarla, y la duración es la resta de las dos respuestas
-    <span class="figura-ref">notas pág. 4 / pizarra pág. 13</span>
+    calcular cuántos dólares vale un euro con un servidor de cotizaciones: el cliente pide el precio en pesos de cada moneda, uno después del otro, y divide las dos respuestas
+    <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>
 
 Implementarlo en abstracto no lleva mucho: alcanza con un pseudocódigo que después podría escribirse en cualquier lenguaje.
 
 ```text
- 1  medir(funcion):
- 2      send(canal, marshal("get_time", "ms"))
- 3      inicio = unmarshal(receive(canal))
- 4      funcion()
- 5      send(canal, marshal("get_time", "ms"))
- 6      fin = unmarshal(receive(canal))
- 7      return fin - inicio
+ 1  euro_en_dolares():
+ 2      send(canal, marshal("cotizar", "EUR"))
+ 3      respuesta = receive(canal)
+ 4      euro = unmarshal(respuesta)      # pesos por euro
+ 5      send(canal, marshal("cotizar", "USD"))
+ 6      respuesta = receive(canal)
+ 7      dolar = unmarshal(respuesta)     # pesos por dólar
+ 8      return euro / dolar              # dólares por euro
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Programa del cliente: mide cuánto tarda `funcion` pidiéndole la hora al servicio de tiempo antes y después de llamarla.
+Programa del cliente: calcula cuántos dólares vale un euro pidiéndole al servicio de cotizaciones el precio en pesos de cada moneda.
 
 ```text
- 8  servicio_de_tiempo():
- 9      while true:
-10          operacion, unidad = unmarshal(receive(canal))
-11          if operacion != "get_time" or unidad not in UNIDADES:
-12              respuesta = "pedido inválido"
-13          else:
-14              respuesta = leer_reloj(unidad)
-15          send(canal, marshal(respuesta))
+ 9  servicio_de_cotizaciones():
+10      while true:
+11          pedido = receive(canal)
+12          op, moneda = unmarshal(pedido)
+13          if op == "cotizar" and moneda in ("EUR", "USD"):
+14              respuesta = precio_en_pesos(moneda)
+15          else:
+16              respuesta = "pedido inválido"
+17          send(canal, marshal(respuesta))
 ```
 
 {: .fs-2 .text-grey-dk-000 }
-Programa del servicio de tiempo: un bucle que recibe pedidos, valida la operación y la unidad, y contesta con la hora o con un error.
+Programa del servicio de cotizaciones: un bucle que recibe pedidos, valida la operación y la moneda, y contesta con el precio o con un error.
 
-Del lado del cliente, la línea 2 es la función del socket: `send`, que recibe dos cosas. La primera es el nombre del canal, que en la práctica sería un file descriptor. La segunda es el mensaje que lleva adentro el nombre de la función que queremos ejecutar del otro lado, `"get_time"`. Lo acompaña un parámetro, la unidad en la que pedimos el tiempo, y el servicio la valida: la línea 11 exige que la operación sea la que espera y que la unidad sea una de las que conoce, y si algo de eso falla contesta `"pedido inválido"`.
+Del lado del cliente, la línea 2 es la función del socket: `send`, que recibe dos cosas. La primera es el nombre del canal, que en la práctica sería un file descriptor. La segunda es el mensaje que lleva adentro el nombre de la función que queremos ejecutar del otro lado, `"cotizar"`. Lo acompaña un parámetro, la moneda de la que pedimos el precio, y el servicio la valida: la línea 13 exige que la operación sea la que espera y que la moneda sea el euro o el dólar, y si algo de eso falla contesta `"pedido inválido"`.
 
-Después de mandar hay que quedarse a la espera de la respuesta, y eso es el `receive` de la línea 3, que sería un `read` del socket. Y cuando llega todavía falta el `unmarshal` de la misma línea: hacer una conversión. Esos bytes hay que transformarlos en un tiempo, en algo con lo que el programa pueda operar, que aquí significa poder restarlo. Vale la pena enfatizar las tres, porque se repiten siempre:
+Después de mandar hay que quedarse a la espera de la respuesta, y eso es la línea 3: `receive`, que sería un `read` del socket. Y cuando llega todavía falta la línea 4: hacer una conversión. Esos bytes hay que transformarlos en un precio, en algo con lo que el programa pueda operar, que aquí significa poder dividirlo. Vale la pena enfatizar las tres, porque se repiten siempre:
 
 1. Hubo que mandar un mensaje
 1. Hubo que quedarse esperando la respuesta
 1. Hubo que convertir lo que llegó.
 
-Toda esa secuencia hay que repetirla, entera, para la segunda medición. Las líneas 5 y 6 son idénticas a las 2 y 3, y lo único que cambia es dónde se guarda el resultado.
+Toda esa secuencia hay que repetirla, entera, para la segunda cotización. Las líneas 5, 6 y 7 son casi idénticas a las 2, 3 y 4, y lo único que cambia es la moneda y dónde se guarda el resultado.
 
 Esa función de conversión que aparece cuatro veces en un programa tan corto tiene nombre propio: en la jerga se lo suele llamar *marshalling*, y también serializar. Consiste en tomar un objeto de más alto nivel —un struct, un objeto, prácticamente cualquier estructura del lenguaje— y transformarlo en un stream de bytes. La razón es la que ya conocemos: por los sockets uno manda bytes, como si fuera un archivo. Del otro lado se recorre el camino inverso y se reconstruye algo que el programa pueda usar, que es lo que hacen las llamadas a `unmarshal`.
 

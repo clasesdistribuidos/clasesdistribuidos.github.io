@@ -19,6 +19,9 @@
 \newcounter{none} % las tablas sin caption no suman al contador
 \usepackage{xurl}
 \usepackage[spanish,es-minimal,es-tabla]{babel}
+% En español babel lee "c como una ce con cedilla, y rompe un código como
+% "cotizar" en el medio del texto. Las comillas rectas quedan como están.
+\AtBeginDocument{\shorthandoff{"}}
 
 % Arreglo del bug de kaobook con LaTeX >= 2025-11 (github.com/fmarotta/kaobook
 % issue 316, abierto): al principio de cada figure y table, kao.sty guarda
