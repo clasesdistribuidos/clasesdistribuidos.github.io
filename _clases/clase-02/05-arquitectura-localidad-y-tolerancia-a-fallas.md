@@ -28,11 +28,11 @@ La razón es que así es más fácil. La alternativa sería pasarle al coordinad
 Del lado del coordinador, lo primero que hace cuando recibe un job es armarse un plan de trabajo con los parámetros que ya conocemos: con tres mappers y dos reducers, una primera fase con M1, M2 y M3 —cada uno con su input— y una segunda con R1 y R2.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-02/figure-1-anotada.svg' | relative_url }}" alt="La Figure 1 del paper: el esquema de ejecución">
+  <img src="{{ '/assets/clase-02/esquema-de-ejecucion.svg' | relative_url }}" alt="El esquema de ejecución de MapReduce">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el esquema de ejecución de MapReduce, la figura 1 del paper: el programa del usuario lanza al master y a los workers, el master les asigna maps y reduces, los mappers leen sus splits y escriben en el disco local, y los reducers leen de ahí y escriben el output
-    <span class="figura-ref">pizarra pág. 10</span>
+    el esquema de ejecución de MapReduce: cada map lee su parte del input y deja en su disco local un archivo por reduce; cada reduce junta los suyos de todos los maps y escribe su output; el coordinador asigna primero los maps y, cuando terminaron todos, los reduces
+    <span class="figura-ref">el esquema del paper de MapReduce, en un dibujo propio</span>
   </figcaption>
 </figure>
 

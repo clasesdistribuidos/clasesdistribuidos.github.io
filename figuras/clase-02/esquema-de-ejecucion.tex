@@ -1,0 +1,28 @@
+\input{estilo}
+% El esquema de ejecución, de arriba hacia abajo: cada map deja en su disco un
+% archivo por reduce, y el verde es lo que va al segundo reduce.
+\begin{document}
+\begin{figura}\begin{tikzpicture}[b/.style={caja, minimum width=15mm, minimum height=8mm}, fila/.style={etiq, text=suave, anchor=east, align=right},
+    h/.style={draw, minimum width=5mm, minimum height=5mm, inner sep=0pt, fill=white}]
+  \foreach \y/\t in {5.0/input, 3.6/map, 2.4/disco\\local, 0.3/reduce, -1.1/output} \node[fila] at (-0.95,\y) {\t};
+  \foreach \i/\x in {1/0, 2/2.2, 3/4.4} {
+    \node[h, minimum width=9mm, minimum height=7mm] (i\i) at (\x,5.0) {\i};
+    \node[b] (m\i) at (\x,3.6) {M\textsubscript{\i}};
+    \node[h, fill=relleno] (a\i) at (\x-0.27,2.4) {};
+    \node[h, draw=segundo, fill=segundo!15] (b\i) at (\x+0.27,2.4) {};
+    \draw[msg] (i\i) -- (m\i);
+    \draw[msg] (m\i) -- (\x,2.68);
+  }
+  \node[b] (r1) at (1.1,0.3) {R\textsubscript{1}};
+  \node[b, draw=segundo, fill=segundo!15, text=segundo] (r2) at (3.3,0.3) {R\textsubscript{2}};
+  \foreach \i/\d in {1/-0.4, 2/0, 3/0.4} {
+    \draw[msg] (a\i.south) -- ($(r1.north)+(\d,0)$);
+    \draw[msg, segundo] (b\i.south) -- ($(r2.north)+(\d,0)$);
+  }
+  \foreach \i/\x in {1/1.1, 2/3.3} {\node[h, minimum width=9mm, minimum height=7mm] (o\i) at (\x,-1.1) {}; \draw[msg] (r\i) -- (o\i);}
+  \draw[marco, fill=relleno] (7.15,-0.3) rectangle (9.25,4.2);
+  \node[etiq] at (8.2,1.95) {coordinador};
+  \draw[respuesta] (7.15,3.6) -- node[etiq, above=2pt, pos=0.45, font=\scriptsize] {1. asigna maps} (m3.east);
+  \draw[respuesta] (7.15,0.3) -- node[etiq, above=2pt, pos=0.45, font=\scriptsize] {2. asigna reduces} (r2.east);
+\end{tikzpicture}\end{figura}
+\end{document}

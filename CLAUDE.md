@@ -257,8 +257,9 @@ y `datacenter-bing-maps`, dos fotos CC BY de Wikimedia Commons, y
 a imágenes con copyright de la pizarra; `servidor-de-cotizaciones`, agregada
 al apunte en lugar de `servidor-de-tiempo`; y `memoria-dispositivos`,
 que pasó a ser una tabla en la página: una figura también puede terminar así
-en vez de redibujarse), la clase
-2 (salvo `leslie-lamport` y `jeff-dean`, dos fotos libres de Wikimedia
+en vez de redibujarse; `nfs-arquitectura` es un dibujo propio, sin recorte), la clase
+2 (`esquema-de-ejecucion` también es un dibujo propio, y quedan
+`leslie-lamport` y `jeff-dean`, dos fotos libres de Wikimedia
 Commons), la clase 3, la
 clase 4 (`coordinador-por-dentro` salió del apunte), la clase 5, la clase 6
 (con `eleccion-en-la-mitad-mayor` y las tres del ejemplo extenso, que salen de

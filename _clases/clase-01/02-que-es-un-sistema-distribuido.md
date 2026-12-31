@@ -143,11 +143,11 @@ NFS, el Network File System, fue uno de esos intentos de completa transparencia 
 Pero la parte esencial del diseño, al menos en las primeras versiones, era que el Network File System se montaba como si fuera un file system más dentro del file system. Es decir, uno montaba el NFS igual que montaría ext4, o NTFS, o FAT.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-01/nfs-arquitectura.svg' | relative_url }}" alt="La arquitectura de NFS, del cliente al servidor">
+  <img src="{{ '/assets/clase-01/nfs-arquitectura.svg' | relative_url }}" alt="La arquitectura de NFS">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la arquitectura de NFS: los procesos del cliente usan el sistema de archivos virtual, que manda cada pedido al sistema de archivos local o, a través del cliente NFS y la red, al servidor NFS y su propio disco
-    <span class="figura-ref">pizarra pág. 10</span>
+    la arquitectura de NFS: la aplicación hace el mismo write en los dos casos, y es el sistema de archivos virtual el que lo manda al disco local o, a través del cliente NFS y de la red, al disco de otra máquina
+    <span class="figura-ref">dibujo propio</span>
   </figcaption>
 </figure>
 
