@@ -6,7 +6,7 @@ nav_order: 1
 
 # 1. Motivación de un file system distribuido
 
-El Google File System viene inmediatamente después de MapReduce porque los dos están íntimamente relacionados. Los papers salieron con poco más de un año de diferencia —el del GFS en octubre de 2003, el de MapReduce en diciembre de 2004—; en qué orden se construyeron internamente es otra cuestión, sobre la que Google nunca fue demasiado explícito. La relación es de dependencia directa: MapReduce usa el GFS como infraestructura fundamental para compartir archivos.
+El Google File System ({% include cita.html id="ghemawat-2003" corta=true %}) viene inmediatamente después de MapReduce porque los dos están íntimamente relacionados. Los papers salieron con poco más de un año de diferencia —el del GFS en octubre de 2003, el de MapReduce en diciembre de 2004—; en qué orden se construyeron internamente es otra cuestión, sobre la que Google nunca fue demasiado explícito. La relación es de dependencia directa: MapReduce usa el GFS como infraestructura fundamental para compartir archivos.
 
 Hay algo que resulta evidente apenas uno empieza a implementarlo. Cada mapper y cada reducer producen archivos, y aparece de inmediato la pregunta de cómo se los comparten. Durante el shuffle se los transfieren directamente, de mapper a reducer. Pero en los dos extremos del proceso la historia es otra: cuando los mappers leen el input y cuando los reducers escriben el output, están leyendo y escribiendo sobre un file system distribuido. Ese file system es el tema de esta clase.
 
@@ -30,6 +30,6 @@ Queda un requisito más, y va a pesar en todo el diseño: el sistema está orien
 
 Y esos procesos comparten una característica, con pocas excepciones: leen lo que podríamos llamar tablas o listas de datos, que están en los archivos, y generan otras listas de datos. MapReduce es exactamente eso, y ellos se dieron cuenta. Quisieron aprovecharlo construyendo un sistema de archivos muy orientado a esa operación, la que llamaron append: agregar cosas al final de los archivos. Eso es lo que este sistema tiene que tener optimizado.
 
-Y queda una última razón, la que justifica estudiarlo tanto: funcionó. No fue un sistema teórico, sino lo que hizo que Google funcionara durante años, con commodity hardware y a escalas enormes, y le permitió construir encima otros sistemas, Bigtable entre ellos. Después lo evolucionaron a Colossus, sobre el que circulan algunos artículos sueltos, pero con el que fueron mucho más cerrados que con el paper del GFS. Más adelante vamos a hablar también de lo que podrían haber mejorado del diseño original.
+Y queda una última razón, la que justifica estudiarlo tanto: funcionó. No fue un sistema teórico, sino lo que hizo que Google funcionara durante años, con commodity hardware y a escalas enormes, y le permitió construir encima otros sistemas, Bigtable entre ellos. Después lo evolucionaron a Colossus, sobre el que circulan algunos artículos sueltos (por ejemplo, {% include cita.html id="hildebrand-2021" corta=true %}), pero con el que fueron mucho más cerrados que con el paper del GFS. Más adelante vamos a hablar también de lo que podrían haber mejorado del diseño original.
 
 ---

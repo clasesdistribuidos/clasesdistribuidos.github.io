@@ -17,7 +17,7 @@ nav_order: 4
 
 ## Consenso como biblioteca o como servicio
 
-Ahora sí pasamos a ZooKeeper. Todo lo anterior resulta pertinente porque se trata de un sistema muy similar al que venimos estudiando, y porque no emplea consistencia fuerte: deliberadamente no es linealizable, para obtener más performance.
+Ahora sí pasamos a ZooKeeper ({% include cita.html id="hunt-2010" corta=true %}). Todo lo anterior resulta pertinente porque se trata de un sistema muy similar al que venimos estudiando, y porque no emplea consistencia fuerte: deliberadamente no es linealizable, para obtener más performance.
 
 Cuando uno se dedica a implementar Raft advierte algo que se refleja en las preguntas que surgen: es difícil. Era difícil implementar Paxos, es difícil implementar Raft, y los algoritmos de consenso siempre van a serlo. De allí surge una pregunta puramente de ingeniería: ¿cómo hacemos para que una empresa, o un sistema open source, pueda usar un algoritmo de consenso sin implementarlo desde cero?
 
@@ -40,11 +40,11 @@ El diagrama puede inducir a confusión en un punto: esa caja representa un siste
 
 La consecuencia práctica es considerable: toda la parte difícil del trabajo ya la resolvieron los autores de ZooKeeper. Si el servicio falla, uno recurre a quienes lo mantienen. Como usuarios lo tenemos encapsulado, del mismo modo que si usáramos cualquier otro sistema: el objetivo es ese. En el diagrama conviene anotar "Raft" entre comillas, porque no se trata de Raft; de hecho, Raft apareció después que ZooKeeper. Lo que hay allí es un algoritmo de consenso integrado en un servicio separado.
 
-Todo esto constituye un problema de ingeniería que varias empresas enfrentaron al mismo tiempo, cada una por su cuenta. Google llegó a esta solución —lo señala el paper— porque necesitaba un sistema de locks distribuido, y comprobó que, para que fuera tolerante a fallas, se encontraba con todos los problemas que venimos discutiendo desde hace tres semanas. Desarrollaron entonces un sistema que los encapsulaba: Chubby. El paper está disponible, no vamos a leerlo, pero resulta interesante. Internamente usa Paxos, el algoritmo que no vimos, está especializado en locks, y contiene una idea que ZooKeeper adoptó: no es una base de datos key-value ni relacional, sino una estructura jerárquica que se presenta como un file system, donde se almacenan las claves y los valores.
+Todo esto constituye un problema de ingeniería que varias empresas enfrentaron al mismo tiempo, cada una por su cuenta. Google llegó a esta solución —lo señala el paper— porque necesitaba un sistema de locks distribuido, y comprobó que, para que fuera tolerante a fallas, se encontraba con todos los problemas que venimos discutiendo desde hace tres semanas. Desarrollaron entonces un sistema que los encapsulaba: Chubby ({% include cita.html id="burrows-2006" corta=true %}). El paper está disponible, no vamos a leerlo, pero resulta interesante. Internamente usa Paxos, el algoritmo que no vimos, está especializado en locks, y contiene una idea que ZooKeeper adoptó: no es una base de datos key-value ni relacional, sino una estructura jerárquica que se presenta como un file system, donde se almacenan las claves y los valores.
 
 Amazon desarrolló su propio sistema, pero no lo divulgó: es interno y no es de acceso público. También usaba Paxos, para exactamente el mismo problema. No hay nada publicado al respecto, lo cual tiene su propio interés.
 
-Y Yahoo, que es el caso que nos ocupa hoy, desarrolló ZooKeeper. Internamente usa ZAB, el algoritmo de consenso creado por ellos mismos. Lo notable es que resulta similar a Raft, aun habiendo aparecido antes: para el resto de la clase vamos a asumirlo prácticamente como Raft, porque funcionan de manera muy parecida y ofrecen las mismas garantías. Todo lo que sabemos de Raft nos resulta aplicable aquí.
+Y Yahoo, que es el caso que nos ocupa hoy, desarrolló ZooKeeper. Internamente usa ZAB ({% include cita.html id="junqueira-2011" corta=true %}), el algoritmo de consenso creado por ellos mismos. Lo notable es que resulta similar a Raft, aun habiendo aparecido antes: para el resto de la clase vamos a asumirlo prácticamente como Raft, porque funcionan de manera muy parecida y ofrecen las mismas garantías. Todo lo que sabemos de Raft nos resulta aplicable aquí.
 
 ---
 

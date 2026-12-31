@@ -44,7 +44,7 @@ Que la máquina deje de funcionar es fácil de imaginar: se quemó el disco o se
 
 El problema que queda planteado, entonces, es cómo mantenemos réplicas si no sabemos si el otro está operativo. Es el problema interesante, y le vamos a dar mucha atención cuando lleguemos a Raft, que existe justamente para eso. Hay un caso todavía más incómodo, incluso teniendo un heartbeat: que la red quede partida solo en parte, y una máquina siga viendo a algunas y deje de ver a otras.
 
-Todo esto es en oposición al otro tipo de problemas. Si hay bugs en las implementaciones —si una máquina, al replicar, en vez de x = 1 guarda x = 2—, ahí no podemos hacer mucho. Son máquinas que no respetan el protocolo, o incluso una máquina maliciosa que busca engañarnos, porque no todas tienen que ser nuestras. A eso se le llama fallas bizantinas, y hay otras técnicas para eso que se ven en una clase aparte.
+Todo esto es en oposición al otro tipo de problemas. Si hay bugs en las implementaciones —si una máquina, al replicar, en vez de x = 1 guarda x = 2—, ahí no podemos hacer mucho. Son máquinas que no respetan el protocolo, o incluso una máquina maliciosa que busca engañarnos, porque no todas tienen que ser nuestras. A eso se le llama fallas bizantinas ({% include cita.html id="lamport-1982" corta=true %}), y hay otras técnicas para eso que se ven en una clase aparte.
 
 Raft, cuando lleguemos a él, va a apoyarse fuertemente en que todas las máquinas implementen correctamente el algoritmo: si alguna se aparta del protocolo, o si está mal implementado, todas sus garantías dejan de funcionar. Y eso se va a experimentar al implementarlo, porque un bug propio cae en esta categoría y ahí Raft no nos va a proteger.
 

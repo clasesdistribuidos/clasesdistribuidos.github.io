@@ -66,7 +66,7 @@ No siempre hace falta un sistema de transacciones complicadísimo para resolver 
 
 ## Propiedades ACID
 
-¿Qué queremos lograr con una transacción? Las propiedades son las cuatro de siempre, ACID, y de ellas nos interesan principalmente dos.
+¿Qué queremos lograr con una transacción? Las propiedades son las cuatro de siempre, ACID ({% include cita.html id="haerder-1983" corta=true %}), y de ellas nos interesan principalmente dos.
 
 La primera es la atomicidad: todo o nada. La transacción se ejecuta completa o no se ejecuta nada. Mando un mensaje por la cola y escribo en la base: las dos cosas o ninguna. Y —esto es lo importante— también cuando hay fallas. Parcialmente ya vimos esta idea con el nombre de atomic write: que el write parezca una única operación aunque implique varias, que es exactamente el caso acá. Una diferencia, porque es fácil confundirlas: esto no es replicación. No ejecutamos la misma operación en varias réplicas, sino operaciones distintas en sistemas distintos, y por eso Raft no nos sirve.
 

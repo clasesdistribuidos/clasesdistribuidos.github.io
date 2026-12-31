@@ -17,7 +17,7 @@ nav_order: 1
 
 El tema de esta clase es el procesamiento de streams, y la manera más rápida de ubicarlo es pensarlo como una extensión natural de MapReduce. MapReduce servía para calcular sobre datos que ya están quietos en algún lado: es procesamiento por lotes. Tenemos muchos archivos, los procesamos todos juntos y eso produce muchos otros archivos. Ahora combinamos eso con lo de la clase pasada: los datos ya no son archivos esperando en un disco sino streams de datos en tiempo real, y hay que procesarlos en el momento.
 
-El paper de esta clase es MillWheel —fácil de confundir con otro sistema de Google posterior, Windmill—, y arranca con un ejemplo que motiva todo el problema: un sistema de detección de anomalías en las búsquedas al que sus autores pusieron un nombre curioso, Zeitgeist.
+El paper de esta clase es MillWheel ({% include cita.html id="akidau-2013" corta=true %}) —fácil de confundir con otro sistema de Google posterior, Windmill—, y arranca con un ejemplo que motiva todo el problema: un sistema de detección de anomalías en las búsquedas al que sus autores pusieron un nombre curioso, Zeitgeist.
 
 Imaginemos una línea de tiempo. Son las ocho de la noche y tenemos muchos data points. Cada uno es una búsqueda que realizó un usuario, con la hora en que ocurrió. Los ejemplos del paper deben ser de la época de Britney Spears, porque el término que usan es «Britney»: uno de los data points es «alguien buscó Britney» a las 8:00. El otro término es «Carly», con un data point a las 8:02. Y después otro Britney a las 8:03. Eso es lo que hay que procesar.
 

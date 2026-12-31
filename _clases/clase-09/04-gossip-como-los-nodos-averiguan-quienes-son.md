@@ -108,7 +108,7 @@ No, y justamente ahí funciona todo lo anterior. El tiempo de propagación lo ab
 
 ## Dynamo en la actualidad
 
-De todo esto quedan sistemas concretos que se pueden ir a mirar, porque varias empresas importantes tomaron el paper de Dynamo de 2007 y lo implementaron: LinkedIn, Facebook y otras. La de Facebook es casi seguro la más famosa: Cassandra. Tomó el modelo del anillo y del consistent hashing de Dynamo y lo combinó con el modelo de datos de otro paper de Google, BigTable. Riak era otro, todavía más fiel a Dynamo que Cassandra.
+De todo esto quedan sistemas concretos que se pueden ir a mirar, porque varias empresas importantes tomaron el paper de Dynamo de 2007 y lo implementaron: LinkedIn, Facebook y otras. La de Facebook es casi seguro la más famosa: Cassandra ({% include cita.html id="lakshman-2010" corta=true %}). Tomó el modelo del anillo y del consistent hashing de Dynamo y lo combinó con el modelo de datos de otro paper de Google, BigTable. Riak era otro, todavía más fiel a Dynamo que Cassandra.
 
 Todo esto se sigue usando. Cassandra, por lo que se sabe, sigue usando gossip para que los nodos se comuniquen entre sí.
 

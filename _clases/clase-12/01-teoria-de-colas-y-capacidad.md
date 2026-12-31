@@ -79,7 +79,7 @@ Lo importante es esto: si se desbalancea la capacidad del sistema para largar ge
 
 ## Ley de Little
 
-La fórmula grande de este asunto, la que nos va a servir para justificar el caché, se llama ley de Little. Relaciona tres cantidades y es muy simple: hasta obvia, si uno se detiene a pensarla. Hay demostraciones matemáticas, pero no las vamos a ver; nos alcanza con entender qué dice y saber usarla.
+La fórmula grande de este asunto, la que nos va a servir para justificar el caché, se llama ley de Little. Relaciona tres cantidades y es muy simple: hasta obvia, si uno se detiene a pensarla. Hay demostraciones matemáticas ({% include cita.html id="little-1961" corta=true %}), pero no las vamos a ver; nos alcanza con entender qué dice y saber usarla.
 
 Las tres cantidades son promedios de largo plazo, aunque no todas del mismo tipo. Los requests no entran a un rate constante, sino que fluctúan; pero a lo largo del tiempo, el promedio de clientes dentro del sistema es lo que llamamos `L`. La segunda es λ, la misma de antes: la tasa de arribos, también promediada en el tiempo. La tercera es `W`, que no habíamos nombrado: el tiempo que cada request pasa dentro del sistema, contando lo que espera y lo que tarda en procesarse. Esta última es un promedio por request, no en el tiempo, y que la ley junte promedios de dos tipos distintos es lo que la hace menos obvia de lo que parece. La ley dice que se relacionan de la manera más simple imaginable: `L = λW`.
 
