@@ -44,7 +44,7 @@ Así el requisito se reduce muchísimo. Raft mantiene un log, que es un orden to
 
 ## Consistent hashing y nodos virtuales
 
-El mecanismo con el que Dynamo reparte las claves entre los nodos es consistent hashing, y vale tratarlo como repaso: suele verse en otras materias, en programación concurrente por ejemplo, y lo que importa recordar es sobre todo qué problema resuelve. Para eso hay que empezar por el hashing estándar, el que no es consistent.
+El mecanismo con el que Dynamo reparte las claves entre los nodos es consistent hashing ({% include cita.html id="karger-1997" corta=true %}), y vale tratarlo como repaso: suele verse en otras materias, en programación concurrente por ejemplo, y lo que importa recordar es sobre todo qué problema resuelve. Para eso hay que empezar por el hashing estándar, el que no es consistent.
 
 El hashing común es exactamente lo que hace el shuffle de MapReduce. Supongamos tres nodos, S0, S1 y S2. Para decidir cuál guarda una clave, a la clave se le calcula un MD5 y a ese número se le toma el módulo N, donde N es la cantidad de servidores, tres en este caso. El resultado —cero, uno o dos— dice a qué servidor le toca. Es simple, rápido y reparte razonablemente bien. ¿Por qué recurrir a algo más elaborado?
 

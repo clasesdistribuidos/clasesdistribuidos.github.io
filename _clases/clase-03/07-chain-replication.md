@@ -15,7 +15,7 @@ nav_order: 7
 </details>
 
 
-Hay otra forma de replicación que surge de modificar el primary-backup hasta obtener algo distinto. Se llama **chain replication**, y no es tan común: no se habla mucho de ella y no hay demasiados proyectos que la utilicen. Pero la idea es elegante.
+Hay otra forma de replicación que surge de modificar el primary-backup hasta obtener algo distinto. Se llama **chain replication** ({% include cita.html id="vanrenesse-2004" corta=true %}), y no es tan común: no se habla mucho de ella y no hay demasiados proyectos que la utilicen. Pero la idea es elegante.
 
 ## Estructura de la cadena
 

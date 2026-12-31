@@ -51,7 +51,7 @@ Eso ocurre, como sabemos por el funcionamiento de Raft, porque hay múltiples r�
   </figcaption>
 </figure>
 
-Eso es lo que se denomina, informalmente, consistencia eventual. Y si lo razonamos ahora que conocemos Raft, se advierte que no es una feature ni algo que uno elija: es una consecuencia de la replicación y de querer relajar los accesos para obtener más performance. El cliente se dirige a un follower porque queremos aprovechar que están menos cargados: hacemos balanceo de carga y leemos valores distintos.
+Eso es lo que se denomina, informalmente, consistencia eventual ({% include cita.html id="vogels-2009" corta=true %}). Y si lo razonamos ahora que conocemos Raft, se advierte que no es una feature ni algo que uno elija: es una consecuencia de la replicación y de querer relajar los accesos para obtener más performance. El cliente se dirige a un follower porque queremos aprovechar que están menos cargados: hacemos balanceo de carga y leemos valores distintos.
 
 Algunos sistemas pueden tolerar eso y otros no. Por eso ganó tanta difusión: son sistemas resilientes, que funcionan bien y no se caen, y en los que podemos admitirla. El ejemplo típico es un posteo en Instagram: como máximo se pretende que, al hacer refresh, aparezca el propio; el resto de los usuarios no sabe en qué momento se publicó, y basta con que eventualmente aparezca.
 
