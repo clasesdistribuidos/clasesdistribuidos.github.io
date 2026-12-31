@@ -1,5 +1,5 @@
 \input{estilo}
-% Cada chunk del archivo es el slice que lee un mapper: un archivo de n chunks,
+% Cada chunk del archivo es el split que lee un mapper: un archivo de n chunks,
 % n mappers. La pizarra dibuja la flecha solo desde el primer chunk; acá sale
 % una por chunk, y los puntos dicen que siguen hasta el n.
 \begin{document}
@@ -18,6 +18,6 @@
     \fi
   }
   \node[etiq, above=4pt] at (\w/2,5*\h) {archivo};
-  \node[etiq, above=4pt] at (\w+1.3,5*\h) {slice = chunk};
+  \node[etiq, above=4pt] at (\w+1.3,5*\h) {split = chunk};
 \end{tikzpicture}\end{figura}
 \end{document}

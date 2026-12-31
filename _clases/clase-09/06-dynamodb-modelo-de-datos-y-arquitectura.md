@@ -17,9 +17,9 @@ nav_order: 6
 
 ## Relación entre Dynamo y DynamoDB
 
-La historia explica buena parte de lo que sigue. Las bases no relacionales se habían puesto de moda, y Amazon quiso hacer una en la nube. No fue la primera: DynamoDB surge de SimpleDB, un sistema que ya no existe. Y ese es el punto importante, antes que ningún otro: DynamoDB no desciende de Dynamo.
+La historia explica buena parte de lo que sigue. Las bases no relacionales se habían puesto de moda, y Amazon quiso hacer una en la nube. No fue la primera: antes estuvo SimpleDB, y DynamoDB surge de juntar su facilidad de uso con los objetivos de Dynamo, escalar de a poco y responder en un tiempo predecible. Y ese es el punto importante, antes que ningún otro: de la arquitectura de Dynamo, DynamoDB no conserva casi nada.
 
-¿Por qué se llama así, entonces? Por marketing. El paper de Dynamo tuvo enorme repercusión en 2007: se lo discutía en blogs y en Twitter, junto con los de MapReduce y Google File System; eran los tres papers de moda. Capitalizando esa publicidad, a la siguiente versión de SimpleDB la llamaron DynamoDB, para vender más. Eso es todo lo que hay detrás del nombre.
+¿Por qué se llama así, entonces? Por marketing. El paper de Dynamo tuvo enorme repercusión en 2007: se lo discutía en blogs y en Twitter, junto con los de MapReduce y Google File System; eran los tres papers de moda. Capitalizando esa publicidad, al sucesor de SimpleDB lo llamaron DynamoDB, para vender más. El propio paper lo dice: comparte con Dynamo casi todo el nombre y poco de la arquitectura.
 
 Cuando veamos la arquitectura vamos a comprobar que no tiene prácticamente nada que ver con la que estudiamos. Conserva la idea general de Dynamo, y nada más; conviene no confundirlos.
 
@@ -64,7 +64,7 @@ El request router es, básicamente, el servidor web por el que entran todas las 
 Lo que sí nos interesa es la otra pieza, el **partition metadata system**: una base de datos adicional donde vive cómo se reparten las particiones sobre el espacio del hash y en qué nodo está cada una. No es una tabla auxiliar menor, sino una base de datos en sí misma, con una gran tabla adentro. El paper menciona un detalle curioso: la primera versión guardaba esa tabla en DynamoDB, una circularidad incómoda —el sistema que dice dónde está cada cosa, guardado dentro del sistema que uno quiere consultar—. Después la movieron a un sistema aparte, MemDS, un datastore distribuido en memoria: los request routers le consultan a MemDS tanto cuando su caché local falla como cuando acierta, para que la carga sobre el metadata service sea constante y una caché fría no provoque una avalancha. Y dentro de cada nodo de MemDS vive una estructura llamada *Perkle*, un híbrido entre un Patricia trie y un árbol de Merkle: los mismos árboles de hashes de la sección 3, reaparecidos para otra tarea, la de buscar por prefijo y por rango sobre las claves ordenadas.
 
 {: .nota }
-> MemDS y el Perkle no tienen un paper propio; están descritos en el paper de DynamoDB —{% include cita.html id="elhemali-2022" %}—, el mismo que la clase toma como fuente. Lo que ese paper efectivamente no detalla es dónde queda almacenada la metadata en última instancia.
+> MemDS y el Perkle no tienen un paper propio; están descritos en el paper de DynamoDB —{% include cita.html id="elhemali-2022" %}—, el mismo que la clase toma como fuente. La fuente de verdad de esa metadata son los propios storage nodes: cada vez que cambia qué nodos forman una partición, le mandan la actualización a MemDS.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-09/arquitectura-de-dynamodb.svg' | relative_url }}" alt="Request router, storage nodes y partition metadata">
@@ -86,7 +86,7 @@ Esa gran tabla tiene dos columnas: el rango del hash y los storage nodes que le 
   </figcaption>
 </figure>
 
-Esta es la primera diferencia de fondo con Dynamo. Dónde va cada cosa no se infiere de un anillo ni lo saben los nodos mismos: hay una base de datos aparte con los rangos, y cada rango dice a qué grupo de storage nodes pertenece. Tampoco hay preference list construida avanzando por un anillo: el rango está conectado directamente con sus tres storage nodes, y así se sabe dónde vive cada partición.
+Esta es la primera diferencia de fondo con Dynamo. Dónde va cada cosa no se infiere de un anillo ni lo conoce entero ningún storage node: hay una base de datos aparte con los rangos, y cada rango dice a qué grupo de storage nodes pertenece. Tampoco hay preference list construida avanzando por un anillo: el rango está conectado directamente con sus tres storage nodes, y así se sabe dónde vive cada partición.
 
 ## Grupos de replicación de tres nodos
 

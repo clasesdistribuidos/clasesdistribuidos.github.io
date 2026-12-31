@@ -10,6 +10,8 @@
 \DeclareUnicodeCharacter{2083}{\ensuremath{_3}}
 \DeclareUnicodeCharacter{2084}{\ensuremath{_4}}
 \DeclareUnicodeCharacter{2085}{\ensuremath{_5}}
+\DeclareUnicodeCharacter{2086}{\ensuremath{_6}}
+\DeclareUnicodeCharacter{2087}{\ensuremath{_7}}
 \DeclareUnicodeCharacter{2099}{\ensuremath{_n}}
 \DeclareUnicodeCharacter{2070}{\ensuremath{^0}}
 \DeclareUnicodeCharacter{2078}{\ensuremath{^8}}

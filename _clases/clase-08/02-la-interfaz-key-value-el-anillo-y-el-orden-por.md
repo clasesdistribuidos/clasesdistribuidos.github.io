@@ -44,7 +44,7 @@ Así el requisito se reduce muchísimo. Raft mantiene un log, que es un orden to
 
 ## Consistent hashing y nodos virtuales
 
-El mecanismo con el que Dynamo reparte las claves entre los nodos es consistent hashing, y vale tratarlo como repaso: suele verse en otras materias, en programación concurrente por ejemplo, y lo que importa recordar es sobre todo qué problema resuelve. Para eso hay que empezar por el hashing estándar, el que no es consistent.
+El mecanismo con el que Dynamo reparte las claves entre los nodos es consistent hashing ({% include cita.html id="karger-1997" corta=true %}), y vale tratarlo como repaso: suele verse en otras materias, en programación concurrente por ejemplo, y lo que importa recordar es sobre todo qué problema resuelve. Para eso hay que empezar por el hashing estándar, el que no es consistent.
 
 El hashing común es exactamente lo que hace el shuffle de MapReduce. Supongamos tres nodos, S0, S1 y S2. Para decidir cuál guarda una clave, a la clave se le calcula un MD5 y a ese número se le toma el módulo N, donde N es la cantidad de servidores, tres en este caso. El resultado —cero, uno o dos— dice a qué servidor le toca. Es simple, rápido y reparte razonablemente bien. ¿Por qué recurrir a algo más elaborado?
 
@@ -83,7 +83,7 @@ Con esa regla, agregar un nodo deja de ser un problema grave. Partamos de tres s
   </figcaption>
 </figure>
 
-Sobre esa base, lo que el paper de Dynamo agrega para distribuir mejor la carga son los virtual nodes. Cada servidor físico no aparece una sola vez en el círculo: genera muchos puntos repartidos sobre el anillo, y todos esos puntos lo representan.
+Sobre esa base, lo que el paper de Dynamo aprovecha para distribuir mejor la carga son los virtual nodes, una idea que ya estaba en el trabajo original de consistent hashing. Cada servidor físico no aparece una sola vez en el círculo: genera muchos puntos repartidos sobre el anillo, y todos esos puntos lo representan.
 
 Los efectos son tres. El primero es que, al agregar un servidor nuevo, ya no hay un único servidor que le tenga que pasar la mitad de su carga: el que entra también entra con muchos puntos, y los servidores adyacentes a cada uno de ellos, que son muchos y distintos, le pueden mandar la carga en paralelo. Agregar uno se vuelve más rápido. El segundo es que la distribución mejora: con muchos puntos por servidor, las porciones del anillo que le tocan a cada uno se promedian entre sí y la carga queda más uniforme, lo que en otros términos quiere decir que se reduce la varianza. El tercero es que aparece una manera natural de contemplar hardware heterogéneo: un servidor más grande puede generar más puntos y uno más chico, menos, así la carga se reparte según la capacidad de cada máquina y no en partes iguales.
 
@@ -95,7 +95,7 @@ Nada de esto es demasiado profundo: es un detalle de implementación. Pero es la
 
 El consistent hashing resuelve el particionado: dada una clave, ya sabemos qué nodo se hace cargo de ella. Falta cómo se le agrega la replicación. Tomemos el anillo con unos cuantos nodos y una clave que cae en un punto cualquiera: con lo visto hasta ahora esa clave iría al nodo que le sigue, y ahí terminaría la historia, un nodo y una copia.
 
-La forma de replicar consiste en cambiar esa última parte por definición. El grupo de replicación no va a ser un solo nodo, sino típicamente tres, o un N configurable por quien use el sistema. Si N es 3, se toma ese nodo que le seguía a la clave y los dos que siguen a ese sobre el anillo. La clave termina guardada en los tres, y a ese conjunto se lo llama preference list.
+La forma de replicar consiste en cambiar esa última parte por definición. El grupo de replicación no va a ser un solo nodo, sino típicamente tres, o un N configurable por quien use el sistema. Si N es 3, se toma ese nodo que le seguía a la clave y los dos que siguen a ese sobre el anillo. Como con los virtual nodes dos puntos seguidos pueden ser de la misma máquina, al contar se saltean los repetidos: tienen que ser tres máquinas distintas. La clave termina guardada en las tres, y a esa lista se la llama preference list. En rigor la lista sigue un poco más allá, con máquinas de reserva por si alguna de las tres falla, pero eso lo vamos a ver la clase que viene; por ahora nos alcanza con las tres primeras.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-08/preference-list.svg' | relative_url }}" alt="La preference list sobre el anillo">

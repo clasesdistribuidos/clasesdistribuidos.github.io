@@ -17,7 +17,7 @@ nav_order: 5
 
 Si volvemos a la tabla con la que arrancamos, ya vimos todo: el consistent hashing y los relojes vectoriales en la clase pasada, y el sloppy quorum, los Merkle trees y el gossip hoy. El catálogo quedó completo, y eso es lo que hace valioso este paper: es un gran catálogo de los mecanismos que uno efectivamente termina usando cuando le toca implementar un sistema distribuido.
 
-Queda el otro paper, el de DynamoDB. Su arquitectura es interesante, pero lo más interesante es otra cosa: es el primer servicio cloud que vamos a estudiar.
+Queda el otro paper, el de DynamoDB ({% include cita.html id="elhemali-2022" corta=true %}). Su arquitectura es interesante, pero lo más interesante es otra cosa: es el primer servicio cloud que vamos a estudiar.
 
 Más allá del uso comercial del término, ¿qué significa que algo sea un servicio cloud? Se entiende por contraste. Los papers anteriores eran arquitecturas que inventaba Google, Amazon, Facebook o quien fuera, y esas mismas empresas tenían que desplegarlas: poner los nodos, configurarlos y mantenerlos en su propia infraestructura.
 
@@ -64,7 +64,7 @@ Multi-tenant es eso: los clientes comparten el sistema, abstraído de manera que
 
 ## API con SLA
 
-Después vienen detalles más finos. La API tiene un SLA estricto, y eso es parte de lo que venden: garantía de disponibilidad y de latencia. Cuán laxo sea depende de la empresa. Amazon mide la disponibilidad en cantidad de nueves: el 99,99% del año el sistema tiene que estar levantado, y el 0,01% restante es el margen de caída tolerado. El año tiene 525.600 minutos, así que ese margen son 53 minutos: si el servicio estuvo caído menos que eso en el año, el contrato se cumplió. Si se pasan, devuelven un porcentaje del dinero según el tiempo excedido. Así de estrictos son con el SLA.
+Después vienen detalles más finos. La API tiene un SLA estricto, y eso es parte de lo que venden: garantía de disponibilidad. Cuán laxo sea depende de la empresa. Amazon mide la disponibilidad en cantidad de nueves: el 99,99% del mes el sistema tiene que estar levantado, y el 0,01% restante es el margen de caída tolerado. Un mes de treinta días tiene 43.200 minutos, así que ese margen son unos 4 minutos: si el servicio estuvo caído menos que eso en el mes, el contrato se cumplió. Si se pasan, devuelven un porcentaje de lo que uno pagó ese mes, más alto cuanto peor haya sido la caída, como crédito para las facturas siguientes. Así de estrictos son con el SLA.
 
 No venden solamente el servicio, sino también, como parte del contrato, la garantía de que va a funcionar. Todos los proveedores grandes tienen garantías de este tipo.
 

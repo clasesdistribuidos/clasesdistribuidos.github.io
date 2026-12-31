@@ -6,7 +6,7 @@ nav_order: 1
 
 # 1. Objetivos y técnicas de Dynamo
 
-En el paper de Dynamo hay una tabla, la tabla uno, que resume todas las técnicas de sistemas distribuidos que usa el sistema. Se parece mucho a nuestro propio programa: son casi las mismas técnicas que nos interesan, algunas mucho más que otras.
+En el paper de Dynamo ({% include cita.html id="decandia-2007" corta=true %}) hay una tabla, la tabla uno, que resume todas las técnicas de sistemas distribuidos que usa el sistema. Se parece mucho a nuestro propio programa: son casi las mismas técnicas que nos interesan, algunas mucho más que otras.
 
 | Problema | Técnica | Ventaja |
 |:--|:--|:--|
