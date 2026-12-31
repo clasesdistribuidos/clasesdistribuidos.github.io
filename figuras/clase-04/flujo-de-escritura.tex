@@ -1,36 +1,34 @@
 \input{estilo}
-% La figura 2 del paper de GFS, el flujo de control y de datos de una
-% escritura, con los rótulos en castellano (salvo master). De lo que el
-% profesor le agregó en la pizarra queda la respuesta (P, S, S) del paso 2;
-% el visto y la cruz de las réplicas son del caso de la falla parcial, que el
-% texto cuenta más adelante, y se sacan. La leyenda va abajo.
+% Los siete pasos de una escritura, los de la figura 2 del paper de GFS, como
+% diagrama de tiempo. Grueso, los datos; fino, el control; punteado, las
+% respuestas.
 \begin{document}
-\begin{figura}\begin{tikzpicture}[r/.style={caja, align=center, font=\footnotesize, minimum width=30mm, minimum height=11mm},
-    n/.style={etiq, font=\footnotesize}]
-  \node[r, fill=white] (c) at (0,0) {cliente};
-  \node[r, minimum width=22mm] (m) at (4.9,0) {master};
-  \node[r] (a) at (0,-2.2) {réplica\\secundaria A};
-  \node[r] (p) at (0,-4.4) {réplica\\primaria};
-  \node[r] (b) at (0,-6.6) {réplica\\secundaria B};
+\begin{figura}\begin{tikzpicture}[y=0.9cm, r/.style={etiq, font=\scriptsize}]
+  \draw[marco, draw=suave] (3.35,1.15) rectangle (9.25,-8.1);
+  \node[etiq, above=2pt] at (6.3,1.15) {réplicas del chunk};
+  \foreach \n/\x/\t in {c/0/cliente, m/2.1/master, a/4.2/{secondary\\A}, p/6.3/primary, b/8.4/{secondary\\B}} {
+    \node[etiq, above, align=center] at (\x,0) {\t};
+    \draw[vida] (\x,0) -- (\x,-7.9);
+    \coordinate (\n) at (\x,0);
+  }
+  % metadata
+  \draw[msg] (0,-0.6) -- (2.1,-0.6);
+  \draw[respuesta] (2.1,-1.4) -- node[cod, below=6pt, font=\ttfamily\scriptsize] {(P, S, S)} (0,-1.4);
   % datos
-  \draw[datos] (c) -- node[n, right=2pt] {3} (a);
-  \draw[datos] (a) -- (p);
-  \draw[datos] (p) -- (b);
-  % control con el master
-  \draw[control] ($(c.east)+(0,0.25)$) -- node[n, above] {1} ($(m.west)+(0,0.25)$);
-  \draw[control] ($(m.west)+(0,-0.25)$) -- node[n, below] {2} node[cod, below=12pt] {(P, S, S)} ($(c.east)+(0,-0.25)$);
-  % 4 y 7, por la izquierda
-  \draw[control] ($(c.west)+(0,0.3)$) -| (-2.35,-4.65) node[n, pos=0.1, above] {4} -- ($(p.west)+(0,-0.25)$);
-  \draw[control] ($(p.west)+(0,0.25)$) -| (-1.95,-0.3) node[n, pos=0.1, above] {7} -- ($(c.west)+(0,-0.3)$);
-  % 5, de la primaria a las dos secundarias
-  \draw[control] ($(p.east)+(0,0)$) -| (2.55,-2.0) -- ($(a.east)+(0,0.2)$);
-  \draw[control] (2.55,-4.4) |- ($(b.east)+(0,-0.2)$);
-  \node[n, right=2pt] at (2.55,-4.4) {5};
-  % 6, las secundarias le responden a la primaria
-  \draw[control] ($(a.east)+(0,-0.25)$) -| (2.0,-4.15) node[n, pos=0.75, right] {6} -- ($(p.east)+(0,0.25)$);
-  \draw[control] ($(b.east)+(0,0.25)$) -| (2.0,-4.65) node[n, pos=0.75, right] {6} -- ($(p.east)+(0,-0.25)$);
-  % leyenda
-  \draw[control] (3.9,-6.2) -- ++(0.8,0) node[etiq, right, font=\scriptsize] {control};
-  \draw[datos] (3.9,-6.7) -- ++(0.8,0) node[etiq, right, font=\scriptsize] {datos};
+  \draw[datos] (0,-2.7) -- (4.2,-2.7);
+  \draw[datos] (4.2,-3.2) -- (6.3,-3.2);
+  \draw[datos] (6.3,-3.7) -- (8.4,-3.7);
+  % la orden de escribir
+  \draw[msg] (0,-5.0) -- (6.3,-5.0);
+  \draw[msg] (6.3,-5.8) -- (4.2,-5.8);
+  \draw[msg] (6.3,-5.8) -- (8.4,-5.8);
+  \draw[respuesta] (4.2,-6.6) -- (6.3,-6.6);
+  \draw[respuesta] (8.4,-6.6) -- (6.3,-6.6);
+  \draw[respuesta] (6.3,-7.4) -- (0,-7.4);
+  \foreach \i/\x/\y in {1/1.05/-0.6, 2/1.05/-1.4, 3/1.05/-2.7, 4/1.05/-5.0, 5/5.25/-5.8, 5/7.35/-5.8, 6/5.25/-6.6, 6/7.35/-6.6, 7/1.05/-7.4}
+    \node[paso] at (\x,\y) {\i};
+  % las tres etapas
+  \foreach \a/\b/\t in {-0.4/-1.9/metadata, -2.4/-3.9/datos, -4.7/-7.7/escritura}
+    \draw[llave=4pt] (-0.45,\b) -- node[etiq, text=suave, left=5pt] {\t} (-0.45,\a);
 \end{tikzpicture}\end{figura}
 \end{document}

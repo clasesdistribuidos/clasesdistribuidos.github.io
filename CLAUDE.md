@@ -257,7 +257,8 @@ que pasó a ser una tabla en la página: una figura también puede terminar así
 en vez de redibujarse), la clase
 2 (salvo `leslie-lamport` y `jeff-dean`, dos fotos libres de Wikimedia
 Commons), la clase 3, la
-clase 4 (`coordinador-por-dentro` salió del apunte), la clase 5, la clase 6
+clase 4 (`coordinador-por-dentro` salió del apunte; `arquitectura-gfs` y
+`flujo-de-escritura` son dibujos propios, sin recorte), la clase 5, la clase 6
 (con `eleccion-en-la-mitad-mayor` y las tres del ejemplo extenso, que salen de
 la figura 7 del paper, agregadas al apunte), la clase 7
 (`algoritmo-del-lock` pasó a ser un bloque de código, `servicio-como-caja-negra`

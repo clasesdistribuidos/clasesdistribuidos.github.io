@@ -67,14 +67,14 @@ La consecuencia es que los chunks de un mismo archivo pueden estar distribuidos 
 
 ## Flujo de escritura
 
-Vamos a lo que une todo: la figura 2 del paper, la que dice cómo se realiza una escritura. Ahí el cliente y la aplicación aparecen combinados en la misma caja —lo cual no es relevante— y los números indican el orden de los pasos.
+Vamos a lo que une todo: cómo se realiza una escritura, que en el paper es la figura 2. En nuestro dibujo hay una línea por cada máquina y el tiempo corre hacia abajo. El cliente y la aplicación aparecen combinados en la misma línea —lo cual no es relevante— y los números indican los pasos, que son los mismos siete del paper.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-04/flujo-de-escritura.svg' | relative_url }}" alt="El flujo de una escritura, figura 2 del paper">
+  <img src="{{ '/assets/clase-04/flujo-de-escritura.svg' | relative_url }}" alt="Los siete pasos de una escritura">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el flujo de una escritura, figura 2 del paper: el cliente le pide al master quién es el primary y quiénes los secondaries, empuja los datos por la cadena de réplicas, y el primary ordena la escritura, junta las respuestas de los secondaries y le contesta al cliente; las flechas finas son de control y las gruesas, de datos
-    <span class="figura-ref">pizarra pág. 4 / notas pág. 3</span>
+    los siete pasos de una escritura en GFS: el cliente le pide al master quién es el primary y quiénes los secondaries, empuja los datos por la cadena de réplicas, y el primary ordena la escritura, junta las respuestas de los secondaries y le contesta al cliente; las flechas finas son de control, las punteadas son respuestas y las gruesas, datos
+    <span class="figura-ref">los pasos de la figura 2 del paper de GFS, en un dibujo propio</span>
   </figcaption>
 </figure>
 
