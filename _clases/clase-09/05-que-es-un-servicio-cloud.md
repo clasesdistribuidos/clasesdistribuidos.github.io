@@ -64,7 +64,7 @@ Multi-tenant es eso: los clientes comparten el sistema, abstraído de manera que
 
 ## API con SLA
 
-Después vienen detalles más finos. La API tiene un SLA estricto, y eso es parte de lo que venden: garantía de disponibilidad y de latencia. Cuán laxo sea depende de la empresa. Amazon mide la disponibilidad en cantidad de nueves: el 99,99% del año el sistema tiene que estar levantado, y el 0,01% restante es el margen de caída tolerado. El año tiene 525.600 minutos, así que ese margen son 53 minutos: si el servicio estuvo caído menos que eso en el año, el contrato se cumplió. Si se pasan, devuelven un porcentaje del dinero según el tiempo excedido. Así de estrictos son con el SLA.
+Después vienen detalles más finos. La API tiene un SLA estricto, y eso es parte de lo que venden: garantía de disponibilidad. Cuán laxo sea depende de la empresa. Amazon mide la disponibilidad en cantidad de nueves: el 99,99% del mes el sistema tiene que estar levantado, y el 0,01% restante es el margen de caída tolerado. Un mes de treinta días tiene 43.200 minutos, así que ese margen son unos 4 minutos: si el servicio estuvo caído menos que eso en el mes, el contrato se cumplió. Si se pasan, devuelven un porcentaje de lo que uno pagó ese mes, más alto cuanto peor haya sido la caída, como crédito para las facturas siguientes. Así de estrictos son con el SLA.
 
 No venden solamente el servicio, sino también, como parte del contrato, la garantía de que va a funcionar. Todos los proveedores grandes tienen garantías de este tipo.
 

@@ -36,7 +36,7 @@ La figura central de esa era es Leslie Lamport, y lo más fácil es presentarlo 
   </figcaption>
 </figure>
 
-Lamport era matemático y además sabía de física y de relatividad. De ahí salió una de sus primeras observaciones, que él mismo contó en alguna entrevista: algo que pasa en la relatividad —la imposibilidad de sincronizar relojes— también pasaba en los sistemas distribuidos.
+Lamport era matemático y además sabía de física y de relatividad. De ahí salió una de sus primeras observaciones, que él mismo contó en alguna entrevista: algo que pasa en la relatividad —la información tarda en ir de un lugar a otro, y dos observadores pueden no coincidir en cuál de dos eventos ocurrió primero— también pasaba en los sistemas distribuidos.
 
 {: .nota }
 > La relatividad especial establece que no hay un orden total invariante de los eventos: dos observadores pueden discrepar sobre cuál de dos eventos ocurrió primero, y lo único que queda es un orden parcial en el que un evento precede a otro si puede afectarlo causalmente. Es esa estructura la que Lamport trasladó a los sistemas distribuidos. Referencia: {% include cita.html id="lamport-1978" %}.

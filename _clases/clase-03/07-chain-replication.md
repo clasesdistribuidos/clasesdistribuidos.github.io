@@ -48,7 +48,7 @@ La razón está en el acknowledge: la escritura está confirmada y asegurada sol
 
 Eso no puede ocurrir leyendo de la cola: si el dato ya pasó por el head y por todos los intermedios, está replicado en todos los nodos, confirmado, comiteado. Leyendo de la cola, el cliente siempre obtiene la versión más actualizada. Y eso no ocurría en los sistemas anteriores: en el primary-backup no había coordinación entre el primary y los backups, y si fallaba el primary se comprometía todo el esquema. En ese sentido, esto es bastante más tolerante a fallas.
 
-Todo esto se puede relajar. Si uno está dispuesto a tolerar esos errores, hay optimizaciones que permiten leer de cualquier nodo; el precio es que el cliente tiene que asumir que puede obtener información desactualizada. Lo que la cola garantiza, y los nodos del medio no, es que el dato ya está en todos los nodos.
+Todo esto se puede relajar. Si uno está dispuesto a tolerar esos errores, se puede leer de cualquier nodo; el precio es que el cliente tiene que asumir que puede obtener un dato que todavía no está confirmado. Lo que la cola garantiza, y los nodos del medio no, es que el dato ya está en todos los nodos.
 
 Nada de esto es un ejercicio teórico: varias empresas lo usan internamente, en particular para implementar sistemas de logs, que tienen que respetar el orden. La virtud del esquema es esa combinación poco frecuente: es inusual, pero es muy fácil de comprender.
 

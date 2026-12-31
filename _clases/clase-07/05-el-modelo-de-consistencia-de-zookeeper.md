@@ -73,22 +73,22 @@ Ese número, en el Raft que venimos implementando, era completamente interno: el
 
 El mecanismo está en lo que sigue. Dibujemos un segundo log junto al primero, el de un follower. El primero debía ser necesariamente el del líder, porque solo allí se escribe. El del follower está desactualizado: le falta la entrada que acaba de escribirse.
 
-Y lo que el cliente pretende ahora es leer lo que acaba de escribir. Por la garantía anterior, debemos obtener información actualizada, y este follower no lo está. Entonces, al enviarle la lectura, no va a transmitirle solamente "quiero leer `x`", sino eso más el último ZXID que observó. Dicho de otro modo: quiero leer de alguien que disponga al menos hasta esa posición.
+Y lo que el cliente pretende ahora es leer lo que acaba de escribir. Por la garantía anterior, debemos obtener información actualizada, y este follower no lo está. Entonces no alcanza con transmitirle "quiero leer `x`": también le informa el último ZXID que observó. Dicho de otro modo: quiero leer de alguien que disponga al menos hasta esa posición. Ese dato no viaja en cada lectura sino una sola vez, al conectarse a un servidor; aquí aparece junto con la lectura porque el cliente acaba de llegar a este follower.
 
-Ese ZXID el follower no lo tiene. El paper no especifica qué hacer, pero supongamos que queda bloqueado hasta actualizarse. Eventualmente el líder le va a enviar esa información, el follower la va a agregar a su log, la va a comitear, la va a aplicar a la capa superior, y solo entonces le va a responder `Rx1`.
+Ese ZXID el follower no lo tiene. Entonces el cliente tiene que esperar a que se actualice. Eventualmente el líder le va a enviar esa información, el follower la va a agregar a su log, la va a comitear, la va a aplicar a la capa superior, y solo entonces le va a responder `Rx1`.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-07/lectura-con-zxid.svg' | relative_url }}" alt="Una lectura con ZXID contra un follower atrasado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la lectura con ZXID: C₁ manda el ZXID de su última escritura; al follower le falta la entrada 100, así que espera a que el líder se la mande, y recién entonces responde
+    la lectura con ZXID: C₁ se conecta con el ZXID de su última escritura y pide x; al follower le falta la entrada 100, así que espera a que el líder se la mande, y recién entonces responde
     <span class="figura-ref">notas pág. 5, fig. 3</span>
   </figcaption>
 </figure>
 
 Generalizando: existe un mecanismo de espera, o de sincronización, dentro de los followers, y se apoya en lo que les transmite el cliente. El follower debe estar al menos tan actualizado como eso. Puede estarlo más, naturalmente: el cliente puede haber conservado un ZXID antiguo.
 
-Tampoco queda claro —el paper no lo especifica— qué se transmite de vuelta. Probablemente, si el follower quedó más actualizado, le envíe también el ZXID nuevo, aunque no resulte tan necesario porque en una lectura no se escribió nada: quizás simplemente para que el cliente esté lo más actualizado posible.
+¿Y qué se transmite de vuelta? También un ZXID: cada respuesta trae el del estado que leyó el servidor, y hasta los heartbeats lo llevan. En una lectura no se escribió nada, pero si el follower estaba más actualizado, el cliente se entera y actualiza el suyo. Así, el próximo servidor al que se conecte va a tener que estar al menos tan al día como lo último que leyó. Así es como se implementan *monotonic reads*.
 
 Y si el cliente debe cambiar de follower, la situación se repite. Los clientes suelen permanecer asociados a uno, por otra cuestión que veremos más adelante. Pero si debe leer de otro y ese está desactualizado, el paper (§4.4) indica qué ocurre: al conectarse, el servidor nuevo compara el último ZXID del cliente contra el suyo, y si el cliente tiene una vista más reciente, no restablece la sesión hasta haberse puesto al día. El follower espera, entonces, y el cliente con él. La verificación ocurre al establecer la sesión con un servidor, no en cada lectura. Y el cliente también puede desconectarse y probar con uno distinto, con la garantía de encontrar alguno suficientemente actualizado: un cliente solo llega a ver cambios que ya fueron replicados en una mayoría, de modo que alguna máquina de esa mayoría los tiene.
 
