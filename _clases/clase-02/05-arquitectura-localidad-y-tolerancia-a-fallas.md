@@ -51,7 +51,7 @@ De ahí sale la primera pieza de la tolerancia a fallas. Si el worker al que le 
 
 El problema principal de todo este sistema, según el paper, era la red: mover datos.
 
-Ahí hay tres partes distintas. Una es el shuffle, donde no hay alternativa: es inevitable que muchas máquinas le envíen información a muchas otras. Otra es aquella en que los reducers emiten su output, que tiene que quedar copiado en más de una máquina. Y la tercera es aquella en que los mappers reciben su input, y esa sí se podía optimizar, porque no tiene por qué viajar.
+Ahí hay tres partes distintas. Una es el shuffle, donde no hay alternativa: es inevitable que muchas máquinas le envíen información a muchas otras. Otra es aquella en que los reducers emiten su output, que tiene que quedar copiado en más de una máquina. Y la tercera es aquella en que los mappers reciben su input, y esa es la que más se podía optimizar, porque no tiene por qué viajar.
 
 Lo que hicieron obliga a adelantar algo del Google File System, que vamos a estudiar más adelante. MapReduce corría en nodos que tenían un worker pero además un **chunk server**, que es un concepto de GFS: en los mismos nodos convivían los servidores de los dos sistemas. Un chunk server usa los discos locales de la máquina para guardar pedazos de archivos gigantes, de 64 MB cada uno; GFS se encarga de que todos esos pedazos repartidos entre muchas máquinas parezcan un único archivo gigantesco. Ese número explica hacia atrás el ejemplo de los mil mappers: mil chunks de 64 MB son un archivo de 64 GB, así que la cantidad de mappers no es un número elegido a mano sino una consecuencia de en cuántos pedazos quedó partido el input.
 
@@ -71,9 +71,9 @@ Esto es *best effort*: se trata de reducir al máximo la necesidad de ir a otra 
 {: .nota }
 > §3.4, *Locality*, agrega dos precisiones que explican por qué este best effort acierta tan seguido. La primera: GFS mantiene de cada bloque **varias copias, típicamente tres**, en máquinas distintas, así que el coordinador no tiene un único candidato donde el chunk es local, tiene tres. La segunda: el best effort tiene **dos niveles**: si no consigue programar la tarea en una máquina que tenga una réplica, intenta programarla *cerca* de una, por ejemplo en una máquina conectada al mismo switch. El resultado que reporta el paper es contundente: en operaciones grandes sobre una fracción significativa del clúster, la mayor parte del input se lee localmente y no consume ancho de banda de red.
 
-Del lado del reducer no hay un ahorro equivalente. El output también va al Google File System, pero ahí escribir quiere decir dejar más de una copia, en máquinas distintas, así que viaja por la red de todos modos: el paper describe esta optimización solo para los maps.
+Del lado del reducer el ahorro es menor. El output también va al Google File System, y ahí escribir quiere decir dejar más de una copia, en máquinas distintas. Una de esas copias puede ser local, en la misma máquina del reducer, así que algo de optimización se consigue; las demás viajan por la red de todos modos. El paper describe la localidad solo para los maps.
 
-El shuffle también quedó afuera de esta optimización, y se hace con comunicación directa entre nodos: ahí ni siquiera aparece GFS, un worker se comunica con otro y se intercambian los archivos. La razón es que el beneficio de guardar esos archivos intermedios en GFS era escaso, porque de todos modos había que enviarlos por la red.
+El shuffle, en cambio, quedó afuera de esta optimización y se hace con comunicación directa entre nodos: ahí no aparece GFS, un worker se comunica con otro y se intercambian los archivos. La razón es que el beneficio de guardar esos archivos intermedios en GFS era escaso, porque de todos modos había que enviarlos por la red.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-02/chunk-local-y-shuffle.svg' | relative_url }}" alt="El nodo con su chunk de 64 MB y la flecha del shuffle">
