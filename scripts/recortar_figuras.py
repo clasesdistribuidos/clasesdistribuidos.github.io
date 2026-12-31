@@ -354,8 +354,6 @@ FIGURAS_POR_CLASE = {
         # foto pegada de esta misma hoja.
         ("chat-room",                    ("notas", 7),   (205, 1195, 1555, 1990), False,
          [(940, 1832, 1555, 2060)]),                               # el orden reacomodado de abajo
-        ("reglas-vector-clocks",         ("pizarra", 8), (240, 145, 1005, 400),  True),
-        ("vector-clocks-ejemplo",        ("pizarra", 8), (350, 560, 1025, 830),  True),
         ("primera-escritura",            ("pizarra", 9), (315, 15, 840, 295),    True),
         ("update",                       ("pizarra", 9), (190, 390, 930, 935),   True,
          [(670, 830, 1090, 895)]),                                 # "reconciliación sintáctica"
@@ -608,22 +606,8 @@ FIGURAS_POR_CLASE = {
 # renderizada a 300 dpi, recortando el árbol sin el epígrafe del paper: la caja
 # es x 407-1126, y 630-1043 más 16 px de margen. Es puro trazo, así que png.
 #
-# `happens-before-figura-1.png` de la clase 8 es la figura 1 del paper de
-# Lamport, *Time, Clocks, and the Ordering of Events in a Distributed System*
-# (https://lamport.azurewebsites.net/pubs/time-clocks.pdf): el profesor la
-# mostró del paper y en las notas solo dice "VER FIGURA 1 LAMPORT". Sale de la
-# página 2 del PDF renderizada a 300 dpi, sin el rótulo "Fig. 1." ni el texto
-# de abajo: la caja es x 224-1240, y 212-1044, ceñida con 16 px de margen. Es
-# puro trazo, así que png.
-#
-# `relojes-logicos-figura-1.png`, la misma figura 1 con los valores del reloj
-# anotados sobre cada evento, no está en ninguna de las dos fuentes —en las
-# notas es solo el rótulo "NUEVAMENTE FIGURA 1"— porque el profesor la anotó
-# en vivo sobre el paper pegado en Xournal, en una página que el `pizarra.pdf`
-# exportado no trae. Sale del video (https://www.youtube.com/watch?v=pyxXqi3wC7s),
-# del frame de 58:45 a 1080p: la caja es x 225-760, y 330-748, ceñida con 12 px
-# de margen. Es el último frame antes de que dibuje la flecha de r2 a q7, que
-# ya es de la explicación siguiente.
+# Las figuras de relojes lógicos y vectoriales de la clase 8 no se recortan:
+# la clase usa dibujos propios.
 #
 # Las otras seis figuras de la clase 7 el profesor las dibujó en vivo, y como
 # esa clase es la única sin `pizarra.pdf`, solo existen en el video

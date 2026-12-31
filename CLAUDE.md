@@ -263,7 +263,11 @@ la figura 7 del paper, agregadas al apunte), la clase 7
 (`algoritmo-del-lock` pasó a ser un bloque de código, `servicio-como-caja-negra`
 y `anillo-consistent-hashing` salieron del apunte, y `ejemplo-4`,
 `servicio-de-configuracion` y `contador-distribuido` se partieron en dos
-figuras cada una), la clase 8 (con `ambas-versiones`, agregada al apunte), la clase 9
+figuras cada una), la clase 8 (con `ambas-versiones`, agregada al
+apunte; `happens-before-tres-procesos` y `relojes-logicos-tres-procesos` tienen los
+eventos y mensajes de la figura 1 de Lamport en un dibujo propio,
+`relojes-vectoriales-tres-procesos` es un ejemplo agregado al apunte, y
+`reglas-vector-clocks` pasó a ser una tabla), la clase 9
 (`tecnicas-de-dynamo` pasó a ser una tabla, y `group-membership`,
 `genealogia-de-dynamodb` y `disponibilidad-no-uniforme` salieron del apunte), la clase 10, la clase 11, la clase 12 (`algoritmos-read-write` pasó a ser un
 bloque de código, `sharding-de-memcache` salió del apunte, y los diagramas de

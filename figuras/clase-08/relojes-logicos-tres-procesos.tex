@@ -1,0 +1,33 @@
+\input{estilo}
+\begin{document}
+\begin{figura}\begin{tikzpicture}[reloj/.style={font=\small\bfseries, text=segundo, inner sep=1.5pt},
+    marcado/.style={reloj, circle, draw=segundo, line width=0.8pt, inner sep=1pt, outer sep=1.5pt}]
+  \foreach \x/\p in {0/P, 3.8/Q, 7.6/R} {
+    \node[caja] (\p) at (\x,0) {\var{\p}};
+    \draw (\p.south) -- (\x,-7.5);
+  }
+  % los eventos y los mensajes de la figura 1 de Lamport, con el tiempo hacia
+  % abajo; el nombre del evento va de un lado de la línea y su reloj del otro
+  \foreach \l/\i/\x/\y/\lado/\otro/\v/\e in {
+      p/1/0/-0.9/left/above right/1/reloj, p/2/0/-2.6/left/below right/2/reloj,
+      p/3/0/-4.2/left/right/3/reloj, p/4/0/-6.6/left/below right/6/reloj,
+      q/1/3.8/-1.2/above right/above left/1/reloj, q/2/3.8/-2.0/right/below left/2/reloj,
+      q/3/3.8/-2.9/right/left/3/reloj, q/4/3.8/-3.7/below right/left/4/marcado,
+      q/5/3.8/-4.9/right/above left/5/reloj, q/6/3.8/-5.8/right/left/6/reloj,
+      q/7/3.8/-6.9/below right/left/7/reloj,
+      r/1/7.6/-0.9/right/left/1/reloj, r/2/7.6/-3.2/right/above left/2/reloj,
+      r/3/7.6/-4.4/right/below left/5/marcado, r/4/7.6/-6.9/right/below left/6/reloj} {
+    \node[evento] (\l\i) at (\x,\y) {};
+    \node[etiq, \lado=2pt] at (\l\i) {\var{\l}\textsubscript{\i}};
+    \node[\e, \otro=4pt] at (\l\i) {\v};
+  }
+  % lo que viaja con cada mensaje; en gris, los mensajes que acompañan
+  \tikzset{viaja/.style={reloj, midway, fill=white, inner sep=2pt}, gris/.style={viaja, text=suave}}
+  \draw[msg, draw=suave] (q1) -- node[gris, pos=0.65] {1} (p2);
+  \draw[msg, draw=suave] (q1) -- node[gris, pos=0.3] {1} (r4);
+  \draw[msg, draw=suave] (q5) -- node[gris] {5} (p4);
+  \draw[msg] (p1) -- node[viaja, pos=0.35] {1} (q2);
+  \draw[msg] (r2) -- node[viaja, pos=0.75] {2} (q7);
+  \draw[msg] (q4) -- node[viaja, pos=0.3] {4} (r3);
+\end{tikzpicture}\end{figura}
+\end{document}
