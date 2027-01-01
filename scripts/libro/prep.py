@@ -45,6 +45,7 @@ SPAN = re.compile(r'<span class="figura-(label|ref)">.*?</span>', re.S)
 REF = re.compile(r'<span class="figura-ref">(.*?)</span>', re.S)
 LINK_HTML = re.compile(r'<a href="([^"]+)">(.*?)</a>', re.S)
 VIEWBOX = re.compile(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) [\d.]+"')
+RETRATO = 110  # el ancho en bp de un retrato: entra en el margen
 ROOT = None  # la raíz del repo; la fija main()
 CITAS = {}  # los trabajos de papers.yml que tienen id, por id; los carga main()
 LIQUID_URL = re.compile(r"""\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}""")
@@ -98,6 +99,8 @@ def figure_to_md(m):
             if vb:
                 attrs = f"{{ancho={vb.group(1)}}}"
             path = path[:-4] + '.pdf'  # build.sh lo convirtió a build/svg/
+        elif "figura-retrato" in m.group(1):
+            attrs = f"{{ancho={RETRATO}}}"
         return f"\n![{caption}]({path}){attrs}\n"
     kind = "Código pendiente" if "figura-codigo" in m.group(1) else "Figura pendiente"
     return f"\n::: pendiente\n**{kind}:** {caption}\n:::\n"

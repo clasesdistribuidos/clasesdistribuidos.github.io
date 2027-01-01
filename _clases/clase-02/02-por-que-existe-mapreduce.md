@@ -21,7 +21,7 @@ Con la cronología en la mano podemos preguntar: ¿qué resolvía MapReduce? Var
 
 El origen explica la forma que MapReduce terminó teniendo. Uno de sus dos creadores es Jeff Dean, hoy una figura muy visible y prácticamente una eminencia de la inteligencia artificial, pero que ya en esa época era importante.
 
-<figure class="figura figura-con-imagen">
+<figure class="figura figura-con-imagen figura-retrato">
   <img src="{{ '/assets/clase-02/jeff-dean.jpg' | relative_url }}" alt="Jeff Dean">
   <figcaption>
     <span class="figura-label">Figura</span>
