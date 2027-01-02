@@ -97,7 +97,7 @@ El paper expresa exactamente eso: la figura ilustra la estructura jerárquica de
   <figcaption>
     <span class="figura-label">Figura</span>
     árbol de znodes: los nodos se nombran con paths, como en un file system, y cada uno puede guardar un dato además del nombre
-    <span class="figura-ref">figura 1 del paper de ZooKeeper, §2.1</span>
+    <span class="figura-ref">adaptada de la <a href="https://zookeeper.apache.org/doc/r3.9.4/zookeeperOver.html">documentación de ZooKeeper</a>, © The Apache Software Foundation, <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></span>
   </figcaption>
 </figure>
 

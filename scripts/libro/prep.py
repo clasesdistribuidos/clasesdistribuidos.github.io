@@ -60,11 +60,12 @@ def split_front_matter(text):
 
 
 def credito(caption):
-    """El crédito de una imagen ajena con licencia libre, para el pie. En el
-    libro la figura-ref no sale (dice de qué página de la pizarra vino el
-    dibujo), pero estas licencias exigen nombrar al autor y la licencia."""
+    """El crédito de una imagen con licencia libre, o adaptada de una, para el
+    pie. En el libro la figura-ref no sale (dice de qué página de la pizarra
+    vino el dibujo), pero estas licencias exigen nombrar al autor y la
+    licencia."""
     ref = REF.search(caption)
-    if not ref or not re.search(r"creativecommons\.org|wikimedia\.org", ref.group(1)):
+    if not ref or not re.search(r"creativecommons\.org|wikimedia\.org|apache\.org/licenses", ref.group(1)):
         return ""
     texto = LINK_HTML.sub(r"[\2](\1)", ref.group(1).strip())
     texto = re.sub(r"</?em>", "*", texto)

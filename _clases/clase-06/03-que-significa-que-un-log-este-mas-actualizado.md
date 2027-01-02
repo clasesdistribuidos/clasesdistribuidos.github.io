@@ -70,7 +70,7 @@ Fijemos el estado, porque sin tenerlo presente nada de lo que sigue puede seguir
   <figcaption>
     <span class="figura-label">Figura</span>
     ejemplo extenso, figura 7 del paper: siete máquinas, el líder caído arriba, en gris, y los logs de A a F sobre los índices 1 a 12
-    <span class="figura-ref">agregada al apunte a partir de la figura 7 del paper; no está en la pizarra</span>
+    <span class="figura-ref">adaptada de Diego Ongaro, <a href="https://github.com/ongardie/dissertation"><em>Consensus: Bridging Theory and Practice</em></a> (2014), figura 3.6, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
   </figcaption>
 </figure>
 
@@ -95,7 +95,7 @@ Observemos el mismo diagrama desde otro ángulo y preguntémonos cuáles entrada
   <figcaption>
     <span class="figura-label">Figura</span>
     entradas comiteadas del ejemplo extenso: hasta el índice 9, las del líder están en una mayoría de los siete, contando el log de la máquina caída; del 10 en adelante no hay garantía
-    <span class="figura-ref">agregada al apunte a partir de la figura 7 del paper; no está en la pizarra</span>
+    <span class="figura-ref">adaptada de Diego Ongaro, <a href="https://github.com/ongardie/dissertation"><em>Consensus: Bridging Theory and Practice</em></a> (2014), figura 3.6, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
   </figcaption>
 </figure>
 
@@ -136,7 +136,7 @@ Y si cae también esa máquina, la última que tenía el log completo, entonces 
   <figcaption>
     <span class="figura-label">Figura</span>
     truncar y rebobinar: A, ya líder, le manda a C la entrada del término 8 con prevLogIndex = 9, y C, que coincide ahí, descarta en un solo paso los dos 6 que le sobraban; con F retrocede de a un índice hasta el 3 y después le manda todo el bloque desde el 4
-    <span class="figura-ref">agregada al apunte a partir de la figura 7 del paper; no está en la pizarra</span>
+    <span class="figura-ref">con los logs de Diego Ongaro, <a href="https://github.com/ongardie/dissertation"><em>Consensus: Bridging Theory and Practice</em></a> (2014), figura 3.6, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
   </figcaption>
 </figure>
 

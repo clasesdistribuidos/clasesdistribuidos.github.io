@@ -380,8 +380,10 @@ fotos y las capturas ocupan el ancho de la columna, salvo los retratos, que van
 al margen.
 
 La `figura-ref` no sale en el libro, salvo la de una imagen con licencia
-libre: si linkea a Creative Commons o a Wikimedia Commons, `prep.py` la suma
-al pie, porque la licencia exige el crédito.
+libre, o adaptada de una: si linkea a Creative Commons, a Wikimedia Commons o
+a la licencia de Apache, `prep.py` la suma al pie, porque la licencia exige el
+crédito. Así están las de Raft que salen de la tesis de Ongaro (clases 5 y 6)
+y el árbol de znodes (clase 7).
 
 El libro es A4, el tamaño por defecto de kaobook. Con `LIBRO_PAPEL=8x10`,
 `build.sh` arma la alternativa en 8 × 10 pulgadas, un tamaño que KDP imprime
