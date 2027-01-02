@@ -31,12 +31,12 @@ La primera figura del paper tiene la idea fundamental, y no es tan simple como u
   <img src="{{ '/assets/clase-14/grafo-de-computos-zeitgeist.svg' | relative_url }}" alt="Grafo de cómputos de Zeitgeist">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el grafo dirigido acíclico de cómputos de Zeitgeist: las cuentas de cada ventana alimentan a la vez al cómputo del modelo y al que detecta picos y caídas, que las compara con ese modelo y manda las anomalías al sistema de notificaciones
+    el grafo dirigido acíclico de cómputos de Zeitgeist: las cuentas de cada ventana van al cómputo del modelo y al que detecta picos y caídas; en gris, un ejemplo: a britney la buscaron 120 veces en una ventana en la que el modelo esperaba 40, y eso es un pico
     <span class="figura-ref">los cómputos de la figura 1 del paper de MillWheel, en un dibujo propio</span>
   </figcaption>
 </figure>
 
-Cada flecha del grafo es conceptualmente un stream, no un Kafka: streams en sentido abstracto. De hecho, más adelante vamos a ver que se implementan con RPCs entre las etapas. Y cada cómputo es, en abstracto, un código que se particiona y se ejecuta en muchas máquinas; por eso en el dibujo cada cómputo tiene adentro varias instancias. El stream entra por una etapa, se puede bifurcar, se puede volver a unir, puede emitir por varios lugares: es superflexible, y vamos a volver varias veces sobre esta figura.
+Cada flecha del grafo es conceptualmente un stream, no un Kafka: streams en sentido abstracto. De hecho, más adelante vamos a ver que se implementan con RPCs entre las etapas. Y cada cómputo es, en abstracto, un código que se particiona y se ejecuta en muchas máquinas, aunque en el dibujo sea una sola caja. El stream entra por una etapa, se puede bifurcar, se puede volver a unir, puede emitir por varios lugares: es superflexible, y vamos a volver varias veces sobre esta figura.
 
 ## ProcessRecord y ProcessTimer
 
@@ -124,10 +124,10 @@ class Windower:
 Veamos cómo encaja nuestro código dentro del sistema. Se compilaba un binario que tenía adentro todos los cómputos —y enseguida vamos a ver que cada nodo puede realizar cualquiera—. Nosotros implementábamos el user code, que interactuaba con el sistema de dos maneras: el sistema nos llamaba por `ProcessRecord` y `ProcessTimer`, y había APIs para guardar cosas en el persistent state. Más adelante volvemos sobre qué es exactamente ese persistent state; básicamente usa por debajo Spanner, Bigtable o algo así, pero está abstraído porque tiene particularidades propias.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-14/arquitectura-de-millwheel.svg' | relative_url }}" alt="La frontera entre MillWheel y nuestro código">
+  <img src="{{ '/assets/clase-14/arquitectura-de-millwheel.svg' | relative_url }}" alt="Nuestro código adentro de MillWheel">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la frontera entre MillWheel y nuestro código: el sistema recibe los récords por RPC y nos llama por dos lugares, y nosotros lo llamamos para programar timers, producir récords y guardar estado; el estado persistente queda del lado del sistema
+    nuestro código adentro de MillWheel: el sistema recibe los récords y nos llama por dos lugares, en verde; nosotros lo llamamos para programar timers, producir récords y guardar estado, y el estado persistente queda del lado del sistema
     <span class="figura-ref">la arquitectura del paper de MillWheel, en un dibujo propio</span>
   </figcaption>
 </figure>

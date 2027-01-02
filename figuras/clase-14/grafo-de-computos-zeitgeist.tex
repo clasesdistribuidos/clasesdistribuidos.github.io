@@ -1,18 +1,16 @@
 \input{estilo}
-% Los cómputos de Zeitgeist en una sola línea. Cada uno se particiona en
-% varias instancias, los cuadraditos de adentro, y cada flecha es un stream.
+% Los cómputos de Zeitgeist con una búsqueda de ejemplo: cada flecha es un
+% stream, y en gris va lo que pasa por ella.
 \begin{document}
-\begin{figura}\begin{tikzpicture}[comp/.style={caja, minimum width=23mm, minimum height=17mm}]
-  \foreach \i/\x/\t in {1/2.9/{contar\\por ventana}, 2/6.4/{calcular\\el modelo}, 3/9.9/{detectar picos\\y caídas}} {
-    \node[comp] (c\i) at (\x,0) {};
-    \node[font=\footnotesize, align=center] at (\x,0.3) {\t};
-    \foreach \d in {-0.5,0,0.5} \node[draw, fill=white, minimum size=2.8mm, inner sep=0pt] at (\x+\d,-0.5) {};
-  }
-  \draw[msg] (-0.25,0) -- node[etiq, above] {búsquedas} (c1);
-  \draw[msg] (c1) -- node[etiq, above, font=\scriptsize] {cuentas} (c2);
-  \draw[msg] (c2) -- node[etiq, above, font=\scriptsize] {modelo} (c3);
-  \draw[msg] (c1.north) -- ++(0,0.6) -| node[etiq, above, pos=0.25, font=\scriptsize] {cuentas} (c3.north);
-  \node[etiq, align=center] (n) at (9.9,-2.35) {sistema de\\notificaciones};
-  \draw[msg] (c3) -- node[etiq, right, font=\scriptsize] {anomalías} (n);
+\begin{figura}\begin{tikzpicture}[c/.style={caja, minimum width=23mm, minimum height=11mm, align=center, font=\footnotesize},
+    d/.style={cod, font=\ttfamily\scriptsize, text=suave}, n/.style={etiq, font=\scriptsize}]
+  \node[c] (w) at (2.6,0) {contar\\por ventana};
+  \node[c] (m) at (5.7,2.3) {calcular\\el modelo};
+  \node[c] (s) at (8.8,0) {detectar picos\\y caídas};
+  \draw[msg] (-0.6,0) -- node[n, above] {búsquedas} node[d, below] {britney} (w);
+  \draw[msg] (w) -- node[n, above] {cuentas} node[d, below] {(britney, 120)} (s);
+  \draw[msg] (w.north) |- node[n, above, pos=0.75] {cuentas} (m.west);
+  \draw[msg] (m.east) -| node[n, above, pos=0.25] {modelo} node[d, below, pos=0.25, align=center] {britney:\\espera 40} (s.north);
+  \draw[msg] (s.south) -- node[n, right] {anomalías} node[d, left] {pico de britney} ++(0,-1.1) node[etiq, below] {notificaciones};
 \end{tikzpicture}\end{figura}
 \end{document}

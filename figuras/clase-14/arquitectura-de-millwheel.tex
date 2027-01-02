@@ -1,23 +1,21 @@
 \input{estilo}
-% La frontera entre MillWheel y nuestro código: dos lugares por los que el
-% sistema nos llama y tres por los que lo llamamos, con los nombres de la API.
+% Nuestro código en el medio de MillWheel: el sistema lo llama por dos lugares
+% (en verde) y él llama al sistema por tres, con los nombres de la API.
 \begin{document}
-\begin{figura}\begin{tikzpicture}[m/.style={cod, font=\ttfamily\scriptsize}, n/.style={etiq, font=\scriptsize}]
-  \draw[marco, fill=relleno] (0,0) rectangle (2.7,5.0);
-  \node[etiq] at (1.35,4.6) {MillWheel};
-  \draw[marco] (7.0,0) rectangle (10.0,5.0);
-  \node[etiq] at (8.5,4.6) {nuestro cómputo};
-  \foreach \y/\t in {3.7/ProcessRecord, 2.9/ProcessTimer}
-    \draw[msg, segundo] (2.7,\y) -- node[m, above, text=segundo] {\t} (7.0,\y);
-  \foreach \y/\t in {1.9/SetTimer, 1.1/ProduceRecord, 0.3/MutablePersistentState}
-    \draw[msg] (7.0,\y) -- node[m, above] {\t} (2.7,\y);
-  \node[n, text=segundo, align=center] at (8.5,3.3) {el sistema\\nos llama};
-  \node[n, align=center] at (8.5,1.1) {llamamos\\al sistema};
-  \draw[datos] (-1.5,3.7) -- node[etiq, above] {RPC} (0,3.7);
-  \draw[datos] (0,1.1) -- node[etiq, above] {RPC} (-1.5,1.1);
-  \draw[fill=relleno] (0.1,-1.0) -- (0.1,-2.3) arc[start angle=180, end angle=360, x radius=1.25, y radius=0.2] -- (2.6,-1.0);
-  \draw[fill=relleno!50!white] (1.35,-1.0) ellipse[x radius=1.25, y radius=0.2];
-  \node[etiq, align=center] at (1.35,-1.85) {estado\\persistente};
-  \draw[msg, <->] (1.35,0) -- (1.35,-0.8);
+\begin{figura}\begin{tikzpicture}[m/.style={cod, font=\ttfamily\scriptsize}, n/.style={etiq, font=\scriptsize},
+    s/.style={caja, minimum width=86mm, minimum height=8mm}]
+  \node[s] (t) at (0,4.2) {MillWheel};
+  \node[caja, fill=white, minimum width=86mm, minimum height=10mm] (c) at (0,2.1) {nuestro código};
+  \node[s] (b) at (0,0) {MillWheel};
+  \foreach \x/\t in {-2.4/ProcessRecord, 2.4/ProcessTimer}
+    \draw[msg, segundo] (\x,3.8) -- node[m, right, text=segundo] {\t} (\x,2.6);
+  \foreach \x/\t in {-4.0/SetTimer, -2.0/ProduceRecord, 0.6/MutablePersistentState}
+    \draw[msg] (\x,1.6) -- node[m, right] {\t} (\x,0.4);
+  \draw[datos] (-5.75,4.2) -- node[n, above] {récords} (t.west);
+  \draw[datos] (b.east) -- node[n, above] {récords} (5.75,0);
+  \draw[fill=relleno] (-1.4,-1.3) -- (-1.4,-2.2) arc[start angle=180, end angle=360, x radius=1.4, y radius=0.18] -- (1.4,-1.3);
+  \draw[fill=relleno!50!white] (0,-1.3) ellipse[x radius=1.4, y radius=0.18];
+  \node[n] at (0,-1.9) {estado persistente};
+  \draw[msg, <->] (b.south) -- (0,-1.12);
 \end{tikzpicture}\end{figura}
 \end{document}
