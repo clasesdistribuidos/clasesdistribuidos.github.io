@@ -15,9 +15,9 @@
   }
   \node[etiq, below=2pt, font=\scriptsize] at (g3.south) {grupos de storage nodes};
   \draw[msg] (0.6,1.9) -- (rr);
-  \draw[msg] (rr) -- node[cod, above] {put} (g1);
+  \draw[msg] (rr) -- node[cod, font=\ttfamily\scriptsize, above] {put} (g1);
   \draw[msg] (rr) -- (au);
-  \draw[msg, segundo] (rr.south east) -- node[cod, text=segundo, above right=-1pt, pos=0.35] {Transact…} (tc.north west);
+  \draw[msg, segundo] (rr.south east) -- node[cod, text=segundo, font=\ttfamily\scriptsize, above right=-1pt, pos=0.35] {TransactWriteItems} (tc.north west);
   \draw[msg, segundo] (tc.south west) -- (au.north east);
   \draw[msg, segundo] (tc.east) -- ($(g1.west)+(0.05,-0.3)$);
   \draw[msg, segundo] (tc.east) -- (g2.west);
