@@ -106,7 +106,7 @@ FIGURAS_POR_CLASE = {
         # recorta: es texto ajeno. La página lo cuenta y lo linkea.
         # La pizarra pág. 8 quedó sin dibujo: el monigote está solo en las notas.
         ("transparencia-usuario",          ("notas", 3),    (420, 1550, 870, 1770),  False),
-        ("nfs-arquitectura",               ("pizarra", 10), (150, 90, 1210, 690),    True),
+        # `nfs-arquitectura` no se recorta: es un dibujo propio.
         ("cliente-servicio-p2p",           ("pizarra", 11), (55, 20, 1215, 450),     True),
         # En la pizarra (pág. 13) el diagrama quedó apretado contra la figura del
         # libro; el de las notas es el mismo dibujo pero legible.
@@ -146,7 +146,7 @@ FIGURAS_POR_CLASE = {
         ("reducer-por-dentro",          ("pizarra", 8),  (40, 670, 1241, 1250),   True,
          [(700, 730, 1241, 805),                                   # "M x R archivos intermedios"
           (700, 1045, 1241, 1255)]),                               # el ejemplo del sort
-        ("figure-1-anotada",            ("pizarra", 10), (140, 120, 1225, 820),   True),
+        # `esquema-de-ejecucion` no se recorta: es un dibujo propio.
         # El nodo con el coordinador decidiendo no está en la pizarra: la pág. 9
         # dibuja el nodo pero sin el coordinador.
         ("colocacion-worker-chunkserver", ("notas", 5),  (1150, 1848, 1665, 2105), False),
