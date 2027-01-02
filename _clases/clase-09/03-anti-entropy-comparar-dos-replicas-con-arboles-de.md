@@ -72,6 +72,6 @@ Si la otra tabla usó el mismo procedimiento, la comparación se vuelve un desce
 
 Nos metemos por el árbol en orden logarítmico, y al final vemos exactamente qué filas difieren. Ese orden logarítmico cambia la escala del problema. En la tabla de un millón de filas, la fuerza bruta transfería dos millones de filas; el descenso baja veinte niveles —el logaritmo en base dos de un millón es casi exactamente veinte— y en cada uno compara un par de hashes. Cuarenta hashes de treinta y dos caracteres son algo más de un kilobyte de tráfico, y contestan la misma pregunta que la fuerza bruta contestaba mandando la tabla entera dos veces. Después solo hay que transferir esa fila, ver con los relojes vectoriales cuál versión está más actualizada, y actualizar. Y esto se hace constantemente.
 
-No es evidente que sea la forma matemáticamente óptima de comparar dos tablas, y probablemente no lo sea. Pero funciona. No es un tema tan "sistema distribuido" como el resto, aunque aparecía en la tabla del paper y valía la pena estudiarlo.
+No es evidente que sea la forma matemáticamente óptima de comparar dos tablas, y probablemente no lo sea. Pero funciona. No es un tema tan "sistema distribuido" como el resto, aunque es una de las técnicas de Dynamo y valía la pena estudiarlo.
 
 ---
