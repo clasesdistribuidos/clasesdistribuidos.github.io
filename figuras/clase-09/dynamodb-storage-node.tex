@@ -1,32 +1,33 @@
 \input{estilo}
+% Un storage node con los dos pisos de las máquinas de Raft: abajo el
+% write-ahead log, que se replica, y arriba los datos, en un B-tree. Cada
+% entrada del log se aplica al B-tree, y el log se archiva en S3.
 \begin{document}
-\begin{figura}\begin{tikzpicture}
-  % figura 2 del paper de DynamoDB, con su misma estructura: el storage node
-  % tiene una storage replica, con el B-tree y el write-ahead log, que vive en
-  % el SSD; el log se archiva en S3
-  % el B-tree
-  \draw[fill=relleno] (-0.25,-0.15) -- (1.65,-0.15) -- (0.7,1.55) -- cycle;
-  \node[etiq] at (0.7,0.2) {B-tree};
-  % el write-ahead log, con sus entradas
-  \draw[marco, fill=relleno] (2.15,-0.25) rectangle (6.85,1.4);
-  \begin{scope}[celda/.append style={font=\ttfamily\footnotesize, minimum height=7mm}]
-    \tiracontorno[1.05]{w}{(2.4,0)}{put, put, delete, put}
+\begin{figura}\begin{tikzpicture}[piso/.style={caja, minimum width=48mm, minimum height=19mm},
+    par/.style={caja, minimum width=22mm, minimum height=9mm, font=\footnotesize, draw=suave}]
+  \draw[marco] (-2.6,-1.35) rectangle (2.6,3.75);
+  \node[etiq, above=2pt] at (0,3.75) {storage node};
+  \node[piso] (d) at (0,2.6) {};
+  \node[etiq, anchor=north west] at ($(d.north west)+(0.08,-0.08)$) {B-tree};
+  % el árbol
+  \begin{scope}[h/.style={draw, fill=white, minimum width=6mm, minimum height=3.2mm, inner sep=0pt}]
+    \node[h] (t) at (0.9,3.2) {};
+    \foreach \i/\x in {1/0, 2/0.9, 3/1.8} {\node[h] (h\i) at (\x,2.2) {}; \draw (t.south) -- (h\i.north);}
   \end{scope}
-  \node[etiq, anchor=north west] at (2.2,1.35) {write-ahead log};
-  % la storage replica, con la punta hacia el SSD donde vive
-  \draw[marco] (-0.45,-0.55) rectangle (7.15,2.15);
-  \node[etiq, anchor=north west] at (-0.4,2.1) {storage replica};
-  \fill[white] (1.5,-0.58) rectangle (2.3,-0.52);
-  \draw (1.5,-0.55) -- (2.95,-1.45) -- (2.3,-0.55);
-  \pic at (3.35,-2.6) {base};
-  \node[etiq] at (3.35,-2.05) {SSD};
-  % el storage node
-  \draw[marco] (-0.8,-2.95) rectangle (7.5,2.95);
-  \node[font=\small, anchor=north] at (3.35,2.9) {storage node};
-  % S3, el balde
-  \draw[fill=relleno] (9.0,1.2) -- (9.2,0) -- (9.8,0) -- (10.0,1.2);
-  \draw[fill=relleno!50!white] (9.5,1.2) ellipse[x radius=0.5, y radius=0.12];
-  \node[etiq] at (9.5,-0.3) {S3};
-  \draw[msg] (6.85,0.6) -- (9.05,0.6);
+  \node[piso] (l) at (0,-0.2) {};
+  \node[etiq, anchor=north west] at ($(l.north west)+(0.08,-0.08)$) {write-ahead log};
+  \begin{scope}[celda/.append style={font=\ttfamily\scriptsize, minimum height=6mm}]
+    \tiracontorno[1.15]{w}{(-2.3,-0.55)}{put, put, delete, put}
+  \end{scope}
+  \draw[msg, segundo] ($(l.north)+(0.9,0)$) -- node[etiq, right, text=segundo] {aplica} ($(d.south)+(0.9,0)$);
+  % los pares y S3
+  \node[par] (p1) at (5.42,0.45) {storage node};
+  \node[par] (p2) at (5.42,-0.85) {storage node};
+  \draw[msg] (l.east |- 0,-0.2) -- node[etiq, above, pos=0.58, font=\scriptsize] {replica} (3.9,-0.2);
+  \draw[msg] (3.9,-0.2) |- (p1.west); \draw[msg] (3.9,-0.2) |- (p2.west);
+  \draw[fill=relleno] (-4.95,0.3) -- (-4.75,-0.8) -- (-4.15,-0.8) -- (-3.95,0.3);
+  \draw[fill=relleno!50!white] (-4.45,0.3) ellipse[x radius=0.5, y radius=0.12];
+  \node[etiq] at (-4.45,-1.1) {S3};
+  \draw[msg] (l.west) -- node[etiq, above, pos=0.55, font=\scriptsize] {archiva} (-4.03,-0.2);
 \end{tikzpicture}\end{figura}
 \end{document}

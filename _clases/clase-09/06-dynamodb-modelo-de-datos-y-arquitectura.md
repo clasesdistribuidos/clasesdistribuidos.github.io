@@ -25,16 +25,7 @@ Cuando veamos la arquitectura vamos a comprobar que no tiene prácticamente nada
 
 La primera diferencia está en la abstracción que se ofrece. Dynamo no tenía tablas: era simplemente un key-value store. DynamoDB incorpora la tabla, la que cualquiera conoce, con sus columnas. Lo importante es que tiene una clave, y esa clave determina cómo se shardea todo.
 
-La figura 1 del paper muestra la evolución del servicio: se parte del paper de Dynamo, varios años después sale DynamoDB, y con el tiempo se le incorporan nuevas funcionalidades. De todas ellas vamos a estudiar una en particular: las transacciones. Primero veremos cómo las implementa DynamoDB, y después, en la última clase de bases de datos distribuidas, cómo las implementa Spanner. Son dos formas completamente diferentes.
-
-<figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-09/dynamodb-linea-de-tiempo.svg' | relative_url }}" alt="Línea de tiempo de DynamoDB, de 2007 a 2021">
-  <figcaption>
-    <span class="figura-label">Figura</span>
-    la línea de tiempo de DynamoDB, figura 1 del paper: del paper de Dynamo en 2007 al lanzamiento de DynamoDB en 2012, y las funcionalidades que se le fueron agregando después; en verde, las transacciones, que vamos a estudiar
-    <span class="figura-ref">del paper, referenciada en notas pág. 6</span>
-  </figcaption>
-</figure>
+El servicio fue evolucionando: se parte del paper de Dynamo, en 2012 sale DynamoDB, y con el tiempo se le incorporan nuevas funcionalidades, como los índices secundarios, los streams o las tablas globales. El paper que cuenta cómo está hecho llega recién en 2022. De todas esas funcionalidades vamos a estudiar una en particular: las transacciones, que llegaron en 2018. Primero veremos cómo las implementa DynamoDB, y después, en la última clase de bases de datos distribuidas, cómo las implementa Spanner. Son dos formas completamente diferentes.
 
 Vamos al modelo de datos. Las tablas tienen items, que vendrían a ser las filas, aunque como pueden tener JSON adentro la idea de fila no es del todo buena. Cada item tiene atributos, que serían las columnas y son lo que menos nos interesa, y una primary key. El paper describe dos variantes: una partition key sola, o una partition key con una sort key. La segunda no la vamos a ver en detalle porque excede el alcance de la clase; con la lectura del paper se comprende sin dificultad. Lo interesante es la primera.
 
@@ -113,14 +104,14 @@ Si es un put, todo es igual hasta que el router se lo manda a un storage node. A
 
 Por dentro, un storage node tiene dos piezas que ya conocemos de Raft.
 
-Una es un **write-ahead log**, que es justamente lo que se replica con los otros pares del grupo. La otra es un **B-tree**, donde terminan guardados los datos, porque es fácil de acceder y resuelve rápido gets y puts. No es esencial que sea un B-tree —podría ser un hash gigante, o cualquier estructura que resuelva el acceso por clave en un puñado de saltos de disco—, pero el conjunto es el mismo que en Raft: una mitad es el log replicado y la otra es la aplicación con sus datos, ambas dentro de la misma máquina. Nosotros lo dibujábamos invertido; en el paper aparece en horizontal.
+Una es un **write-ahead log**, que es justamente lo que se replica con los otros pares del grupo. La otra es un **B-tree**, donde terminan guardados los datos, porque es fácil de acceder y resuelve rápido gets y puts. No es esencial que sea un B-tree —podría ser un hash gigante, o cualquier estructura que resuelva el acceso por clave en un puñado de saltos de disco—, pero el conjunto es el mismo que en Raft: una mitad es el log replicado y la otra es la aplicación con sus datos, ambas dentro de la misma máquina. Por eso lo dibujamos igual que las máquinas de Raft, con el log abajo y los datos arriba.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-09/dynamodb-storage-node.svg' | relative_url }}" alt="El storage node: B-tree, write-ahead log, SSD y S3">
+  <img src="{{ '/assets/clase-09/dynamodb-storage-node.svg' | relative_url }}" alt="El storage node: B-tree y write-ahead log">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el storage node, figura 2 del paper: su storage replica, con el B-tree donde viven los datos y el write-ahead log que se replica, guardada en el SSD; el log, además, se archiva en S3
-    <span class="figura-ref">del paper, referenciada en notas pág. 7</span>
+    el storage node: cada escritura entra al write-ahead log, que se replica en los otros storage nodes del grupo, y después se aplica al B-tree, donde viven los datos; el log, además, se archiva en S3
+    <span class="figura-ref">los componentes del storage node del paper de DynamoDB, en un dibujo propio</span>
   </figcaption>
 </figure>
 

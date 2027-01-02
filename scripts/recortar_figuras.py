@@ -630,22 +630,8 @@ FIGURAS_POR_CLASE = {
 #     El ciclo no lo dibujó: mostró el pseudocódigo del paper anotado, y el pie
 #     se ajustó a eso. Queda afuera el "L-4" del margen, que solo no se entiende.
 #
-# `dynamodb-linea-de-tiempo.png` y `dynamodb-storage-node.png` de la clase 9
-# son las figuras 1 y 2 del paper de DynamoDB, *Amazon DynamoDB: A Scalable,
-# Predictably Performant, and Fully Managed NoSQL Database Service*
-# (https://www.usenix.org/system/files/atc22-elhemali.pdf): en las notas solo
-# están los recuadros "VER FIGURA 1 PAPER" y "VER FIGURA 2". Salen de las
-# páginas 3 y 5 del PDF renderizadas a 300 dpi, sin el epígrafe, ceñidas con
-# 16 px de margen: la línea de tiempo es x 247-2293, y 315-641, reducida a
-# 1400 de ancho; el storage node es x 253-1198, y 301-682, con el bucket de
-# S3 incluido porque es parte de la figura. Las dos en png.
-#
-# `dynamodb-transaction-coordinator.png` de la clase 10 es la figura 1 del
-# paper de transacciones de DynamoDB, *Distributed Transactions at Scale in
-# Amazon DynamoDB* (https://www.usenix.org/system/files/atc23-idziorek.pdf):
-# en las notas solo está el recuadro "VER FIGURA 1". Sale de la página 5 del
-# PDF renderizada a 300 dpi, sin el epígrafe, ceñida con 16 px de margen: la
-# caja es x 593-1958, y 301-944, reducida a 1400 de ancho. En png.
+# `dynamodb-storage-node` de la clase 9 y `dynamodb-transaction-coordinator` de
+# la 10 no tienen recorte: son dibujos propios.
 #
 # `grafo-de-computos-zeitgeist.png`, `arquitectura-de-millwheel.png` y
 # `low-watermark-lag.png` de la clase 14 son las figuras 1, 8 y 15 del paper

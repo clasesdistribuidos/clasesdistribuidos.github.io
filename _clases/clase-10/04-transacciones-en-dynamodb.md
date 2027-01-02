@@ -84,14 +84,14 @@ DynamoDBclient.transactWriteItems(twiReq);
 {: .fs-2 .text-grey-dk-000 }
 Listing 1 de {% include cita.html id="idziorek-2023" corta=true %}: una compra que en una sola llamada a `TransactWriteItems` verifica que el cliente exista, marca el libro como vendido y crea la orden.
 
-¿Cómo se resuelve? Con dos técnicas: un two-phase commit con algunas particularidades, y optimistic locking. Antes del two-phase commit conviene mirar la figura de arquitectura del paper. El authentication system y el metadata system ya los conocemos. Lo que hicieron fue agregar un componente nuevo: el transaction coordinator.
+¿Cómo se resuelve? Con dos técnicas: un two-phase commit con algunas particularidades, y optimistic locking. Antes del two-phase commit conviene mirar la arquitectura. El authentication system y el metadata system ya los conocemos. Lo que hicieron fue agregar un componente nuevo: el transaction coordinator.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-10/dynamodb-transaction-coordinator.svg' | relative_url }}" alt="La arquitectura de DynamoDB con el transaction coordinator, según el paper">
+  <img src="{{ '/assets/clase-10/dynamodb-transaction-coordinator.svg' | relative_url }}" alt="La arquitectura de DynamoDB con el transaction coordinator">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la arquitectura de DynamoDB con el transaction coordinator, figura 1 del paper: el coordinador es el componente nuevo; las operaciones transaccionales pasan por él, que habla con los storage nodes y con el metadata system
-    <span class="figura-ref">figura 1 del paper de transacciones de DynamoDB</span>
+    la arquitectura de DynamoDB con el transaction coordinator: un put común va del request router al grupo de storage nodes que tiene la clave; una transacción pasa por el coordinador, el componente nuevo, que habla con todos los grupos que participan
+    <span class="figura-ref">la arquitectura del paper de transacciones de DynamoDB, en un dibujo propio</span>
   </figcaption>
 </figure>
 

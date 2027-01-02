@@ -1,31 +1,26 @@
 \input{estilo}
-% La figura 1 del paper, con todos sus componentes y en el mismo lugar, en el
-% estilo del sitio: flechas finas en lugar de las gruesas del paper, cajas del
-% mismo tamaño y alineadas, y el transaction coordinator, que es lo nuevo, en
-% verde. Cada storage node lleva sus discos en una fila; las flechas entre
-% ellos son las del paper.
+% Los dos caminos de una escritura: un put común va del router al grupo que
+% tiene la clave, y una transacción pasa por el transaction coordinator, en
+% verde, que habla con todos los grupos que participan.
 \begin{document}
-\begin{figura}\begin{tikzpicture}
-  \tikzset{c/.style={caja, align=center, minimum width=24mm, minimum height=10mm}}
-  \pic at (-0.3,-0.45) {persona};
-  \node[ellipse, draw, fill=relleno, minimum width=18mm, minimum height=11mm] (red) at (1.9,0) {red};
-  \node[c] (rr) at (4.8,0) {request\\router};
-  \node[c, draw=segundo, fill=segundo!10, text=segundo] (tc) at (7.8,0) {transaction\\coordinator};
-  \node[c] (au) at (4.8,-2.3) {authentication\\system};
-  \node[c] (md) at (7.8,-2.3) {metadata\\system};
-  \foreach \y/\n in {2.3/s1, 0/s2, -2.3/s3} {
-    \node[caja, minimum width=28mm, minimum height=13mm] (\n) at (11.6,\y) {};
-    \node[anchor=north, font=\small] at (\n.north) {storage node};
-    \foreach \x in {-0.75,0,0.75} \pic[scale=0.32] at (11.6+\x,\y-0.45) {base};
+\begin{figura}\begin{tikzpicture}[b/.style={caja, align=center, minimum width=24mm, minimum height=11mm}]
+  \pic at (0,1.4) {persona};
+  \node[etiq, below] at (0,1.35) {cliente};
+  \node[b] (rr) at (2.9,1.9) {request\\router};
+  \node[capas=2, minimum width=26mm, font=\footnotesize] (au) at (2.9,-1.6) {authentication \nodepart{two} metadata};
+  \node[b, draw=segundo, fill=segundo!10, text=segundo] (tc) at (5.95,0) {transaction\\coordinator};
+  \foreach \i/\y in {1/1.9, 2/0, 3/-1.9} {
+    \begin{scope}[on background layer]\node[grupo, draw=suave, fill=none, minimum width=27mm, minimum height=11mm] (g\i) at (9.28,\y) {};\end{scope}
+    \foreach \x in {-0.8,0,0.8} \node[caja, minimum width=6mm, minimum height=6mm] at (9.28+\x,\y) {};
   }
-  \draw[msg] (0.3,0) -- (red);
-  \draw[msg] (red) -- (rr);
-  \draw[msg] (rr) -- (tc);
+  \node[etiq, below=2pt, font=\scriptsize] at (g3.south) {grupos de storage nodes};
+  \draw[msg] (0.6,1.9) -- (rr);
+  \draw[msg] (rr) -- node[cod, font=\ttfamily\scriptsize, above] {put} (g1);
   \draw[msg] (rr) -- (au);
-  \draw[msg] (rr.south east) -- (md.north west);
-  \draw[msg, segundo] (tc) -- (md);
-  \draw[msg, segundo] (tc) -- (s2);
-  \draw[msg] (s2) -- (s1);
-  \draw[msg] (s2) -- (s3);
+  \draw[msg, segundo] (rr.south east) -- node[cod, text=segundo, font=\ttfamily\scriptsize, above right=-1pt, pos=0.35] {TransactWriteItems} (tc.north west);
+  \draw[msg, segundo] (tc.south west) -- (au.north east);
+  \draw[msg, segundo] (tc.east) -- ($(g1.west)+(0.05,-0.3)$);
+  \draw[msg, segundo] (tc.east) -- (g2.west);
+  \draw[msg, segundo] (tc.east) -- ($(g3.west)+(0.05,0.3)$);
 \end{tikzpicture}\end{figura}
 \end{document}
