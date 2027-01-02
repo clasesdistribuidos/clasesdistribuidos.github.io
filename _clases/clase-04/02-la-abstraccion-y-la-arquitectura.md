@@ -43,11 +43,11 @@ Los segundos, y son los importantes, son los chunkservers: una máquina común, 
 El tercero es el cliente. La idea era que cada aplicación tuviera lo que se suele llamar un cliente, aunque este se parece más a un middleware.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-04/arquitectura-gfs.svg' | relative_url }}" alt="La arquitectura de GFS, figura 1 del paper">
+  <img src="{{ '/assets/clase-04/arquitectura-gfs.svg' | relative_url }}" alt="La arquitectura de GFS">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la arquitectura de GFS, figura 1 del paper: la aplicación con su cliente, el master con el namespace de archivos y dos chunkservers sobre el file system de Linux; las flechas finas son mensajes de control y las gruesas, de datos
-    <span class="figura-ref">pizarra pág. 3 / notas pág. 2</span>
+    la arquitectura de GFS: las aplicaciones usan un cliente que le pide la metadata al master y se intercambia los datos directamente con los chunkservers, que guardan los chunks en el file system de Linux; las flechas finas son mensajes de control y las gruesas, de datos
+    <span class="figura-ref">la arquitectura del paper de GFS, en un dibujo propio</span>
   </figcaption>
 </figure>
 
@@ -59,11 +59,11 @@ Que un cliente cargue con esa clase de lógica no es una decisión inocente, y f
 
 ## Flujo de lectura
 
-Sigamos una lectura de extremo a extremo, que es la forma más sencilla de entenderla. El cliente llama a `read` con el file name, el offset y quizás un buffer, según cómo esté implementada la biblioteca; con eso calcula el chunk index. Y lo primero que hace es preguntarle al coordinador dónde están los servidores concretos que tienen ese chunk. En el dibujo hay dos chunkservers, pero la escala real son cientos o miles de máquinas, cada una con muchos chunks de muchos archivos distintos.
+Sigamos una lectura de extremo a extremo, que es la forma más sencilla de entenderla. El cliente llama a `read` con el file name, el offset y quizás un buffer, según cómo esté implementada la biblioteca; con eso calcula el chunk index. Y lo primero que hace es preguntarle al coordinador dónde están los servidores concretos que tienen ese chunk. En el dibujo de la arquitectura hay tres chunkservers, pero la escala real son cientos o miles de máquinas, cada una con muchos chunks de muchos archivos distintos.
 
 El cliente le pide el file name y el chunk index; el master devuelve dos cosas, un chunk handle y las chunk locations. El chunk handle es un número que identifica universalmente al chunk: el paper especifica un entero de 64 bits, un int64, y esa unicidad global simplifica el diseño, porque evita que dos chunks se superpongan.
 
-Lo otro que devuelve es la ubicación de todos los servidores que tienen una copia. En el dibujo hay dos; el paper dice que típicamente usaban tres. No hay ninguna restricción: podrían ser dos, tres o cuatro, y el número no tiene que ser par ni impar. Tres resultaba razonable, porque así, si fallaba una máquina, no quedaban al borde de tener una sola réplica.
+Lo otro que devuelve es la ubicación de todos los servidores que tienen una copia. El paper dice que típicamente usaban tres copias. No hay ninguna restricción: podrían ser dos, tres o cuatro, y el número no tiene que ser par ni impar. Tres resultaba razonable, porque así, si fallaba una máquina, no quedaban al borde de tener una sola réplica.
 
 El cliente cachea esos datos en memoria por dos razones: para no estar interactuando con el master constantemente, y para descargarlo, porque es una única máquina a la que todos los clientes le consultan ubicaciones permanentemente. Cada ubicación cacheada es una pregunta que el master no recibe.
 
