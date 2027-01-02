@@ -34,7 +34,7 @@ Todo esto se ordena mejor como un diagrama de estados, que es como lo presenta e
   <figcaption>
     <span class="figura-label">Figura</span>
     estados de un nodo de Raft: arranca como follower; si se le vence el election timeout pasa a candidato, y con los votos de la mayoría, a líder; el candidato que descubre al líder o un term nuevo, y el líder que descubre un term mayor, vuelven a follower
-    <span class="figura-ref">figura 4 del paper de Raft</span>
+    <span class="figura-ref">adaptada de Diego Ongaro, <a href="https://github.com/ongardie/dissertation"><em>Consensus: Bridging Theory and Practice</em></a> (2014), figura 3.3, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
   </figcaption>
 </figure>
 
