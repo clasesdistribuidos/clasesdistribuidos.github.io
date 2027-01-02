@@ -33,7 +33,7 @@ Todo esto se ordena mejor como un diagrama de estados, que es como lo presenta e
   <img src="{{ '/assets/clase-05/estados-follower-candidato-lider.svg' | relative_url }}" alt="Diagrama de estados de Raft: follower, candidato y líder">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los estados de un nodo de Raft: arranca como follower; si se le vence el election timeout pasa a candidato, y con los votos de la mayoría, a líder; el candidato que descubre al líder o un term nuevo, y el líder que descubre un term mayor, vuelven a follower
+    estados de un nodo de Raft: arranca como follower; si se le vence el election timeout pasa a candidato, y con los votos de la mayoría, a líder; el candidato que descubre al líder o un term nuevo, y el líder que descubre un term mayor, vuelven a follower
     <span class="figura-ref">figura 4 del paper de Raft</span>
   </figcaption>
 </figure>
@@ -52,7 +52,7 @@ El nodo cuyo timeout expira primero aumenta el término y envía un RequestVote 
   <img src="{{ '/assets/clase-05/lider-y-followers-rv.svg' | relative_url }}" alt="Un candidato mandándoles request vote a cuatro followers">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la elección con los roles: el candidato, que pasó al term 2, les manda request vote a los cuatro followers, y los dos que le dan el voto lo llevan a la mayoría
+    elección con los roles: el candidato, que pasó al term 2, les manda request vote a los cuatro followers, y los dos que le dan el voto lo llevan a la mayoría
     <span class="figura-ref">pizarra pág. 7</span>
   </figcaption>
 </figure>
@@ -91,7 +91,7 @@ La situación se desbloquea sola, aunque con demora. Los election timers siguen 
   <img src="{{ '/assets/clase-05/voto-dividido.svg' | relative_url }}" alt="Voto dividido entre dos candidatos">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el voto dividido: cae el líder y sus dos vecinos se hacen candidatos a la vez; cada uno consigue un voto y al otro se lo niegan, así que ninguno llega a tres y el term 4 queda vacante
+    voto dividido: cae el líder y sus dos vecinos se hacen candidatos a la vez; cada uno consigue un voto y al otro se lo niegan, así que ninguno llega a tres y el term 4 queda vacante
     <span class="figura-ref">notas pág. 7 / pizarra pág. 7</span>
   </figcaption>
 </figure>
@@ -104,7 +104,7 @@ El resultado es el que buscábamos: cada servidor cae en un momento distinto, a 
   <img src="{{ '/assets/clase-05/election-timeout-jitter.svg' | relative_url }}" alt="Election timeouts de tres servidores con su mínimo y el jitter">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el election timeout con jitter: desde el último heartbeat, cada servidor espera el mismo mínimo, ET<sub>min</sub>, más un jitter al azar, así que los timeouts se vencen en momentos distintos y el primero, acá S₅, arranca la elección solo
+    election timeout con jitter: desde el último heartbeat, cada servidor espera el mismo mínimo, ET<sub>min</sub>, más un jitter al azar, así que los timeouts se vencen en momentos distintos y el primero, acá S₅, arranca la elección solo
     <span class="figura-ref">notas pág. 7 / pizarra pág. 7</span>
   </figcaption>
 </figure>

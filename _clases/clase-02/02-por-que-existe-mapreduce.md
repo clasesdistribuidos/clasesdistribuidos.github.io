@@ -87,7 +87,7 @@ Lo que tiene que hacer el sistema —y esta es la parte más interesante— es r
   <img src="{{ '/assets/clase-02/flujo-map-reduce.svg' | relative_url }}" alt="Tres inputs, tres maps, el agrupamiento por clave y los reduces">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el modelo MapReduce: cada input pasa por un map que emite pares intermedios, los pares se agrupan por su clave y cada grupo va a un reduce, que da (a,2), (b,2) y (c,1)
+    modelo MapReduce: cada input pasa por un map que emite pares intermedios, los pares se agrupan por su clave y cada grupo va a un reduce, que da (a,2), (b,2) y (c,1)
     <span class="figura-ref">notas pág. 3, fig. 1 / pizarra pág. 6</span>
   </figcaption>
 </figure>

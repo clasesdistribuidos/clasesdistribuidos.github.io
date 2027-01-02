@@ -55,7 +55,7 @@ Ahora la generalización, que no vamos a usar en Raft pero conviene tener vista:
   <img src="{{ '/assets/clase-05/quorum-w4-r2.svg' | relative_url }}" alt="Quórum de escritura de cuatro y de lectura de dos">
   <figcaption>
     <span class="figura-label">Figura</span>
-    un quórum de escritura de cuatro y uno de lectura de dos: como W + R = 6 es mayor que 5, la lectura siempre toca al menos un nodo que tiene la escritura, acá el 4
+    quórum de escritura de cuatro y de lectura de dos: como W + R = 6 es mayor que 5, la lectura siempre toca al menos un nodo que tiene la escritura, acá el 4
     <span class="figura-ref">notas pág. 4 / pizarra pág. 4</span>
   </figcaption>
 </figure>

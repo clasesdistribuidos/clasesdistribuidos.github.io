@@ -25,7 +25,7 @@ El primero es que la cola no exista en ninguna parte. El productor y todos los c
   <img src="{{ '/assets/clase-13/mensajeria-directa.svg' | relative_url }}" alt="Lo que ve el código y lo que pasa en la red">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la mensajería directa en dos paneles: lo que ve el código, una cola entre el productor y los consumidores, y lo que pasa en la red, donde las bibliotecas se conectan directo y esa cola no existe
+    mensajería directa en dos paneles: lo que ve el código, una cola entre el productor y los consumidores, y lo que pasa en la red, donde las bibliotecas se conectan directo y esa cola no existe
     <span class="figura-ref">notas pág. 3 / pizarra pág. 4</span>
   </figcaption>
 </figure>
@@ -87,7 +87,7 @@ A esos intermediarios se los llama brokers, o *message brokers*: es el nombre t�
   <img src="{{ '/assets/clase-13/message-broker.svg' | relative_url }}" alt="Sin broker y con broker">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el message broker: sin él, dos productores y tres consumidores necesitan seis conexiones cruzadas; con él, cada uno se conecta solo con el broker, que es a su vez un sistema distribuido
+    message broker: sin él, dos productores y tres consumidores necesitan seis conexiones cruzadas; con él, cada uno se conecta solo con el broker, que es a su vez un sistema distribuido
     <span class="figura-ref">notas pág. 3 / pizarra pág. 6</span>
   </figcaption>
 </figure>
@@ -139,7 +139,7 @@ Ahora la pregunta que aparece de inmediato, el gran tema de todo el curso: ¿qu�
   <img src="{{ '/assets/clase-13/visibility-timeout.svg' | relative_url }}" alt="El visibility timeout en tres momentos">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el visibility timeout en tres momentos: <em>a</em> toma m₁, que queda invisible en la cola mientras corren los 60 segundos; <em>a</em> falla antes de borrarlo y <em>b</em> no lo ve; vence el timer, m₁ vuelve a ser visible y <em>b</em> lo recibe
+    visibility timeout en tres momentos: <em>a</em> toma m₁, que queda invisible en la cola mientras corren los 60 segundos; <em>a</em> falla antes de borrarlo y <em>b</em> no lo ve; vence el timer, m₁ vuelve a ser visible y <em>b</em> lo recibe
     <span class="figura-ref">notas pág. 3 / pizarra pág. 7</span>
   </figcaption>
 </figure>

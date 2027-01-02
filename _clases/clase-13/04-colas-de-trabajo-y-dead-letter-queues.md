@@ -25,7 +25,7 @@ Falta la otra punta: quiénes consumen esos mensajes. Del lado derecho hay una p
   <img src="{{ '/assets/clase-13/pipeline-de-transcodificacion.svg' | relative_url }}" alt="El pipeline de transcodificación con SQS y S3">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el pipeline de transcodificación: el frontend guarda el video en S3 y encola solo el path en SQS; un worker lo toma, extiende el timeout con heartbeats mientras FFmpeg trabaja, guarda la versión transcodificada y al terminar borra el mensaje
+    pipeline de transcodificación: el frontend guarda el video en S3 y encola solo el path en SQS; un worker lo toma, extiende el timeout con heartbeats mientras FFmpeg trabaja, guarda la versión transcodificada y al terminar borra el mensaje
     <span class="figura-ref">notas pág. 4 / pizarra pág. 9</span>
   </figcaption>
 </figure>

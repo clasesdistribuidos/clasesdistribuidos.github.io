@@ -59,7 +59,7 @@ El dibujo se repite tres veces, una por máquina. Cada una tiene arriba la tabla
   <img src="{{ '/assets/clase-05/estructura-basica-raft.svg' | relative_url }}" alt="Tres servidores con la aplicación arriba y Raft abajo, y los mensajes de un put numerados">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la estructura básica de Raft: cada servidor tiene la aplicación, con su base de datos, encima de Raft, con su log; los mensajes de un put, numerados en orden, son el pedido del cliente al líder, el pase a Raft, el append entries a los followers y sus ack, el commit en el líder, la respuesta al cliente y el commit en los followers
+    estructura básica de Raft: cada servidor tiene la aplicación, con su base de datos, encima de Raft, con su log; los mensajes de un put, numerados en orden, son el pedido del cliente al líder, el pase a Raft, el append entries a los followers y sus ack, el commit en el líder, la respuesta al cliente y el commit en los followers
     <span class="figura-ref">notas pág. 5 / pizarra pág. 6</span>
   </figcaption>
 </figure>

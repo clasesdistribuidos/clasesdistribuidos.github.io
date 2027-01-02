@@ -25,7 +25,7 @@ La definición se apoya en un diagrama de tres procesos. Vamos a usar los mismos
   <img src="{{ '/assets/clase-08/happens-before-tres-procesos.svg' | relative_url }}" alt="Tres procesos con sus eventos y mensajes">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la relación happens-before sobre el ejemplo de Lamport: en verde, una cadena de eventos que se preceden, por el orden dentro de un proceso o por los mensajes entre procesos; dos eventos que ninguna cadena conecta son concurrentes
+    relación happens-before sobre el ejemplo de Lamport: en verde, una cadena de eventos que se preceden, por el orden dentro de un proceso o por los mensajes entre procesos; dos eventos que ninguna cadena conecta son concurrentes
     <span class="figura-ref">los eventos y mensajes de la figura 1 del paper de Lamport, en un dibujo propio</span>
   </figcaption>
 </figure>
@@ -64,7 +64,7 @@ La tercera es la interesante, la que hace que todo funcione. El que recibe tambi
   <img src="{{ '/assets/clase-08/relojes-logicos-tres-procesos.svg' | relative_url }}" alt="Los relojes lógicos de los tres procesos">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los relojes lógicos sobre el mismo ejemplo de Lamport: cada evento incrementa el contador de su proceso, y al recibir un mensaje se toma el máximo entre el contador y lo que trae el mensaje; donde el contador daría 3 pero el mensaje trae 4, el evento queda en 5
+    relojes lógicos sobre el mismo ejemplo de Lamport: cada evento incrementa el contador de su proceso, y al recibir un mensaje se toma el máximo entre el contador y lo que trae el mensaje; donde el contador daría 3 pero el mensaje trae 4, el evento queda en 5
     <span class="figura-ref">los eventos y mensajes de la figura 1 del paper de Lamport, en un dibujo propio</span>
   </figcaption>
 </figure>
@@ -95,7 +95,7 @@ El planteo concreto es este. Supongamos que alguien nos dice que el reloj del ev
   <img src="{{ '/assets/clase-08/bifurcacion-clock-condition.svg' | relative_url }}" alt="La bifurcación de la clock condition">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la clock condition leída al revés: que C(a) sea menor que C(b) no alcanza para decir que a ocurrió antes que b, porque también puede ser que sean concurrentes
+    clock condition leída al revés: que C(a) sea menor que C(b) no alcanza para decir que a ocurrió antes que b, porque también puede ser que sean concurrentes
     <span class="figura-ref">notas pág. 6, fig. 1 / pizarra pág. 6, fig. 1</span>
   </figcaption>
 </figure>
@@ -124,7 +124,7 @@ Lo interesante es la propiedad que tiene. Supongamos que tomamos todos los event
   <img src="{{ '/assets/clase-08/orden-total.svg' | relative_url }}" alt="El orden total que contiene al parcial">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el orden total que contiene al parcial: al ordenar todos los eventos por reloj lógico, si a ocurrió antes que b, a queda antes que b en la tira
+    orden total que contiene al parcial: al ordenar todos los eventos por reloj lógico, si a ocurrió antes que b, a queda antes que b en la tira
     <span class="figura-ref">notas pág. 7, fig. 1 / pizarra pág. 6, fig. 2</span>
   </figcaption>
 </figure>
@@ -147,7 +147,7 @@ Los mensajes pueden llegar de maneras muy distintas. A le manda su pregunta a B 
   <img src="{{ '/assets/clase-08/chat-room.svg' | relative_url }}" alt="El chat room distribuido">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el chat room con orden total: cada mensaje lleva su par (reloj, proceso); los mensajes llegan en distinto orden a A, B y C, pero ordenados por ese par todos muestran la misma secuencia
+    chat room con orden total: cada mensaje lleva su par (reloj, proceso); los mensajes llegan en distinto orden a A, B y C, pero ordenados por ese par todos muestran la misma secuencia
     <span class="figura-ref">notas pág. 7, fig. 2; cambiado el orden de B, que ahora contesta antes de recibir M3</span>
   </figcaption>
 </figure>

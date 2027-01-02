@@ -58,7 +58,7 @@ Uno de esos nodos va a manifestar que quiere ser líder, por razones que vamos a
   <img src="{{ '/assets/clase-05/candidato-request-vote.svg' | relative_url }}" alt="Un candidato pidiéndoles el voto a los otros cuatro nodos">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el pedido de voto: S₁, candidato, les manda request vote a los otros cuatro nodos; sus dos vecinos le dan el voto, y con el propio llega a tres, la mayoría de cinco
+    pedido de voto: S₁, candidato, les manda request vote a los otros cuatro nodos; sus dos vecinos le dan el voto, y con el propio llega a tres, la mayoría de cinco
     <span class="figura-ref">notas pág. 2</span>
   </figcaption>
 </figure>
@@ -73,7 +73,7 @@ El conteo de ese lado es donde suele producirse la confusión. Ese candidato tie
   <img src="{{ '/assets/clase-05/eleccion-con-particion.svg' | relative_url }}" alt="Elección de líder con la red particionada">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la elección con la red particionada: del lado de tres nodos, S₁ junta tres votos con el propio y se convierte en líder; del lado de dos, S₄ no pasa de dos votos, menos que M = 3, y esa mitad queda degradada
+    elección con la red particionada: del lado de tres nodos, S₁ junta tres votos con el propio y se convierte en líder; del lado de dos, S₄ no pasa de dos votos, menos que M = 3, y esa mitad queda degradada
     <span class="figura-ref">notas pág. 3 / pizarra pág. 3</span>
   </figcaption>
 </figure>

@@ -43,7 +43,7 @@ La otra propiedad, *monotonic reads*, consiste esencialmente en que no puede lee
   <img src="{{ '/assets/clase-07/garantias-de-zookeeper.svg' | relative_url }}" alt="Historia con read your writes, una lectura no linealizable y monotonic reads">
   <figcaption>
     <span class="figura-label">Figura</span>
-    las garantías de ZooKeeper en una historia: C₁ lee lo que escribió (read your writes); C₂ lee Rx0, un valor viejo, que no es linealizable, pero después nunca vuelve atrás (monotonic reads)
+    garantías de ZooKeeper en una historia: C₁ lee lo que escribió (read your writes); C₂ lee Rx0, un valor viejo, que no es linealizable, pero después nunca vuelve atrás (monotonic reads)
     <span class="figura-ref">notas pág. 5, fig. 1</span>
   </figcaption>
 </figure>
@@ -64,7 +64,7 @@ Ese ZXID es la posición del log en la que quedó comiteada esa operación. Nada
   <img src="{{ '/assets/clase-07/escritura-y-su-zxid.svg' | relative_url }}" alt="Una escritura llegando a ZooKeeper y el ZXID que devuelve">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la escritura y su ZXID: Wx1 entra al log en la posición 100, y esa posición vuelve en la respuesta como el ZXID
+    escritura y su ZXID: Wx1 entra al log en la posición 100, y esa posición vuelve en la respuesta como el ZXID
     <span class="figura-ref">notas pág. 5, fig. 2</span>
   </figcaption>
 </figure>
@@ -81,7 +81,7 @@ Ese ZXID el follower no lo tiene. Entonces el cliente tiene que esperar a que se
   <img src="{{ '/assets/clase-07/lectura-con-zxid.svg' | relative_url }}" alt="Una lectura con ZXID contra un follower atrasado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la lectura con ZXID: C₁ se conecta con el ZXID de su última escritura y pide x; al follower le falta la entrada 100, así que espera a que el líder se la mande, y recién entonces responde
+    lectura con ZXID: C₁ se conecta con el ZXID de su última escritura y pide x; al follower le falta la entrada 100, así que espera a que el líder se la mande, y recién entonces responde
     <span class="figura-ref">notas pág. 5, fig. 3</span>
   </figcaption>
 </figure>

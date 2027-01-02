@@ -29,7 +29,7 @@ Pongámosle números. La escritura tiene timestamp 10, definido en el commit; la
   <img src="{{ '/assets/clase-11/caso-con-tiempo-absoluto.svg' | relative_url }}" alt="Escritura con timestamp 10 y lectura con timestamp 11, con tiempo absoluto">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el caso ideal, con un reloj exacto: la escritura toma su timestamp al hacer commit, el 10, y la lectura al empezar, el 11, así que la ve
+    caso ideal, con un reloj exacto: la escritura toma su timestamp al hacer commit, el 10, y la lectura al empezar, el 11, así que la ve
     <span class="figura-ref">notas pág. 6 / pizarra pág. 7</span>
   </figcaption>
 </figure>
@@ -107,7 +107,7 @@ Cuando pasa eso, tenemos la garantía que buscábamos. El valor de la transacci�
   <img src="{{ '/assets/clase-11/two-phase-commit-con-commit-wait.svg' | relative_url }}" alt="Two-phase commit con la start rule y el commit wait en el coordinador">
   <figcaption>
     <span class="figura-label">Figura</span>
-    las dos reglas dentro del two-phase commit: al llegar el commit, la start rule fija que s sea al menos 12; con todos preparados, el coordinador elige s = 12 y espera, mientras registra el commit en Paxos, hasta que el 12 queda en el pasado; recién ahí avisa a todos y responde al cliente
+    dos reglas dentro del two-phase commit: al llegar el commit, la start rule fija que s sea al menos 12; con todos preparados, el coordinador elige s = 12 y espera, mientras registra el commit en Paxos, hasta que el 12 queda en el pasado; recién ahí avisa a todos y responde al cliente
     <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>
@@ -122,7 +122,7 @@ La regla de las lecturas era la fácil: tomar el latest. La lectura ocurre en el
   <img src="{{ '/assets/clase-11/commit-wait.svg' | relative_url }}" alt="Commit wait: la escritura espera hasta que su timestamp quede en el pasado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el commit wait en tiempo real: en el 10 la start rule fija que el timestamp sea al menos 12; con todos OK se elige el 12 y se espera hasta el 15, cuando TrueTime da [13, 18] y el 12 ya pasó; recién ahí se hace el commit y se responde, y una lectura posterior, en el 17, ve la escritura
+    commit wait en tiempo real: en el 10 la start rule fija que el timestamp sea al menos 12; con todos OK se elige el 12 y se espera hasta el 15, cuando TrueTime da [13, 18] y el 12 ya pasó; recién ahí se hace el commit y se responde, y una lectura posterior, en el 17, ve la escritura
     <span class="figura-ref">notas pág. 7 / pizarra pág. 8</span>
   </figcaption>
 </figure>

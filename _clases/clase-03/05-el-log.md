@@ -29,7 +29,7 @@ Por eso el log, como abstracción, relaciona dos elementos: no son simplemente o
   <img src="{{ '/assets/clase-03/el-log.svg' | relative_url }}" alt="El log como fila de celdas que crece hacia la derecha">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el log: una fila de operaciones con orden total, a la que solo se le agrega al final (append-only)
+    log: una fila de operaciones con orden total, a la que solo se le agrega al final (append-only)
     <span class="figura-ref">pizarra pág. 4 / notas pág. 3</span>
   </figcaption>
 </figure>
@@ -54,7 +54,7 @@ El log de una base de datos tiene varios nombres, según el motor. El más comú
   <img src="{{ '/assets/clase-03/wal-de-postgres.svg' | relative_url }}" alt="El interior de una base de datos: las páginas y el WAL">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el WAL de una base de datos clásica: arriba las páginas, un árbol B+, y abajo el WAL con una transacción entera, del inicio al commit; cada entrada guarda el estado inicial y el final de la página que modifica
+    WAL de una base de datos clásica: arriba las páginas, un árbol B+, y abajo el WAL con una transacción entera, del inicio al commit; cada entrada guarda el estado inicial y el final de la página que modifica
     <span class="figura-ref">pizarra pág. 4 / notas pág. 3</span>
   </figcaption>
 </figure>
@@ -96,7 +96,7 @@ Ese log tiene además otra propiedad interesante, y aparece tanto si está mater
   <img src="{{ '/assets/clase-03/log-como-versionado.svg' | relative_url }}" alt="El log numerado y tres réplicas en posiciones distintas">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el log como versionado: cada réplica está en una posición del log, R₁ en la 3, R₂ en la 10 y R₃ en la 11, y esa posición es su versión
+    log como versionado: cada réplica está en una posición del log, R₁ en la 3, R₂ en la 10 y R₃ en la 11, y esa posición es su versión
     <span class="figura-ref">pizarra pág. 5 / notas pág. 3</span>
   </figcaption>
 </figure>

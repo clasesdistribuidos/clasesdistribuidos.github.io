@@ -25,7 +25,7 @@ Empecemos por el estado al que queremos llegar. Tenemos tres servidores, S1, S2 
   <img src="{{ '/assets/clase-05/logs-iguales.svg' | relative_url }}" alt="Logs de tres servidores en los que a S₁ le falta una entrada">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los logs después de una falla: S₂ y S₃ tienen dos entradas del term 3 y a S₁ le falta la segunda; cualquiera de los dos más completos puede ser el próximo líder
+    logs después de una falla: S₂ y S₃ tienen dos entradas del term 3 y a S₁ le falta la segunda; cualquiera de los dos más completos puede ser el próximo líder
     <span class="figura-ref">notas pág. 8 / pizarra pág. 8</span>
   </figcaption>
 </figure>

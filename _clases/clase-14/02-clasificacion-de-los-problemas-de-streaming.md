@@ -58,7 +58,7 @@ El processing time es el tiempo de reloj en el que recibimos el evento y lo proc
   <img src="{{ '/assets/clase-14/event-time-y-processing-time.svg' | relative_url }}" alt="Eventos sobre el eje de processing time, uno con su event time">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los eventos dispersos sobre el eje de processing time, con uno de ellos etiquetado con su event time, las 8:00:00, y marcado en el eje su processing time, las 8:00:07
+    eventos dispersos sobre el eje de processing time, con uno de ellos etiquetado con su event time, las 8:00:00, y marcado en el eje su processing time, las 8:00:07
     <span class="figura-ref">notas pág. 3 / pizarra pág. 3</span>
   </figcaption>
 </figure>
@@ -86,7 +86,7 @@ El ejemplo clásico es el de Kleppmann: calcular el click-through rate de un bus
   <img src="{{ '/assets/clase-14/join-busquedas-clics.svg' | relative_url }}" alt="Join entre el stream de búsquedas y el de clics, por sesión">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el join stream-stream: el stream de búsquedas y el de clics entrando a la misma etapa, que los junta por sesión dentro de una ventana de una hora y emite el registro correlacionado a otro stream, o «no clickeado» si la hora pasa sin clic. Ejemplo de Kleppmann, <em>Designing Data-Intensive Applications</em>, cap. 11
+    join stream-stream: el stream de búsquedas y el de clics entrando a la misma etapa, que los junta por sesión dentro de una ventana de una hora y emite el registro correlacionado a otro stream, o «no clickeado» si la hora pasa sin clic. Ejemplo de Kleppmann, <em>Designing Data-Intensive Applications</em>, cap. 11
     <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>

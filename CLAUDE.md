@@ -149,6 +149,11 @@ se quedan: la primera es el pie, la segunda dice de dónde salió el dibujo.
 
 El `alt` va corto: el pie ya describe la figura en detalle y está ahí al lado.
 
+El pie arranca con lo que se muestra, sin artículo ("arquitectura de NFS: …",
+no "la arquitectura de NFS: …"), igual que el de un bloque de código. Si lo
+que iba a ir es una oración, se pasa a un título ("caída del líder: …", no
+"el líder cae: …").
+
 Dos fotos en una misma figura van lado a lado y a la misma altura: los dos
 `<img>` adentro de un `<div class="figura-fotos">`, cada uno con
 `style="--ar: <ancho/alto>"` (ver `rack-google-1999` en la clase 1).

@@ -33,7 +33,7 @@ Una forma de resolverlo es delegarle el problema a otro sistema. No se usa tanto
   <img src="{{ '/assets/clase-03/log-externo-kafka.svg' | relative_url }}" alt="Un log gestionado por Kafka y varias réplicas consumiendo de él">
   <figcaption>
     <span class="figura-label">Figura</span>
-    un log externo: Kafka guarda el log de operaciones, el cliente escribe en él y varias réplicas iguales consumen de él, active-active
+    log externo: Kafka guarda el log de operaciones, el cliente escribe en él y varias réplicas iguales consumen de él, active-active
     <span class="figura-ref">pizarra pág. 6 / notas pág. 3</span>
   </figcaption>
 </figure>

@@ -89,7 +89,7 @@ El ejemplo mínimo son tres líneas de tiempo: en el medio el servidor de timest
   <img src="{{ '/assets/clase-08/secuenciador-centralizado.svg' | relative_url }}" alt="El secuenciador centralizado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el secuenciador centralizado: en vez de usar su propio reloj, cada proceso le pide un timestamp al secuenciador y se lo pone a su evento, así que T1 y T2 salen del mismo reloj
+    secuenciador centralizado: en vez de usar su propio reloj, cada proceso le pide un timestamp al secuenciador y se lo pone a su evento, así que T1 y T2 salen del mismo reloj
     <span class="figura-ref">pizarra pág. 5, fig. 3 / notas pág. 5, fig. 1</span>
   </figcaption>
 </figure>

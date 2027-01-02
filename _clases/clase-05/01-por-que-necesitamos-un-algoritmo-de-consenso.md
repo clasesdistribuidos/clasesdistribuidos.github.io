@@ -29,7 +29,7 @@ Un chunk vive replicado en tres chunkservers. El cliente le envía un registro a
   <img src="{{ '/assets/clase-05/gfs-append-sin-atomicidad.svg' | relative_url }}" alt="Tres réplicas de un chunk con un append que falla en una y se reintenta">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el append de GFS sin atomicidad: el primer intento llega a dos de las tres réplicas y en la tercera deja un hueco; el reintento llega a las tres, y en las dos primeras el registro queda duplicado
+    append de GFS sin atomicidad: el primer intento llega a dos de las tres réplicas y en la tercera deja un hueco; el reintento llega a las tres, y en las dos primeras el registro queda duplicado
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
@@ -67,7 +67,7 @@ El problema es directo: ese nodo era una máquina, y si moría, moría todo el s
   <img src="{{ '/assets/clase-05/spf-y-split-brain.svg' | relative_url }}" alt="Un nodo privilegiado como punto único de falla, y la replicación que lleva al split brain">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el punto único de falla: un nodo privilegiado, el coordinador de MapReduce o el master de GFS, del que dependen todos los demás; replicarlo para que deje de serlo abre la puerta al split brain
+    punto único de falla: un nodo privilegiado, el coordinador de MapReduce o el master de GFS, del que dependen todos los demás; replicarlo para que deje de serlo abre la puerta al split brain
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>

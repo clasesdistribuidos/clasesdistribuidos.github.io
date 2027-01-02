@@ -46,7 +46,7 @@ La forma en que típicamente se hace esto, desde los ochenta hasta la actualidad
   <img src="{{ '/assets/clase-01/rpc-stubs.svg' | relative_url }}" alt="Cliente y servicio, cada uno con su aplicación y su stub">
   <figcaption>
     <span class="figura-label">Figura</span>
-    una llamada remota a través de los stubs: la llamada baja al stub del cliente, viaja como request y el stub del servicio se la entrega a la aplicación; el precio vuelve por el camino inverso, como response
+    llamada remota a través de los stubs: la llamada baja al stub del cliente, viaja como request y el stub del servicio se la entrega a la aplicación; el precio vuelve por el camino inverso, como response
     <span class="figura-ref">notas pág. 6 / pizarra pág. 16</span>
   </figcaption>
 </figure>
@@ -103,7 +103,7 @@ Tanto el programa del cliente como el del servidor tienen sus particularidades, 
 <figure class="figura figura-codigo">
   <figcaption>
     <span class="figura-label">Código pendiente</span>
-    el archivo time.proto con la definición del servicio, y los programas de cliente y servidor en Go que usan los stubs generados
+    archivo time.proto con la definición del servicio, y los programas de cliente y servidor en Go que usan los stubs generados
   </figcaption>
 </figure>
 
@@ -145,7 +145,7 @@ Normalmente uno hace el request y el otro le responde. Pero pueden pasar varias 
   <img src="{{ '/assets/clase-01/fallas-rpc-no-response.svg' | relative_url }}" alt="Diagrama de tiempo de las dos fallas: el request que no llega y la respuesta que no vuelve">
   <figcaption>
     <span class="figura-label">Figura</span>
-    las dos formas en que falla una llamada remota: el request no llega al servidor, o llega, se ejecuta y se pierde la respuesta; desde el cliente las dos se ven igual, una espera sin respuesta hasta el timeout
+    dos formas en que falla una llamada remota: el request no llega al servidor, o llega, se ejecuta y se pierde la respuesta; desde el cliente las dos se ven igual, una espera sin respuesta hasta el timeout
     <span class="figura-ref">notas pág. 6 / pizarra pág. 17</span>
   </figcaption>
 </figure>

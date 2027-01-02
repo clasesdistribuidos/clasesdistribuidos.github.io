@@ -31,7 +31,7 @@ El líder les envía esa entrada a dos vecinos con un `AppendEntries`. Los dos l
   <img src="{{ '/assets/clase-06/cluster-put-y-ack.svg' | relative_url }}" alt="El líder recibe un put y lo replica en dos nodos">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el put replicado: el cliente C₁ le manda un put al líder S₁, que se lo pasa a S₂ y a S₅ con AppendEntries y, con sus OK, le responde al cliente; la entrada, en verde, queda en tres de los cinco nodos, una mayoría
+    put replicado: el cliente C₁ le manda un put al líder S₁, que se lo pasa a S₂ y a S₅ con AppendEntries y, con sus OK, le responde al cliente; la entrada, en verde, queda en tres de los cinco nodos, una mayoría
     <span class="figura-ref">notas pág. 1, fig. 1 / pizarra pág. 1, fig. 1</span>
   </figcaption>
 </figure>
@@ -46,7 +46,7 @@ La primera falla que introducimos es una partición de red, de manera tal que el
   <img src="{{ '/assets/clase-06/cluster-particionado.svg' | relative_url }}" alt="El cluster de cinco partido en dos, con un líder de cada lado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el cluster particionado: del lado de dos nodos quedó el líder viejo, S₁, y el cliente todavía le habla; del lado de tres, S₅ ya es el líder nuevo
+    cluster particionado: del lado de dos nodos quedó el líder viejo, S₁, y el cliente todavía le habla; del lado de tres, S₅ ya es el líder nuevo
     <span class="figura-ref">notas pág. 1, fig. 2 / pizarra pág. 1, fig. 2</span>
   </figcaption>
 </figure>
@@ -95,7 +95,7 @@ La dirección de la asimetría es fácil de confundir mirando el diagrama. El no
   <img src="{{ '/assets/clase-06/eleccion-en-la-mitad-mayor.svg' | relative_url }}" alt="La elección del lado mayor de la partición">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la elección del lado mayor: S₄, desactualizado, se postula; S₃, también desactualizado, le da el voto, pero S₅, que tiene la entrada, se lo niega. Del otro lado de la partición, en gris, S₁ y S₂
+    elección del lado mayor: S₄, desactualizado, se postula; S₃, también desactualizado, le da el voto, pero S₅, que tiene la entrada, se lo niega. Del otro lado de la partición, en gris, S₁ y S₂
     <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>
@@ -118,7 +118,7 @@ Numeremos los nodos: S2, S3, S4 y S5 son los cuatro que siguen en funcionamiento
   <img src="{{ '/assets/clase-06/lider-caido.svg' | relative_url }}" alt="El cluster de cinco con el líder caído">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el líder cae: S₁ se cayó con la entrada guardada solo en él y en S₂, dos de cinco, así que nunca llegó a comitearse
+    caída del líder: S₁ se cayó con la entrada guardada solo en él y en S₂, dos de cinco, así que nunca llegó a comitearse
     <span class="figura-ref">notas pág. 1, fig. 3</span>
   </figcaption>
 </figure>
@@ -141,7 +141,7 @@ El caso sencillo es que el candidato sea, por ejemplo, S3. Les envía `RequestVo
   <img src="{{ '/assets/clase-06/candidato-si-y-no.svg' | relative_url }}" alt="S₃ candidato recibiendo dos sí y un no">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el pedido de voto con el líder caído: S₃ se postula; S₄ y S₅, que no tienen la entrada, le dicen que sí, y S₂, que la tiene, le dice que no
+    pedido de voto con el líder caído: S₃ se postula; S₄ y S₅, que no tienen la entrada, le dicen que sí, y S₂, que la tiene, le dice que no
     <span class="figura-ref">pizarra pág. 2, fig. 1</span>
   </figcaption>
 </figure>

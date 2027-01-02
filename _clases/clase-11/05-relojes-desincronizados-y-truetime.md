@@ -45,7 +45,7 @@ Pero esta máquina está atrasada y tiene timestamp 5. Aunque la lectura se ejec
   <img src="{{ '/assets/clase-11/lector-atrasado.svg' | relative_url }}" alt="Lector atrasado: T3 en el timestamp 5 lee el valor de T1">
   <figcaption>
     <span class="figura-label">Figura</span>
-    un lector con el reloj atrasado: T3 lee en el 5, así que ve la escritura de T1, del 0, y no la de T2, del 10, aunque en tiempo real llegó después de las dos
+    lector con el reloj atrasado: T3 lee en el 5, así que ve la escritura de T1, del 0, y no la de T2, del 10, aunque en tiempo real llegó después de las dos
     <span class="figura-ref">notas pág. 5 / pizarra pág. 5</span>
   </figcaption>
 </figure>
@@ -121,7 +121,7 @@ Esos 4 milisegundos son la moneda con la que vamos a pagar todo lo que viene des
   <img src="{{ '/assets/clase-11/diente-de-sierra.svg' | relative_url }}" alt="La incertidumbre de TrueTime como diente de sierra de 1 a 7 milisegundos">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la incertidumbre ε en el tiempo: crece de 1 a 7 ms entre dos get time y vuelve a caer con cada uno, así que casi siempre ronda los 4 ms
+    incertidumbre ε en el tiempo: crece de 1 a 7 ms entre dos get time y vuelve a caer con cada uno, así que casi siempre ronda los 4 ms
     <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>

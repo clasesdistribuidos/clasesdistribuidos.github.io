@@ -43,7 +43,7 @@ El escalado también lo manejan ellos. La actualización del software depende de
   <img src="{{ '/assets/clase-09/cliente-contra-la-api.svg' | relative_url }}" alt="El cliente contra la API de DynamoDB">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el cliente contra la API de DynamoDB: el cliente solo ve la API, y del aprovisionamiento, el escalado, la actualización del software, la tolerancia a fallas y la replicación se ocupa el servicio
+    cliente contra la API de DynamoDB: el cliente solo ve la API, y del aprovisionamiento, el escalado, la actualización del software, la tolerancia a fallas y la replicación se ocupa el servicio
     <span class="figura-ref">notas pág. 5</span>
   </figcaption>
 </figure>
@@ -94,7 +94,7 @@ Esto tiene una consecuencia arquitectónica, y es lo más interesante. El usuari
   <img src="{{ '/assets/clase-09/circuito-del-cobro.svg' | relative_url }}" alt="Usuario, servicio cloud, metering y billing">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el circuito del cobro: el usuario usa el servicio cloud, el metering mide cuánto lo usó y el billing le pasa la factura
+    circuito del cobro: el usuario usa el servicio cloud, el metering mide cuánto lo usó y el billing le pasa la factura
     <span class="figura-ref">notas pág. 6 / pizarra pág. 6</span>
   </figcaption>
 </figure>

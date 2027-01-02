@@ -21,7 +21,7 @@ Con lo que sabemos hasta aquí, la solución es clara. El NASDAQ expone un endpo
   <img src="{{ '/assets/clase-13/comunicacion-directa.svg' | relative_url }}" alt="El banco le pregunta al NASDAQ por polling">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la comunicación directa por polling: el banco le pregunta al NASDAQ cada Δt, la mitad de las respuestas dicen que nada cambió, y un precio que dura menos que Δt no lo ve nadie
+    comunicación directa por polling: el banco le pregunta al NASDAQ cada Δt, la mitad de las respuestas dicen que nada cambió, y un precio que dura menos que Δt no lo ve nadie
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
@@ -49,7 +49,7 @@ La suscripción lleva un nombre que sigue alguna convención. Si al banco le int
   <img src="{{ '/assets/clase-13/comunicacion-indirecta.svg' | relative_url }}" alt="El NASDAQ publica en el MOM y los bancos reciben">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la comunicación indirecta: el NASDAQ publica los cambios en el MOM, y los tres bancos, que se suscribieron, los reciben, con las operaciones numeradas en el orden en que ocurren
+    comunicación indirecta: el NASDAQ publica los cambios en el MOM, y los tres bancos, que se suscribieron, los reciben, con las operaciones numeradas en el orden en que ocurren
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>

@@ -67,7 +67,7 @@ Con las dos condiciones planteadas, el ejemplo evidente de algo no linealizable 
   <img src="{{ '/assets/clase-07/contraejemplo.svg' | relative_url }}" alt="Wx1 y después Rx0, con el chequeo de las dos condiciones">
   <figcaption>
     <span class="figura-label">Figura</span>
-    un contraejemplo: C₂ lee Rx0 después de que terminó Wx1; el orden respeta el tiempo real, pero no es legal, porque la lectura tendría que devolver 1
+    contraejemplo: C₂ lee Rx0 después de que terminó Wx1; el orden respeta el tiempo real, pero no es legal, porque la lectura tendría que devolver 1
     <span class="figura-ref">notas pág. 2, fig. 3</span>
   </figcaption>
 </figure>
@@ -92,7 +92,7 @@ El procedimiento mental es el mismo que vamos a emplear siempre: recorrer el tie
   <img src="{{ '/assets/clase-07/ejemplo-1.svg' | relative_url }}" alt="Historia del ejemplo 1">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el primer ejemplo: Wx1 y Wx2 consecutivos en C₁, y Rx2 en C₂, solapado con Wx2; las marcas dan el orden Wx1 → Wx2 → Rx2, y la historia es linealizable
+    primer ejemplo: Wx1 y Wx2 consecutivos en C₁, y Rx2 en C₂, solapado con Wx2; las marcas dan el orden Wx1 → Wx2 → Rx2, y la historia es linealizable
     <span class="figura-ref">notas pág. 2, fig. 4</span>
   </figcaption>
 </figure>
@@ -103,7 +103,7 @@ El segundo ejemplo tiene tres clientes. El primero escribió `Wx1` y después `W
   <img src="{{ '/assets/clase-07/ejemplo-2.svg' | relative_url }}" alt="Historia del ejemplo 2, con tres clientes">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el segundo ejemplo: con tres clientes, un Rx2 largo que cruza las dos escrituras y un Rx1 más corto; las marcas dan el orden Wx1 → Rx1 → Wx2 → Rx2, y la historia es linealizable
+    segundo ejemplo: con tres clientes, un Rx2 largo que cruza las dos escrituras y un Rx1 más corto; las marcas dan el orden Wx1 → Rx1 → Wx2 → Rx2, y la historia es linealizable
     <span class="figura-ref">notas pág. 3, fig. 1</span>
   </figcaption>
 </figure>
@@ -114,7 +114,7 @@ Vamos a complicarlo un poco. El tercer ejemplo es parecido: arriba las mismas do
   <img src="{{ '/assets/clase-07/ejemplo-3.svg' | relative_url }}" alt="Historia del ejemplo 3">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el tercer ejemplo: Rx2 empieza durante Wx1 y después viene Rx1; aun con las marcas en el mejor lugar posible, el orden termina Wx1 → Wx2 → Rx2 → Rx1, esa última lectura no es legal y la historia no es linealizable
+    tercer ejemplo: Rx2 empieza durante Wx1 y después viene Rx1; aun con las marcas en el mejor lugar posible, el orden termina Wx1 → Wx2 → Rx2 → Rx1, esa última lectura no es legal y la historia no es linealizable
     <span class="figura-ref">notas pág. 3, fig. 2</span>
   </figcaption>
 </figure>
@@ -125,7 +125,7 @@ El cuarto y último ejemplo tiene dos partes. En C₁, `Wx0` y después `Wx1`; e
   <img src="{{ '/assets/clase-07/ejemplo-4.svg' | relative_url }}" alt="Historia del ejemplo 4">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el cuarto ejemplo: Wx0 y después Wx1 en C₁, Wx2 solapada en C₂, y C₃ que lee Rx2 y después Rx1; las marcas dan el orden Wx0 → Wx2 → Rx2 → Wx1 → Rx1, y la historia es linealizable
+    cuarto ejemplo: Wx0 y después Wx1 en C₁, Wx2 solapada en C₂, y C₃ que lee Rx2 y después Rx1; las marcas dan el orden Wx0 → Wx2 → Rx2 → Wx1 → Rx1, y la historia es linealizable
     <span class="figura-ref">notas pág. 3, fig. 3</span>
   </figcaption>
 </figure>
@@ -136,7 +136,7 @@ Conviene admitir que el ejemplo es engañoso, y el equívoco está en los númer
   <img src="{{ '/assets/clase-07/ejemplo-4-lecturas-cruzadas.svg' | relative_url }}" alt="Historia del ejemplo 4 con las lecturas cruzadas">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el cuarto ejemplo con las lecturas cruzadas: las mismas escrituras, y C₄ que lee Rx1 y después Rx2, al revés que C₃; no hay forma de ubicar las marcas de los dos, y la historia no es linealizable
+    cuarto ejemplo con las lecturas cruzadas: las mismas escrituras, y C₄ que lee Rx1 y después Rx2, al revés que C₃; no hay forma de ubicar las marcas de los dos, y la historia no es linealizable
     <span class="figura-ref">notas pág. 3, fig. 3</span>
   </figcaption>
 </figure>

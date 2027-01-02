@@ -78,7 +78,7 @@ El flujo de información, en realidad, es más rico de lo que veníamos suponien
   <img src="{{ '/assets/clase-03/fallas-de-la-cadena.svg' | relative_url }}" alt="Los tres casos de falla de la cadena">
   <figcaption>
     <span class="figura-label">Figura</span>
-    las fallas de la cadena: si falla el head, se promueve el segundo; si falla el tail, el del medio pasa a ser el tail; si falla el del medio, se lo saltea y el head le pregunta su versión al tail para reenviarle lo que falte
+    fallas de la cadena: si falla el head, se promueve el segundo; si falla el tail, el del medio pasa a ser el tail; si falla el del medio, se lo saltea y el head le pregunta su versión al tail para reenviarle lo que falte
     <span class="figura-ref">pizarra pág. 8 / notas pág. 5</span>
   </figcaption>
 </figure>

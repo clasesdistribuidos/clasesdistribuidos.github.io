@@ -27,7 +27,7 @@ Imaginemos entonces la tabla de claves y valores de Dynamo, una para el servidor
   <img src="{{ '/assets/clase-09/sincronizacion-directa.svg' | relative_url }}" alt="Las tablas de S1 y S2 comparadas fila por fila">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la sincronización directa, por fuerza bruta: S₁ y S₂ comparan sus tablas mandándose los valores fila por fila, una ida y vuelta por cada clave
+    sincronización directa, por fuerza bruta: S₁ y S₂ comparan sus tablas mandándose los valores fila por fila, una ida y vuelta por cada clave
     <span class="figura-ref">pizarra pág. 2</span>
   </figcaption>
 </figure>
@@ -50,7 +50,7 @@ Los Merkle trees son más astutos: no solo dicen que las tablas difieren, sino e
   <img src="{{ '/assets/clase-09/arbol-de-hashes.svg' | relative_url }}" alt="La tabla de S1, los MD5 de cada fila y el hash raíz">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el árbol de hashes de una réplica: el MD5 de cada fila de la tabla, combinados de a pares nivel por nivel hasta el hash raíz; la séptima fila, sin par, sube sola
+    árbol de hashes de una réplica: el MD5 de cada fila de la tabla, combinados de a pares nivel por nivel hasta el hash raíz; la séptima fila, sin par, sube sola
     <span class="figura-ref">notas pág. 2</span>
   </figcaption>
 </figure>
@@ -65,7 +65,7 @@ Si la otra tabla usó el mismo procedimiento, la comparación se vuelve un desce
   <img src="{{ '/assets/clase-09/descenso-por-los-arboles.svg' | relative_url }}" alt="Los dos árboles de hashes, con el camino hasta la fila que difiere">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el descenso por los dos árboles: las raíces de S₁ y S₂ difieren, así que se baja solo por las ramas que difieren, en rojo, y se descartan las que coinciden, en gris, hasta llegar a la única fila distinta, la sexta
+    descenso por los dos árboles: las raíces de S₁ y S₂ difieren, así que se baja solo por las ramas que difieren, en rojo, y se descartan las que coinciden, en gris, hasta llegar a la única fila distinta, la sexta
     <span class="figura-ref">pizarra pág. 2</span>
   </figcaption>
 </figure>
