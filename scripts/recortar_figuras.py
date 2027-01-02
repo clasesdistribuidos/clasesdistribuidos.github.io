@@ -630,9 +630,8 @@ FIGURAS_POR_CLASE = {
 #     El ciclo no lo dibujó: mostró el pseudocódigo del paper anotado, y el pie
 #     se ajustó a eso. Queda afuera el "L-4" del margen, que solo no se entiende.
 #
-# `dynamodb-linea-de-tiempo` y `dynamodb-storage-node` de la clase 9, y
-# `dynamodb-transaction-coordinator` de la 10, no tienen recorte: son dibujos
-# propios.
+# `dynamodb-storage-node` de la clase 9 y `dynamodb-transaction-coordinator` de
+# la 10 no tienen recorte: son dibujos propios.
 #
 # `grafo-de-computos-zeitgeist.png`, `arquitectura-de-millwheel.png` y
 # `low-watermark-lag.png` de la clase 14 son las figuras 1, 8 y 15 del paper

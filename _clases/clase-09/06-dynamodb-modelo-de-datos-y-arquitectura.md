@@ -25,16 +25,7 @@ Cuando veamos la arquitectura vamos a comprobar que no tiene prácticamente nada
 
 La primera diferencia está en la abstracción que se ofrece. Dynamo no tenía tablas: era simplemente un key-value store. DynamoDB incorpora la tabla, la que cualquiera conoce, con sus columnas. Lo importante es que tiene una clave, y esa clave determina cómo se shardea todo.
 
-El servicio fue evolucionando: se parte del paper de Dynamo, varios años después sale DynamoDB, y con el tiempo se le incorporan nuevas funcionalidades, como los índices secundarios, los streams o las tablas globales. El paper que cuenta cómo está hecho llega recién en 2022. De todas esas funcionalidades vamos a estudiar una en particular: las transacciones. Primero veremos cómo las implementa DynamoDB, y después, en la última clase de bases de datos distribuidas, cómo las implementa Spanner. Son dos formas completamente diferentes.
-
-<figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-09/dynamodb-linea-de-tiempo.svg' | relative_url }}" alt="Línea de tiempo de DynamoDB, de 2007 a 2022">
-  <figcaption>
-    <span class="figura-label">Figura</span>
-    la línea de tiempo de DynamoDB: el servicio sale cinco años después del paper de Dynamo, y el paper propio, diez años después del servicio; en verde, las transacciones, que vamos a estudiar
-    <span class="figura-ref">dibujo propio; las fechas del servicio, del paper de DynamoDB</span>
-  </figcaption>
-</figure>
+El servicio fue evolucionando: se parte del paper de Dynamo, en 2012 sale DynamoDB, y con el tiempo se le incorporan nuevas funcionalidades, como los índices secundarios, los streams o las tablas globales. El paper que cuenta cómo está hecho llega recién en 2022. De todas esas funcionalidades vamos a estudiar una en particular: las transacciones, que llegaron en 2018. Primero veremos cómo las implementa DynamoDB, y después, en la última clase de bases de datos distribuidas, cómo las implementa Spanner. Son dos formas completamente diferentes.
 
 Vamos al modelo de datos. Las tablas tienen items, que vendrían a ser las filas, aunque como pueden tener JSON adentro la idea de fila no es del todo buena. Cada item tiene atributos, que serían las columnas y son lo que menos nos interesa, y una primary key. El paper describe dos variantes: una partition key sola, o una partition key con una sort key. La segunda no la vamos a ver en detalle porque excede el alcance de la clase; con la lectura del paper se comprende sin dificultad. Lo interesante es la primera.
 
