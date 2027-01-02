@@ -19,20 +19,20 @@ nav_order: 4
 
 A esa condición —que una cosa ocurra antes que otra— Lamport le puso nombre: la llama *happens-before*. Y la clave para resolver todo este problema está justamente ahí, en definir con precisión qué significa ese "antes", en términos más matemáticos que los que veníamos manejando.
 
-La definición se apoya en un diagrama de tres procesos, que en el paper es la figura 1. Lamport los llama P, Q y R, y conviene adoptar esos nombres; el único detalle a tener en cuenta es que ahí el tiempo corre hacia arriba, al revés de como lo dibujamos nosotros. Sobre cada línea hay eventos marcados, y entre las líneas hay mensajes que las cruzan.
+La definición se apoya en un diagrama de tres procesos. Vamos a usar los mismos eventos y mensajes que Lamport en la figura 1 del paper, y los mismos nombres, P, Q y R; el único detalle a tener en cuenta es que ahí el tiempo corre hacia arriba, y nosotros lo dibujamos hacia abajo. Sobre cada línea hay eventos marcados, y entre las líneas hay mensajes que van de una a otra; los que están en gris completan el dibujo, pero no los vamos a usar.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-08/happens-before-figura-1.svg' | relative_url }}" alt="La figura 1 del paper de Lamport">
+  <img src="{{ '/assets/clase-08/happens-before-tres-procesos.svg' | relative_url }}" alt="Tres procesos con sus eventos y mensajes">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la relación happens-before sobre la figura 1 de Lamport: en verde, una cadena de eventos que se preceden, por el orden dentro de un proceso o por los mensajes entre procesos; dos eventos que ninguna cadena conecta son concurrentes
-    <span class="figura-ref">figura 1 del paper de Lamport</span>
+    la relación happens-before sobre el ejemplo de Lamport: en verde, una cadena de eventos que se preceden, por el orden dentro de un proceso o por los mensajes entre procesos; dos eventos que ninguna cadena conecta son concurrentes
+    <span class="figura-ref">los eventos y mensajes de la figura 1 del paper de Lamport, en un dibujo propio</span>
   </figcaption>
 </figure>
 
-Sobre ese dibujo, la relación queda definida con tres condiciones, y el símbolo que la denota es una flecha. La primera es dentro de un proceso: si dos eventos ocurren en la misma máquina y uno viene antes que el otro, el primero precede al segundo. P1 ocurre antes que P2. Eso no es muy debatible: con un solo proceso, sin threads ni nada intercalado adentro —por ejemplo se suman dos valores y después se multiplican otros dos—, es obvio que uno ocurrió después del otro, y la razón es que la máquina es secuencial.
+Sobre ese dibujo, la relación queda definida con tres condiciones, y el símbolo que la denota es una flecha. La primera es dentro de un proceso: si dos eventos ocurren en la misma máquina y uno viene antes que el otro, el primero precede al segundo. En el dibujo, p₁ ocurre antes que p₂. Eso no es muy debatible: con un solo proceso, sin threads ni nada intercalado adentro —por ejemplo se suman dos valores y después se multiplican otros dos—, es obvio que uno ocurrió después del otro, y la razón es que la máquina es secuencial.
 
-Lo que Lamport agrega es la segunda condición, y es la interesante: si un mensaje se envía desde una máquina y lo recibe otra, el evento de enviar precede al de recibir. Si una máquina recibió un mensaje, es porque necesariamente la original lo tiene que haber enviado antes; no hay otra manera. Esa es la clave que conecta el antes y el después entre dos máquinas separadas.
+Lo que Lamport agrega es la segunda condición, y es la interesante: si un mensaje se envía desde una máquina y lo recibe otra, el evento de enviar precede al de recibir, como p₁ a q₂. Si una máquina recibió un mensaje, es porque necesariamente la original lo tiene que haber enviado antes; no hay otra manera. Esa es la clave que conecta el antes y el después entre dos máquinas separadas.
 
 La tercera es transitividad, y también es bastante obvia: si A ocurre antes que B y B antes que C, entonces A ocurre antes que C.
 
@@ -44,9 +44,9 @@ Aquí está el punto importante, porque es donde la palabra engaña. La concurre
 
 Lo que sí tiene es una lectura causal, y es la que le da todo el sentido. Si un evento A ocurre antes que un evento B, entonces B pudo haber sido influenciado por A. Ese *pudo* hay que conservarlo tal cual: no se afirma que lo haya sido, sino que existe una relación que lo vuelve posible.
 
-Y el caso contrario es el que nos interesa. Tomemos un evento de P y uno de R que son concurrentes. Ese evento de R no puede haber tenido nada que ver con el de P: uno ocurrió en un lugar del mundo y el otro en otro. No puede haber sido influenciado ni motivado por él, ni haber intercambiado información, porque no hay forma de encontrar una causalidad ahí.
+Y el caso contrario es el que nos interesa. Tomemos un evento de P y uno de R que son concurrentes, como p₂ y r₂. Ese evento de R no puede haber tenido nada que ver con el de P: uno ocurrió en un lugar del mundo y el otro en otro. No puede haber sido influenciado ni motivado por él, ni haber intercambiado información, porque no hay forma de encontrar una causalidad ahí.
 
-Cuando no se puede armar ninguno de los caminos posibles, hay dos situaciones distintas. La primera es la del evento que quedó suelto, aislado, sin relación con nada. La segunda es quizás más interesante: un evento de un proceso que sí se comunicó con otros, pero cuyo mensaje llegó recién después. Esa comunicación existió, pero no tuvo nada que ver con el evento que estamos comparando, porque llegó tarde para influirlo. Y de nuevo: no tiene nada que ver con el tiempo físico de los relojes, lo que importa es la causalidad.
+Cuando no se puede armar ninguno de los caminos posibles, hay dos situaciones distintas. La primera es la del evento que quedó suelto, aislado, sin relación con nada. La segunda es quizás más interesante: un evento de un proceso que sí se comunicó con otros, pero cuyo mensaje llegó recién después. Es lo que pasa entre r₂ y q₆: el mensaje que sale de r₂ llega a Q recién en q₇. Esa comunicación existió, pero no tuvo nada que ver con el evento que estamos comparando, porque llegó tarde para influirlo. Y de nuevo: no tiene nada que ver con el tiempo físico de los relojes, lo que importa es la causalidad.
 
 El planteo tiene algo de filosófico. Lo importante va a ser poder definir cuándo una cosa ocurre antes que otra. Pero —y este es el giro que vamos a necesitar cuando volvamos a Dynamo— casi más importante que esa definición es la implicancia contraria: cuándo dos cosas no tienen relación entre sí. Porque si no la tienen y las tenemos que reconciliar, ahí vamos a tener un problema.
 
@@ -61,17 +61,17 @@ La mecánica se apoya en tres reglas, y conviene tenerlas enunciadas antes de mi
 La tercera es la interesante, la que hace que todo funcione. El que recibe también tiene su propio reloj, y al recibir tiene que actualizarlo de manera tal que le quede por delante a las dos cosas que ya ocurrieron. La cuenta es un máximo entre dos candidatos: su propio contador más uno, que es el valor que le habría tocado a ese evento de recepción si no hubiera recibido nada; y el reloj que venía adjuntado en el mensaje, también más uno. Se toma el mayor. La razón de tomar el máximo, y no otra combinación, es que el reloj nunca puede retroceder.
 
 <figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-08/relojes-logicos-figura-1.svg' | relative_url }}" alt="La figura 1 de Lamport con los relojes lógicos anotados">
+  <img src="{{ '/assets/clase-08/relojes-logicos-tres-procesos.svg' | relative_url }}" alt="Los relojes lógicos de los tres procesos">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los relojes lógicos sobre la figura 1 de Lamport: cada evento incrementa el contador de su proceso, y al recibir un mensaje se toma el máximo entre el contador y lo que trae el mensaje; donde el contador daría 3 pero el mensaje trae 4, el evento queda en 5
-    <span class="figura-ref">figura 1 del paper de Lamport, con las anotaciones del profesor (notas pág. 6)</span>
+    los relojes lógicos sobre el mismo ejemplo de Lamport: cada evento incrementa el contador de su proceso, y al recibir un mensaje se toma el máximo entre el contador y lo que trae el mensaje; donde el contador daría 3 pero el mensaje trae 4, el evento queda en 5
+    <span class="figura-ref">los eventos y mensajes de la figura 1 del paper de Lamport, en un dibujo propio</span>
   </figcaption>
 </figure>
 
-Con las tres reglas puestas, hace falta buscar un lugar del diagrama donde se note el efecto, porque en la mayoría de los eventos la tercera regla no cambia nada. Tomemos un proceso cuyo reloj arranca en cero. Ocurre un evento y pasa a uno. Ocurre otro y pasa a dos. Ahora hay que asignarle un valor al evento siguiente, que es de recepción: si no estuviera recibiendo nada le tocaría tres.
+Con las tres reglas puestas, hace falta buscar un lugar del diagrama donde se note el efecto, porque en la mayoría de los eventos la tercera regla no cambia nada. Tomemos a R, cuyo reloj arranca en cero. Ocurre un evento y pasa a uno. Ocurre otro y pasa a dos. Ahora hay que asignarle un valor al evento siguiente, r₃, que es de recepción: si no estuviera recibiendo nada le tocaría tres.
 
-Pero hay que recorrer el camino del otro proceso antes de decidir. Allá había un uno; después el reloj se actualizó a dos, después a tres, después a cuatro. Y desde ese punto, con el reloj marcando cuatro, se envía el mensaje que estamos recibiendo, así que llega con el valor cuatro adjuntado. Si viniéramos solamente por el contador local le pondríamos tres, y tres no se le puede poner: queda más chico que el reloj que nos está llegando. Hay que ponerle un valor más grande que los dos candidatos, y ese valor es cinco.
+Pero hay que recorrer el camino de Q antes de decidir. Allá había un uno; después el reloj se actualizó a dos, después a tres, después a cuatro. Y desde ese punto, con el reloj marcando cuatro, se envía el mensaje que estamos recibiendo, así que llega con el valor cuatro adjuntado. Si viniéramos solamente por el contador local le pondríamos tres, y tres no se le puede poner: queda más chico que el reloj que nos está llegando. Hay que ponerle un valor más grande que los dos candidatos, y ese valor es cinco.
 
 Ahí está la clave, porque es exactamente lo que nos permite obtener la precedencia. Ese evento, al valer cinco, respeta una de las precedencias porque cinco es más grande que dos, el valor del evento que lo precede dentro de su propio proceso; y respeta la otra porque cinco es más grande que cuatro, el del evento que le mandó el mensaje. Funciona en los dos sentidos a la vez. El contrafáctico termina de demostrarlo: si usáramos el contador local y lo incrementáramos a tres, tendríamos un evento con reloj cuatro que le mandó algo a otro que quedó con tres, rompiendo justamente lo que estamos tratando de lograr.
 
@@ -81,7 +81,7 @@ Lo que queremos lograr tiene nombre. Lamport lo llama clock condition: si A ocur
 
 Y eso es lo que terminó pasando en el ejemplo. Como el evento del otro proceso ocurrió antes que el de recepción, aquel tres tenía que ser un cinco, y entonces cuatro es menor que cinco y la condición se cumple; y cinco es mayor que dos, con lo cual también se cumple del otro lado. Lo mismo pasa en todos los demás eventos del diagrama: la condición se respeta en todos lados y funciona automáticamente. Lo único que hay que tener en cuenta es aplicar la fórmula cada vez que llega un mensaje.
 
-En otro punto del diagrama la cosa viene al revés. Un proceso trae su contador local en cuatro; ocurre un evento y sube a cinco, ocurre otro y sube a seis, y en ese momento le llega un mensaje que viene de un reloj que estaba en dos. ¿Con qué valor queda ese evento de recepción? Con siete: el máximo entre seis más uno y dos más uno. Aquí gana el contador local, al revés que antes. La fórmula es la misma; lo que cambia es cuál de los dos candidatos resulta más grande.
+En otro punto del diagrama la cosa viene al revés. Q tiene su contador local en cuatro; ocurre un evento y sube a cinco, ocurre otro y sube a seis, y en ese momento le llega el mensaje de r₂, que viene de un reloj que estaba en dos. ¿Con qué valor queda ese evento de recepción? Con siete: el máximo entre seis más uno y dos más uno. Aquí gana el contador local, al revés que antes. La fórmula es la misma; lo que cambia es cuál de los dos candidatos resulta más grande.
 
 Es así de simple. Pero tiene una sutileza.
 
@@ -100,7 +100,7 @@ El planteo concreto es este. Supongamos que alguien nos dice que el reloj del ev
   </figcaption>
 </figure>
 
-Esto se aprecia mirando un rato cualquiera de los diagramas de relojes lógicos: los números se repiten y muchas veces no dicen nada. En un mismo dibujo puede haber un evento con reloj tres y otro con reloj uno. Que tres sea más grande podría hacernos pensar que ocurrió después; sin embargo, entre esos dos eventos no hay ninguna relación de causalidad. Son concurrentes, y en ese caso el mecanismo simplemente no está diciendo nada.
+Esto se aprecia mirando un rato el diagrama de los relojes lógicos: los números se repiten y muchas veces no dicen nada. El evento p₃ tiene reloj tres y r₁ tiene reloj uno. Que tres sea más grande podría hacernos pensar que ocurrió después; sin embargo, entre esos dos eventos no hay ninguna relación de causalidad. Son concurrentes, y en ese caso el mecanismo simplemente no está diciendo nada.
 
 De esa limitación se desprende una consecuencia práctica: los algoritmos que se arman con relojes de Lamport suelen ser complicados de entender. El paper mismo da un ejemplo y lo presenta como fácil; son palabras de Lamport. En la práctica termina siendo más difícil de entender que cualquier otra cosa, así que el ejemplo que vamos a ver no va a ser ese, sino otro bastante más accesible.
 
@@ -141,26 +141,26 @@ Supongamos tres personas, A, B y C. A escribe "¿Quién viene a comer?", que lla
 
 Lo que cada participante manda junto con el texto es su reloj de Lamport concatenado con el identificador del proceso. Anotamos ese par como (1, A), que quiere decir el reloj uno del proceso A. La segunda clave está por la razón que ya conocemos: los relojes van a empatar, y cuando empaten hace falta algún criterio para desempatar.
 
-Los mensajes pueden llegar de maneras muy distintas. A le manda su pregunta a B y también a C, pero la red se comporta de forma irregular y a C le llega con mucho retraso. C manda lo suyo, B manda lo suyo, y cada mensaje hace su propio camino, de modo que a cada destinatario le llega el conjunto en un orden distinto. A A le llegaron M1, M2 y M3, en ese orden, que respeta la única precedencia que había. A B le llegaron M1, M3 y M2, y eso sigue estando bien, porque la pregunta le llegó antes que la respuesta; aunque en su caso era obvio de entrada, porque si B está respondiendo es porque leyó el mensaje antes de contestar. Donde la situación se invierte de verdad es en C: ahí los dos mensajes que sí estaban relacionados quedaron al revés.
+Los mensajes pueden llegar de maneras muy distintas. A le manda su pregunta a B y también a C, pero la red se comporta de forma irregular y a C le llega con mucho retraso. C manda lo suyo, B manda lo suyo, y cada mensaje hace su propio camino, de modo que a cada destinatario le llega el conjunto en un orden distinto. A A le llegaron M1, M3 y M2, en ese orden, que respeta la única precedencia que había. A B le llegaron M1, M2 y M3, y eso también está bien, porque la pregunta le llegó antes que la respuesta; aunque en su caso era obvio de entrada, porque si B está respondiendo es porque leyó el mensaje antes de contestar. Donde la situación se invierte de verdad es en C: ahí los dos mensajes que sí estaban relacionados quedaron al revés.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-08/chat-room.svg' | relative_url }}" alt="El chat room distribuido">
   <figcaption>
     <span class="figura-label">Figura</span>
     el chat room con orden total: cada mensaje lleva su par (reloj, proceso); los mensajes llegan en distinto orden a A, B y C, pero ordenados por ese par todos muestran la misma secuencia
-    <span class="figura-ref">notas pág. 7, fig. 2</span>
+    <span class="figura-ref">notas pág. 7, fig. 2; cambiado el orden de B, que ahora contesta antes de recibir M3</span>
   </figcaption>
 </figure>
 
 Lo que ve C, si su programa hace lo trivial, es incoherente: en su pantalla aparece primero "qué calor", después "yo voy" y recién al final "¿quién viene a comer?". La respuesta antes que la pregunta, un diálogo que no tiene ningún sentido.
 
-El truco consiste en usar los relojes para colocar cada mensaje que llega en la posición que le corresponde dentro del historial, en lugar de agregarlo siempre al final. Si tomamos los tres mensajes y los ordenamos por ese par, el resultado va a ser el mismo para los tres participantes, porque son los mismos tres mensajes; lo único que cambiaba era el orden de llegada, y el orden de llegada dejó de importar. Queda (1, A), (1, C) y (4, B), que es M1, M3 y M2, y con eso todos ven el mismo historial.
+El truco consiste en usar los relojes para colocar cada mensaje que llega en la posición que le corresponde dentro del historial, en lugar de agregarlo siempre al final. Si tomamos los tres mensajes y los ordenamos por ese par, el resultado va a ser el mismo para los tres participantes, porque son los mismos tres mensajes; lo único que cambiaba era el orden de llegada, y el orden de llegada dejó de importar. Queda (1, A), (1, C) y (3, B), que es M1, M3 y M2, y con eso todos ven el mismo historial.
 
-Mirando los números cabe una duda concreta: si todos los mensajes salieron con reloj uno, ¿cómo se sabe quién mandó primero? El punto está en que esos números no son un valor fijo que cada mensaje lleva pegado desde el principio, sino relojes que se van actualizando. Uno salió con uno y al llegar le pusieron dos; otro salió también con uno y al llegar le tuvieron que poner tres; después vino un cuatro y después un cinco. Los relojes no aumentan por su cuenta: que al final aparezca esa precedencia entre los números es resultado de haber aplicado la regla en cada envío y en cada recepción.
+Mirando los números cabe una duda concreta: si todos los mensajes salieron con reloj uno, ¿cómo se sabe quién mandó primero? El punto está en que esos números no son un valor fijo que cada mensaje lleva pegado desde el principio, sino relojes que se van actualizando. M1 salió con uno y al llegarle a B le pusieron dos; por eso la respuesta de B salió con tres, y al llegar le pusieron cuatro; M3 salió también con uno, pero como a B le llegó después de haber contestado, ahí le tuvieron que poner cuatro. Los relojes no aumentan por su cuenta: que al final aparezca esa precedencia entre los números es resultado de haber aplicado la regla en cada envío y en cada recepción.
 
 ¿Por qué funciona? Porque inventamos un orden total. No había un orden total sobre esos tres mensajes y nosotros se lo impusimos; por eso todo el mundo termina viendo lo mismo. Pero además, como lo construimos con relojes de Lamport y no con cualquier criterio arbitrario, dentro de ese orden total la relación verdadera queda respetada: A aparece necesariamente primero y B después, aunque C se haya metido en el medio.
 
-Falta lo más importante, que es cómo se garantiza eso último. Entre la pregunta y la respuesta sí hay una relación de precedencia, y esa relación se sostiene sobre una cadena de mensajes que efectivamente se enviaron. El tercero, el que dice "qué calor", no tiene nada que ver con esa cadena, y por eso el resultado final podría haber sido ABC, que es el que nos quedó, pero igual de bien podría haber sido CAB o ACB. Los tres son órdenes válidos, porque C ocurrió de manera concurrente con los otros dos: llega con el número que le corresponda sin alterar el resultado. Lo que importa es que la cadena se complete, que la pregunta le llegue al otro y que cuando el otro responde su número sea más grande. Eslabón por eslabón, cada número tiene que ser más chico que el que le sigue.
+Falta lo más importante, que es cómo se garantiza eso último. Entre la pregunta y la respuesta sí hay una relación de precedencia, y esa relación se sostiene sobre una cadena de mensajes que efectivamente se enviaron. El tercero, el que dice "qué calor", no tiene nada que ver con esa cadena, y por eso el resultado final podría haber sido ACB, que es el que nos quedó, pero igual de bien podría haber sido CAB o ABC. Los tres son órdenes válidos, porque C ocurrió de manera concurrente con los otros dos: llega con el número que le corresponda sin alterar el resultado. Lo que importa es que la cadena se complete, que la pregunta le llegue al otro y que cuando el otro responde su número sea más grande. Eslabón por eslabón, cada número tiene que ser más chico que el que le sigue.
 
 Si preservamos esos números, C puede ir a cualquier lado sin que eso rompa nada. Lo que importa es que las cosas correlacionadas entre sí lleguen en orden, y están correlacionadas porque entre ellas hubo un intercambio de información: A le mandó información a B, B la vio y le respondió, y eso es lo que se traslada a la precedencia de los números. Lo que no intercambió información con nadie puede haber llegado en cualquier orden sin consecuencias.
 

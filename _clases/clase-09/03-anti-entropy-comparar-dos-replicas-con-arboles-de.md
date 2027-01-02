@@ -38,7 +38,7 @@ Además, la mayoría de las veces esa comparación va a ser innecesaria, porque 
 
 ## Checksums y Merkle trees
 
-El algoritmo que se usa es interesante por sí mismo, porque aparece en otros lugares: los árboles de Merkle, *Merkle trees*. Git se basa en esto, aunque no en los detalles —lo que arma Git no es un árbol binario de hashes como el que vamos a construir, sino un grafo dirigido acíclico en el que cada objeto se identifica por el hash de su contenido y cada commit incluye el hash de su padre—, y Bitcoin y Ethereum también los usan, este último con una variación más compleja. Sirven para comparar grandes estructuras de datos, incluso archivos enteros; con una tabla la idea es más fácil de entender.
+El algoritmo que se usa es interesante por sí mismo, porque aparece en otros lugares: los árboles de Merkle, *Merkle trees* ({% include cita.html id="merkle-1987" corta=true %}). Git se basa en esto, aunque no en los detalles —lo que arma Git no es un árbol binario de hashes como el que vamos a construir, sino un grafo dirigido acíclico en el que cada objeto se identifica por el hash de su contenido y cada commit incluye el hash de su padre—, y Bitcoin y Ethereum también los usan, este último con una variación más compleja. Sirven para comparar grandes estructuras de datos, incluso archivos enteros; con una tabla la idea es más fácil de entender.
 
 Imaginemos una tabla de siete filas. Para comparar una sola fila ya tenemos la intuición: si le calculamos el MD5 —o cualquier otro hash— y en la otra tabla da el mismo valor, las dos filas son iguales. Es lo mismo que comparar checksums, como cuando bajamos un archivo y nos dan su MD5: podemos verificar si esa imagen de CD, ese instalador o ese tarball llegó corrupto sin comparar el archivo entero.
 

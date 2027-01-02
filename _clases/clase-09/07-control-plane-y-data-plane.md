@@ -36,7 +36,7 @@ Las operaciones de cada lado ya dan una idea. En el data plane están put item, 
   </figcaption>
 </figure>
 
-La primera intuición es que, aunque el servicio tenga un SLA de disponibilidad y latencia, las dos categorías no necesitan la misma disponibilidad. Si los usuarios no pueden escribir ni leer items van a estar insatisfechos, y con razón: esa mitad necesita alta disponibilidad. Pero si se cae cinco minutos, o incluso una hora, la parte que crea tablas y las actualiza, no es tan terrible.
+La primera intuición es que, aunque el servicio tenga un SLA de disponibilidad, las dos categorías no necesitan la misma disponibilidad. Si los usuarios no pueden escribir ni leer items van a estar insatisfechos, y con razón: esa mitad necesita alta disponibilidad. Pero si se cae cinco minutos, o incluso una hora, la parte que crea tablas y las actualiza, no es tan terrible.
 
 Es decir, las dos partes tienen **distintos requisitos**: son dos subsistemas con requisitos funcionales y no funcionales diferentes. Funcionales, evidentemente, porque atienden operaciones distintas. Pero lo interesante es que la disponibilidad, un requisito no funcional, no es uniforme en todo el sistema.
 
@@ -69,7 +69,7 @@ La primera es el **ciclo de vida de las tablas**, y descansa en una propiedad ge
 
 La segunda, igual de importante, es el **monitoreo de flota**. *Flota* se suele usar para un clúster, para todas sus máquinas. El auto-admin monitorea activamente todos los storage nodes: el detector de fallas de DynamoDB es parte de él, y cuando detecta una falla reemplaza nodos y los restaura.
 
-La tercera surge de ese mismo monitoreo, pero apunta a otra cosa. El auto-admin también detecta particiones muy *hot*, calientes: aquellas que reciben un volumen muy alto de accesos. La estrategia básica de DynamoDB es dividir esa partición en dos mitades, con la expectativa de que el tráfico se reparta en partes iguales. A veces no ocurre, y el caso típico son las *hot keys*, que vamos a volver a encontrar con Memcache, y que esta estrategia no soluciona. Pero en general, si hay mucho tráfico uniforme hacia una partición, el auto-admin lo detecta y la divide. Para eso tiene que hacer muchas cosas a la vez: registrarlo en el partition metadata service, crear el nodo nuevo, transferirle la mitad de las claves. Todo eso lo gestiona con otro workflow, y eso es el **scaling y el rebalanceo**.
+La tercera surge de ese mismo monitoreo, pero apunta a otra cosa. El auto-admin también detecta particiones muy *hot*, calientes: aquellas que reciben un volumen muy alto de accesos. La estrategia básica de DynamoDB es dividir esa partición en dos, no por la mitad del rango sino por el punto que mejor reparte los accesos que viene observando, con la expectativa de que el tráfico quede en partes iguales. A veces no ocurre, y el caso típico son las *hot keys*, que vamos a volver a encontrar con Memcache, y que esta estrategia no soluciona. Pero en general, si hay mucho tráfico uniforme hacia una partición, el auto-admin lo detecta y la divide. Para eso tiene que hacer muchas cosas a la vez: registrarlo en el partition metadata service, crear el nodo nuevo, transferirle las claves de una de las dos partes. Todo eso lo gestiona con otro workflow, y eso es el **scaling y el rebalanceo**.
 
 La cuarta y última —seguramente hace más, pero esta es la última categoría interesante— es que **hace y gestiona los backups**: se ocupa de que los datos se guarden en otro storage, S3, y monitorea que el backup efectivamente ocurra cada tanto.
 

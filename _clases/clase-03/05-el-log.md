@@ -17,7 +17,7 @@ nav_order: 5
 
 ## Log como abstracción fundamental
 
-Justamente ahí aparece una abstracción importante, la que introduce un artículo de la bibliografía. No es un paper sino un artículo, de lectura opcional, pero esclarecedor y muy bien escrito, porque introduce la relación fundamental que buscamos: el log. Y el log importa por una razón directa: si damos con la forma de definir un log de operaciones, resolvimos el problema planteado.
+Justamente ahí aparece una abstracción importante, la que introduce un artículo de Jay Kreps ({% include cita.html id="kreps-2013" corta=true %}). No es un paper sino un artículo, de lectura opcional, pero esclarecedor y muy bien escrito, porque introduce la relación fundamental que buscamos: el log. Y el log importa por una razón directa: si damos con la forma de definir un log de operaciones, resolvimos el problema planteado.
 
 Un log es una estructura —concreta o puramente conceptual— que contiene operaciones. La palabra está muy cargada, así que aclaremos de qué no estamos hablando: no es el log que un programa emite a un archivo de texto para depurar. Este es mucho más parecido al de una base de datos, y ese va a ser el primer ejemplo concreto.
 

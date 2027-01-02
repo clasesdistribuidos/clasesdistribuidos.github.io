@@ -153,6 +153,9 @@ Dos fotos en una misma figura van lado a lado y a la misma altura: los dos
 `<img>` adentro de un `<div class="figura-fotos">`, cada uno con
 `style="--ar: <ancho/alto>"` (ver `rack-google-1999` en la clase 1).
 
+El retrato de una persona suma además la clase `figura-retrato`: en el sitio
+sale chico y en el libro va al margen (ver `leslie-lamport` en la clase 2).
+
 **Código pendiente.** La misma estructura, con `class="figura figura-codigo"` y
 la etiqueta `Código pendiente`.
 
@@ -263,7 +266,11 @@ la figura 7 del paper, agregadas al apunte), la clase 7
 (`algoritmo-del-lock` pasó a ser un bloque de código, `servicio-como-caja-negra`
 y `anillo-consistent-hashing` salieron del apunte, y `ejemplo-4`,
 `servicio-de-configuracion` y `contador-distribuido` se partieron en dos
-figuras cada una), la clase 8 (con `ambas-versiones`, agregada al apunte), la clase 9
+figuras cada una), la clase 8 (con `ambas-versiones`, agregada al
+apunte; `happens-before-tres-procesos` y `relojes-logicos-tres-procesos` tienen los
+eventos y mensajes de la figura 1 de Lamport en un dibujo propio,
+`relojes-vectoriales-tres-procesos` es un ejemplo agregado al apunte, y
+`reglas-vector-clocks` pasó a ser una tabla), la clase 9
 (`tecnicas-de-dynamo` pasó a ser una tabla, y `group-membership`,
 `genealogia-de-dynamodb` y `disponibilidad-no-uniforme` salieron del apunte), la clase 10, la clase 11, la clase 12 (`algoritmos-read-write` pasó a ser un
 bloque de código, `sharding-de-memcache` salió del apunte, y los diagramas de
@@ -359,7 +366,8 @@ Las figuras TikZ van a su tamaño natural, el del `viewBox` del SVG (el
 `width` viene agrandado 1,5x para el sitio), así la letra mide lo mismo en
 todas, y el ancho decide adónde van: hasta 160 bp al margen, hasta 340 bp en
 la columna y las más anchas a ancho completo. Si no entran, se achican. Las
-fotos y las capturas ocupan el ancho de la columna.
+fotos y las capturas ocupan el ancho de la columna, salvo los retratos, que van
+al margen.
 
 La `figura-ref` no sale en el libro, salvo la de una imagen con licencia
 libre: si linkea a Creative Commons o a Wikimedia Commons, `prep.py` la suma

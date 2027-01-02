@@ -22,7 +22,7 @@ Y eso cambia por completo qué se puede hacer cuando algo falla. Si un mapper o 
 De ahí sale la necesidad del estado persistente que acabamos de ver. Si no se puede recalcular, hay que haber guardado: esa es la cadena de razonamiento que justifica todo el mecanismo. No es el único diseño posible: hay sistemas que eligieron el otro camino, el del replay desde la fuente, y el caso más conocido es Flink.
 
 {: .nota }
-> El caso más conocido de ese otro camino es Apache Flink, que resuelve la tolerancia a fallas con snapshots distribuidos —una variante del algoritmo de Chandy-Lamport, con barreras asincrónicas— en vez de con un checkpoint por récord. Cuando algo falla, Flink restaura el último snapshot y reposiciona las fuentes en los offsets que ese snapshot tenía guardados: en el caso de Kafka, le dice al consumidor desde qué offset volver a leer, y reprocesa todos los récords posteriores al checkpoint. Es decir que apoya toda su corrección en que la fuente sea reproducible, que es exactamente la propiedad que MillWheel decide no dar por supuesta.
+> El caso más conocido de ese otro camino es Apache Flink ({% include cita.html id="carbone-2015" corta=true %}), que resuelve la tolerancia a fallas con snapshots distribuidos —una variante del algoritmo de Chandy-Lamport ({% include cita.html id="chandy-1985" corta=true %}), con barreras asincrónicas— en vez de con un checkpoint por récord. Cuando algo falla, Flink restaura el último snapshot y reposiciona las fuentes en los offsets que ese snapshot tenía guardados: en el caso de Kafka, le dice al consumidor desde qué offset volver a leer, y reprocesa todos los récords posteriores al checkpoint. Es decir que apoya toda su corrección en que la fuente sea reproducible, que es exactamente la propiedad que MillWheel decide no dar por supuesta.
 
 Con eso arrancamos la implementación por la pregunta de cómo se escala. En el dibujo del grafo, las cajas superpuestas ya sugieren un sistema distribuido; hay que ver concretamente qué quieren decir.
 
@@ -73,10 +73,10 @@ Es una especie de master dinámico. Si un nodo muere o se satura, el master pued
   </figcaption>
 </figure>
 
-Falta ver cómo asigna, que es interesante en sí mismo. El paper tampoco lo detalla: lo menciona al pasar y remite a Centrifuge, de Microsoft, que integra justamente las dos piezas que aquí hacen falta juntas, el manejo de leases y el particionado por rangos. De ahí tomó MillWheel la idea de reasignar cómputo basado en rangos de manera dinámica.
+Falta ver cómo asigna, que es interesante en sí mismo. El paper tampoco lo detalla. Al que sí nombra, aunque al pasar, es a Centrifuge, de Microsoft, que integra justamente las dos piezas que aquí hacen falta juntas, el manejo de leases y el particionado por rangos. MillWheel lo cita por la primera, porque su forma de imponer los leases es parecida.
 
 {: .nota }
-> La referencia es {% include cita.html id="adya-2010" %}, de Microsoft Research. Conviene tener presente qué se toma prestado exactamente: lo que MillWheel dice haber tomado de Centrifuge es el mecanismo de imposición de leases, y su nombre para lo que en la clase llamamos epoch es *sequencer* —un token que viaja con cada escritura y que el mediador del backing store valida antes de dejarla comitear—. Cada intervalo tiene su sequencer único, y se invalida cada vez que el intervalo se mueve, se parte o se fusiona; un worker nuevo invalida los sequencers existentes antes de empezar a trabajar. {% include cita.html id="akidau-2013" corta=true %}, §6.2 y §7.1.
+> La referencia es {% include cita.html id="adya-2010" %}, de Microsoft Research. Conviene tener presente en qué se parecen exactamente: lo que MillWheel compara con Centrifuge es el mecanismo de imposición de leases, y su nombre para lo que en la clase llamamos epoch es *sequencer* —un token que viaja con cada escritura y que el mediador del backing store valida antes de dejarla comitear—. Cada intervalo tiene su sequencer único, y se invalida cada vez que el intervalo se mueve, se parte o se fusiona; un worker nuevo invalida los sequencers existentes antes de empezar a trabajar. {% include cita.html id="akidau-2013" corta=true %}, §6.2 y §7.1.
 
 Al arrancar, el master tiene para cada cómputo un valor inicial de cuántas particiones quiere, y lo divide en partes iguales: un cómputo con tres particiones, otro con cuatro, otro con dos, según lo que le toque hacer. Y la idea es que haya más particiones que nodos, para que un nodo pueda tomar muchas: la misma idea de MapReduce, más trabajo que nodos disponibles, así se puede reasignar.
 
@@ -103,7 +103,7 @@ La clave está en que el set state manda el estado y también el epoch. Cada vez
   </figcaption>
 </figure>
 
-Así resuelven, con una especie de elección de líder —una variación más de todas las que vimos—, que no haya dos nodos escribiendo en la misma row del storage persistente y pisándose. Algo parecido hacía Google File System con los leases de los chunks. Aquí lo implementaron de nuevo, pero la idea es de Centrifuge.
+Así resuelven, con una especie de elección de líder —una variación más de todas las que vimos—, que no haya dos nodos escribiendo en la misma row del storage persistente y pisándose. Algo parecido hacía Google File System con los leases de los chunks. Aquí lo implementaron de nuevo, de una manera que el mismo paper compara con la de Centrifuge.
 
 Falta una pieza para la visión global: cómo se entera el resto del sistema. Los demás nodos saben que ese nodo está a cargo de ese cómputo porque el master se lo informa. Y si alguno se entera tarde y le sigue mandando cosas al zombie, no pasa nada: el zombie las procesará, pero no va a poder guardar el estado. Con eso queda cerrada la visión global de cómo cada parte se entera de lo que hacen las otras.
 

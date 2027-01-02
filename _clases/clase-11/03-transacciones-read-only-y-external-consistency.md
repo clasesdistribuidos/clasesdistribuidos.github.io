@@ -6,7 +6,7 @@ nav_order: 3
 
 # 3. Transacciones read-only y external consistency
 
-Que el two-phase commit tarde entre 10 y 100 milisegundos sería una mala noticia si todas las transacciones fueran así. Lo bueno es que no: las read-only son casi todas las transacciones del sistema, del orden del 99,7%.
+Que el two-phase commit tarde entre 10 y 100 milisegundos sería una mala noticia si todas las transacciones fueran así. Lo bueno es que no: casi todo lo que se le pide al sistema son lecturas. En F1, el sistema de anuncios de Google que corre sobre Spanner, son del orden del 99,7% de las operaciones (tabla 6 del paper).
 
 Si optimizamos las read-only y dejamos donde están las de escritura, con su commit lento, optimizamos la mayor parte del sistema. Este sistema se usa principalmente para leer, y por eso todo el esfuerzo y toda la rareza está en cómo implementaron las read-only.
 
@@ -35,7 +35,7 @@ END
 {: .fs-2 .text-grey-dk-000 }
 Transacción read-only: lee x e y del mismo snapshot.
 
-Ahora, ¿qué considera correcto Spanner, más que eso? Se autoimpusieron algo que llaman external consistency, que en lenguaje coloquial es: si la transacción T1 hace commit antes que T2, entonces T2 ve a T1.
+Ahora, ¿qué considera correcto Spanner, más que eso? Se autoimpusieron algo que llaman external consistency, que en lenguaje coloquial es: si la transacción T1 hace commit antes de que T2 empiece, entonces T2 ve a T1.
 
 La clave es ese "antes": es antes en tiempo físico. No hay causalidad ni nada parecido. Si mandamos una transacción T1 que escribe X, y físicamente después mandamos T2 que lee X, esa lectura tiene que ver la escritura, simplemente porque ocurrió antes.
 

@@ -26,6 +26,8 @@
   items:
     - titulo: "How to Read a Paper"
       autor: "S. Keshav"
+      id: keshav-2007
+      corta: "Keshav, 2007"
       publicado: "Computer Communication Review, 2007"
       url: "https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf"
       clases: [1]
@@ -84,22 +86,30 @@
   items:
     - titulo: "Chain Replication for Supporting High Throughput and Availability"
       autor: "Robbert van Renesse y Fred B. Schneider"
+      id: vanrenesse-2004
+      corta: "van Renesse y Schneider, OSDI 2004"
       publicado: "OSDI, 2004"
       url: "https://pdos.csail.mit.edu/6.824/papers/cr-osdi04.pdf"
       clases: [3]
     - titulo: "The Google File System"
       autor: "Sanjay Ghemawat, Howard Gobioff y Shun-Tak Leung"
+      id: ghemawat-2003
+      corta: "Ghemawat et al., SOSP 2003"
       publicado: "SOSP, 2003"
       url: "https://static.googleusercontent.com/media/research.google.com/es//archive/gfs-sosp2003.pdf"
       clases: [4]
     - titulo: "In Search of an Understandable Consensus Algorithm (Raft)"
       autor: "Diego Ongaro y John Ousterhout"
+      id: ongaro-2014
+      corta: "Ongaro y Ousterhout, USENIX ATC 2014"
       publicado: "USENIX ATC, 2014"
       url: "https://pdos.csail.mit.edu/6.824/papers/raft-extended.pdf"
       clases: [5, 6]
       nota: "Se ve en dos clases: elección de líder primero, log y snapshots después."
     - titulo: "ZooKeeper: Wait-free coordination for Internet-scale systems"
       autor: "Patrick Hunt et al."
+      id: hunt-2010
+      corta: "Hunt et al., USENIX ATC 2010"
       publicado: "USENIX ATC, 2010"
       url: "https://www.usenix.org/legacy/event/atc10/tech/full_papers/Hunt.pdf"
       clases: [7]
@@ -231,6 +241,31 @@
       publicado: "2017"
       url: "https://aws.amazon.com/message/41926/"
       clases: [1]
+    - titulo: "Architectural Styles and the Design of Network-based Software Architectures"
+      autor: "Roy Thomas Fielding"
+      id: fielding-2000
+      corta: "Fielding, 2000"
+      publicado: "University of California, Irvine, 2000"
+      url: "https://ics.uci.edu/~fielding/pubs/dissertation/top.htm"
+      clases: [1]
+      tipo: tesis
+      nota: "La tesis que define REST, en el cap. 5."
+    - titulo: "Amazon Web Services CTO out to Prove Enterprise Chops"
+      autor: "Mikael Ricknäs"
+      id: ricknas-2010
+      corta: "Ricknäs, PCWorld 2010"
+      publicado: "PCWorld, 2010"
+      url: "https://www.pcworld.com/article/511127/article-3727.html"
+      clases: [1]
+    - titulo: "Report on the Loss of the \"Titanic\" (S.S.)"
+      autor: "British Wreck Commissioner's Inquiry"
+      organizacion: true
+      id: wreck-1912
+      corta: "British Wreck Commissioner's Inquiry, 1912"
+      publicado: "Londres, 1912"
+      url: "https://www.titanicinquiry.org/BOTInq/BOTReport/botRep01.php"
+      clases: [1]
+      nota: "La investigación oficial británica."
     - titulo: "The Part-Time Parliament"
       autor: "Leslie Lamport"
       id: lamport-1998
@@ -282,6 +317,67 @@
       publicado: "OSDI, 2006"
       url: "https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/"
       clases: [2, 4, 9]
+    - titulo: "The Friendship That Made Google Huge"
+      autor: "James Somers"
+      id: somers-2018
+      corta: "Somers, 2018"
+      publicado: "The New Yorker, 2018"
+      url: "https://www.newyorker.com/magazine/2018/12/10/the-friendship-that-made-google-huge"
+      clases: [2]
+    - titulo: "Implementing Fault-Tolerant Services Using the State Machine Approach: A Tutorial"
+      autor: "Fred B. Schneider"
+      id: schneider-1990
+      corta: "Schneider, 1990"
+      publicado: "ACM Computing Surveys, 1990"
+      url: "https://www.cs.cornell.edu/fbs/publications/SMSurvey.pdf"
+      clases: [2]
+      nota: "La exposición clásica de la máquina de estados replicada."
+    - titulo: "Impossibility of Distributed Consensus with One Faulty Process"
+      autor: "Michael J. Fischer, Nancy A. Lynch y Michael S. Paterson"
+      id: fischer-1985
+      corta: "Fischer et al., JACM 1985"
+      publicado: "Journal of the ACM, 1985"
+      url: "https://doi.org/10.1145/3149.214121"
+      clases: [2]
+      nota: "El resultado conocido como FLP, por las iniciales de los autores."
+    - titulo: "The Part-Time Parliament (reporte técnico)"
+      autor: "Leslie Lamport"
+      id: lamport-1989
+      corta: "Lamport, SRC 1989"
+      publicado: "DEC Systems Research Center, 1989"
+      url: "https://bitsavers.org/pdf/dec/tech_reports/SRC-RR-49.pdf"
+      clases: [2]
+      nota: "SRC Research Report 49. La primera versión de Paxos."
+    - titulo: "The Byzantine Generals Problem"
+      autor: "Leslie Lamport, Robert Shostak y Marshall Pease"
+      id: lamport-1982
+      corta: "Lamport et al., TOPLAS 1982"
+      publicado: "ACM TOPLAS, 1982"
+      url: "https://doi.org/10.1145/357172.357176"
+      clases: [3]
+    - titulo: "A Peek Behind Colossus, Google's File System"
+      autor: "Dean Hildebrand y Denis Serenyi"
+      id: hildebrand-2021
+      corta: "Hildebrand y Serenyi, 2021"
+      publicado: "Google Cloud Blog, 2021"
+      url: "https://cloud.google.com/blog/products/storage-data-transfer/a-peek-behind-colossus-googles-file-system"
+      clases: [4]
+    - titulo: "Leases: An Efficient Fault-Tolerant Mechanism for Distributed File Cache Consistency"
+      autor: "Cary G. Gray y David R. Cheriton"
+      id: gray-1989
+      corta: "Gray y Cheriton, SOSP 1989"
+      publicado: "SOSP, 1989"
+      url: "https://doi.org/10.1145/74850.74870"
+      clases: [4]
+      nota: "El origen de los leases."
+    - titulo: "GFS: Evolution on Fast-forward"
+      autor: "Marshall Kirk McKusick y Sean Quinlan"
+      id: mckusick-2009
+      corta: "McKusick y Quinlan, 2009"
+      publicado: "ACM Queue, 2009"
+      url: "https://doi.org/10.1145/1594204.1594206"
+      clases: [4]
+      nota: "Entrevista a quien fue responsable técnico del GFS."
     - titulo: "Weighted Voting for Replicated Data"
       autor: "David K. Gifford"
       id: gifford-1979
@@ -290,6 +386,30 @@
       url: "https://doi.org/10.1145/800215.806583"
       clases: [5, 9]
       nota: "El origen de los quórums: R + W > N."
+    - titulo: "Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services"
+      autor: "Seth Gilbert y Nancy Lynch"
+      id: gilbert-2002
+      corta: "Gilbert y Lynch, 2002"
+      publicado: "ACM SIGACT News, 2002"
+      url: "https://doi.org/10.1145/564585.564601"
+      clases: [5]
+      nota: "La demostración del teorema CAP."
+    - titulo: "Paxos Made Simple"
+      autor: "Leslie Lamport"
+      id: lamport-2001
+      corta: "Lamport, 2001"
+      publicado: "ACM SIGACT News, 2001"
+      url: "https://lamport.azurewebsites.net/pubs/paxos-simple.pdf"
+      clases: [5]
+    - titulo: "Turing Award Winner: Thinking Clearly, Paxos vs Raft, Working With Dijkstra"
+      autor: "Leslie Lamport"
+      id: lamport-2026
+      corta: "Lamport, 2026"
+      publicado: "entrevista de Ryan Peterman, 2026"
+      url: "https://www.youtube.com/watch?v=U719vQz-WFs&t=2817s"
+      clases: [5]
+      tipo: video
+      nota: "Entrevista de Ryan Peterman."
     - titulo: "Session Guarantees for Weakly Consistent Replicated Data"
       autor: "Douglas B. Terry et al."
       id: terry-1994
@@ -300,9 +420,27 @@
       nota: "Bayou. De acá salen read your writes y monotonic reads."
     - titulo: "The Chubby Lock Service for Loosely-Coupled Distributed Systems"
       autor: "Mike Burrows"
+      id: burrows-2006
+      corta: "Burrows, OSDI 2006"
       publicado: "OSDI, 2006"
       url: "https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/"
       clases: [7, 9]
+    - titulo: "Eventually Consistent"
+      autor: "Werner Vogels"
+      id: vogels-2009
+      corta: "Vogels, CACM 2009"
+      publicado: "Communications of the ACM, 2009"
+      url: "https://www.allthingsdistributed.com/2008/12/eventually_consistent.html"
+      clases: [7]
+      nota: "El link es a la versión abierta del autor, de diciembre de 2008."
+    - titulo: "Zab: High-performance broadcast for primary-backup systems"
+      autor: "Flavio P. Junqueira, Benjamin C. Reed y Marco Serafini"
+      id: junqueira-2011
+      corta: "Junqueira et al., DSN 2011"
+      publicado: "DSN, 2011"
+      url: "https://doi.org/10.1109/DSN.2011.5958223"
+      clases: [7]
+      nota: "El protocolo de ZooKeeper."
     - titulo: "CAP Twelve Years Later: How the \"Rules\" Have Changed"
       autor: "Eric Brewer"
       id: brewer-2012
@@ -318,6 +456,13 @@
       url: "https://homes.cs.washington.edu/~billhowe/mapreduce_a_major_step_backwards.html"
       clases: [8]
       nota: "The Database Column, enero de 2008. El blog original ya no existe; el link es una copia."
+    - titulo: "Consistent Hashing and Random Trees: Distributed Caching Protocols for Relieving Hot Spots on the World Wide Web"
+      autor: "David Karger et al."
+      id: karger-1997
+      corta: "Karger et al., STOC 1997"
+      publicado: "STOC, 1997"
+      url: "https://doi.org/10.1145/258533.258660"
+      clases: [8]
     - titulo: "Managing Update Conflicts in Bayou, a Weakly Connected Replicated Storage System"
       autor: "Douglas B. Terry et al."
       id: terry-1995
@@ -334,6 +479,20 @@
       url: "https://doi.org/10.1145/41840.41841"
       clases: [9]
       nota: "Gossip: la convergencia en orden logarítmico."
+    - titulo: "A Digital Signature Based on a Conventional Encryption Function"
+      autor: "Ralph C. Merkle"
+      id: merkle-1987
+      corta: "Merkle, CRYPTO 1987"
+      publicado: "CRYPTO, 1987"
+      url: "https://doi.org/10.1007/3-540-48184-2_32"
+      clases: [9]
+    - titulo: "Cassandra: A Decentralized Structured Storage System"
+      autor: "Avinash Lakshman y Prashant Malik"
+      id: lakshman-2010
+      corta: "Lakshman y Malik, 2010"
+      publicado: "ACM SIGOPS Operating Systems Review, 2010"
+      url: "https://doi.org/10.1145/1773912.1773922"
+      clases: [9]
     - titulo: "The Notions of Consistency and Predicate Locks in a Database System"
       autor: "K. P. Eswaran, J. N. Gray, R. A. Lorie e I. L. Traiger"
       id: eswaran-1976
@@ -410,6 +569,36 @@
       clases: [10]
       tipo: libro
       nota: "O'Reilly, 2026. Cap. 12, sobre dual writes. Las lecturas asignadas son de la primera edición."
+    - titulo: "Principles of Transaction-Oriented Database Recovery"
+      autor: "Theo Haerder y Andreas Reuter"
+      id: haerder-1983
+      corta: "Haerder y Reuter, 1983"
+      publicado: "ACM Computing Surveys, 1983"
+      url: "https://doi.org/10.1145/289.291"
+      clases: [10]
+      nota: "Donde se acuña la sigla ACID."
+    - titulo: "Searching for Jim Gray: A Technical Overview"
+      autor: "Joseph M. Hellerstein y David L. Tennenhouse"
+      id: hellerstein-2011
+      corta: "Hellerstein y Tennenhouse, CACM 2011"
+      publicado: "Communications of the ACM, 2011"
+      url: "https://doi.org/10.1145/1965724.1965744"
+      clases: [10]
+    - titulo: "On Optimistic Methods for Concurrency Control"
+      autor: "H. T. Kung y John T. Robinson"
+      id: kung-1981
+      corta: "Kung y Robinson, TODS 1981"
+      publicado: "ACM TODS, 1981"
+      url: "https://doi.org/10.1145/319566.319567"
+      clases: [10]
+    - titulo: "Notes on Data Base Operating Systems"
+      autor: "Jim Gray"
+      id: gray-1978
+      corta: "Gray, 1978"
+      publicado: "Operating Systems: An Advanced Course, Springer, 1978"
+      url: "https://jimgray.azurewebsites.net/papers/dbos.pdf"
+      clases: [10]
+      nota: "La descripción clásica de two-phase commit."
     - titulo: "Spanner: Becoming a SQL System"
       autor: "David F. Bacon et al."
       id: bacon-2017
@@ -426,6 +615,21 @@
       url: "https://doi.org/10.1145/800221.806730"
       clases: [11]
       nota: "PODC 1983. El algoritmo que TrueTime adapta para descartar los relojes que no coinciden con el resto."
+    - titulo: "Multiversion Concurrency Control—Theory and Algorithms"
+      autor: "Philip A. Bernstein y Nathan Goodman"
+      id: bernstein-1983
+      corta: "Bernstein y Goodman, TODS 1983"
+      publicado: "ACM TODS, 1983"
+      url: "https://doi.org/10.1145/319996.319998"
+      clases: [11]
+    - titulo: "A Critique of ANSI SQL Isolation Levels"
+      autor: "Hal Berenson et al."
+      id: berenson-1995
+      corta: "Berenson et al., SIGMOD 1995"
+      publicado: "SIGMOD, 1995"
+      url: "https://doi.org/10.1145/223784.223785"
+      clases: [11]
+      nota: "Donde se define snapshot isolation."
     - titulo: "Performance Modeling and Design of Computer Systems"
       autor: "Mor Harchol-Balter"
       id: harchol-balter-2013
@@ -461,6 +665,13 @@
       url: "https://jlelliotton.blogspot.com/p/the-economic-value-of-rapid-response.html"
       clases: [12]
       nota: "IBM, 1982. El umbral de Doherty. El link es una copia."
+    - titulo: "A Proof for the Queuing Formula: L = λW"
+      autor: "John D. C. Little"
+      id: little-1961
+      corta: "Little, 1961"
+      publicado: "Operations Research, 1961"
+      url: "https://doi.org/10.1287/opre.9.3.383"
+      clases: [12]
     - titulo: "The Many Faces of Publish/Subscribe"
       autor: "Patrick Th. Eugster, Pascal A. Felber, Rachid Guerraoui y Anne-Marie Kermarrec"
       id: eugster-2003
@@ -486,6 +697,14 @@
       clases: [13]
       tipo: libro
       nota: "Manning, 2025. Cap. 11, Postgres como cola de mensajes."
+    - titulo: "Intra-cluster Replication in Apache Kafka (artículo)"
+      autor: "Jun Rao"
+      id: rao-2013
+      corta: "Rao, 2013"
+      publicado: "LinkedIn Engineering, 2013"
+      url: "https://web.archive.org/web/2024/https://engineering.linkedin.com/kafka/intra-cluster-replication-apache-kafka"
+      clases: [13]
+      nota: "El post original ya no está; el link es a la copia de Internet Archive."
     - titulo: "Exploiting Punctuation Semantics in Continuous Data Streams"
       autor: "Peter A. Tucker, David Maier, Tim Sheard y Leonidas Fegaras"
       id: tucker-2003
@@ -517,7 +736,7 @@
       publicado: "NSDI, 2010"
       url: "https://www.usenix.org/legacy/event/nsdi10/tech/full_papers/adya.pdf"
       clases: [14]
-      nota: "NSDI 2010. De acá toma MillWheel los leases con sequencer, el epoch que rechaza al zombie."
+      nota: "NSDI 2010. MillWheel compara con este sistema sus leases con sequencer, el epoch que rechaza al zombie."
     - titulo: "The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing"
       autor: "Tyler Akidau et al."
       id: akidau-2015
@@ -534,3 +753,25 @@
       url: "https://vldb.org/pvldb/vol14/p3135-begoli.pdf"
       clases: [14]
       nota: "PVLDB 2021. El watermark in-band de Flink contra el agregador central de Dataflow."
+    - titulo: "Lightweight Asynchronous Snapshots for Distributed Dataflows"
+      autor: "Paris Carbone et al."
+      id: carbone-2015
+      corta: "Carbone et al., 2015"
+      publicado: "arXiv, 2015"
+      url: "https://arxiv.org/abs/1506.08603"
+      clases: [14]
+      nota: "Los snapshots con barreras de Flink."
+    - titulo: "Distributed Snapshots: Determining Global States of Distributed Systems"
+      autor: "K. Mani Chandy y Leslie Lamport"
+      id: chandy-1985
+      corta: "Chandy y Lamport, TOCS 1985"
+      publicado: "ACM TOCS, 1985"
+      url: "https://lamport.azurewebsites.net/pubs/chandy.pdf"
+      clases: [14]
+    - titulo: "Space/Time Trade-offs in Hash Coding with Allowable Errors"
+      autor: "Burton H. Bloom"
+      id: bloom-1970
+      corta: "Bloom, CACM 1970"
+      publicado: "Communications of the ACM, 1970"
+      url: "https://doi.org/10.1145/362686.362692"
+      clases: [14]

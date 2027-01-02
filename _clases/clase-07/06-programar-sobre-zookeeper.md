@@ -140,16 +140,18 @@ Queda un detalle de implementación: cuándo se verifica la versión. Supongamos
 
 ¿Cuál es el orden: se verifica la versión primero y, si resulta correcta, solo entonces lo enviamos al log y lo replicamos, o a la inversa? Aquí hay que proceder con cuidado, porque puede ocurrir que lo que está en el árbol no esté actualizado respecto del log. Supongamos que antes que nosotros llegó un `x = 2` que incrementó la versión a dos. Nosotros verificamos contra el árbol, observamos que la versión es uno, concluimos que todo es correcto —porque ese `x = 2` todavía no fue aplicado— y permitimos la escritura. Que es justamente lo que pretendíamos evitar.
 
-Hay que proceder a la inversa: primero agregar al log lo que pretendemos escribir, ese `x = 1` con su versión, enviarlo a todas las réplicas, y solo cuando retorna verificar la versión, porque en ese caso sí respetamos el orden del log. Allí es donde se manifiesta la linealizabilidad de las escrituras. La verificación debe ubicarse al final porque en ese momento tenemos la garantía de que la versión ya incorporó todos los cambios anteriores: si lo estamos aplicando nosotros, sabemos que lo previo ya fue aplicado. Si verificamos apenas llega el pedido, no disponemos de esa garantía.
+Una forma de resolverlo, la que usaríamos sobre nuestro Raft, es proceder a la inversa: primero agregar al log lo que pretendemos escribir, ese `x = 1` con su versión, enviarlo a todas las réplicas, y solo cuando retorna verificar la versión, porque en ese caso sí respetamos el orden del log. Allí es donde se manifiesta la linealizabilidad de las escrituras. La verificación se ubica al final porque en ese momento tenemos la garantía de que la versión ya incorporó todos los cambios anteriores: si lo estamos aplicando nosotros, sabemos que lo previo ya fue aplicado. Si verificamos apenas llega el pedido, no disponemos de esa garantía.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-07/cuando-se-chequea-la-version.svg' | relative_url }}" alt="El camino de una escritura condicional por el líder">
   <figcaption>
     <span class="figura-label">Figura</span>
-    cuándo se chequea la versión: la escritura condicional llega al líder, va al log, se replica y se comitea, y recién al aplicarla al árbol se compara la versión; la respuesta puede ser ok o error
+    cuándo se chequea la versión, si se la verifica al final: la escritura condicional llega al líder, va al log, se replica y se comitea, y recién al aplicarla al árbol se compara la versión; la respuesta puede ser ok o error
     <span class="figura-ref">notas pág. 7, fig. 1</span>
   </figcaption>
 </figure>
+
+ZooKeeper obtiene la misma garantía por otro camino (§4.1 del paper). El líder verifica la versión antes de enviarles nada a las réplicas, pero no contra el árbol, sino contra el estado futuro: el que va a quedar cuando se apliquen todas las escrituras que ya están en camino. Puede calcularlo porque todas pasan por él. En el ejemplo, el líder ya tiene en cuenta el `x = 2` y sabe que la versión va a ser dos, así que lo que agrega al log no es la escritura sino un error. Y si la versión coincide, lo que agrega es el resultado ya calculado, el valor nuevo con su versión nueva, de modo que a las réplicas solo les queda aplicarlo.
 
 ---
 

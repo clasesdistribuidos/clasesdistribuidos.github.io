@@ -21,7 +21,7 @@ Retomamos la pregunta que quedó abierta en la clase anterior: cuando un candida
 
 Hay dos restricciones al voto, una evidente y una sutil. La evidente ya apareció la clase anterior: si el nodo que recibe el pedido ya votó por alguien en ese término, no vota dos veces.
 
-La sutil es la que nos ocupa. Para responderle a un candidato que lo acepta como nuevo líder, el candidato tiene que demostrarle al votante que su log está al menos tan actualizado como el del votante: no se puede votar a alguien desactualizado. Qué significa exactamente "más actualizado" lo vamos a definir con precisión más adelante; por ahora alcanza con la noción intuitiva, porque lo primero que hay que construir es la intuición de por qué la restricción debe existir.
+La sutil es la que nos ocupa. Para responderle a un candidato que lo acepta como nuevo líder, el candidato tiene que demostrarle al votante que su log está al menos tan actualizado como el del votante: no se puede votar a alguien desactualizado ({% include cita.html id="ongaro-2014" corta=true %}, §5.4.1). Qué significa exactamente "más actualizado" lo vamos a definir con precisión más adelante; por ahora alcanza con la noción intuitiva, porque lo primero que hay que construir es la intuición de por qué la restricción debe existir.
 
 Empecemos con el ejemplo habitual de cinco nodos, con el que se visualiza casi todo con claridad. Afuera hay un cliente que le envía un request al líder, un `put`, por ejemplo. Ese request lo representamos con una marca verde dibujada dentro del nodo, y significa algo preciso: que el nodo pudo guardar el request en su log, de manera fija y persistente.
 

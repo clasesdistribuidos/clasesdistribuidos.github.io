@@ -21,7 +21,7 @@ Conviene abrir el coordinador y examinar qué guarda dentro, porque de aquí en 
 
 La primera decisión es sobre las estructuras de datos, y está tomada pensando en la velocidad: el coordinador tiene prácticamente todas sus estructuras en memoria, seguramente muchas hash tables. De ahí salen las respuestas que les da a los clientes. Y además tiene una parte persistente: un log, en el sentido de base de datos, al que de vez en cuando se le sacan snapshots.
 
-En ese log se guarda cada operación que le llega: cada archivo nuevo, cada chunk nuevo, cada cambio. Y no sirve únicamente para el propio coordinador: también para enviárselo a un backup, del que nos vamos a ocupar enseguida.
+En ese log se guarda cada operación que le llega: cada archivo nuevo, cada chunk nuevo, cada cambio. Y no sirve únicamente para el propio coordinador: también para copiarlo en otras máquinas, de las que nos vamos a ocupar enseguida.
 
 La idea de fondo es que, si el coordinador falla y tiene que reiniciarse, no toda la información que tenía en memoria le va a hacer falta: parte la puede reconstruir, otra parte necesariamente tiene que ser persistente. Distinguirlas es el ejercicio interesante, porque no es lo mismo perder algo que se puede volver a averiguar preguntando que perder algo que no está en ningún otro lado.
 
@@ -35,7 +35,7 @@ La última pieza es un número de versión por chunk. Se incrementa cada vez que
 
 ¿Y cómo elige el coordinador a ese primary? Es la última pieza importante, y con ella pagamos una promesa hecha al presentar las escrituras: tenía que haber un primary y no más de uno, porque si hubiera dos caeríamos en el split brain.
 
-El mecanismo es un sistema de leases, basado en tiempo. Un lease es un permiso para actuar de primary. En algunas traducciones se lo denomina arrendamiento, y la imagen es adecuada, porque el coordinador otorga ese permiso por un tiempo acotado: 60 segundos, un valor fijado por convención. La réplica que recibe el lease se compromete a dejar de ser primary cuando se vence, y también lo puede renovar si todo sigue en orden.
+El mecanismo es un sistema de leases ({% include cita.html id="gray-1989" corta=true %}), basado en tiempo. Un lease es un permiso para actuar de primary. En algunas traducciones se lo denomina arrendamiento, y la imagen es adecuada, porque el coordinador otorga ese permiso por un tiempo acotado: 60 segundos, un valor fijado por convención. La réplica que recibe el lease se compromete a dejar de ser primary cuando se vence, y también lo puede renovar si todo sigue en orden.
 
 Empecemos por el caso normal: el coordinador y tres chunkservers, uno primary y dos secondaries, los tres enviándole heartbeats. Si el primary falla, queremos que el coordinador determine que ya no lo es y promueva a uno de los dos secondaries.
 
@@ -69,7 +69,7 @@ La forma de evitarlo es simple y básica. Si el coordinador, en vez de apurarse,
 
 Quizá esa parte de la red siga interrumpida, pero del lado favorable del corte se conforma una subred con dos máquinas y un primary, mientras el resto queda sin avanzar. Cuando la conexión se restablezca habrá que ver cómo se reconcilian las cosas, pero mientras tanto los datos no divergen. El cliente que quedó del lado cortado va a recibir un error de otro tipo, que le dice que ese servidor está desconectado y que no reintente. Esa es la función principal de los leases.
 
-A eso se le suman los números de versión. Cada vez que el coordinador otorga un lease nuevo el número se incrementa —renovarlo no lo cambia—, y los clientes lo pueden usar para saber si están comunicándose con una máquina desactualizada: reciben del coordinador la lista de máquinas y el número actual, y si después una responde con un número anterior, la ignoran. El mismo número coordina a las máquinas entre sí: si una se conecta con un número anterior, el coordinador le indica que quedó desactualizada y que debe sincronizarse con el resto antes de poder reincorporarse al grupo de replicación.
+A eso se le suman los números de versión. Cada vez que el coordinador otorga un lease nuevo el número se incrementa —renovarlo no lo cambia—, y los clientes lo pueden usar para saber si están comunicándose con una máquina desactualizada: reciben del coordinador la lista de máquinas y el número actual, y si después una responde con un número anterior, la ignoran. El mismo número coordina a las máquinas entre sí: si una se conecta con un número anterior, el coordinador da por perdida esa copia del chunk: deja de ofrecérsela a los clientes, la manda a borrar y, si hacen falta réplicas, hace clonar una de las que están al día.
 
 Esta es la parte más confusa del paper: cómo funcionan exactamente los números de versión y los errores no está del todo aclarado. Pero la esencia se resume en una frase: el lease es un mecanismo contra el split brain, y todo lo que tiene que hacer el coordinador, si deja de poder comunicarse con el primary actual, es esperar un minuto y después asignarle el rol a otra máquina con total seguridad.
 

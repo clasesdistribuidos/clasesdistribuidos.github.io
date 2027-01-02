@@ -15,7 +15,7 @@ nav_order: 7
 </details>
 
 
-Hay otra forma de replicación que surge de modificar el primary-backup hasta obtener algo distinto. Se llama **chain replication**, y no es tan común: no se habla mucho de ella y no hay demasiados proyectos que la utilicen. Pero la idea es elegante.
+Hay otra forma de replicación que surge de modificar el primary-backup hasta obtener algo distinto. Se llama **chain replication** ({% include cita.html id="vanrenesse-2004" corta=true %}), y no es tan común: no se habla mucho de ella y no hay demasiados proyectos que la utilicen. Pero la idea es elegante.
 
 ## Estructura de la cadena
 
@@ -48,7 +48,7 @@ La razón está en el acknowledge: la escritura está confirmada y asegurada sol
 
 Eso no puede ocurrir leyendo de la cola: si el dato ya pasó por el head y por todos los intermedios, está replicado en todos los nodos, confirmado, comiteado. Leyendo de la cola, el cliente siempre obtiene la versión más actualizada. Y eso no ocurría en los sistemas anteriores: en el primary-backup no había coordinación entre el primary y los backups, y si fallaba el primary se comprometía todo el esquema. En ese sentido, esto es bastante más tolerante a fallas.
 
-Todo esto se puede relajar. Si uno está dispuesto a tolerar esos errores, hay optimizaciones que permiten leer de cualquier nodo; el precio es que el cliente tiene que asumir que puede obtener información desactualizada. Lo que la cola garantiza, y los nodos del medio no, es que el dato ya está en todos los nodos.
+Todo esto se puede relajar. Si uno está dispuesto a tolerar esos errores, se puede leer de cualquier nodo; el precio es que el cliente tiene que asumir que puede obtener un dato que todavía no está confirmado. Lo que la cola garantiza, y los nodos del medio no, es que el dato ya está en todos los nodos.
 
 Nada de esto es un ejercicio teórico: varias empresas lo usan internamente, en particular para implementar sistemas de logs, que tienen que respetar el orden. La virtud del esquema es esa combinación poco frecuente: es inusual, pero es muy fácil de comprender.
 
@@ -70,9 +70,9 @@ Aquí pueden ocurrir problemas parecidos. Si el sistema nos respondió antes de 
 
 El tercer caso es que falle un nodo del medio. Con tres nodos el reparto es forzado, pero lo mismo podría ocurrir en cualquier posición interna de una cadena más larga. Lo evidente es sortearlo: se reconfigura la cadena para omitirlo.
 
-Pero hay una precaución adicional. Todas las operaciones que el head le fue enviando tienen que haber llegado al tail, y eso no está garantizado. Así que antes de esa reconfiguración —o inmediatamente después— el head le tiene que consultar al tail por su versión, para saber hasta dónde recibió, y si le faltan operaciones se las tiene que reenviar. Eso es más complejo de lo que parece, porque el head no puede enviar la operación y desentenderse: tiene que guardar algunas por si se las tiene que reenviar a otro nodo, es decir, tiene que mantener una pequeña memoria de log. Si hay algún caso difícil, es este.
+Pero hay una precaución adicional. Todas las operaciones que el head le fue enviando tienen que haber llegado al tail, y eso no está garantizado. Así que antes de esa reconfiguración —o inmediatamente después— el head le tiene que consultar al tail por su versión, para saber hasta dónde recibió, y si le faltan operaciones se las tiene que reenviar. Eso es más complejo de lo que parece, porque el head no puede enviar la operación y desentenderse: tiene que guardar algunas por si se las tiene que reenviar a otro nodo, es decir, tiene que mantener una pequeña memoria de log; en una cadena más larga, cada nodo tiene la suya. Si hay algún caso difícil, es este.
 
-El flujo de información, en realidad, es más rico de lo que veníamos suponiendo: los nodos se pueden comunicar constantemente entre sí y verificar el avance de cada uno. Una variación que se usa en la práctica hace eso: la escritura baja del head al del medio y del del medio al tail, y el tail responde dos veces, una al cliente y otra al head, informándole que la operación llegó al final. Ese aviso se propaga y permite realizar cierta limpieza.
+El flujo de información, en realidad, es más rico de lo que veníamos suponiendo: los nodos se pueden comunicar constantemente entre sí y verificar el avance de cada uno. El protocolo original hace exactamente eso: la escritura baja del head al del medio y del del medio al tail, y el tail responde dos veces, una al cliente y otra al nodo que tiene antes, informándole que la operación llegó al final. Ese aviso va subiendo de nodo en nodo hasta el head, y con él cada uno puede borrar la operación de la memoria que venía guardando.
 
 <figure class="figura figura-con-imagen">
   <img src="{{ '/assets/clase-03/fallas-de-la-cadena.svg' | relative_url }}" alt="Los tres casos de falla de la cadena">
