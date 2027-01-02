@@ -27,7 +27,7 @@ A esa línea, por ahora, la llamamos el punto de corte; más adelante veremos qu
   <img src="{{ '/assets/clase-14/punto-de-corte.svg' | relative_url }}" alt="Ventana de 8:00 a 8:05 y el punto de corte en 8:09">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el punto de corte: los eventos que van llegando sobre el eje de processing time, la ventana de las 8:00 a las 8:05, el evento atrasado de las 8:03 que le corresponde y la línea vertical del corte en 8:09: aceptar hasta acá y cerrar la ventana
+    punto de corte: los eventos que van llegando sobre el eje de processing time, la ventana de las 8:00 a las 8:05, el evento atrasado de las 8:03 que le corresponde y la línea vertical del corte en 8:09: aceptar hasta acá y cerrar la ventana
     <span class="figura-ref">notas pág. 4 / pizarra pág. 4</span>
   </figcaption>
 </figure>
@@ -61,7 +61,7 @@ La regla queda en dos niveles. Por partición: si ya vi el timestamp T₁, todos
   <img src="{{ '/assets/clase-14/watermark-log-particionado.svg' | relative_url }}" alt="Tres particiones de Kafka y el mínimo como watermark">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el watermark de un log particionado: las tres particiones de Kafka con el último timestamp visto en cada una y el mínimo que resulta ser el watermark del stream
+    watermark de un log particionado: las tres particiones de Kafka con el último timestamp visto en cada una y el mínimo que resulta ser el watermark del stream
     <span class="figura-ref">notas pág. 4 / pizarra pág. 4</span>
   </figcaption>
 </figure>
@@ -90,7 +90,7 @@ Esa línea nos dice que los eventos llegan a la izquierda de la diagonal. Y en a
   <img src="{{ '/assets/clase-14/event-time-contra-processing-time.svg' | relative_url }}" alt="Event time contra processing time con la curva del watermark">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el gráfico de event time contra processing time, con la diagonal del tiempo perfecto, la curva ascendente e irregular del watermark y, entre las dos, la franja donde pueden caer los eventos
+    gráfico de event time contra processing time, con la diagonal del tiempo perfecto, la curva ascendente e irregular del watermark y, entre las dos, la franja donde pueden caer los eventos
     <span class="figura-ref">notas pág. 5 / pizarra pág. 5</span>
   </figcaption>
 </figure>
@@ -101,7 +101,7 @@ Y aquí está la clave de todo: el watermark es lo que usamos para cerrar la ven
   <img src="{{ '/assets/clase-14/cerrar-ventana-con-watermark.svg' | relative_url }}" alt="El watermark cruzando el borde de la ventana de 8:05">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el mismo gráfico usado para cerrar la ventana: el watermark cruzando el borde de las 8:05 y los eventos que quedan atrapados entre la curva y la diagonal
+    mismo gráfico, usado para cerrar la ventana: el watermark cruzando el borde de las 8:05 y los eventos que quedan atrapados entre la curva y la diagonal
     <span class="figura-ref">notas pág. 5 / pizarra pág. 5</span>
   </figcaption>
 </figure>

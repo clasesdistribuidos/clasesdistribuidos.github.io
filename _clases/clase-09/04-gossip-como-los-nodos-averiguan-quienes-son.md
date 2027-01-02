@@ -61,7 +61,7 @@ A partir de eso se puede hacer algo más interesante. En vez de decir "sigo vivo
   <img src="{{ '/assets/clase-09/tabla-host-ip.svg' | relative_url }}" alt="La tabla de host e IP que se gossipea">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la tabla de estado que se gossipea: el host y la IP de cada nodo del clúster, una fila por nodo
+    tabla de estado que se gossipea: el host y la IP de cada nodo del clúster, una fila por nodo
     <span class="figura-ref">pizarra pág. 3</span>
   </figcaption>
 </figure>
@@ -91,7 +91,7 @@ El paso de intercambiar estado con el peer admite variantes. Con un nodo A y su 
   <img src="{{ '/assets/clase-09/push-pull.svg' | relative_url }}" alt="Push, pull y push-pull entre A y un peer">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los tres estilos de intercambio: en push, A le manda su estado al peer; en pull, A se lo pide y el peer responde con el suyo; en push-pull, A manda el suyo y el peer responde con el propio, y en una sola ida y vuelta los dos quedan con todo
+    tres estilos de intercambio: en push, A le manda su estado al peer; en pull, A se lo pide y el peer responde con el suyo; en push-pull, A manda el suyo y el peer responde con el propio, y en una sola ida y vuelta los dos quedan con todo
     <span class="figura-ref">notas pág. 4 / pizarra pág. 4</span>
   </figcaption>
 </figure>

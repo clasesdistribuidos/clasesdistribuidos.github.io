@@ -50,7 +50,7 @@ Por rudimentaria que fuera nuestra versión original, la del primary con sus bac
   <img src="{{ '/assets/clase-03/servicio-de-configuracion.svg' | relative_url }}" alt="La cadena con el servicio de configuración al costado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el servicio de configuración: no está en el camino de los datos, guarda la metadata en su propio storage y le comunica la configuración nueva a la mitad que quedó de su lado; la otra mitad no da ack y queda no disponible
+    servicio de configuración: no está en el camino de los datos, guarda la metadata en su propio storage y le comunica la configuración nueva a la mitad que quedó de su lado; la otra mitad no da ack y queda no disponible
     <span class="figura-ref">pizarra pág. 9 / notas pág. 7</span>
   </figcaption>
 </figure>

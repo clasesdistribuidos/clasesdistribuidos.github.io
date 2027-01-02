@@ -14,7 +14,7 @@ No alcanza por situaciones como la que vimos la clase pasada. Imaginemos un líd
   <img src="{{ '/assets/clase-07/cluster-particionado.svg' | relative_url }}" alt="El cluster partido en dos, con el cliente del lado del líder viejo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el cluster particionado: del lado de dos nodos quedó el líder viejo, que todavía cree serlo, y el cliente que le lee recibe x = 0; del lado de tres ya hay un líder nuevo, con x = 1
+    cluster particionado: del lado de dos nodos quedó el líder viejo, que todavía cree serlo, y el cliente que le lee recibe x = 0; del lado de tres ya hay un líder nuevo, con x = 1
     <span class="figura-ref">dibujada en vivo; no está en las notas</span>
   </figcaption>
 </figure>
@@ -27,7 +27,7 @@ Veámoslo dibujando solamente al líder. Le llega una lectura de `x`, y supongam
   <img src="{{ '/assets/clase-07/lectura-escrita-al-log.svg' | relative_url }}" alt="El líder con la base de datos y el log, y dos followers">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la lectura escrita en el log: el pedido entra al log del líder como una entrada más, un no-op; se replica a los followers y, con el quórum, se lee de la base y se responde
+    lectura escrita en el log: el pedido entra al log del líder como una entrada más, un no-op; se replica a los followers y, con el quórum, se lee de la base y se responde
     <span class="figura-ref">dibujada en vivo; no está en las notas</span>
   </figcaption>
 </figure>

@@ -64,7 +64,7 @@ Para pasar a ejemplos más concretos, conviene volver al Google File System. All
   <img src="{{ '/assets/clase-07/google-file-system.svg' | relative_url }}" alt="El master de GFS solo, y apoyado en ZooKeeper">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el master de GFS: solo, es el único punto de falla; la evolución es que le delegue su estado a un servicio de coordinación como ZooKeeper, y que otro master pueda tomar su lugar
+    master de GFS: solo, es el único punto de falla; la evolución es que le delegue su estado a un servicio de coordinación como ZooKeeper, y que otro master pueda tomar su lugar
     <span class="figura-ref">dibujada en vivo; no está en las notas</span>
   </figcaption>
 </figure>
@@ -85,7 +85,7 @@ Dibujemos tres máquinas, y asignémosle a cada una dos mitades. La superior pod
   <img src="{{ '/assets/clase-07/arquitectura-de-zookeeper.svg' | relative_url }}" alt="Tres máquinas con el árbol de znodes arriba y el log abajo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la arquitectura de ZooKeeper: tres réplicas iguales, cada una con el árbol de znodes arriba, que es ZooKeeper propiamente dicho, y el log de ZAB abajo; lo que se comunica entre ellas son los logs
+    arquitectura de ZooKeeper: tres réplicas iguales, cada una con el árbol de znodes arriba, que es ZooKeeper propiamente dicho, y el log de ZAB abajo; lo que se comunica entre ellas son los logs
     <span class="figura-ref">notas pág. 4, fig. 2</span>
   </figcaption>
 </figure>
@@ -96,7 +96,7 @@ El paper expresa exactamente eso: la figura ilustra la estructura jerárquica de
   <img src="{{ '/assets/clase-07/arbol-de-znodes.svg' | relative_url }}" alt="Árbol jerárquico de znodes con dos subárboles">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el árbol de znodes: los nodos se nombran con paths, como en un file system, y cada uno puede guardar un dato además del nombre
+    árbol de znodes: los nodos se nombran con paths, como en un file system, y cada uno puede guardar un dato además del nombre
     <span class="figura-ref">figura 1 del paper de ZooKeeper, §2.1</span>
   </figcaption>
 </figure>

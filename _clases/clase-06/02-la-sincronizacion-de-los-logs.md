@@ -25,7 +25,7 @@ Conviene reducir la escala. Este ejemplo va a ser de tres servidores, S1, S2 y S
   <img src="{{ '/assets/clase-06/log-rollback-appendentries.svg' | relative_url }}" alt="Los logs de tres servidores y el AppendEntries del líder">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el AppendEntries que no coincide: el líder S₃ le manda el 6 a S₂ con prevLogIndex = 12 y prevLogTerm = 5, pero en el índice 12 S₂ tiene una entrada del término 4, no del 5, y lo rechaza
+    AppendEntries que no coincide: el líder S₃ le manda el 6 a S₂ con prevLogIndex = 12 y prevLogTerm = 5, pero en el índice 12 S₂ tiene una entrada del término 4, no del 5, y lo rechaza
     <span class="figura-ref">notas pág. 2, fig. 1 / pizarra pág. 2, fig. 2</span>
   </figcaption>
 </figure>
@@ -48,7 +48,7 @@ Dónde se observa esto en el diagrama: en el índice 11. Esas dos entradas está
   <img src="{{ '/assets/clase-06/caso-favorable.svg' | relative_url }}" alt="Dos logs que coinciden en el índice 11">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el caso favorable: en el índice 11 los dos logs tienen una entrada del término 3, así que coinciden hasta ahí, y el 6 del líder se escribe a continuación, en el índice 12
+    caso favorable: en el índice 11 los dos logs tienen una entrada del término 3, así que coinciden hasta ahí, y el 6 del líder se escribe a continuación, en el índice 12
     <span class="figura-ref">notas pág. 2, fig. 2</span>
   </figcaption>
 </figure>
@@ -67,7 +67,7 @@ El líder, ante ese rechazo, comienza a rebobinar. El puntero que mantiene para 
   <img src="{{ '/assets/clase-06/rebobinado.svg' | relative_url }}" alt="El líder rebobina un índice y reemplaza la entrada del término 4">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el rebobinado: el líder retrocede un índice y le manda el 5 y el 6 juntos, con prevLogIndex = 11 y prevLogTerm = 3; en el 11 los logs coinciden, así que S₂ descarta su 4 y queda igual que el líder
+    rebobinado: el líder retrocede un índice y le manda el 5 y el 6 juntos, con prevLogIndex = 11 y prevLogTerm = 3; en el 11 los logs coinciden, así que S₂ descarta su 4 y queda igual que el líder
     <span class="figura-ref">notas pág. 2, fig. 3 / pizarra pág. 3, fig. 1</span>
   </figcaption>
 </figure>

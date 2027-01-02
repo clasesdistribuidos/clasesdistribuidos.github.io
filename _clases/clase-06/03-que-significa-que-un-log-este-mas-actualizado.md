@@ -69,7 +69,7 @@ Fijemos el estado, porque sin tenerlo presente nada de lo que sigue puede seguir
   <img src="{{ '/assets/clase-06/ejemplo-extenso-estado.svg' | relative_url }}" alt="Los logs de la figura 7 del paper">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el ejemplo extenso, la figura 7 del paper: siete máquinas, el líder caído arriba, en gris, y los logs de A a F sobre los índices 1 a 12
+    ejemplo extenso, figura 7 del paper: siete máquinas, el líder caído arriba, en gris, y los logs de A a F sobre los índices 1 a 12
     <span class="figura-ref">agregada al apunte a partir de la figura 7 del paper; no está en la pizarra</span>
   </figcaption>
 </figure>
@@ -94,7 +94,7 @@ Observemos el mismo diagrama desde otro ángulo y preguntémonos cuáles entrada
   <img src="{{ '/assets/clase-06/ejemplo-extenso-comiteadas.svg' | relative_url }}" alt="Las entradas comiteadas del ejemplo extenso">
   <figcaption>
     <span class="figura-label">Figura</span>
-    lo comiteado en el ejemplo extenso: hasta el índice 9, las entradas del líder están en una mayoría de los siete, contando el log de la máquina caída; del 10 en adelante no hay garantía
+    entradas comiteadas del ejemplo extenso: hasta el índice 9, las del líder están en una mayoría de los siete, contando el log de la máquina caída; del 10 en adelante no hay garantía
     <span class="figura-ref">agregada al apunte a partir de la figura 7 del paper; no está en la pizarra</span>
   </figcaption>
 </figure>

@@ -27,7 +27,7 @@ Un sistema distribuido va a ser otra cosa: una memoria y otra memoria, un CPU y 
   <img src="{{ '/assets/clase-01/multiprocesador-vs-distribuido.svg' | relative_url }}" alt="Un multiprocesador y un sistema distribuido dibujados lado a lado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    un multiprocesador y un sistema distribuido: en el primero los dos CPUs comparten la misma memoria; en el segundo cada uno tiene la suya y lo único que los une es un enlace de red, así que ninguno puede escribir en la memoria del otro
+    multiprocesador y sistema distribuido: en el primero los dos CPUs comparten la misma memoria; en el segundo cada uno tiene la suya y lo único que los une es un enlace de red, así que ninguno puede escribir en la memoria del otro
     <span class="figura-ref">notas pág. 3 / pizarra pág. 5</span>
   </figcaption>
 </figure>
@@ -111,7 +111,7 @@ Ilustrémoslo con un ejemplo. En ingeniería naval se utiliza una técnica para 
   <img src="{{ '/assets/clase-01/titanic-plano-lateral.png' | relative_url }}" alt="Plano lateral del Titanic con sus mamparos estancos">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el plano lateral del Titanic con sus quince mamparos estancos, de la A en la proa a la P en la popa, y los compartimentos que separan: bodegas, salas de calderas, máquinas y túneles de los ejes
+    plano lateral del Titanic con sus quince mamparos estancos, de la A en la proa a la P en la popa, y los compartimentos que separan: bodegas, salas de calderas, máquinas y túneles de los ejes
     <span class="figura-ref">revista <em>Engineering</em>, vol. 91 (1911); dominio público, vía <a href="https://commons.wikimedia.org/wiki/File:Titanic_side_plan_annotated_English.png">Wikimedia Commons</a></span>
   </figcaption>
 </figure>
@@ -131,7 +131,7 @@ Hay una propiedad más para sumar a la lista, y tiene un carácter distinto de l
   <img src="{{ '/assets/clase-01/transparencia-usuario.svg' | relative_url }}" alt="Lo que ve el usuario, un solo sistema, y lo que hay adentro, muchos nodos en red">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la transparencia en la distribución: el usuario ve un solo sistema, al que accede por su interfaz, pero adentro hay muchos componentes unidos por una red
+    transparencia en la distribución: el usuario ve un solo sistema, al que accede por su interfaz, pero adentro hay muchos componentes unidos por una red
     <span class="figura-ref">notas pág. 3 / pizarra pág. 8</span>
   </figcaption>
 </figure>
@@ -146,7 +146,7 @@ Pero la parte esencial del diseño, al menos en las primeras versiones, era que 
   <img src="{{ '/assets/clase-01/nfs-arquitectura.svg' | relative_url }}" alt="La arquitectura de NFS">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la arquitectura de NFS: la aplicación hace el mismo write en los dos casos, y es el sistema de archivos virtual el que lo manda al disco local o, a través del cliente NFS y de la red, al disco de otra máquina
+    arquitectura de NFS: la aplicación hace el mismo write en los dos casos, y es el sistema de archivos virtual el que lo manda al disco local o, a través del cliente NFS y de la red, al disco de otra máquina
     <span class="figura-ref">dibujo propio</span>
   </figcaption>
 </figure>

@@ -31,7 +31,7 @@ La operación que hace eso es la que hay que retener de esta sección: fan-out. 
   <img src="{{ '/assets/clase-13/fan-out-de-sns.svg' | relative_url }}" alt="SNS le empuja una copia a cada suscriptor">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el fan-out de SNS con el ejemplo del texto: el sistema de usuarios publica la baja de un usuario, y SNS le empuja una copia del mensaje a cada suscriptor, por HTTP, por SQS o por email
+    fan-out de SNS con el ejemplo del texto: el sistema de usuarios publica la baja de un usuario, y SNS le empuja una copia del mensaje a cada suscriptor, por HTTP, por SQS o por email
     <span class="figura-ref">notas pág. 4 / pizarra pág. 10</span>
   </figcaption>
 </figure>
@@ -77,7 +77,7 @@ Falta la pieza que dice a quiénes notificar: una base de datos de suscripciones
   <img src="{{ '/assets/clase-13/arquitectura-interna-de-sns.svg' | relative_url }}" alt="Una hipótesis de SNS por dentro">
   <figcaption>
     <span class="figura-label">Figura</span>
-    una hipótesis de cómo es SNS por dentro: el frontend encola lo publicado, un notifier lo toma, busca las suscripciones del tópico y le manda el mensaje a cada suscriptor; lo que no se pudo entregar va a una cola de retry
+    hipótesis de cómo es SNS por dentro: el frontend encola lo publicado, un notifier lo toma, busca las suscripciones del tópico y le manda el mensaje a cada suscriptor; lo que no se pudo entregar va a una cola de retry
     <span class="figura-ref">notas pág. 5 / pizarra pág. 11</span>
   </figcaption>
 </figure>
@@ -122,7 +122,7 @@ Y de paso se resuelve otro problema. Si un suscriptor no tiene un solo consumido
   <img src="{{ '/assets/clase-13/fan-out-mas-buffer.svg' | relative_url }}" alt="SNS con una cola SQS por suscriptor">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el patrón fan-out más buffer: SNS manda una copia a la cola de cada suscriptor, y dentro de cada suscriptor la toma un solo consumidor
+    patrón fan-out más buffer: SNS manda una copia a la cola de cada suscriptor, y dentro de cada suscriptor la toma un solo consumidor
     <span class="figura-ref">notas pág. 5 / pizarra pág. 11</span>
   </figcaption>
 </figure>

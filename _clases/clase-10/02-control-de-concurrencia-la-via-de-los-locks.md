@@ -50,7 +50,7 @@ Hay varias versiones de en qué momento exactamente hacer esto. En todos los eje
   <img src="{{ '/assets/clase-10/fases-del-2pl-riguroso.svg' | relative_url }}" alt="Las fases del 2PL riguroso">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el 2PL riguroso en el tiempo: la cantidad de locks tomados sube durante el growing, se mantiene hasta el commit o el abort, y recién después se liberan
+    2PL riguroso en el tiempo: la cantidad de locks tomados sube durante el growing, se mantiene hasta el commit o el abort, y recién después se liberan
     <span class="figura-ref">notas pág. 3 / pizarra pág. 4</span>
   </figcaption>
 </figure>

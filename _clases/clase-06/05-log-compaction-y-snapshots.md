@@ -50,7 +50,7 @@ Las ventajas son evidentes. Cuando un servidor caiga y deba recuperarse, restaur
   <img src="{{ '/assets/clase-06/restore.svg' | relative_url }}" alt="Restore desde el snapshot y replay del log">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el restore: primero el snapshot del 12 vuelve a la aplicación, y después se le aplica el log desde el 13
+    restore: primero el snapshot del 12 vuelve a la aplicación, y después se le aplica el log desde el 13
     <span class="figura-ref">notas pág. 5, fig. 1 / pizarra pág. 5, fig. 2</span>
   </figcaption>
 </figure>
@@ -69,7 +69,7 @@ Veamos un ejemplo sencillo. Dos servidores, S1 y S2, y en algún lugar estará e
   <img src="{{ '/assets/clase-06/log-eliminado.svg' | relative_url }}" alt="Un follower atrasado frente a un log ya compactado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    un follower atrasado: S₁ tiene dos entradas, pero el líder S₂ ya eliminó las cinco primeras de su log y no se las puede mandar
+    follower atrasado: S₁ tiene dos entradas, pero el líder S₂ ya eliminó las cinco primeras de su log y no se las puede mandar
     <span class="figura-ref">notas pág. 5, fig. 2 / pizarra pág. 6, fig. 1</span>
   </figcaption>
 </figure>

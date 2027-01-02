@@ -31,7 +31,7 @@ Las operaciones de cada lado ya dan una idea. En el data plane están put item, 
   <img src="{{ '/assets/clase-09/operaciones-de-cada-plano.svg' | relative_url }}" alt="Operaciones del control plane frente a las del data plane">
   <figcaption>
     <span class="figura-label">Figura</span>
-    las operaciones de cada plano: el control plane crea y modifica tablas e índices, y el data plane lee, escribe y borra ítems
+    operaciones de cada plano: el control plane crea y modifica tablas e índices, y el data plane lee, escribe y borra ítems
     <span class="figura-ref">pizarra pág. 8</span>
   </figcaption>
 </figure>
@@ -54,7 +54,7 @@ El auto-admin lo hace en dos movimientos. Primero registra en el partition metad
   <img src="{{ '/assets/clase-09/create-table.svg' | relative_url }}" alt="El create table del auto-admin hacia el partition metadata y los storage nodes">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el create table cruzando la frontera entre los planos: el auto-admin registra en el partition metadata los tres storage nodes elegidos y después les manda la configuración inicial; el partition metadata queda en la frontera, porque lo escribe el control plane y lo lee el data plane
+    create table cruzando la frontera entre los planos: el auto-admin registra en el partition metadata los tres storage nodes elegidos y después les manda la configuración inicial; el partition metadata queda en la frontera, porque lo escribe el control plane y lo lee el data plane
     <span class="figura-ref">pizarra pág. 8 / notas pág. 8</span>
   </figcaption>
 </figure>

@@ -14,7 +14,7 @@ Lo que hacían en esa época, por lo que se describe principalmente en el paper 
   <img src="{{ '/assets/clase-04/colocacion-worker-chunkserver.svg' | relative_url }}" alt="Un worker de MapReduce y un chunkserver en el mismo host">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la colocación de un worker y un chunkserver: los dos conviven en el mismo host físico, con los chunks en su disco; el master de MapReduce le pregunta al coordinador dónde están los chunks, le asigna el trabajo al worker, el worker le pregunta al coordinador por los chunks y los lee del chunkserver local
+    colocación de un worker y un chunkserver: los dos conviven en el mismo host físico, con los chunks en su disco; el master de MapReduce le pregunta al coordinador dónde están los chunks, le asigna el trabajo al worker, el worker le pregunta al coordinador por los chunks y los lee del chunkserver local
     <span class="figura-ref">pizarra pág. 6 / notas pág. 4</span>
   </figcaption>
 </figure>

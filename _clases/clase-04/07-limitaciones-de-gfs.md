@@ -16,7 +16,7 @@ La segunda es que también implementa un esquema de primary-backup, igual que lo
   <img src="{{ '/assets/clase-04/coordinador-y-backup.svg' | relative_url }}" alt="El coordinador y una réplica de su log, en standby">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el coordinador y una de las máquinas que replican su log: el log del coordinador viaja por la red al del standby
+    coordinador y una de las máquinas que replican su log: el log del coordinador viaja por la red al del standby
     <span class="figura-ref">pizarra pág. 8 / notas pág. 6</span>
   </figcaption>
 </figure>

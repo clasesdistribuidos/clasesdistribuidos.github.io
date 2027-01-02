@@ -208,17 +208,17 @@ local NFIG = 0
 -- moverse. Se reconocen por las primeras palabras del pie y build.sh avisa si
 -- alguna deja de coincidir, igual que con AJUSTES.
 local PIE_ABAJO = {
-  ["El modelo MapReduce: cada input pasa por un map"] = true,  -- clase 2
+  ["Modelo MapReduce: cada input pasa por un map"] = true,  -- clase 2
   ["Jobs lógicos y nodos físicos"] = true,                    -- clase 2
-  ["La validación del timestamp en el storage node"] = true,  -- clase 10
-  ["La cola y los consultorios como dos subsistemas"] = true,  -- clase 12
+  ["Validación del timestamp en el storage node"] = true,  -- clase 10
+  ["Cola y consultorios como dos subsistemas"] = true,  -- clase 12
   ["Opción 2, una cola aparte de retry"] = true,             -- clase 13
-  ["El master, que adentro son cinco réplicas"] = true,      -- clase 14
+  ["Master, que adentro son cinco réplicas"] = true,      -- clase 14
 }
 -- Como AJUSTES_PAPEL: reemplazan a los de PIE_ABAJO en otro tamaño.
 local PIE_ABAJO_PAPEL = {
   ["8x10"] = {
-    ["El modelo MapReduce: cada input pasa por un map"] = false,  -- clase 2
+    ["Modelo MapReduce: cada input pasa por un map"] = false,  -- clase 2
   },
 }
 

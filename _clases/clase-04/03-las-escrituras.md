@@ -33,7 +33,7 @@ Lo que importa es el orden en el que llegan las operaciones. Estamos modificando
   <img src="{{ '/assets/clase-04/anti-patron-de-escritura.svg' | relative_url }}" alt="Dos clientes escribiendo en distinto orden sobre dos chunkservers">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el anti-patrón de escritura: cada cliente le manda su write a las dos réplicas por su cuenta, los writes llegan en distinto orden a cada una, y x termina valiendo 2 en un chunkserver y 1 en el otro
+    anti-patrón de escritura: cada cliente le manda su write a las dos réplicas por su cuenta, los writes llegan en distinto orden a cada una, y x termina valiendo 2 en un chunkserver y 1 en el otro
     <span class="figura-ref">pizarra pág. 3 / notas pág. 2</span>
   </figcaption>
 </figure>
@@ -50,7 +50,7 @@ El coordinador está resolviendo dos problemas distintos con eso. Por un lado, e
   <img src="{{ '/assets/clase-04/coordinador-y-replica-group.svg' | relative_url }}" alt="El coordinador con su estructura de nombres y el replica group de un chunk">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el coordinador y el replica group: la estructura de nombres del coordinador, del archivo a sus chunks y del chunk 3 a los tres chunkservers que lo tienen, y esos tres chunkservers, uno primary y dos secondaries, mandándole heartbeats
+    coordinador y replica group: la estructura de nombres del coordinador, del archivo a sus chunks y del chunk 3 a los tres chunkservers que lo tienen, y esos tres chunkservers, uno primary y dos secondaries, mandándole heartbeats
     <span class="figura-ref">pizarra pág. 3 / notas pág. 2</span>
   </figcaption>
 </figure>
@@ -73,7 +73,7 @@ Vamos a lo que une todo: cómo se realiza una escritura, que en el paper es la f
   <img src="{{ '/assets/clase-04/flujo-de-escritura.svg' | relative_url }}" alt="Los siete pasos de una escritura">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los siete pasos de una escritura en GFS: el cliente le pide al master quién es el primary y quiénes los secondaries, empuja los datos por la cadena de réplicas, y el primary ordena la escritura, junta las respuestas de los secondaries y le contesta al cliente; las flechas finas son de control, las punteadas son respuestas y las gruesas, datos
+    siete pasos de una escritura en GFS: el cliente le pide al master quién es el primary y quiénes los secondaries, empuja los datos por la cadena de réplicas, y el primary ordena la escritura, junta las respuestas de los secondaries y le contesta al cliente; las flechas finas son de control, las punteadas son respuestas y las gruesas, datos
     <span class="figura-ref">los pasos de la figura 2 del paper de GFS, en un dibujo propio</span>
   </figcaption>
 </figure>

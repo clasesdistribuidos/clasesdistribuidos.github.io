@@ -27,7 +27,7 @@ La versión que vamos a usar es esta: un sistema es un conjunto de componentes i
   <img src="{{ '/assets/clase-01/sistema-interfaz-entorno.svg' | relative_url }}" alt="Un óvalo con componentes interconectados, puertos sobre la frontera y el entorno alrededor">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el sistema y su entorno: adentro, los componentes interconectados que estudiamos; en la frontera, la interfaz por la que se accede; y afuera, un cliente que le hace un pedido y otro sistema con el que se comunica
+    sistema y su entorno: adentro, los componentes interconectados que estudiamos; en la frontera, la interfaz por la que se accede; y afuera, un cliente que le hace un pedido y otro sistema con el que se comunica
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
@@ -51,7 +51,7 @@ Cada uno de esos componentes puede ser, a su vez, otro subsistema. Vamos a ver q
   <img src="{{ '/assets/clase-01/componentes-y-maquinas.svg' | relative_url }}" alt="Un sistema con recuadros de máquinas que no coinciden con sus componentes">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los recuadros de las máquinas no coinciden con los componentes del sistema: una máquina corre dos componentes, y otro componente es a su vez un sistema, con una parte en cada una de dos máquinas
+    máquinas y componentes del sistema, que no coinciden: una máquina corre dos componentes, y otro componente es a su vez un sistema, con una parte en cada una de dos máquinas
     <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>
@@ -112,7 +112,7 @@ La segunda abstracción es el intérprete. Lo primero que uno piensa al escuchar
   <img src="{{ '/assets/clase-01/interprete-estructura.svg' | relative_url }}" alt="El ciclo del intérprete, con la memoria al costado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el ciclo del intérprete, que trae la próxima instrucción, la interpreta y vuelve a empezar, con la memoria al costado, de donde salen las instrucciones y donde se leen y escriben los datos
+    ciclo del intérprete, que trae la próxima instrucción, la interpreta y vuelve a empezar, con la memoria al costado, de donde salen las instrucciones y donde se leen y escriben los datos
     <span class="figura-ref">notas pág. 2 / pizarra pág. 3</span>
   </figcaption>
 </figure>

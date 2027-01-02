@@ -31,7 +31,7 @@ La primera ventaja es que resulta fácil de particionar, porque por definición 
   <img src="{{ '/assets/clase-08/claves-en-shards.svg' | relative_url }}" alt="Claves repartidas en tres shards">
   <figcaption>
     <span class="figura-label">Figura</span>
-    las claves repartidas en shards: cada clave vive en un solo shard y no se relaciona con las de los otros, así que particionar se vuelve fácil
+    claves repartidas en shards: cada clave vive en un solo shard y no se relaciona con las de los otros, así que particionar se vuelve fácil
     <span class="figura-ref">pizarra pág. 2, fig. 1</span>
   </figcaption>
 </figure>
@@ -56,7 +56,7 @@ Con tres servidores el costo es tolerable. En las escalas de Amazon, que tenía 
   <img src="{{ '/assets/clase-08/rehashing.svg' | relative_url }}" alt="Rehashing al agregar un cuarto servidor">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el rehashing del hashing por módulo: al agregar S3, N pasa de 3 a 4 y a casi todas las claves les cambia el destino, así que los tres servidores que ya estaban le tienen que mandar claves al nuevo
+    rehashing del hashing por módulo: al agregar S3, N pasa de 3 a 4 y a casi todas las claves les cambia el destino, así que los tres servidores que ya estaban le tienen que mandar claves al nuevo
     <span class="figura-ref">notas pág. 2, fig. 1 / pizarra pág. 3, fig. 1</span>
   </figcaption>
 </figure>
@@ -67,7 +67,7 @@ Consistent hashing es un truco más inteligente. La representación típica es u
   <img src="{{ '/assets/clase-08/anillo.svg' | relative_url }}" alt="El anillo de consistent hashing">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el anillo de consistent hashing: el hash va de 0 a 2^128−1 alrededor del círculo, y una clave avanza en sentido horario hasta el primer servidor, que es el que la guarda
+    anillo de consistent hashing: el hash va de 0 a 2^128−1 alrededor del círculo, y una clave avanza en sentido horario hasta el primer servidor, que es el que la guarda
     <span class="figura-ref">notas pág. 2, fig. 2 / pizarra pág. 3, fig. 2</span>
   </figcaption>
 </figure>
@@ -101,7 +101,7 @@ La forma de replicar consiste en cambiar esa última parte por definición. El g
   <img src="{{ '/assets/clase-08/preference-list.svg' | relative_url }}" alt="La preference list sobre el anillo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la preference list: la clave se guarda en el primer servidor que aparece avanzando por el anillo y en los dos siguientes, numerados en orden
+    preference list: la clave se guarda en el primer servidor que aparece avanzando por el anillo y en los dos siguientes, numerados en orden
     <span class="figura-ref">notas pág. 3, fig. 2 / pizarra pág. 3, fig. 4</span>
   </figcaption>
 </figure>

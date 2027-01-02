@@ -33,7 +33,7 @@ Para comprender por qué, hay que representar el ZXID de cada escritura, el índ
   <img src="{{ '/assets/clase-07/servicio-de-configuracion-sin-ready.svg' | relative_url }}" alt="Escritor y lector de la configuración, sin el nodo ready">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la configuración sin ready: el lector lee de un follower que quedó en la 101 y obtiene A de la 100 y B de la 101, media configuración vieja y media nueva
+    configuración sin ready: el lector lee de un follower que quedó en la 101 y obtiene A de la 100 y B de la 101, media configuración vieja y media nueva
     <span class="figura-ref">notas pág. 6, fig. 1</span>
   </figcaption>
 </figure>
@@ -48,7 +48,7 @@ Y cuando `exists` devuelve `true` disponemos de una garantía que antes no tení
   <img src="{{ '/assets/clase-07/servicio-de-configuracion.svg' | relative_url }}" alt="Escritor y lector de la configuración, con el nodo ready">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la configuración con ready: el lector pide exists con un watch, que devuelve false; cuando el escritor crea /ready en la 103 llega la notificación, y recién ahí lee A y B, las dos de la 103
+    configuración con ready: el lector pide exists con un watch, que devuelve false; cuando el escritor crea /ready en la 103 llega la notificación, y recién ahí lee A y B, las dos de la 103
     <span class="figura-ref">notas pág. 6, fig. 1</span>
   </figcaption>
 </figure>
@@ -87,7 +87,7 @@ Cómo gestionamos ese aviso depende de lo que estemos intentando hacer. Pero en 
   <img src="{{ '/assets/clase-07/uso-de-watches.svg' | relative_url }}" alt="Traza de dos rondas de escritura con un watch sobre el nodo ready">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los watches en dos rondas: el lector ve /ready en la 100 y lee A de la 98; el delete de la segunda ronda le manda el notify antes de que lea B, que ya vendría de la 103, así que aborta y vuelve a empezar
+    watches en dos rondas: el lector ve /ready en la 100 y lee A de la 98; el delete de la segunda ronda le manda el notify antes de que lea B, que ya vendría de la 103, así que aborta y vuelve a empezar
     <span class="figura-ref">notas pág. 6, fig. 2</span>
   </figcaption>
 </figure>
@@ -106,7 +106,7 @@ Y simultáneamente el otro cliente hace exactamente lo mismo: lee el mismo valor
   <img src="{{ '/assets/clase-07/contador-sin-version.svg' | relative_url }}" alt="El contador distribuido sin optimistic locking">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el contador sin optimistic locking: los dos clientes leen 1 y escriben 2, y se pierde un incremento
+    contador sin optimistic locking: los dos clientes leen 1 y escriben 2, y se pierde un incremento
     <span class="figura-ref">notas pág. 6, fig. 3</span>
   </figcaption>
 </figure>
@@ -125,7 +125,7 @@ Eso se resuelve como siempre en el optimistic locking: reintentando. Al leerlo n
   <img src="{{ '/assets/clase-07/contador-distribuido.svg' | relative_url }}" alt="El contador distribuido con optimistic locking">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el contador con optimistic locking: la lectura devuelve también la versión y la escritura la manda; la de C₂ llega con la versión vieja y da error, y al reintentar con la nueva el contador queda en 3
+    contador con optimistic locking: la lectura devuelve también la versión y la escritura la manda; la de C₂ llega con la versión vieja y da error, y al reintentar con la nueva el contador queda en 3
     <span class="figura-ref">notas pág. 6, fig. 3</span>
   </figcaption>
 </figure>
@@ -171,7 +171,7 @@ La otra son los nodos secuenciales. Dicho sea de paso, allí sí podría haberse
   <img src="{{ '/assets/clase-07/cola-de-locks.svg' | relative_url }}" alt="Los nodos lock-1 a lock-4 en cola, cada uno con un watch sobre el anterior">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la cola de locks: los hijos de /lock, efímeros y secuenciales; lock-1 tiene el lock, y cada uno de los demás pone un watch sobre el anterior
+    cola de locks: los hijos de /lock, efímeros y secuenciales; lock-1 tiene el lock, y cada uno de los demás pone un watch sobre el anterior
     <span class="figura-ref">notas pág. 7, fig. 2</span>
   </figcaption>
 </figure>

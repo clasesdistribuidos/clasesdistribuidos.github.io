@@ -36,7 +36,7 @@ De esto se desprende una regla intuitiva: el watermark de A es mayor o igual que
   <img src="{{ '/assets/clase-14/pipeline-de-watermarks.svg' | relative_url }}" alt="Pipeline de tres etapas con sus watermarks">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el pipeline de tres etapas desde la fuente, con su watermark: A por las 8:30, B por las 8:20 y C por las 8:10, diez minutos menos en cada salto, y la desigualdad entre los tres
+    pipeline de tres etapas desde la fuente, con su watermark: A por las 8:30, B por las 8:20 y C por las 8:10, diez minutos menos en cada salto, y la desigualdad entre los tres
     <span class="figura-ref">notas pág. 8 / pizarra pág. 11</span>
   </figcaption>
 </figure>
@@ -57,7 +57,7 @@ Internamente, la autoridad mantiene una tabla: el cómputo A tiene dos particion
   <img src="{{ '/assets/clase-14/autoridad-de-watermarks.svg' | relative_url }}" alt="La autoridad de watermarks calculando el mínimo de A">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la autoridad de watermarks: los dos nodos del cómputo A con sus rangos de la A a la M y de la M a la Z y sus watermarks 100 y 200, la autoridad que calcula el mínimo, y el watermark de A igual a 100 que le llega a B
+    autoridad de watermarks: los dos nodos del cómputo A con sus rangos de la A a la M y de la M a la Z y sus watermarks 100 y 200, la autoridad que calcula el mínimo, y el watermark de A igual a 100 que le llega a B
     <span class="figura-ref">notas pág. 8 / pizarra pág. 12</span>
   </figcaption>
 </figure>
@@ -87,7 +87,7 @@ Dataflow agregó dos cosas: el servicio administrado, que acabamos de ver, y un 
   <img src="{{ '/assets/clase-14/genealogia-de-millwheel.svg' | relative_url }}" alt="Apache Beam sobre Dataflow, Flink y Spark Streaming">
   <figcaption>
     <span class="figura-label">Figura</span>
-    lo que vino después de MillWheel: Apache Beam, el modelo de programación, arriba de los motores sobre los que se ejecuta —Dataflow, Flink y Spark Streaming—, y Dataflow por dentro, con el worker y Windmill, el sucesor de MillWheel
+    sucesores de MillWheel: Apache Beam, el modelo de programación, arriba de los motores sobre los que se ejecuta —Dataflow, Flink y Spark Streaming—, y Dataflow por dentro, con el worker y Windmill, el sucesor de MillWheel
     <span class="figura-ref">pizarra pág. 12</span>
   </figcaption>
 </figure>

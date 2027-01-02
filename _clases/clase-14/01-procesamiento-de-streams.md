@@ -29,7 +29,7 @@ Y aquí aparece la gran dificultad de toda la clase. De vez en cuando nos va a l
   <img src="{{ '/assets/clase-14/linea-de-tiempo-zeitgeist.svg' | relative_url }}" alt="Línea de tiempo con las búsquedas de Zeitgeist y un evento atrasado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la línea de tiempo de las búsquedas de Zeitgeist, con los data points de Britney y Carly y el Britney de las 8:01, que llega fuera de orden, después del de las 8:03
+    línea de tiempo de las búsquedas de Zeitgeist, con los data points de Britney y Carly y el Britney de las 8:01, que llega fuera de orden, después del de las 8:03
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
@@ -70,7 +70,7 @@ Hay algo que sí podríamos hacer, y es lo que hizo Spark Streaming: tomar el lo
   <img src="{{ '/assets/clase-14/micro-batching.svg' | relative_url }}" alt="Micro-batching: lotes de un minuto sobre la línea de tiempo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el micro-batching, con los cortes verticales de un minuto sobre la línea de tiempo, el primer lote ya cerrado y emitido, y la flecha del evento atrasado de las 8:00:05 que apunta a él
+    micro-batching, con los cortes verticales de un minuto sobre la línea de tiempo, el primer lote ya cerrado y emitido, y la flecha del evento atrasado de las 8:00:05 que apunta a él
     <span class="figura-ref">notas pág. 2 / pizarra pág. 2</span>
   </figcaption>
 </figure>
@@ -87,7 +87,7 @@ Del lado de la entrada hay un stream, que podría ser Kafka. Más que el stream 
   <img src="{{ '/assets/clase-14/sistema-de-streaming.svg' | relative_url }}" alt="Sistema de streaming entre un Kafka de entrada y sus salidas">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el sistema de streaming en abstracto: el stream particionado de entrada, la caja de procesamiento, la salida a otro stream y la salida por RPC a otro sistema
+    sistema de streaming en abstracto: el stream particionado de entrada, la caja de procesamiento, la salida a otro stream y la salida por RPC a otro sistema
     <span class="figura-ref">notas pág. 2 / pizarra pág. 2</span>
   </figcaption>
 </figure>

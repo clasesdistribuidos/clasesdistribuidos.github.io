@@ -46,7 +46,7 @@ De ahí sale que el truco de MapReduce no sirva. Allí tomábamos el hash de la 
   <img src="{{ '/assets/clase-14/shuffle-por-rangos.svg' | relative_url }}" alt="Shuffle entre las particiones de A y las de B por rangos de claves">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el shuffle entre dos cómputos: la flecha gorda en abstracto y, por dentro, las particiones de A mandando eventos a todas las particiones de B, y los rangos lexicográficos de claves de la A a la H, de la H a la P y de la P a la Z
+    shuffle entre dos cómputos: la flecha gorda en abstracto y, por dentro, las particiones de A mandando eventos a todas las particiones de B, y los rangos lexicográficos de claves de la A a la H, de la H a la P y de la P a la Z
     <span class="figura-ref">notas pág. 6 / pizarra pág. 10</span>
   </figcaption>
 </figure>
@@ -68,7 +68,7 @@ Es una especie de master dinámico. Si un nodo muere o se satura, el master pued
   <img src="{{ '/assets/clase-14/master-y-nodos.svg' | relative_url }}" alt="El master con Multi-Paxos y los nodos de cómputo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el master, que adentro son cinco réplicas con Multi-Paxos, y los nodos de cómputo debajo, cada uno con el cómputo y el rango que le asignó
+    master, que adentro son cinco réplicas con Multi-Paxos, y nodos de cómputo debajo, cada uno con el cómputo y el rango que le asignó
     <span class="figura-ref">notas pág. 6 / pizarra pág. 10</span>
   </figcaption>
 </figure>
@@ -98,7 +98,7 @@ La clave está en que el set state manda el estado y también el epoch. Cada vez
   <img src="{{ '/assets/clase-14/reasignacion-con-epoch.svg' | relative_url }}" alt="Assign, renew, reload state y el set state del zombie rechazado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la reasignación dinámica de un rango: primero el assign del master con compute ID, rango y epoch, después el reload state contra el backing store, el heartbeat/renew que sube al master, y el set state del nodo zombie rechazado por traer un epoch viejo
+    reasignación dinámica de un rango: primero el assign del master con compute ID, rango y epoch, después el reload state contra el backing store, el heartbeat/renew que sube al master, y el set state del nodo zombie rechazado por traer un epoch viejo
     <span class="figura-ref">notas pág. 7 / pizarra pág. 10</span>
   </figcaption>
 </figure>

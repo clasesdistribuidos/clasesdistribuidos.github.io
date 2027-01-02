@@ -38,7 +38,7 @@ Lo que hace Spanner con esas tablas es lo mismo que venimos viendo en todo el cu
   <img src="{{ '/assets/clase-11/tabla-por-rangos-de-pk.svg' | relative_url }}" alt="Tabla ordenada por primary key, partida en tres rangos, cada uno a su shard">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la tabla ordenada por primary key y partida en rangos contiguos, no por hash: cada rango de claves va entero a un shard
+    tabla ordenada por primary key y partida en rangos contiguos, no por hash: cada rango de claves va entero a un shard
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
@@ -49,7 +49,7 @@ Lo interesante es qué hacen con esos shards: los replican en distintos data cen
   <img src="{{ '/assets/clase-11/grupo-de-replicacion.svg' | relative_url }}" alt="Tres data centers con sus hosts y un grupo de replicación">
   <figcaption>
     <span class="figura-label">Figura</span>
-    un grupo de replicación toma un host de cada data center, y los tres guardan una copia del mismo rango
+    grupo de replicación: toma un host de cada data center, y los tres guardan una copia del mismo rango
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>

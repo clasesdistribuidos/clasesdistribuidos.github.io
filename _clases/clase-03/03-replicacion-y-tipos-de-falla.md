@@ -31,7 +31,7 @@ Y hay un giro importante: el problema, de aquí en adelante, no va a ser que el 
   <img src="{{ '/assets/clase-03/tipos-de-falla.svg' | relative_url }}" alt="El árbol de tipos de falla">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los tipos de falla: fail-stop, que puede ser una máquina caída o una partición de red y es la que vamos a tratar, y las bizantinas, que no
+    tipos de falla: fail-stop, que puede ser una máquina caída o una partición de red y es la que vamos a tratar, y las bizantinas, que no
     <span class="figura-ref">pizarra pág. 3 / notas pág. 2</span>
   </figcaption>
 </figure>

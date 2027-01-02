@@ -63,7 +63,7 @@ Las claves que el mapper 1 va generando las va a tener que enviar, cada una, o a
   <img src="{{ '/assets/clase-02/shuffle-mappers-reducers.svg' | relative_url }}" alt="Tres mappers enviándole cada uno a los dos reducers">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el shuffle: cada mapper les envía pares a los dos reducers
+    shuffle: cada mapper les envía pares a los dos reducers
     <span class="figura-ref">notas pág. 4, fig. 1 / pizarra pág. 7</span>
   </figcaption>
 </figure>
@@ -76,7 +76,7 @@ Lo importante es una sola cosa: que todas las veces que aparece K1 vayan al mism
   <img src="{{ '/assets/clase-02/particion-de-claves.svg' | relative_url }}" alt="El universo de claves intermedias partido en dos buckets">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la función de shuffle: el hash y el módulo parten el universo de claves intermedias en dos buckets, K1, K5 y K6 para R1, y K2, K3 y K4 para R2
+    función de shuffle: el hash y el módulo parten el universo de claves intermedias en dos buckets, K1, K5 y K6 para R1, y K2, K3 y K4 para R2
     <span class="figura-ref">notas pág. 4, fig. 2 / pizarra pág. 7</span>
   </figcaption>
 </figure>

@@ -25,7 +25,7 @@ A esos fragmentos les llaman, literalmente, pedazos: en inglés, chunks. Tienen 
   <img src="{{ '/assets/clase-04/archivo-en-chunks.svg' | relative_url }}" alt="Un archivo partido en chunks de 64 MB, repartidos entre cuatro chunkservers">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el archivo partido en chunks: /dir/file.txt dividido en chunks de 64 MB, numerados desde 0, y cada chunk copiado en tres de los cuatro chunkservers; el chunk 2 resaltado en sus tres copias
+    archivo partido en chunks: /dir/file.txt dividido en chunks de 64 MB, numerados desde 0, y cada chunk copiado en tres de los cuatro chunkservers; el chunk 2 resaltado en sus tres copias
     <span class="figura-ref">notas pág. 1 / pizarra pág. 2</span>
   </figcaption>
 </figure>
@@ -46,7 +46,7 @@ El tercero es el cliente. La idea era que cada aplicación tuviera lo que se sue
   <img src="{{ '/assets/clase-04/arquitectura-gfs.svg' | relative_url }}" alt="La arquitectura de GFS">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la arquitectura de GFS: las aplicaciones usan un cliente que le pide la metadata al master y se intercambia los datos directamente con los chunkservers, que guardan los chunks en el file system de Linux; las flechas finas son mensajes de control y las gruesas, de datos
+    arquitectura de GFS: las aplicaciones usan un cliente que le pide la metadata al master y se intercambia los datos directamente con los chunkservers, que guardan los chunks en el file system de Linux; las flechas finas son mensajes de control y las gruesas, de datos
     <span class="figura-ref">la arquitectura del paper de GFS, en un dibujo propio</span>
   </figcaption>
 </figure>
@@ -73,7 +73,7 @@ Sabiendo dónde están las réplicas, el cliente va directo al chunkserver que e
   <img src="{{ '/assets/clase-04/flujo-de-lectura.svg' | relative_url }}" alt="Los dos pasos de una lectura">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los dos pasos de una lectura: el cliente le manda (file name, chunk index) al coordinador y guarda en su caché el chunk handle y las ubicaciones que le devuelve; después le pide el byte range al chunkserver más cercano de las tres réplicas, y los bytes vuelven sin pasar por el coordinador
+    dos pasos de una lectura: el cliente le manda (file name, chunk index) al coordinador y guarda en su caché el chunk handle y las ubicaciones que le devuelve; después le pide el byte range al chunkserver más cercano de las tres réplicas, y los bytes vuelven sin pasar por el coordinador
     <span class="figura-ref">pizarra pág. 3</span>
   </figcaption>
 </figure>

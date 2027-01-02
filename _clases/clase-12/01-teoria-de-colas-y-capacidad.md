@@ -25,7 +25,7 @@ Facebook era inicialmente una aplicación web de las antiguas: dentro tenía un 
   <img src="{{ '/assets/clase-12/servidor-una-maquina.svg' | relative_url }}" alt="Un cliente contra una única máquina con el servidor HTTP y la base">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la primera iteración: una única máquina con el servidor HTTP y la base de datos adentro, y el cliente que le habla por HTTP
+    primera iteración: una única máquina con el servidor HTTP y la base de datos adentro, y el cliente que le habla por HTTP
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
@@ -38,7 +38,7 @@ Ya habíamos dicho que esa base, por ser relacional, es más difícil de escalar
   <img src="{{ '/assets/clase-12/escalado-web.svg' | relative_url }}" alt="Load balancer, servidores HTTP stateless y una base relacional">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el escalado de la capa web: el load balancer reparte los clientes entre servidores HTTP stateless, que se pueden multiplicar, pero todos terminan en la misma base de datos
+    escalado de la capa web: el load balancer reparte los clientes entre servidores HTTP stateless, que se pueden multiplicar, pero todos terminan en la misma base de datos
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
@@ -55,7 +55,7 @@ Hay tres parámetros con los que vamos a jugar, y adelantamos adónde queremos l
   <img src="{{ '/assets/clase-12/sistema-caja-negra.svg' | relative_url }}" alt="El sistema como caja negra con λ(t), δ(t) y N(t)">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el sistema como caja negra: entran requests a una tasa λ(t), salen responses a una tasa δ(t), y adentro hay N(t), sin importar cómo está hecho
+    sistema como caja negra: entran requests a una tasa λ(t), salen responses a una tasa δ(t), y adentro hay N(t), sin importar cómo está hecho
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
@@ -68,7 +68,7 @@ Hay una observación intuitiva que resulta muy razonable. Si entran cosas más r
   <img src="{{ '/assets/clase-12/sistema-que-se-llena.svg' | relative_url }}" alt="Un sistema con una cola que se llena">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el sistema que se llena: cuando entran más requests de los que salen, los que llegan se acumulan en la cola
+    sistema que se llena: cuando entran más requests de los que salen, los que llegan se acumulan en la cola
     <span class="figura-ref">notas pág. 2 / pizarra pág. 2</span>
   </figcaption>
 </figure>
@@ -89,7 +89,7 @@ Un ejemplo fácil muestra que funciona. Pensemos en un café, un Starbucks, dibu
   <img src="{{ '/assets/clase-12/cafe-ley-de-little.svg' | relative_url }}" alt="La ley de Little aplicada a un café">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la ley de Little en un café: si entran 45 personas por hora y cada una se queda 25 minutos, adentro hay en promedio L = λW = 18,75 personas
+    ley de Little en un café: si entran 45 personas por hora y cada una se queda 25 minutos, adentro hay en promedio L = λW = 18,75 personas
     <span class="figura-ref">notas pág. 2 / pizarra pág. 2</span>
   </figcaption>
 </figure>
@@ -123,7 +123,7 @@ Con esa descomposición podemos calcular varias cosas. La `L` completa es seis. 
   <img src="{{ '/assets/clase-12/subsistemas-en-serie.svg' | relative_url }}" alt="Cola y consultorios como dos subsistemas en serie">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la cola y los consultorios como dos subsistemas en serie: la misma λ atraviesa los dos, y la ley de Little vale para cada uno por separado, con Lc y Wc para la cola y Lm y Wm para los médicos
+    cola y consultorios como dos subsistemas en serie: la misma λ atraviesa los dos, y la ley de Little vale para cada uno por separado, con Lc y Wc para la cola y Lm y Wm para los médicos
     <span class="figura-ref">notas pág. 3 / pizarra pág. 3</span>
   </figcaption>
 </figure>

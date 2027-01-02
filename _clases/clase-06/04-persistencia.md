@@ -43,7 +43,7 @@ Aquí conviene un cambio de perspectiva que ordena todo el asunto: estas situaci
   <img src="{{ '/assets/clase-06/lider-persiste-y-responde.svg' | relative_url }}" alt="El líder persiste la entrada, la replica y recibe el OK">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el líder como cliente del follower: recibe la entrada de C₁ y la guarda en su disco; se la manda al follower, que también la guarda en el suyo, y recién entonces le responde OK
+    líder como cliente del follower: recibe la entrada de C₁ y la guarda en su disco; se la manda al follower, que también la guarda en el suyo, y recién entonces le responde OK
     <span class="figura-ref">pizarra pág. 4, fig. 1</span>
   </figcaption>
 </figure>

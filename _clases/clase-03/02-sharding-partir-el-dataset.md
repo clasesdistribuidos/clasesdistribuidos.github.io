@@ -29,7 +29,7 @@ Pero cualquiera sea el criterio, tiene que haber un mecanismo de nombres, y cada
   <img src="{{ '/assets/clase-03/mapeo-dato-ubicacion.svg' | relative_url }}" alt="El mapeo de un dato a su ubicación física">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el mapeo de un dato a su ubicación física: lo resuelve una tabla o una función, y lleva a una de las máquinas
+    mapeo de un dato a su ubicación física: lo resuelve una tabla o una función, y lleva a una de las máquinas
     <span class="figura-ref">notas pág. 1 / pizarra pág. 2</span>
   </figcaption>
 </figure>

@@ -52,7 +52,7 @@ Tomemos el mismo ejemplo de antes: x, en el time 10, con V<sub>x</sub>, e y, en 
   <img src="{{ '/assets/clase-11/tabla-del-mvcc.svg' | relative_url }}" alt="Tabla del MVCC indexada por clave y timestamp, con dos versiones de y">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la tabla del MVCC: la clave y el timestamp juntos forman el índice, así que y puede tener dos versiones, la del 9 y la del 12
+    tabla del MVCC: la clave y el timestamp juntos forman el índice, así que y puede tener dos versiones, la del 9 y la del 12
     <span class="figura-ref">notas pág. 4 / pizarra pág. 4</span>
   </figcaption>
 </figure>
@@ -92,7 +92,7 @@ Hagamos el ejemplo con una read-only en el timestamp 12. Si leemos de la réplic
   <img src="{{ '/assets/clase-11/replica-desactualizada.svg' | relative_url }}" alt="Tres réplicas con el último timestamp que les llegó y una lectura en 12 que va a la atrasada">
   <figcaption>
     <span class="figura-label">Figura</span>
-    una réplica atrasada: el (x, 11) todavía no le llegó por Paxos, así que una lectura en el 12 que va a esa réplica lee el valor viejo, (x, 10), aunque haya MVCC
+    réplica atrasada: el (x, 11) todavía no le llegó por Paxos, así que una lectura en el 12 que va a esa réplica lee el valor viejo, (x, 10), aunque haya MVCC
     <span class="figura-ref">notas pág. 4 / pizarra pág. 4</span>
   </figcaption>
 </figure>

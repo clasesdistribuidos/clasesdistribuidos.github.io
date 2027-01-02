@@ -31,7 +31,7 @@ Del lado del coordinador, lo primero que hace cuando recibe un job es armarse un
   <img src="{{ '/assets/clase-02/esquema-de-ejecucion.svg' | relative_url }}" alt="El esquema de ejecución de MapReduce">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el esquema de ejecución de MapReduce: cada map lee su parte del input y deja en su disco local un archivo por reduce; cada reduce junta los suyos de todos los maps y escribe su output; el coordinador asigna primero los maps y, cuando terminaron todos, los reduces
+    esquema de ejecución de MapReduce: cada map lee su parte del input y deja en su disco local un archivo por reduce; cada reduce junta los suyos de todos los maps y escribe su output; el coordinador asigna primero los maps y, cuando terminaron todos, los reduces
     <span class="figura-ref">el esquema del paper de MapReduce, en un dibujo propio</span>
   </figcaption>
 </figure>
@@ -79,7 +79,7 @@ El shuffle, en cambio, quedó afuera de esta optimización y se hace con comunic
   <img src="{{ '/assets/clase-02/chunk-local-y-shuffle.svg' | relative_url }}" alt="El nodo con su chunk de 64 MB y la flecha del shuffle">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el shuffle fuera de GFS: el chunk de 64 MB llega del disco local al worker como input, y el shuffle va directo de un worker al otro
+    shuffle fuera de GFS: el chunk de 64 MB llega del disco local al worker como input, y el shuffle va directo de un worker al otro
     <span class="figura-ref">pizarra pág. 9</span>
   </figcaption>
 </figure>

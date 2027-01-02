@@ -40,7 +40,7 @@ Es mucho más fácil verlo con un ejemplo. Tenemos tres procesos y todos arranca
   <img src="{{ '/assets/clase-08/relojes-vectoriales-tres-procesos.svg' | relative_url }}" alt="Los relojes vectoriales de tres procesos">
   <figcaption>
     <span class="figura-label">Figura</span>
-    los relojes vectoriales de tres procesos: cada evento anota su vector, y al recibir un mensaje se combinan el propio y el que llega; al final, P sabe del evento de R sin haber hablado nunca con R
+    relojes vectoriales de tres procesos: cada evento anota su vector, y al recibir un mensaje se combinan el propio y el que llega; al final, P sabe del evento de R sin haber hablado nunca con R
     <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>
@@ -79,7 +79,7 @@ El nodo elegido es lo que el paper llama el coordinador, y lo que hace es increm
   <img src="{{ '/assets/clase-08/primera-escritura.svg' | relative_url }}" alt="La primera escritura en Dynamo">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la primera escritura de una clave: el nodo que recibe el put pasa a ser el coordinador, incrementa su posición, queda en (0,1,0) y replica clave, valor y vector a los otros dos
+    primera escritura de una clave: el nodo que recibe el put pasa a ser el coordinador, incrementa su posición, queda en (0,1,0) y replica clave, valor y vector a los otros dos
     <span class="figura-ref">notas pág. 9, fig. 1 / pizarra pág. 9, fig. 1</span>
   </figcaption>
 </figure>
@@ -102,7 +102,7 @@ Pero lo interesante es qué pasa cuando llega ese request. Tenemos de vuelta los
   <img src="{{ '/assets/clase-08/update.svg' | relative_url }}" alt="El update con el contexto">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el update con contexto: el get devuelve v1 junto con el vector (0,1,0), el cliente lo devuelve intacto en el put de v2, y el coordinador que lo recibe queda en (1,1,0) y lo propaga; las réplicas ven que (0,1,0) lo precede y reemplazan la versión
+    update con contexto: el get devuelve v1 junto con el vector (0,1,0), el cliente lo devuelve intacto en el put de v2, y el coordinador que lo recibe queda en (1,1,0) y lo propaga; las réplicas ven que (0,1,0) lo precede y reemplazan la versión
     <span class="figura-ref">notas pág. 9, figs. 2 y 3 / pizarra pág. 9, fig. 2</span>
   </figcaption>
 </figure>
@@ -144,7 +144,7 @@ Lo que termina pasando es que en los dos servidores quedan las dos versiones. Qu
   <img src="{{ '/assets/clase-08/ambas-versiones.svg' | relative_url }}" alt="Las dos versiones guardadas en S1 y S3">
   <figcaption>
     <span class="figura-label">Figura</span>
-    las dos versiones guardadas: como las escrituras fueron concurrentes, S1 y S3 no eligen ninguna y guardan las dos bajo la misma clave, cada una con su vector
+    dos versiones guardadas: como las escrituras fueron concurrentes, S1 y S3 no eligen ninguna y guardan las dos bajo la misma clave, cada una con su vector
     <span class="figura-ref">agregada al apunte; no está en la pizarra</span>
   </figcaption>
 </figure>
@@ -165,7 +165,7 @@ Mirado desde arriba, ¿qué estamos resolviendo con todo esto? Un split brain. S
   <img src="{{ '/assets/clase-08/split-brain-reconciliado.svg' | relative_url }}" alt="El split brain reconciliado">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el split brain reconciliado: durante la partición cada mitad acepta su propia escritura, v1 o v2; cuando vuelve la red todos los nodos quedan con las dos versiones, y el cliente las combina en v3
+    split brain reconciliado: durante la partición cada mitad acepta su propia escritura, v1 o v2; cuando vuelve la red todos los nodos quedan con las dos versiones, y el cliente las combina en v3
     <span class="figura-ref">notas pág. 10, fig. 2</span>
   </figcaption>
 </figure>

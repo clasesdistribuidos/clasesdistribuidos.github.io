@@ -40,7 +40,7 @@ La tabla es lo mínimo imaginable: un ID, el mensaje y una columna con el visibi
   <img src="{{ '/assets/clase-13/tabla-de-la-cola.svg' | relative_url }}" alt="La tabla de la cola antes y después de un receive">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la cola como tabla, antes y después de un receive a las 10:00:00: toma m₁, la primera visible, y le corre el visibility timeout un minuto; m₂ ya estaba tomado y m₃ sigue visible
+    cola como tabla, antes y después de un receive a las 10:00:00: toma m₁, la primera visible, y le corre el visibility timeout un minuto; m₂ ya estaba tomado y m₃ sigue visible
     <span class="figura-ref">pizarra pág. 14</span>
   </figcaption>
 </figure>
@@ -87,7 +87,7 @@ El worker cambia poco: en lugar de hacer `receive` contra un servicio de cola, c
   <img src="{{ '/assets/clase-13/flujo-cola-como-tabla.svg' | relative_url }}" alt="Sin el patrón y con la cola como tabla">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el patrón de la cola como tabla: sin él, el frontend escribe en la base y en SQS por separado, y una falla deja todo a medio hacer; con él, la metadata y el trabajo van a la base en una sola transacción, y un worker los pasa a SQS después
+    patrón de la cola como tabla: sin él, el frontend escribe en la base y en SQS por separado, y una falla deja todo a medio hacer; con él, la metadata y el trabajo van a la base en una sola transacción, y un worker los pasa a SQS después
     <span class="figura-ref">pizarra pág. 14</span>
   </figcaption>
 </figure>

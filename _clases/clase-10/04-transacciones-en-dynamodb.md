@@ -29,7 +29,7 @@ Y no es un caso rebuscado, porque las claves están repartidas por todos lados. 
   <img src="{{ '/assets/clase-10/arquitectura-de-dynamodb.svg' | relative_url }}" alt="La arquitectura de DynamoDB: request router, partition metadata y grupos de storage nodes">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la arquitectura de DynamoDB: el request router consulta el partition metadata, que sabe qué grupo de storage nodes tiene cada rango de claves (1), y le manda el put a ese grupo (2)
+    arquitectura de DynamoDB: el request router consulta el partition metadata, que sabe qué grupo de storage nodes tiene cada rango de claves (1), y le manda el put a ese grupo (2)
     <span class="figura-ref">notas pág. 5 / pizarra pág. 6</span>
   </figcaption>
 </figure>
@@ -90,7 +90,7 @@ Listing 1 de {% include cita.html id="idziorek-2023" corta=true %}: una compra q
   <img src="{{ '/assets/clase-10/dynamodb-transaction-coordinator.svg' | relative_url }}" alt="La arquitectura de DynamoDB con el transaction coordinator">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la arquitectura de DynamoDB con el transaction coordinator: un put común va del request router al grupo de storage nodes que tiene la clave; una transacción pasa por el coordinador, el componente nuevo, que habla con todos los grupos que participan
+    arquitectura de DynamoDB con el transaction coordinator: un put común va del request router al grupo de storage nodes que tiene la clave; una transacción pasa por el coordinador, el componente nuevo, que habla con todos los grupos que participan
     <span class="figura-ref">la arquitectura del paper de transacciones de DynamoDB, en un dibujo propio</span>
   </figcaption>
 </figure>
@@ -107,7 +107,7 @@ El resto es igual. Le manda el prepare al otro participante con sus operaciones,
   <img src="{{ '/assets/clase-10/two-phase-commit-dynamodb.svg' | relative_url }}" alt="El two-phase commit de DynamoDB entre el coordinador y dos storage node groups">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el two-phase commit de DynamoDB: no hay fase de operaciones, cada prepare lleva las de su storage node group, y con todos los OK el coordinador manda el commit
+    two-phase commit de DynamoDB: no hay fase de operaciones, cada prepare lleva las de su storage node group, y con todos los OK el coordinador manda el commit
     <span class="figura-ref">notas pág. 5 / pizarra pág. 6</span>
   </figcaption>
 </figure>
@@ -165,7 +165,7 @@ En otra parte del sistema hay otro componente, que no está en la figura, llamad
   <img src="{{ '/assets/clase-10/ledger-y-recovery-manager.svg' | relative_url }}" alt="El ledger, el recovery manager y dos transaction coordinators">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el ledger y el recovery manager: el coordinador escribe su estado en el ledger y se muere (1); el recovery manager escanea el ledger (2), encuentra la transacción trabada y le manda su TxID a otro coordinador (3)
+    ledger y recovery manager: el coordinador escribe su estado en el ledger y se muere (1); el recovery manager escanea el ledger (2), encuentra la transacción trabada y le manda su TxID a otro coordinador (3)
     <span class="figura-ref">notas pág. 6 / pizarra pág. 7</span>
   </figcaption>
 </figure>

@@ -37,7 +37,7 @@ Y aquí aparece la diferencia que importa: no hay ningún anillo. Hay un espacio
   <img src="{{ '/assets/clase-09/hash-de-la-partition-key.svg' | relative_url }}" alt="El hash de la partition key sobre el espacio de 0 a 2^128 − 1">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el hash de la partition key: cae en un punto del espacio que va de 0 a 2¹²⁸ − 1, partido en cinco particiones de tamaños distintos; es un segmento y no un anillo, así que no hay consistent hashing
+    hash de la partition key: cae en un punto del espacio que va de 0 a 2¹²⁸ − 1, partido en cinco particiones de tamaños distintos; es un segmento y no un anillo, así que no hay consistent hashing
     <span class="figura-ref">notas pág. 6 / pizarra pág. 6</span>
   </figcaption>
 </figure>
@@ -61,7 +61,7 @@ Lo que sí nos interesa es la otra pieza, el **partition metadata system**: una 
   <img src="{{ '/assets/clase-09/arquitectura-de-dynamodb.svg' | relative_url }}" alt="Request router, storage nodes y partition metadata">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la arquitectura de DynamoDB, figura 4 del paper: el request router le pregunta al partition metadata system dónde vive la clave y manda el pedido al grupo de replicación de tres storage nodes que la guarda; no hay ningún anillo
+    arquitectura de DynamoDB, figura 4 del paper: el request router le pregunta al partition metadata system dónde vive la clave y manda el pedido al grupo de replicación de tres storage nodes que la guarda; no hay ningún anillo
     <span class="figura-ref">notas pág. 7</span>
   </figcaption>
 </figure>
@@ -72,7 +72,7 @@ Esa gran tabla tiene dos columnas: el rango del hash y los storage nodes que le 
   <img src="{{ '/assets/clase-09/partition-metadata.svg' | relative_url }}" alt="La tabla de rangos de hash y storage nodes">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la tabla del partition metadata system: cada rango de hash con los tres storage nodes que lo guardan, desde 0 hasta FF…F
+    tabla del partition metadata system: cada rango de hash con los tres storage nodes que lo guardan, desde 0 hasta FF…F
     <span class="figura-ref">pizarra pág. 7 / notas pág. 7</span>
   </figcaption>
 </figure>
@@ -95,7 +95,7 @@ Si es un put, todo es igual hasta que el router se lo manda a un storage node. A
   <img src="{{ '/assets/clase-09/recorrido-de-un-put.svg' | relative_url }}" alt="El put del cliente al storage node líder">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el recorrido de un put: el request router le manda al partition metadata el MD5 de la clave, este le responde en qué storage nodes está, y el router le manda el put al líder, que lo replica en los otros dos
+    recorrido de un put: el request router le manda al partition metadata el MD5 de la clave, este le responde en qué storage nodes está, y el router le manda el put al líder, que lo replica en los otros dos
     <span class="figura-ref">pizarra pág. 7</span>
   </figcaption>
 </figure>
@@ -110,7 +110,7 @@ Una es un **write-ahead log**, que es justamente lo que se replica con los otros
   <img src="{{ '/assets/clase-09/dynamodb-storage-node.svg' | relative_url }}" alt="El storage node: B-tree y write-ahead log">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el storage node: cada escritura entra al write-ahead log, que se replica en los otros storage nodes del grupo, y después se aplica al B-tree, donde viven los datos; el log, además, se archiva en S3
+    storage node: cada escritura entra al write-ahead log, que se replica en los otros storage nodes del grupo, y después se aplica al B-tree, donde viven los datos; el log, además, se archiva en S3
     <span class="figura-ref">los componentes del storage node del paper de DynamoDB, en un dibujo propio</span>
   </figcaption>
 </figure>

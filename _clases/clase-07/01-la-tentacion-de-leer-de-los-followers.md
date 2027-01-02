@@ -35,7 +35,7 @@ Hay otro tipo de diagrama que vamos a usar durante toda la clase: el que muestra
   <img src="{{ '/assets/clase-07/una-historia-de-ejecucion.svg' | relative_url }}" alt="Una historia de ejecución de un cliente">
   <figcaption>
     <span class="figura-label">Figura</span>
-    una historia de ejecución: cada operación de C₁ es un segmento que va del request al response; primero Wx1, después Rx1 y después Rx0, una lectura que devuelve un valor viejo
+    historia de ejecución: cada operación de C₁ es un segmento que va del request al response; primero Wx1, después Rx1 y después Rx0, una lectura que devuelve un valor viejo
     <span class="figura-ref">notas pág. 1, fig. 2</span>
   </figcaption>
 </figure>

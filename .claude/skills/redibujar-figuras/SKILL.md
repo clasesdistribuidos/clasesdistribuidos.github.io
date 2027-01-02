@@ -351,8 +351,8 @@ diciendo de qué página de la pizarra salió el dibujo. El recorte tampoco se
 borra, porque `--revision` lo usa como referencia y `recortar_figuras.py` lo
 volvería a generar.
 
-El pie se escribe en prosa, primero el concepto y después lo que muestra el
-dibujo: "at-least-once: se pierden las respuestas y el stub reintenta después
+El pie se escribe en prosa y sin artículo al principio, primero el concepto y
+después lo que muestra el dibujo: "at-least-once: se pierden las respuestas y el stub reintenta después
 de cada timeout; los tres pedidos llegan, y la aplicación del servidor suma
 tres veces". Sin `<code>`, sin rayas, y sin recorrer el dibujo por posición
 ("a la izquierda…, a la derecha…"): el lector tiene la figura al lado, lo

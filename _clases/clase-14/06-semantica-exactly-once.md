@@ -33,7 +33,7 @@ Lo que queríamos era la tercera, exactly-once: lo mandamos una vez, el otro con
   <img src="{{ '/assets/clase-14/semanticas-de-entrega.svg' | relative_url }}" alt="Tabla de las tres semánticas de entrega">
   <figcaption>
     <span class="figura-label">Figura</span>
-    las tres semánticas de entrega en una tabla: qué hace el emisor —sin retry, con retry, con retry y un ID—, qué puede pasar entre las dos máquinas y cuántas veces procesa B el registro
+    tres semánticas de entrega en una tabla: qué hace el emisor —sin retry, con retry, con retry y un ID—, qué puede pasar entre las dos máquinas y cuántas veces procesa B el registro
     <span class="figura-ref">notas pág. 7 / pizarra pág. 11</span>
   </figcaption>
 </figure>
@@ -63,7 +63,7 @@ Ese update es donde se materializan todos los cambios que estuvieron en memoria,
   <img src="{{ '/assets/clase-14/protocolo-exactly-once.svg' | relative_url }}" alt="Diagrama de secuencia del protocolo exactly-once">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el diagrama de secuencia del protocolo: A genera el ID único y hace el send con el récord, B chequea el ID contra el backing store, ejecuta process_record en memoria, hace el update atómico con el estado mutable, las producciones, los timers y el ID, manda el ACK a A, y solo después le manda las producciones a C, que confirma con su ACK; recién ahí B borra del backing store las producciones pendientes
+    diagrama de secuencia del protocolo: A genera el ID único y hace el send con el récord, B chequea el ID contra el backing store, ejecuta process_record en memoria, hace el update atómico con el estado mutable, las producciones, los timers y el ID, manda el ACK a A, y solo después le manda las producciones a C, que confirma con su ACK; recién ahí B borra del backing store las producciones pendientes
     <span class="figura-ref">notas pág. 7 / pizarra pág. 11</span>
   </figcaption>
 </figure>

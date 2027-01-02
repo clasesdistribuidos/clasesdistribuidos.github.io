@@ -35,7 +35,7 @@ La mecánica real es un poco distinta, y ahí está la gracia. En lugar de respo
   <img src="{{ '/assets/clase-09/anillo-preference-list.svg' | relative_url }}" alt="El anillo con la preference list S1, S2, S3 y el nodo S4">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la preference list: el hash de la clave cae en el anillo, y siguiéndolo, los tres primeros nodos, S₁, S₂ y S₃, guardan sus réplicas; S₄ es el que sigue, el que recibe la escritura cuando uno de los tres no responde
+    preference list: el hash de la clave cae en el anillo, y siguiéndolo, los tres primeros nodos, S₁, S₂ y S₃, guardan sus réplicas; S₄ es el que sigue, el que recibe la escritura cuando uno de los tres no responde
     <span class="figura-ref">notas pág. 1 / pizarra pág. 1</span>
   </figcaption>
 </figure>
@@ -46,7 +46,7 @@ Las escrituras pasan por un coordinador, y el mismo mecanismo nos va a servir pa
   <img src="{{ '/assets/clase-09/escritura-con-quorum.svg' | relative_url }}" alt="put(k, x) entra a S2, que replica en S1 y S3">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la escritura con quórum: put(k, x) entra al coordinador S₂, que escribe localmente y replica en S₁ y S₃
+    escritura con quórum: put(k, x) entra al coordinador S₂, que escribe localmente y replica en S₁ y S₃
     <span class="figura-ref">notas pág. 1</span>
   </figcaption>
 </figure>
@@ -67,7 +67,7 @@ En el ejemplo, S1 y S2 tenían el dato y están caídos, así que S3 coordina la
   <img src="{{ '/assets/clase-09/lectura-version-vieja.svg' | relative_url }}" alt="S1 y S2 caídos; S3 coordina la lectura contra S4 y S5">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la lectura que devuelve una versión vieja: S₁ y S₂ tienen el dato pero están caídos, así que S₃ coordina la lectura y les pide a S₄ y S₅; S₅, que tiene la versión vieja v₁, responde primero
+    lectura que devuelve una versión vieja: S₁ y S₂ tienen el dato pero están caídos, así que S₃ coordina la lectura y les pide a S₄ y S₅; S₅, que tiene la versión vieja v₁, responde primero
     <span class="figura-ref">pizarra pág. 2 / notas pág. 2</span>
   </figcaption>
 </figure>
@@ -96,7 +96,7 @@ En el ejemplo, teníamos que escribir en S1, S2 y S3, y S3 está caído. Escribi
   <img src="{{ '/assets/clase-09/hinted-handoff.svg' | relative_url }}" alt="El hinted handoff de S2 a S4, con el hint S3">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el hinted handoff: el coordinador S₂ replica en S₁, pero la escritura a S₃ se pierde; el dato va entonces a S₄, el primero de la preference list extendida, con el hint de que era para S₃, y cuando S₃ vuelve, S₄ se lo entrega
+    hinted handoff: el coordinador S₂ replica en S₁, pero la escritura a S₃ se pierde; el dato va entonces a S₄, el primero de la preference list extendida, con el hint de que era para S₃, y cuando S₃ vuelve, S₄ se lo entrega
     <span class="figura-ref">pizarra pág. 2 / notas pág. 1</span>
   </figcaption>
 </figure>

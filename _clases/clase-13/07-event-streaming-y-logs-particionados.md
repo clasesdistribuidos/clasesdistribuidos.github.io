@@ -36,7 +36,7 @@ Si el log es persistente, la segunda propiedad aparece sola: varios consumidores
   <img src="{{ '/assets/clase-13/log-y-consumidores.svg' | relative_url }}" alt="Un log con tres consumidores en offsets distintos">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el log con las posiciones numeradas, el productor agregando al final y tres consumidores, cada uno en su offset: uno al día, otro más atrás y el tercero rebobinado al principio para hacer replay
+    log con las posiciones numeradas, el productor agregando al final y tres consumidores, cada uno en su offset: uno al día, otro más atrás y el tercero rebobinado al principio para hacer replay
     <span class="figura-ref">notas pág. 7 / pizarra pág. 16</span>
   </figcaption>
 </figure>
@@ -49,7 +49,7 @@ Comparemos los dos caminos frente al problema del principio: muchos servicios qu
   <img src="{{ '/assets/clase-13/fan-out-con-colas.svg' | relative_url }}" alt="Fan-out con SNS y una cola por consumidor">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el fan-out con colas: SNS reparte a una cola por consumidor, cada uno borra lo que lee, y un consumidor nuevo obliga a armar otra cola
+    fan-out con colas: SNS reparte a una cola por consumidor, cada uno borra lo que lee, y un consumidor nuevo obliga a armar otra cola
     <span class="figura-ref">notas pág. 7 / pizarra pág. 16</span>
   </figcaption>
 </figure>
@@ -58,7 +58,7 @@ Comparemos los dos caminos frente al problema del principio: muchos servicios qu
   <img src="{{ '/assets/clase-13/fan-out-con-log.svg' | relative_url }}" alt="Fan-out con un solo log">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el fan-out con un log: un solo topic que nadie borra, cada consumidor lee desde su posición, y uno nuevo se cuelga y puede empezar desde el principio
+    fan-out con un log: un solo topic que nadie borra, cada consumidor lee desde su posición, y uno nuevo se cuelga y puede empezar desde el principio
     <span class="figura-ref">notas pág. 7 / pizarra pág. 16</span>
   </figcaption>
 </figure>
@@ -95,7 +95,7 @@ De ahí la regla práctica de dimensionamiento: conviene que haya más particion
   <img src="{{ '/assets/clase-13/figura-11-3-kleppmann.svg' | relative_url }}" alt="El productor elige la partición por la key">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el particionado del lado del productor: hash(key) % 3 elige una de tres particiones, los eventos de un mismo usuario quedan juntos y en orden, y entre particiones no hay orden. Adaptada de Kleppmann, <em>Designing Data-Intensive Applications</em>, fig. 11-3
+    particionado del lado del productor: hash(key) % 3 elige una de tres particiones, los eventos de un mismo usuario quedan juntos y en orden, y entre particiones no hay orden. Adaptada de Kleppmann, <em>Designing Data-Intensive Applications</em>, fig. 11-3
     <span class="figura-ref">pizarra pág. 17</span>
   </figcaption>
 </figure>
@@ -116,7 +116,7 @@ Hoy la idea es la misma —repartir las particiones entre los que están en el g
   <img src="{{ '/assets/clase-13/consumer-group-y-coordinador.svg' | relative_url }}" alt="El consumer group antes y después de perder un consumidor">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el consumer group antes y después de que se caiga un consumidor: el coordinador tiene anotado el reparto de las tres particiones, y cuando C₂ muere le reasigna la suya a C₁, que sigue desde el último checkpoint
+    consumer group antes y después de que se caiga un consumidor: el coordinador tiene anotado el reparto de las tres particiones, y cuando C₂ muere le reasigna la suya a C₁, que sigue desde el último checkpoint
     <span class="figura-ref">notas pág. 8 / pizarra pág. 18</span>
   </figcaption>
 </figure>
@@ -133,7 +133,7 @@ Lo que funciona ahí es una especie de Raft simplificado, y la simplificación e
   <img src="{{ '/assets/clase-13/replicacion-de-particiones.svg' | relative_url }}" alt="Una partición con su leader, dos followers y el high-watermark">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la replicación de una partición: los dos followers copian cada mensaje del leader, y el high-watermark queda donde llegó el más atrasado; lo que está detrás de esa línea está comiteado
+    replicación de una partición: los dos followers copian cada mensaje del leader, y el high-watermark queda donde llegó el más atrasado; lo que está detrás de esa línea está comiteado
     <span class="figura-ref">pizarra pág. 20</span>
   </figcaption>
 </figure>

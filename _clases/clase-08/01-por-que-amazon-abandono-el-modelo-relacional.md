@@ -55,7 +55,7 @@ Se dibuja como un triángulo con tres vértices. La C quiere decir consistencia,
   <img src="{{ '/assets/clase-08/triangulo-cap.svg' | relative_url }}" alt="El triángulo CAP">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el teorema CAP: de consistencia, availability y partition tolerance se pueden tener dos a la vez, nunca las tres
+    teorema CAP: de consistencia, availability y partition tolerance se pueden tener dos a la vez, nunca las tres
     <span class="figura-ref">pizarra pág. 1, fig. 2</span>
   </figcaption>
 </figure>
@@ -78,7 +78,7 @@ La tercera está muy relacionada: el sistema permite escrituras conflictivas. Si
   <img src="{{ '/assets/clase-08/split-brain.svg' | relative_url }}" alt="Dos nodos aceptando escrituras sobre el mismo elemento">
   <figcaption>
     <span class="figura-label">Figura</span>
-    la tolerancia al split brain: dos nodos distintos aceptan escrituras sobre el mismo elemento, v1 en uno y v2 en el otro, y después cada uno le pasa al otro su versión
+    tolerancia al split brain: dos nodos distintos aceptan escrituras sobre el mismo elemento, v1 en uno y v2 en el otro, y después cada uno le pasa al otro su versión
     <span class="figura-ref">pizarra pág. 1, fig. 3</span>
   </figcaption>
 </figure>
