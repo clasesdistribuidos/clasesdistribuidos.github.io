@@ -27,7 +27,7 @@ Todo este campo, cuando todavía no se llamaba sistemas distribuidos, surge de p
 
 La figura central de esa era es Leslie Lamport, y lo más fácil es presentarlo por algo más familiar que sus aportes a los sistemas distribuidos: inventó LaTeX, la herramienta con la que los científicos escriben sus papers. También inventó TLA+, un lenguaje para especificar sistemas, sobre el que escribió {% include cita.html id="lamport-2002" sin_autor=true %}, que está disponible gratuitamente en internet; es, en el fondo, un mecanismo para comprobar que un sistema distribuido es funcionalmente correcto. Estuvo cerca de entrar en el programa y quedó fuera porque nos llevaba demasiado lejos.
 
-<figure class="figura figura-con-imagen">
+<figure class="figura figura-con-imagen figura-retrato">
   <img src="{{ '/assets/clase-02/leslie-lamport.jpg' | relative_url }}" alt="Leslie Lamport">
   <figcaption>
     <span class="figura-label">Figura</span>
@@ -36,7 +36,7 @@ La figura central de esa era es Leslie Lamport, y lo más fácil es presentarlo 
   </figcaption>
 </figure>
 
-Lamport era matemático y además sabía de física y de relatividad. De ahí salió una de sus primeras observaciones, que él mismo contó en alguna entrevista: algo que pasa en la relatividad —la imposibilidad de sincronizar relojes— también pasaba en los sistemas distribuidos.
+Lamport era matemático y además sabía de física y de relatividad. De ahí salió una de sus primeras observaciones, que él mismo contó en alguna entrevista: algo que pasa en la relatividad —la información tarda en ir de un lugar a otro, y dos observadores pueden no coincidir en cuál de dos eventos ocurrió primero— también pasaba en los sistemas distribuidos.
 
 {: .nota }
 > La relatividad especial establece que no hay un orden total invariante de los eventos: dos observadores pueden discrepar sobre cuál de dos eventos ocurrió primero, y lo único que queda es un orden parcial en el que un evento precede a otro si puede afectarlo causalmente. Es esa estructura la que Lamport trasladó a los sistemas distribuidos. Referencia: {% include cita.html id="lamport-1978" %}.
@@ -52,7 +52,7 @@ Entre los aportes de esta época —no todos de Lamport— hay tres que conviene
 {: .nota }
 > Los relojes vectoriales no son de Lamport. Los desarrollaron de forma independiente Colin Fidge —{% include cita.html id="fidge-1988" sin_autor=true %}— y Friedemann Mattern —{% include cita.html id="mattern-1989" sin_autor=true %}—. La diferencia técnica es la que los motiva: un reloj de Lamport captura una condición necesaria de la causalidad; uno vectorial, la implicación en los dos sentidos.
 
-El segundo aporte —este sí formalizado por Lamport— es la máquina de estados replicada, que vemos en detalle la clase que viene. La idea es simple y va a ser importante cuando lleguemos a los sistemas de storage y a cómo se obtiene ahí tolerancia a fallas. Una forma de tenerla es tener réplicas: en vez de una base de datos, dos bases iguales.
+El segundo aporte —este sí formalizado por Lamport— es la máquina de estados replicada, que vemos en detalle la clase que viene; la exposición clásica es {% include cita.html id="schneider-1990" corta=true %}. La idea es simple y va a ser importante cuando lleguemos a los sistemas de storage y a cómo se obtiene ahí tolerancia a fallas. Una forma de tenerla es tener réplicas: en vez de una base de datos, dos bases iguales.
 
 ¿Y cómo logramos que sean iguales? Consideremos que una base de datos es una máquina de estados, algo así como un autómata finito: a partir de un evento se sabe a qué otro estado va a ir. Si eso es cierto y le enviamos los eventos en el mismo orden a dos de esas máquinas, siempre nos va a quedar el mismo estado final.
 
@@ -78,7 +78,7 @@ Hace falta algo distinto: un pequeño algoritmo para que las dos máquinas se po
 Bastante más tarde, hacia fines de los 80, Lamport propuso un algoritmo que resuelve el consenso: Paxos. Es notablemente difícil de entender, y tiene toda una historia alrededor de eso. Y sin embargo el problema que resuelve es central.
 
 {: .nota }
-> La fecha conviene aclararla, porque la referencia que se cita habitualmente es de casi diez años después. Lamport publicó el algoritmo como reporte técnico del DEC Systems Research Center —*The Part-Time Parliament*, SRC Research Report 49— en 1989, y al año siguiente lo envió a Transactions on Computer Systems. El paper lo presentaba como una alegoría sobre los legisladores de la antigua isla de Paxos, y los revisores lo encontraron medianamente interesante, no muy importante, y pidieron que sacara toda la historia de la isla. Lamport, molesto por la falta de humor, lo dejó ahí; varios años después lo volvió a proponer, y salió recién en 1998 ({% include cita.html id="lamport-1998" corta=true %}).
+> La fecha conviene aclararla, porque la referencia que se cita habitualmente es de casi diez años después. Lamport publicó el algoritmo como reporte técnico del DEC Systems Research Center —*The Part-Time Parliament*, SRC Research Report 49— en 1989 ({% include cita.html id="lamport-1989" corta=true %}), y al año siguiente lo envió a Transactions on Computer Systems. El paper lo presentaba como una alegoría sobre los legisladores de la antigua isla de Paxos, y los revisores lo encontraron medianamente interesante, no muy importante, y pidieron que sacara toda la historia de la isla. Lamport, molesto por la falta de humor, lo dejó ahí; varios años después lo volvió a proponer, y salió recién en 1998 ({% include cita.html id="lamport-1998" corta=true %}).
 
 Quien trabaja el tiempo suficiente con sistemas distribuidos termina encontrando que, en algún lugar, hay que resolver que varias máquinas se pongan de acuerdo en algún valor.
 
@@ -143,7 +143,7 @@ El otro clásico de la era no desapareció: mutó y volvió. Se llama MOM, messa
 La idea es la siguiente. RPC es sincrónico: se llama al servidor remoto y quien llamó queda bloqueado hasta recibir la respuesta; es la versión bloqueante de una llamada, pero en un sistema distribuido. La definición correcta de sincrónico es otra —que hay un tiempo acotado para responder—, aunque en la práctica uno ve eso: se llama, se bloquea, responde. La alternativa es la comunicación asincrónica: se envía un mensaje sin esperar la respuesta, y el destinatario lo recibe más adelante.
 
 {: .nota }
-> "sincrónico" se usa en dos sentidos fáciles de confundir. Uno es el coloquial de programación: la llamada bloquea. El otro es el de la teoría de sistemas distribuidos: un **sistema sincrónico** es aquel en el que hay una cota superior conocida para el retardo de los mensajes y para la velocidad de procesamiento de los nodos. Un **sistema asincrónico** no tiene ninguna cota: un mensaje puede tardar arbitrariamente, y lo único garantizado es que eventualmente llega. No es una sutileza terminológica: casi todos los resultados de imposibilidad de la materia dependen de en cuál de los dos modelos estamos.
+> "sincrónico" se usa en dos sentidos fáciles de confundir. Uno es el coloquial de programación: la llamada bloquea. El otro es el de la teoría de sistemas distribuidos: un **sistema sincrónico** es aquel en el que hay una cota superior conocida para el retardo de los mensajes y para la velocidad de procesamiento de los nodos. Un **sistema asincrónico** no tiene ninguna cota: un mensaje puede tardar arbitrariamente, y lo único garantizado es que eventualmente llega. No es una sutileza terminológica: casi todos los resultados de imposibilidad de la materia dependen de en cuál de los dos modelos estamos. El más conocido dice que, en un sistema asincrónico, alcanza con que pueda fallar un solo proceso para que ningún algoritmo garantice que el consenso termine ({% include cita.html id="fischer-1985" corta=true %}).
 
 Muchas veces la semántica sincrónica es más fácil de razonar, porque generalmente enviamos un pedido y esperamos una respuesta. Pero otras veces no necesitamos esperarla: importa solo enviar el mensaje y que alguien en el medio garantice que eventualmente se le va a entregar a quien corresponde. La definición imprecisa de esto, que es a la vez la más citada, es "envío un mensaje y me olvido".
 

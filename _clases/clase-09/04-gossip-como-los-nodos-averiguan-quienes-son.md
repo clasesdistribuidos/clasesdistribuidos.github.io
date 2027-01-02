@@ -81,7 +81,7 @@ Durante la pandemia de COVID se habló mucho de crecimiento "exponencial" en los
 {: .nota }
 > El protocolo es BGP, Border Gateway Protocol, especificado en el RFC 4271.
 
-Falta la parte cuantitativa, que es la que convence. El paper original ({% include cita.html id="demers-1987" corta=true %}) demostró que la convergencia es de orden logarítmico en n, la cantidad de nodos. El logaritmo es en base dos, aunque la base no importa demasiado. Ese orden mide la cantidad de rondas de intercambio: uno le manda a uno, y esa es una ronda; esos dos les mandan a otros dos, y esa es otra. Con 1024 nodos, alcanzan solamente 10 rondas para que el sistema se estabilice y todos conozcan todo. El 10 no es una estimación: es exactamente el logaritmo en base dos de 1024, porque 2¹⁰ es 1024. Y si T es un segundo —el paper de Dynamo usa un segundo—, 1024 nodos conocen el estado del clúster entero en 10 segundos. Lo fuerte es la forma de la curva: duplicar el clúster no duplica el tiempo, le agrega una ronda. Con 2048 nodos son 11 segundos, y para llegar a 20 segundos haría falta un millón de nodos.
+Falta la parte cuantitativa, que es la que convence. El paper original ({% include cita.html id="demers-1987" corta=true %}) explica, apoyándose en la teoría de epidemias, que la convergencia es de orden logarítmico en n, la cantidad de nodos. Ese orden mide la cantidad de rondas de intercambio: uno le manda a uno, y esa es una ronda; esos dos les mandan a otros dos, y esa es otra. En cada ronda se duplican los que saben, así que con 1024 nodos alcanzan unas 10 rondas para que todos conozcan todo, porque 2¹⁰ es 1024. Es una aproximación: como los peers se eligen al azar, algún mensaje le llega a uno que ya sabía. Y si T es un segundo —el paper de Dynamo usa un segundo—, 1024 nodos conocen el estado del clúster entero en unos 10 segundos. Lo fuerte es la forma de la curva: duplicar el clúster no duplica el tiempo, le agrega más o menos una ronda. Con 2048 nodos son unos 11 segundos, y para llegar a 20 segundos haría falta del orden de un millón de nodos.
 
 ## Push, pull y push-pull
 
@@ -108,7 +108,7 @@ No, y justamente ahí funciona todo lo anterior. El tiempo de propagación lo ab
 
 ## Dynamo en la actualidad
 
-De todo esto quedan sistemas concretos que se pueden ir a mirar, porque varias empresas importantes tomaron el paper de Dynamo de 2007 y lo implementaron: LinkedIn, Facebook y otras. La de Facebook es casi seguro la más famosa: Cassandra. Tomó el modelo del anillo y del consistent hashing de Dynamo y lo combinó con el modelo de datos de otro paper de Google, BigTable. Riak era otro, todavía más fiel a Dynamo que Cassandra.
+De todo esto quedan sistemas concretos que se pueden ir a mirar, porque varias empresas importantes tomaron el paper de Dynamo de 2007 y lo implementaron: LinkedIn, Facebook y otras. La de Facebook es casi seguro la más famosa: Cassandra ({% include cita.html id="lakshman-2010" corta=true %}). Tomó el modelo del anillo y del consistent hashing de Dynamo y lo combinó con el modelo de datos de otro paper de Google, BigTable. Riak era otro, todavía más fiel a Dynamo que Cassandra.
 
 Todo esto se sigue usando. Cassandra, por lo que se sabe, sigue usando gossip para que los nodos se comuniquen entre sí.
 

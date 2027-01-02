@@ -43,6 +43,11 @@ figure.figura {
     background-color: transparent;
   }
 
+  // El retrato de una persona: chico, no a todo el ancho de la columna.
+  &.figura-retrato > img {
+    width: 11rem;
+  }
+
   > figcaption {
     @include fs-3;
 

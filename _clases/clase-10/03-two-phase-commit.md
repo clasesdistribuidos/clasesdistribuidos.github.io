@@ -17,7 +17,7 @@ nav_order: 3
 
 ## Participantes, coordinador y fases del algoritmo
 
-Pasemos al otro gran tema, el más interesante desde el punto de vista de los sistemas distribuidos: la atomicidad, el todo o nada, también cuando hay fallas. Queremos el atomic write que ya nombramos, y la manera de obtenerlo es el famoso two-phase commit. Como también se ve por otro lado, varias cosas van a sonar repetidas; vale la pena recorrerlas de todos modos, relativamente rápido.
+Pasemos al otro gran tema, el más interesante desde el punto de vista de los sistemas distribuidos: la atomicidad, el todo o nada, también cuando hay fallas. Queremos el atomic write que ya nombramos, y la manera de obtenerlo es el famoso two-phase commit ({% include cita.html id="gray-1978" corta=true %}). Como también se ve por otro lado, varias cosas van a sonar repetidas; vale la pena recorrerlas de todos modos, relativamente rápido.
 
 El esquema introduce participantes. Los dos sistemas del ejemplo —tickets y asientos— son participantes; los llamamos participante uno y participante dos. Y tiene que haber una entidad nueva, el transaction coordinator, que orquesta a todos los participantes. Puede ser el propio frontend, pero típicamente es un sistema dedicado, porque implementarlo tiene sus complicaciones. Hay variaciones, pero en general el que ejecuta la transacción es el coordinador.
 

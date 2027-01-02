@@ -153,6 +153,9 @@ Dos fotos en una misma figura van lado a lado y a la misma altura: los dos
 `<img>` adentro de un `<div class="figura-fotos">`, cada uno con
 `style="--ar: <ancho/alto>"` (ver `rack-google-1999` en la clase 1).
 
+El retrato de una persona suma además la clase `figura-retrato`: en el sitio
+sale chico y en el libro va al margen (ver `leslie-lamport` en la clase 2).
+
 **Código pendiente.** La misma estructura, con `class="figura figura-codigo"` y
 la etiqueta `Código pendiente`.
 
@@ -257,7 +260,8 @@ que pasó a ser una tabla en la página: una figura también puede terminar así
 en vez de redibujarse), la clase
 2 (salvo `leslie-lamport` y `jeff-dean`, dos fotos libres de Wikimedia
 Commons), la clase 3, la
-clase 4 (`coordinador-por-dentro` salió del apunte), la clase 5, la clase 6
+clase 4 (`coordinador-por-dentro` salió del apunte; `arquitectura-gfs` y
+`flujo-de-escritura` son dibujos propios, sin recorte), la clase 5, la clase 6
 (con `eleccion-en-la-mitad-mayor` y las tres del ejemplo extenso, que salen de
 la figura 7 del paper, agregadas al apunte), la clase 7
 (`algoritmo-del-lock` pasó a ser un bloque de código, `servicio-como-caja-negra`
@@ -364,7 +368,8 @@ Las figuras TikZ van a su tamaño natural, el del `viewBox` del SVG (el
 `width` viene agrandado 1,5x para el sitio), así la letra mide lo mismo en
 todas, y el ancho decide adónde van: hasta 160 bp al margen, hasta 340 bp en
 la columna y las más anchas a ancho completo. Si no entran, se achican. Las
-fotos y las capturas ocupan el ancho de la columna.
+fotos y las capturas ocupan el ancho de la columna, salvo los retratos, que van
+al margen.
 
 La `figura-ref` no sale en el libro, salvo la de una imagen con licencia
 libre: si linkea a Creative Commons o a Wikimedia Commons, `prep.py` la suma

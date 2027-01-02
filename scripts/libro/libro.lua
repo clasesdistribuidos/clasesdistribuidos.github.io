@@ -43,8 +43,8 @@ end
 -- hay lugar y conviene que pase a la de al lado. Si el texto de una nota
 -- cambia y deja de coincidir, build.sh avisa.
 local AJUSTES = {
-  ["El Titanic tenía quince mamparos estancos"] = -5,                   -- clase 1
-  ["El paper confirma esto y agrega dos precisiones"] = -10,          -- clase 2
+  ["El Titanic tenía quince mamparos estancos"] = -7,                   -- clase 1
+  ["§3.4, Locality, agrega dos precisiones"] = { parrafos = 1 },        -- clase 2
   ["Es Philip A. Bernstein. El trabajo de referencia"] = -5,            -- clase 10
   ["La documentación oficial de zmq"] = { parrafos = 3 },               -- clase 13
   ["Lo anterior vale para las colas standard de SQS"] = { parrafos = 2 },  -- clase 13
@@ -63,6 +63,8 @@ local AJUSTES = {
 -- tamaño, y false saca el ajuste de A4.
 local AJUSTES_PAPEL = {
   ["8x10"] = {
+    ["El paper confirma esto y agrega dos precisiones"] = -10,          -- clase 2
+    ["§3.4, Locality, agrega dos precisiones"] = false,                   -- clase 2
     ["El propio Eric Brewer matizó después esa formulación"] = -4,        -- clase 8
     ["Es Philip A. Bernstein. El trabajo de referencia"] = false,         -- clase 10
     -- al pie no entra junto con la nota anterior: va arriba, al párrafo que
@@ -210,6 +212,7 @@ local NFIG = 0
 -- moverse. Se reconocen por las primeras palabras del pie y build.sh avisa si
 -- alguna deja de coincidir, igual que con AJUSTES.
 local PIE_ABAJO = {
+  ["El modelo MapReduce: cada input pasa por un map"] = true,  -- clase 2
   ["Jobs lógicos y nodos físicos"] = true,                    -- clase 2
   ["La validación del timestamp en el storage node"] = true,  -- clase 10
   ["La cola y los consultorios como dos subsistemas"] = true,  -- clase 12
@@ -218,6 +221,9 @@ local PIE_ABAJO = {
 }
 -- Como AJUSTES_PAPEL: reemplazan a los de PIE_ABAJO en otro tamaño.
 local PIE_ABAJO_PAPEL = {
+  ["8x10"] = {
+    ["El modelo MapReduce: cada input pasa por un map"] = false,  -- clase 2
+  },
 }
 
 local function pie_abajo(fig)

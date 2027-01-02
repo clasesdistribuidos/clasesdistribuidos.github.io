@@ -21,7 +21,7 @@ Con la cronología en la mano podemos preguntar: ¿qué resolvía MapReduce? Var
 
 El origen explica la forma que MapReduce terminó teniendo. Uno de sus dos creadores es Jeff Dean, hoy una figura muy visible y prácticamente una eminencia de la inteligencia artificial, pero que ya en esa época era importante.
 
-<figure class="figura figura-con-imagen">
+<figure class="figura figura-con-imagen figura-retrato">
   <img src="{{ '/assets/clase-02/jeff-dean.jpg' | relative_url }}" alt="Jeff Dean">
   <figcaption>
     <span class="figura-label">Figura</span>
@@ -44,7 +44,7 @@ Esa distribución es transparente, pero no tanto. Queda prácticamente escondida
 El paper lo escribieron ese mismo Jeff Dean y Sanjay Ghemawat. Es una dupla conocida, y hay sobre los dos un artículo del New Yorker, "la amistad que hizo grande a Google", ilustrado con una caricatura de ambos; está detrás de un paywall, aunque circula una versión archivada. No tiene nada que ver con la materia, pero es interesante como retrato de dos ingenieros trabajando en las eras iniciales de los sistemas distribuidos, en un modo muy diferente al de hoy.
 
 {: .nota }
-> El artículo es *The Friendship That Made Google Huge*, de James Somers, publicado en The New Yorker el 10 de diciembre de 2018. El paper de la clase es {% include cita.html id="dean-2004" %}.
+> El artículo es {% include cita.html id="somers-2018" sin_autor=true %}, de James Somers. El paper de la clase es {% include cita.html id="dean-2004" %}.
 
 ## Modelo de programación y clave intermedia
 
