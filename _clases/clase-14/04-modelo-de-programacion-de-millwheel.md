@@ -31,7 +31,7 @@ La primera figura del paper tiene la idea fundamental, y no es tan simple como u
   <img src="{{ '/assets/clase-14/grafo-de-computos-zeitgeist.svg' | relative_url }}" alt="Grafo de cómputos de Zeitgeist">
   <figcaption>
     <span class="figura-label">Figura</span>
-    el grafo dirigido acíclico de cómputos de Zeitgeist: las cuentas de cada ventana van al cómputo del modelo y al que detecta picos y caídas; en gris, un ejemplo: a britney la buscaron 120 veces en una ventana en la que el modelo esperaba 40, y eso es un pico
+    grafo dirigido acíclico de cómputos de Zeitgeist: las cuentas de cada ventana van al cómputo del modelo y al que detecta picos y caídas; en gris, un ejemplo: la búsqueda «britney» aparece 120 veces en una ventana en la que el modelo esperaba 40, y eso es un pico
     <span class="figura-ref">los cómputos de la figura 1 del paper de MillWheel, en un dibujo propio</span>
   </figcaption>
 </figure>

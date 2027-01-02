@@ -7,10 +7,10 @@
   \node[c] (w) at (2.6,0) {contar\\por ventana};
   \node[c] (m) at (5.7,2.3) {calcular\\el modelo};
   \node[c] (s) at (8.8,0) {detectar picos\\y caídas};
-  \draw[msg] (-0.6,0) -- node[n, above] {búsquedas} node[d, below] {britney} (w);
-  \draw[msg] (w) -- node[n, above] {cuentas} node[d, below] {(britney, 120)} (s);
+  \draw[msg] (-0.6,0) -- node[n, above] {búsquedas} node[d, below] {“britney”} (w);
+  \draw[msg] (w) -- node[n, above] {cuentas} node[d, below] {(“britney”, 120)} (s);
   \draw[msg] (w.north) |- node[n, above, pos=0.75] {cuentas} (m.west);
-  \draw[msg] (m.east) -| node[n, above, pos=0.25] {modelo} node[d, below, pos=0.25, align=center] {britney:\\espera 40} (s.north);
-  \draw[msg] (s.south) -- node[n, right] {anomalías} node[d, left] {pico de britney} ++(0,-1.1) node[etiq, below] {notificaciones};
+  \draw[msg] (m.east) -| node[n, above, pos=0.25] {modelo} node[d, below, pos=0.25, align=center] {“britney”:\\espera 40} (s.north);
+  \draw[msg] (s.south) -- node[n, right] {anomalías} node[d, left] {pico de “britney”} ++(0,-1.1) node[etiq, below] {notificaciones};
 \end{tikzpicture}\end{figura}
 \end{document}
