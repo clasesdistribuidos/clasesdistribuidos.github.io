@@ -633,16 +633,9 @@ FIGURAS_POR_CLASE = {
 # `dynamodb-storage-node` de la clase 9 y `dynamodb-transaction-coordinator` de
 # la 10 no tienen recorte: son dibujos propios.
 #
-# `grafo-de-computos-zeitgeist.png`, `arquitectura-de-millwheel.png` y
-# `low-watermark-lag.png` de la clase 14 son las figuras 1, 8 y 15 del paper
-# de MillWheel, *MillWheel: Fault-Tolerant Stream Processing at Internet Scale*
-# (https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/41378.pdf):
-# en las notas solo están los recuadros azules que remiten al paper, y la
-# pizarra no las tiene. Salen de las páginas 2, 5 y 9 del PDF renderizadas a
-# 300 dpi, sin el epígrafe, ceñidas con 16 px de margen: el grafo es
-# x 400-2140, y 2200-2850, reducido a 1400 de ancho; la arquitectura es
-# x 1370-2245, y 240-870; el lag es x 1315-2320, y 380-1065, por dentro del
-# marco del gráfico. Las tres en png.
+# `grafo-de-computos-zeitgeist` y `arquitectura-de-millwheel` de la clase 14 no
+# tienen recorte: son dibujos propios. La figura 15 del paper, el lag del low
+# watermark, tampoco: salió del apunte, que cuenta los promedios en el texto.
 
 
 def renderizar_pizarra(tmp, apuntes, obligatoria=True):

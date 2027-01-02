@@ -279,8 +279,9 @@ eventos y mensajes de la figura 1 de Lamport en un dibujo propio,
 `dynamodb-storage-node` es un dibujo propio, sin recorte), la clase 10 (también
 `dynamodb-transaction-coordinator`), la clase 11, la clase 12 (`algoritmos-read-write` pasó a ser un
 bloque de código, `sharding-de-memcache` salió del apunte, y los diagramas de
-tiempo de look-aside, look-through y leases se sumaron en la revisión), la clase 13 y la clase 14 (salvo `low-watermark-lag`, un gráfico de
-datos medidos del paper). El resto sigue con el recorte, aunque su `.tex`
+tiempo de look-aside, look-through y leases se sumaron en la revisión), la clase 13 y la clase 14 (`low-watermark-lag`, un gráfico
+del paper, salió del apunte; `grafo-de-computos-zeitgeist` y
+`arquitectura-de-millwheel` son dibujos propios). El resto sigue con el recorte, aunque su `.tex`
 exista.
 
 El recorte no se borra al redibujar: queda en `assets/` como referencia, y

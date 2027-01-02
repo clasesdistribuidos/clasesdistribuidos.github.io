@@ -72,19 +72,10 @@ Es cuestionable si una autoridad central es la mejor forma, o si los nodos podr�
 
 ## Watermark como métrica, Dataflow y Apache Beam
 
-Lo último sobre los watermarks es la figura 15 del paper: un pipeline parecido al del ejemplo, con etapas 1, 2 y 3 en lugar de A, B y C, y el watermark de cada una. El delay es la diferencia entre el tiempo real y el watermark: cuanto más alejados del eje, más lento va el nodo. Se ve que cuanto más nos alejamos de la fuente, más lento procesamos, y la diferencia entre cada pico es lo que aporta cada nodo a la lentitud del sistema total.
+Lo último sobre los watermarks es una medición del paper: un pipeline parecido al del ejemplo, con etapas 1, 2 y 3 en lugar de A, B y C, y el delay de cada una. El delay es la diferencia entre el tiempo real y el watermark: cuanto más grande, más lento va el nodo. Se ve que cuanto más nos alejamos de la fuente, más lento procesamos, y la diferencia entre una etapa y la anterior es lo que aporta cada nodo a la lentitud del sistema total.
 
 {: .nota }
-> Esa figura tiene números, y conviene tenerlos porque dan la escala del fenómeno. El experimento corrió un pipeline de tres etapas sobre 200 CPUs, consultando el low watermark de cada cómputo una vez por segundo. El de la primera etapa quedó **1,8 segundos** detrás del tiempo real, y a partir de ahí cada etapa agregó **menos de 200 ms**: los promedios son 1.795, 1.954 y 2.081 milisegundos. Es decir que el grueso del atraso lo aporta la fuente, no la profundidad del pipeline —el salto de la primera etapa es nueve veces mayor que lo que suma cada etapa siguiente—, y el paper aclara que reducir ese lag era un área de desarrollo activa. {% include cita.html id="akidau-2013" corta=true %}, §8.2.
-
-<figure class="figura figura-con-imagen">
-  <img src="{{ '/assets/clase-14/low-watermark-lag.png' | relative_url }}" alt="Lag del low watermark en tres etapas, figura 15 del paper">
-  <figcaption>
-    <span class="figura-label">Figura</span>
-    el delay de propagación del watermark medido en un pipeline de tres etapas
-    <span class="figura-ref">figura 15 del paper de MillWheel</span>
-  </figcaption>
-</figure>
+> Los números dan la escala del fenómeno. El experimento corrió un pipeline de tres etapas sobre 200 CPUs, consultando el low watermark de cada cómputo una vez por segundo. El de la primera etapa quedó **1,8 segundos** detrás del tiempo real, y a partir de ahí cada etapa agregó **menos de 200 ms**: los promedios son 1.795, 1.954 y 2.081 milisegundos. Es decir que el grueso del atraso lo aporta la fuente, no la profundidad del pipeline —el salto de la primera etapa es más de diez veces mayor que lo que suma cada etapa siguiente—, y el paper aclara que reducir ese lag era un área de desarrollo activa. {% include cita.html id="akidau-2013" corta=true %}, §8.2.
 
 El watermark no sirve solamente para las ventanas: también es una métrica de la eficiencia del pipeline. Si una etapa está por un lado y todas las demás mucho más lejos, esa etapa funciona muy lento y hay que optimizarla para acercarla a las otras. Tiene esa doble función: cerrar ventanas y medir la eficiencia del pipeline, algo de lo que prácticamente no hablamos. Si algo hay que retener de esta última parte, es que el watermark sirve además para ver qué tan rápido o lento funciona todo.
 
