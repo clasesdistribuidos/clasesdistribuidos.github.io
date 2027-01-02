@@ -94,13 +94,16 @@ valor ← read(nombre)
 {: .fs-2 .text-grey-dk-000 }
 Interfaz de la memoria: `write` y `read` sobre un nombre.
 
-| Dispositivos de memoria de hardware | Sistemas de memoria de más alto nivel |
-|:--|:--|
-| chip de RAM | RAID |
-| memoria flash | file system |
-| cinta magnética | sistema de gestión de bases de datos |
-| disco magnético | |
-| CD-R y DVD-R | |
+Lo que cambia de una memoria a otra es qué se usa como nombre y qué se guarda como valor:
+
+| Memoria | Nombre | Valor |
+|:------------|:----------------|:-------------------|
+| RAM | dirección física | los bytes de esa dirección |
+| disco o SSD | número de bloque | un bloque de bytes |
+| RAID | número de bloque del disco virtual | un bloque, repartido o copiado en varios discos |
+| file system | ruta del archivo y posición | los bytes a partir de ahí |
+| base de datos relacional | tabla y clave primaria | una fila |
+| S3 | bucket y clave | un objeto |
 
 En nuestro estudio, lo más parecido a esta abstracción van a ser los sistemas de storage: sistemas en los cuales queremos escribir bytes y queremos que el sistema nos los devuelva en el mismo orden en que los guardamos.
 
